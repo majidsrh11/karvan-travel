@@ -2,6 +2,7 @@
   "name": "karvan-travel",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest",
     "test:run": "vitest run",
-    "verify": "npm run lint && npm run typecheck && npm run test:run && npm run build"
+    "verify": "pnpm typecheck && pnpm lint && pnpm test:run && pnpm build"
   },
   "dependencies": {
     "clsx": "^2.1.1",

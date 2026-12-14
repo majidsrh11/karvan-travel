@@ -1,0 +1,180 @@
+# Karvan — PLAN
+
+Living checklist for the whole template. Source of truth for scope is
+`C:\majid\Karvan\KARVAN-travel-template-prompt.md`; this file is the resume point
+between sessions. Tick a box only when the thing exists, is wired to data, and
+has been looked at in a screenshot (for pages) or a test (for logic).
+
+Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
+
+---
+
+## Phase 0 — Plan
+- [x] Read the brief end to end
+- [x] Package manager switched to pnpm, versions verified (see `docs/STACK.md`)
+- [x] `src/config/routes.ts` — single route registry
+- [x] `PLAN.md`, `docs/STACK.md`, `docs/DECISIONS.md` started
+- [x] `docs/LESSONS.md` — running log of everything learned while building
+
+## Phase 1 — Foundation
+- [ ] Scaffold move: `[locale]` segment, `(site)` group
+- [ ] Design tokens in OKLCH, light + dark (`src/styles/globals.css`)
+- [ ] Six theme presets: Firouzeh, Lapis & Gold, Sahara, Fjord, Jungle, Noir Luxe
+- [ ] Fonts: Instrument Serif (display), Geist (UI), Geist Mono, Vazirmatn (fa)
+- [ ] Dark mode (class strategy, no flash, respects system)
+- [ ] `next-intl` with `en` + `fa`, locale switcher that preserves the route
+- [ ] RTL plumbing: logical utilities, mirrored icons, `dir` per locale
+- [ ] Motion primitives + `prefers-reduced-motion`
+- [ ] shadcn/ui (Base UI) installed and restyled to Karvan tokens
+- [ ] Brand: logo (full/mark/mono/inverted), favicons, PWA icons, OG image route
+- [ ] `/design-system` page: tokens, type scale, buttons, inputs, cards, badges, charts, motion, RTL preview
+
+## Phase 2 — Data & media
+- [ ] zod schemas for every entity
+- [ ] Seeded mock db (fixed faker seed) + hand-written flagship content
+- [ ] Typed service layer `src/lib/api/*` with mockAdapter + httpAdapter stub
+- [ ] React Query hooks, simulated latency, seeded error toggle
+- [ ] Currency + number + date formatting (`Intl`, Jalali for `fa`)
+- [ ] Image manifest (`scripts/images/manifest.ts`)
+- [ ] `pnpm images:fetch` — Openverse + Wikimedia (no key), lock file
+- [ ] `pnpm images:build` — sharp → avif/webp, blurDataURL, dimensions
+- [ ] Contact sheets generated **and visually reviewed**
+- [ ] `docs/CREDITS.md` + `/credits` page data
+
+## Phase 3 — Global shell
+- [ ] Header: liquid glass, scroll morph, hide-on-scroll
+- [ ] Mega menus (Destinations, Tours, Travel Styles) with hover intent + keyboard
+- [ ] Mobile nav sheet + signed-in bottom tab bar
+- [ ] Currency & language popover
+- [ ] Command palette (⌘K, `/`), search across tours/destinations/help/pages
+- [ ] Karvan AI Concierge panel with `MockAIProvider`
+- [ ] Rich footer (pre-footer CTA, newsletter, 5-col links, trust, app row, legal)
+- [ ] Demo Navigator (gated by `NEXT_PUBLIC_DEMO_MODE`)
+- [ ] Cookie consent, toasts, back-to-top, route progress bar, skip link
+
+## Phase 4 — Public site
+- [ ] `/` home (15 sections per brief §8.1)
+- [ ] `/tours` listing (faceted filters, map split, URL state)
+- [ ] `/tours/[slug]` detail (gallery, itinerary+map, departures, reviews, booking widget)
+- [ ] `/destinations` + `/destinations/[slug]`
+- [ ] `/travel-styles/[slug]`
+- [ ] `/deals`
+- [ ] `/plan-a-trip`
+- [ ] `/compare`
+- [ ] `/track-booking`
+- [ ] `/journal` + `/journal/[slug]`
+- [ ] `/about`
+- [ ] `/contact`
+- [ ] `/help` + `/help/[category]/[article]`
+- [ ] `/gift-cards`, `/partners`, `/careers`
+- [ ] `/legal/*`, `/credits`, `/sitemap`
+
+## Phase 5 — Booking & auth
+- [ ] `/checkout` multi-step (travelers → extras → payment → review)
+- [ ] `/checkout/success/[ref]`, `/checkout/failed`
+- [ ] PDFs: itinerary, voucher, invoice
+- [ ] Auth pages (login, register, forgot, reset, verify, two-factor, magic-link, onboarding)
+- [ ] System pages: 404, 500, maintenance, coming soon, offline
+
+## Phase 6 — Traveler area
+- [ ] Account shell (sidebar/bottom tabs, tier card)
+- [ ] Overview, trips, trip detail, wishlist, payments, rewards, reviews, travelers, messages, notifications, settings ×4
+
+## Phase 7 — Ops console
+- [ ] Admin shell + dashboard
+- [ ] Bookings (list/calendar/board/create/detail/edit)
+- [ ] Departures + manifest
+- [ ] Tours (list, builder wizard, overview)
+- [ ] Destinations, extras, stays
+- [ ] Customers + segments
+- [ ] Finance (payments, refunds, invoices, payouts, reports)
+- [ ] Promotions, gift cards, referrals, banners
+- [ ] Leads pipeline + proposal builder
+- [ ] Reviews moderation, support inbox
+- [ ] Suppliers, guides, agents
+- [ ] Content (journal, pages, FAQs, media)
+- [ ] Reports hub
+- [ ] Settings (16 sections incl. roles matrix, email template editor, audit log)
+
+## Phase 8 — Polish & QA
+- [ ] Motion pass
+- [ ] Empty / loading / error states everywhere
+- [ ] RTL pass
+- [ ] Dark-mode pass
+- [ ] Accessibility pass (axe, zero serious/critical)
+- [ ] Performance pass (LCP/CLS/INP budgets)
+- [ ] `qa:screens`, `qa:a11y`, `qa:links` all green
+- [ ] Docs complete: STACK, DECISIONS, CUSTOMIZATION, IMAGES, CREDITS, README
+- [ ] `marketing/screenshots/` 16 shots
+
+---
+
+## Upgrade matrix (§12 of the brief)
+Every row must be implemented; see the brief for the exact expectation.
+
+- [ ] 1 Single-row liquid-glass header with mega menus
+- [ ] 2 ⌘K command palette
+- [ ] 3 Hero Trip Search Console (where/when/who/style)
+- [ ] 4 Deals bento with countdowns
+- [ ] 5 Quick-discovery chip rail
+- [ ] 6 Cinematic hero + animated route line, 3D globe explorer
+- [ ] 7 Destination Card v2
+- [ ] 8 Region tabs synced to globe/map
+- [ ] 9 Tour rails with tabs
+- [ ] 10 Tour Card v2 (grid/list/compact)
+- [ ] 11 Signature tier
+- [ ] 12 Ticket coupon with tear-off copy
+- [ ] 13 Review wall
+- [ ] 14 Searchable categorized FAQ
+- [ ] 15 Night app band with device frame
+- [ ] 16 Six-part rich footer
+- [ ] 17 Locale & currency popover
+- [ ] 18 Recently-viewed rail
+- [ ] 19 Grouped actionable notifications
+- [ ] 20 Theme customizer with 6 presets
+- [ ] 21 Faceted filters with histogram
+- [ ] 22 Sort + Grid/List/Map control
+- [ ] 23 Infinite scroll + Load more
+- [ ] 24 Gallery + lightbox
+- [ ] 25 Key-facts grid + activity meter
+- [ ] 26 Highlights with photos + designer's note
+- [ ] 27 Itinerary timeline synced to route map + PDF
+- [ ] 28 Booking widget with live breakdown
+- [ ] 29 Reviews module with category scores
+- [ ] 30 Two-column inclusions + extras
+- [ ] 31 Know-before-you-go + cancellation timeline
+- [ ] 32 Auth split screens with distinct photos
+- [ ] 33 Editorial 404 + 500/maintenance/coming-soon/offline
+- [ ] 34 Dedicated account shell
+- [ ] 35 Next-trip countdown + readiness checklist
+- [ ] 36 Trip cards with payment progress
+- [ ] 37 Boarding-pass summary + status timeline
+- [ ] 38 Wallet with card visuals
+- [ ] 39 Notification center + matrix
+- [ ] 40 Profile + security + preferences + privacy
+- [ ] 41 Rewards hub with referral
+- [ ] 42 KPI cards with sparkline + compare
+- [ ] 43 Revenue & bookings combo chart
+- [ ] 44 Action center
+- [ ] 45 Correct conversion funnel
+- [ ] 46 Departures seat-fill + occupancy heatmap
+- [ ] 47 Channel performance
+- [ ] 48 Bubble map + ranked destinations
+- [ ] 49 Top tours table
+- [ ] 50 Month/Week/Timeline calendar + Kanban
+- [ ] 51 Booking wizard with diff review
+- [ ] 52 Booking detail with tabs + timeline
+- [ ] 53 CRM with timeline + segments
+- [ ] 54 Tour builder wizard
+- [ ] 55 Destination editor with climate data
+- [ ] 56 Tour overview analytics
+- [ ] 57 Promotions with coupon builder
+- [ ] 58 Ledger + refunds + payouts
+- [ ] 59 Invoice builder with A4 preview
+- [ ] 60 General + Branding + Localization + Booking rules
+- [ ] 61 Team with invites
+- [ ] 62 Roles & permissions matrix
+- [ ] 63 Email template editor
+- [ ] 64 Review moderation queue
+- [ ] 65 Demo Navigator + `/design-system` + `docs/`
+- [ ] 66 No floating "Buy Now"
