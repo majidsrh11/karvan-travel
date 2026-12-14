@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   Karvan Travel — design tokens
+   Every later component reads its colours, radii and shadows from here.
+   ------------------------------------------------------------------ */
+
+@theme {
+  /* Brand — a warm desert/saffron palette, suited to a travel product */
+  --color-sand-50: #fdf9f3;
+  --color-sand-100: #f8efe1;
+  --color-sand-200: #f0dcc1;
+  --color-sand-300: #e4c298;
+  --color-sand-400: #d5a066;
+  --color-sand-500: #c98544;
+  --color-sand-600: #b06b31;
+  --color-sand-700: #925428;
+  --color-sand-800: #764525;
+  --color-sand-900: #613a22;
+
+  /* Ink — text and deep surfaces */
+  --color-ink-50: #f6f7f9;
+  --color-ink-100: #eceef2;
+  --color-ink-200: #d5d9e2;
+  --color-ink-300: #b0b8c8;
+  --color-ink-400: #8592a8;
+  --color-ink-500: #66748d;
+  --color-ink-600: #515d74;
+  --color-ink-700: #424c5e;
+  --color-ink-800: #3a4150;
+  --color-ink-900: #333944;
+  --color-ink-950: #1f232b;
+
+  /* Teal — the travel accent, used for prices and confirmations */
+  --color-teal-50: #eefbf6;
+  --color-teal-100: #d5f5e8;
+  --color-teal-200: #aeead5;
+  --color-teal-300: #79d8bd;
+  --color-teal-400: #45be9f;
+  --color-teal-500: #23a286;
+  --color-teal-600: #16816d;
+  --color-teal-700: #136859;
+  --color-teal-800: #135348;
+  --color-teal-900: #12453d;
+
+  /* Semantic surfaces */
+  --color-surface: #ffffff;
+  --color-surface-muted: var(--color-sand-50);
+  --color-surface-sunken: var(--color-ink-50);
+
+  --color-border: var(--color-ink-200);
+  --color-border-strong: var(--color-ink-300);
+
+  --color-text: var(--color-ink-950);
+  --color-text-muted: var(--color-ink-500);
+  --color-text-inverse: var(--color-sand-50);
+
+  --color-danger: #c0392b;
+  --color-warning: #d68910;
+  --color-success: var(--color-teal-600);
+
+  /* Radii */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(31 35 43 / 0.04), 0 8px 24px -8px rgb(31 35 43 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(31 35 43 / 0.06), 0 16px 40px -12px rgb(31 35 43 / 0.2);
+  --shadow-popover: 0 4px 8px rgb(31 35 43 / 0.06), 0 24px 48px -16px rgb(31 35 43 / 0.24);
+
+  /* Fonts — Vazirmatn is loaded in src/app/layout.tsx */
+  --font-sans: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    /* Persian numerals look wrong in a Latin font's default spacing */
+    font-feature-settings: "ss01", "ss02";
+    scroll-behavior: smooth;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background-color: var(--color-surface-muted);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.75;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
