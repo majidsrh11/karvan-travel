@@ -238,3 +238,106 @@ verifiable and free of guesses.
   `next/dist/lib/constants.js` lines 295–298; `pnpm build` lists
   `/[locale]` and `/en` `/fa` as static, `ƒ Proxy (Middleware)` present.
 - **Scope:** Phase 1 onward, every route under `[locale]`.
+
+### L-012 · `tsx` runs this project as CJS, so a script cannot use top-level `await`
+- **Kind:** not-in-docs
+- **Assumed:** any script executed by `pnpm exec tsx` could `await` at module scope.
+- **Happened:** `pnpm exec tsx scripts/images/credits.ts` failed with
+  `Transform failed with 2 errors: ... Top-level await is currently not supported with the "cjs" output format`.
+- **Why:** `package.json` has no `"type": "module"`, so tsx/esbuild emits CJS, and
+  top-level await is ESM-only.
+- **Fix:** wrap the body in `async function main() { ... }` and end with
+  `main().catch((error) => { console.error(error); process.exit(1); });`.
+- **Evidence:** the error above; the same file wrote 31 credits after the wrap.
+  tsx 4.23.16.
+- **Scope:** every script in `scripts/**`.
+
+### L-013 · Image search matches concrete place names and fails on mood phrases
+- **Kind:** not-in-docs
+- **Assumed:** "Silk Road desert caravan dunes golden hour" would find better
+  photography than a bare place name.
+- **Happened:** Openverse returned `count=2` (both unusable) for that query, while
+  "Isfahan Naqsh-e Jahan Square" returned 210 and "Kyoto Fushimi Inari torii" 240.
+  Wikimedia answered `Search is currently too busy. Please try again later.` for
+  every variant, so the fallback provider was unavailable this phase.
+- **Why:** the aggregators index titles and tags, which for travel photos are the
+  landmark's name; poetic adjectives are not in the metadata.
+- **Fix:** write manifest queries as concrete place names. Documented in
+  `docs/IMAGES.md`.
+- **Evidence:** probe output (`desert dunes camel caravan → count=2`;
+  `Isfahan Naqsh-e Jahan Square → count=210`; `wikimedia: none`) and 31 slots
+  filled after rewriting the queries.
+- **Scope:** `scripts/images/manifest.ts`, all image phases.
+
+### L-014 · A relevance gate must judge each candidate against the query that found it
+- **Kind:** my-mistake
+- **Assumed:** passing the slot's primary query to the gate was right for every
+  candidate, including ones returned by `fallbackQueries`.
+- **Happened:** `hero-6`, `dest-kyoto-1` and `dest-kyoto-4` stayed unfilled while
+  the log showed off-topic rejections — the candidates came from a fallback query
+  but were scored against the primary one. Passing the loop variable filled all
+  three on the next run.
+- **Why:** relevance is a property of the (candidate, query) pair, not the slot.
+- **Fix:** `checkCandidate(..., query, ...)` inside `for (const query of queries)`
+  in both provider adapters.
+- **Evidence:** `MISS hero-6 (Petra Treasury Jordan)`; after the fix
+  `OK dest-kyoto-4 · openverse · BY 2.0` and the lock reached 31 entries with all
+  three FILLED.
+- **Scope:** `scripts/images/fetch.ts`.
+
+### L-015 · A relevance gate cannot judge whether a photo is *right* — only a human can
+- **Kind:** my-mistake
+- **Assumed:** title keywords, dimensions, aspect ratio and an author check were
+  enough to trust a download.
+- **Happened:** the first batch passed the gate and was still wrong: a night street
+  scene was accepted for a desert slot, and one entry's alt text was the file name
+  `426A0864`. Both were caught only by opening the contact sheet and reading
+  `image-meta.json`.
+- **Why:** metadata relevance is not visual correctness.
+- **Fix:** (1) generate HTML contact sheets and open them for every batch (brief
+  §6.3); (2) take alt text from the manifest, never the photo title; (3) treat a
+  near-white `#e8e8e8` or near-black `#080818` dominant colour on a destination
+  cover as a smell of a graphic or night shot.
+- **Evidence:** `image-meta.json` had `"alt": {"en": "426A0864"}` and
+  `"dominantColor": "#080818"`; after the fix alt reads `"Karvan journey"`.
+- **Scope:** the image pipeline and any phase adding photography.
+
+### L-016 · `Intl` cannot render Iranian toman; format the number and label it yourself
+- **Kind:** not-in-docs
+- **Assumed:** `Intl.NumberFormat("fa-IR", { style: "currency", currency: "IRR" })`
+  plus a string replace would give toman, and that ×10 converted rial to toman.
+- **Happened:** it emitted `ریال ۳٬۹۳۷٬۶۰۰٬۰۰۰` — the rial label — and the stored
+  unit was already toman, so the ×10 inflated prices tenfold. Two tests caught it.
+- **Why:** ISO 4217 has no toman; `fa-IR` maps `IRR` to "ریال" and ICU has no
+  everyday-toman unit.
+- **Fix:** for IRT format a plain number with `Intl.NumberFormat` (Persian digits
+  come free), append `تومان` / `toman` yourself, keep the rate table in tomans and
+  never multiply.
+- **Evidence:** `expected '‎ریال ۳٬۹۳۷٬۶۰۰٬۰۰۰' to contain 'تومان'`; after the fix
+  `pnpm test:run` → 40 passed.
+- **Scope:** `src/lib/format/index.ts` and every price display in `fa`.
+
+### L-017 · Vitest only collects `src/` unless the include pattern is widened
+- **Kind:** my-mistake
+- **Assumed:** a test next to a script in `scripts/` would be picked up.
+- **Happened:** `scripts/images/quality.test.ts` existed but the run reported
+  4 files / 13 tests, none new.
+- **Why:** `vitest.config.ts` had `include: ["src/**/*.{test,spec}.{ts,tsx}"]`.
+- **Fix:** add `"scripts/**/*.{test,spec}.{ts,tsx}"`; the run then reported
+  7 files / 40 tests including the new file.
+- **Evidence:** `Test Files 4 passed` before, `Test Files 7 passed` after.
+- **Scope:** any tests added outside `src/`.
+
+### L-018 · A throwaway probe script in the repo breaks `tsc` by sharing top-level names
+- **Kind:** my-mistake
+- **Assumed:** two scratch scripts used only from the terminal were harmless.
+- **Happened:** `pnpm typecheck` failed with
+  `scripts/images/probe.ts(2,7): error TS2451: Cannot redeclare block-scoped variable 'UA'`
+  and `TS2393: Duplicate function implementation` — each file is a script (no
+  imports/exports), so their top-level `const`s share one global scope.
+- **Why:** TypeScript treats a file with no import/export as a global script.
+- **Fix:** delete scratch files after use (preferred), or give them an
+  `export {}` / a unique name.
+- **Evidence:** the two errors above; `pnpm typecheck` exit 0 after deleting the
+  probes.
+- **Scope:** `scripts/**`; keep the repo free of one-off diagnostics.

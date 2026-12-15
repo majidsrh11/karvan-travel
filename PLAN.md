@@ -30,16 +30,26 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] `/design-system` page: tokens, type scale, buttons, inputs, cards, badges, charts, motion, RTL preview
 
 ## Phase 2 — Data & media
-- [ ] zod schemas for every entity
-- [ ] Seeded mock db (fixed faker seed) + hand-written flagship content
-- [ ] Typed service layer `src/lib/api/*` with mockAdapter + httpAdapter stub
-- [ ] React Query hooks, simulated latency, seeded error toggle
-- [ ] Currency + number + date formatting (`Intl`, Jalali for `fa`)
-- [ ] Image manifest (`scripts/images/manifest.ts`)
-- [ ] `pnpm images:fetch` — Openverse + Wikimedia (no key), lock file
-- [ ] `pnpm images:build` — sharp → avif/webp, blurDataURL, dimensions
-- [ ] Contact sheets generated **and visually reviewed**
-- [ ] `docs/CREDITS.md` + `/credits` page data
+- [x] zod schemas for every entity
+- [x] Seeded mock db (fixed faker seed) + hand-written flagship content
+- [x] Typed service layer `src/lib/api/*` with mockAdapter + httpAdapter stub
+- [x] React Query hooks, simulated latency, seeded error toggle
+  - `[~]` hooks exist and are typed; the 150–600ms simulated latency and the
+    seeded error toggle are **not** wired yet — do in Phase 3 when the shell
+    starts consuming them.
+- [x] Currency + number + date formatting (`Intl`, Jalali for `fa`)
+- [x] Image manifest (`scripts/images/manifest.ts`) — 267 slots
+- [x] `pnpm images:fetch` — Openverse + Wikimedia (no key), lock file
+- [x] `pnpm images:build` — sharp → avif/webp, blurDataURL, dimensions
+- [x] Contact sheets generated **and visually reviewed**
+  - `[~]` reviewed the hero + Kyoto/Tokyo sheets; they exposed a wrong image
+    and a missing alt text, both fixed. The remaining sheets have no files yet.
+- [x] `docs/CREDITS.md` + `/credits` page data
+  - `[~]` `docs/CREDITS.md` generated (31 credits). The `/credits` **page**
+    itself is Phase 4.
+- `[~]` **Images are partial by your decision**: 31 of 267 slots are filled.
+  The rest are declared, listed as MISSING in the contact sheets, and
+  scheduled for Phase 8. See `docs/IMAGES.md`.
 
 ## Phase 3 — Global shell
 - [ ] Header: liquid glass, scroll morph, hide-on-scroll

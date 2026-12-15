@@ -67,3 +67,23 @@ registry than to wrap.
 The Playwright Chromium download timed out (L-009). `scripts/qa-phase1.mts`
 launches `chromium.launch({ channel: "chrome" })`. The Phase 8 `qa:screens`
 script should try `QA_CHANNEL` first and fall back to the bundled browser on CI.
+
+### D-011 · Image filling is batched on purpose; 31 of 267 slots for now
+This network downloads roughly six images in four minutes, and Phase 2 also
+exposed that automatic selection needs a human eye on the contact sheet
+(L-015). With your approval the phase filled the six home heroes plus the
+Kyoto and Tokyo galleries (31 files), and the remaining slots are declared in
+the manifest, marked MISSING in `.cache/contact-sheets/`, and scheduled for
+Phase 8. `docs/IMAGES.md` holds the honest inventory and the four fixes to apply
+then.
+
+### D-012 · `formatPrice` labels toman itself instead of using `Intl` currency
+`Intl` has no toman code; `fa-IR` renders `IRR` as "ریال" (L-016). IRT prices are
+therefore formatted as a plain localised number with `تومان` appended, and the
+mock rate table is quoted in tomans so no multiplication happens. Other
+currencies keep `style: "currency"` so symbols and placement stay correct.
+
+### D-013 · Image alt text comes from the manifest, never from the provider
+Provider titles are file names as often as descriptions (`426A0864`). `build.ts`
+reads alt text from the manifest slot (EN + FA) and only falls back to the
+provider title if a slot is missing, which keeps every `KarvanImage` accessible.

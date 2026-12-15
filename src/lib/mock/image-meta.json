@@ -1,0 +1,684 @@
+[
+  {
+    "id": "dest-bali-2",
+    "src": "/images/dest-bali-2.avif",
+    "width": 1600,
+    "height": 1067,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoQAAsAA4BaJaACdAYuvy531Dq3aSAA/oprd2eNOCN2spZ8NRb3d7MQucO6805R14IqvCuee9t2yt4hDuejI8sXlE4BGXbAh/RhNMl06Q3/blP3adTFs2ORx1FnAAAA",
+    "dominantColor": "#f8e8b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Bali, street",
+      "fa": "بالی، street"
+    },
+    "credit": {
+      "author": "Artem Beliaikin from Moscow, Russia",
+      "license": "BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=181461319"
+    }
+  },
+  {
+    "id": "dest-bali-3",
+    "src": "/images/dest-bali-3.avif",
+    "width": 1600,
+    "height": 1067,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAsAA4BaJZgCdADDqqSngAAA/oogo8RRP2lxZBCeOxJ769FZ6/uh7Z4A+gTGkbiKDTSRNRaH4b6zcIyWgvLtXk+KVYXsYjsnDBjCGL3aiD8qvgA=",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Bali, food",
+      "fa": "بالی، food"
+    },
+    "credit": {
+      "author": "Ubud Writers Festival",
+      "license": "BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=26917667"
+    }
+  },
+  {
+    "id": "dest-bali-5",
+    "src": "/images/dest-bali-5.avif",
+    "width": 1600,
+    "height": 1200,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoQAAwAA4BaJQBOjXAAWae7Vd3gAP7gCsdS4f8hcIDB8Rht48XBPm353wu/Y+fiOh5yf6UQDlggAA==",
+    "dominantColor": "#888898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Bali, aerial",
+      "fa": "بالی، aerial"
+    },
+    "credit": {
+      "author": "FBilula",
+      "license": "BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=196536276"
+    }
+  },
+  {
+    "id": "dest-bali-cover",
+    "src": "/images/dest-bali-cover.avif",
+    "width": 1600,
+    "height": 1067,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAsAA4BaJQBOgCHZv0lMFIAA/vO9sLRADuZPmvuiYEQliEfEzqEjXDQV4glZhmbI1ltHJwAAAA==",
+    "dominantColor": "#b8c8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Bali — Rice terraces, reef breaks and temple mornings on the Island of the Gods.",
+      "fa": "بالی — شالیزارهای پلکانی، موج‌های مرجانی و صبح‌های معبد در جزیرهٔ خدایان."
+    },
+    "credit": {
+      "author": "Ludovic Lubeigt",
+      "license": "BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=84880849"
+    }
+  },
+  {
+    "id": "dest-ha-long-bay-1",
+    "src": "/images/dest-ha-long-bay-1.avif",
+    "width": 1600,
+    "height": 889,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAkAA4BaJZQCdAED2EhgAP12fzh/1gHBTitu+hOgd+k2397zPu7QIbNNEMB6MAtB+RjplaAAAA==",
+    "dominantColor": "#182838",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Ha Long Bay, landmark",
+      "fa": "خلیج هالونگ، landmark"
+    },
+    "credit": {
+      "author": "Doc Searls from Santa Barbara, USA",
+      "license": "BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=50421719"
+    }
+  },
+  {
+    "id": "dest-ha-long-bay-2",
+    "src": "/images/dest-ha-long-bay-2.avif",
+    "width": 1600,
+    "height": 796,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAgAA4BaJYwCdAEMsdAAAP6Rv37JF/AQu5lO34QHI6GROpz1rdh394qWUTKiB6KsqjN9+XD4hjbsAAA=",
+    "dominantColor": "#d8d8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Ha Long Bay, street",
+      "fa": "خلیج هالونگ، street"
+    },
+    "credit": {
+      "author": "Ken Lund from Reno, Nevada, USA",
+      "license": "BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=128910178"
+    }
+  },
+  {
+    "id": "dest-ha-long-bay-5",
+    "src": "/images/dest-ha-long-bay-5.avif",
+    "width": 1600,
+    "height": 889,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAkAA4BaJZQCdAED2EhgAP12fzh/1gHBTitu+hOgd+k2397zPu7QIbNNEMB6MAtB+RjplaAAAA==",
+    "dominantColor": "#182838",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Ha Long Bay, aerial",
+      "fa": "خلیج هالونگ، aerial"
+    },
+    "credit": {
+      "author": "Doc Searls from Santa Barbara, USA",
+      "license": "BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=50421719"
+    }
+  },
+  {
+    "id": "dest-jaipur-2",
+    "src": "/images/dest-jaipur-2.avif",
+    "width": 1600,
+    "height": 1067,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAsAA4BaJYwCdAENogL/bgAA/u4q9PCNozX2PRZ87hzjfGXoBSkNz7nODkP02hQ7T5iq8jrtTDuamcAzQSrgAAA=",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Jaipur, Rajasthan, street",
+      "fa": "جیپور، راجستان، street"
+    },
+    "credit": {
+      "author": "Arian Zwegers from Brussels, Belgium",
+      "license": "BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=47414163"
+    }
+  },
+  {
+    "id": "dest-kerala-1",
+    "src": "/images/dest-kerala-1.avif",
+    "width": 1600,
+    "height": 1067,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAsAA4BaJQBOgCM+EFAp8DQAAP0B4den/FC3Uvgq1Sl92SuhZ+CU1e1/UazZ8p7jCWNu9ha/f2p2H6U6/In+if17bk/u7TyMgAAA",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kerala Backwaters, landmark",
+      "fa": "بک‌واترز کرالا، landmark"
+    },
+    "credit": {
+      "author": "Sanunsanu",
+      "license": "BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=49542443"
+    }
+  },
+  {
+    "id": "dest-kerala-cover",
+    "src": "/images/dest-kerala-cover.avif",
+    "width": 1600,
+    "height": 1067,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAsAA4BaJQBOgCM+EFAp8DQAAP0B4den/FC3Uvgq1Sl92SuhZ+CU1e1/UazZ8p7jCWNu9ha/f2p2H6U6/In+if17bk/u7TyMgAAA",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kerala Backwaters — Houseboats, spice hills and a coast that has been trading for two thousand years.",
+      "fa": "بک‌واترز کرالا — قایق‌خانه‌ها، تپه‌های ادویه و ساحلی که دو هزار سال تجارت کرده است."
+    },
+    "credit": {
+      "author": "Sanunsanu",
+      "license": "BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=49542443"
+    }
+  },
+  {
+    "id": "dest-kyoto-1",
+    "src": "/images/dest-kyoto-1.avif",
+    "width": 1600,
+    "height": 1200,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQAAwAA4BaJQBOgB0fKWzTYEAA9g+srlPX+HxMxMU2tCmlRL7ImbqV+9erWXxT5nrTWXP8kFFOR2DVhDvzk5ZATP47i/K0dle4k0gY3Id6XtUHKa8AAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kyoto, landmark",
+      "fa": "کیوتو، landmark"
+    },
+    "credit": {
+      "author": "Dale Cruse",
+      "license": "BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=160994610"
+    }
+  },
+  {
+    "id": "dest-kyoto-2",
+    "src": "/images/dest-kyoto-2.avif",
+    "width": 1600,
+    "height": 1200,
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAQCdASoQAAwAA4BaJYwCdADY2fvgAP7shkG+7Dg5pi5D9lcXlWxIqyLeOIsSGPSQL2TrDavyOf6AwWLYuZCM7Q2sjb0V1bSmPWCzQMS0aOyzuvGRuONvCsS9jKk4AAA=",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kyoto, street",
+      "fa": "کیوتو، street"
+    },
+    "credit": {
+      "author": "No machine-readable author provided. Zuzu assumed (based on copyright claims).",
+      "license": "BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=1098141"
+    }
+  },
+  {
+    "id": "dest-kyoto-3",
+    "src": "/images/dest-kyoto-3.avif",
+    "width": 1600,
+    "height": 1200,
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwAgCdASoQAAwAA4BaJbACdAYv/t/NPF3S9lYAAP4nOrV3poPcw9DmajoX6nzouuK0g9HIzfD+G466g1jHVKfSNDb3NXEZRGgmP0waYIqjeB+/Hg54CtwX2Eh/X4hsJ8Mi9VQmnWvPYAAA",
+    "dominantColor": "#282828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kyoto, food",
+      "fa": "کیوتو، food"
+    },
+    "credit": {
+      "author": "Alan & Flora Botting",
+      "license": "BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=55711698"
+    }
+  },
+  {
+    "id": "dest-kyoto-4",
+    "src": "/images/dest-kyoto-4.avif",
+    "width": 1600,
+    "height": 1067,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQAgCdASoQAAsAA4BaJbACdADwR8QcVuQAAP5AungpMMyG5Jp9qQkZuE1WkNjj3FDJPkRlKHPjeYpgS6o7mYOHy7fxTMeCK8sc1zzym6jWo607+DgExwqPDi+qjQjdNxtiHev0JgAAAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kyoto, nature",
+      "fa": "کیوتو، nature"
+    },
+    "credit": {
+      "author": "Ray in Manila",
+      "license": "BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=88175292"
+    }
+  },
+  {
+    "id": "dest-kyoto-5",
+    "src": "/images/dest-kyoto-5.avif",
+    "width": 1600,
+    "height": 1198,
+    "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAgCdASoQAAwAA4BaJYgCdAEPC1g8IVAAAPqfPrbSKdONDv9A3Z9WFs66sTnCbL5R+RAA",
+    "dominantColor": "#386888",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kyoto, aerial",
+      "fa": "کیوتو، aerial"
+    },
+    "credit": {
+      "author": "掬茶",
+      "license": "BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=181155751"
+    }
+  },
+  {
+    "id": "dest-kyoto-cover",
+    "src": "/images/dest-kyoto-cover.avif",
+    "width": 1024,
+    "height": 576,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAkAA4BaJZQCw7DcVUKiVgAA/qbPQ+VUa9+YA5K8ABp1Dzqs4qmbazwwoDc7nNyCIj2Yzrkeo3q+g7yVwv2jy4kwAA==",
+    "dominantColor": "#282828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kyoto — Temples, tea houses and lantern-lit lanes in Japan's old capital.",
+      "fa": "کیوتو — معابد، قهوه‌خانه‌ها و کوچه‌های فانوس‌روشن در پایتخت قدیم ژاپن."
+    },
+    "credit": {
+      "author": null,
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://www.rawpixel.com/image/3291781/free-photo-image-japan-city-asphalt"
+    }
+  },
+  {
+    "id": "dest-maldives-4",
+    "src": "/images/dest-maldives-4.avif",
+    "width": 1600,
+    "height": 3742,
+    "blurDataURL": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQAwCdASoQACUAPu1kqU6ppaOiKqwBMB2JbAC7ABcJeN3h/NHpGCAA2yRxmeQIUJHXU1KZsxyuKFcmXfE9Etx7jiaj+Ox8YfRAWf/xhCT/4az/TGrs7pLQ/wpWy6KVLXRKd3oRsvI/VZUT9RqEWJkb2czpSOqWf8EGyztWitFsL50RETbVnJ2+8zzxsV9xGUJeBrZEUXG6AAAA",
+    "dominantColor": "#08b8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maldives, nature",
+      "fa": "مالدیو، nature"
+    },
+    "credit": {
+      "author": "Haflaa",
+      "license": "BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=46035178"
+    }
+  },
+  {
+    "id": "dest-maldives-5",
+    "src": "/images/dest-maldives-5.avif",
+    "width": 1600,
+    "height": 1247,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAwAA4BaJbACdAC9Rj3GqIgA/THJnTITjvFbczK51ewFvJo0b6DJFvqk5qwtB33K1EqBTwvTm/USKY41Hy5cfUTsP6oxOI/u5p/KG5e6/rAA",
+    "dominantColor": "#2868a8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maldives, aerial",
+      "fa": "مالدیو، aerial"
+    },
+    "credit": {
+      "author": "Luka Peternel",
+      "license": "BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=90515220"
+    }
+  },
+  {
+    "id": "dest-maldives-cover",
+    "src": "/images/dest-maldives-cover.avif",
+    "width": 1600,
+    "height": 1247,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAwAA4BaJbACdAC9Rj3GqIgA/THJnTITjvFbczK51ewFvJo0b6DJFvqk5qwtB33K1EqBTwvTm/USKY41Hy5cfUTsP6oxOI/u5p/KG5e6/rAA",
+    "dominantColor": "#2868a8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maldives — Overwater villas, house reefs and nothing but horizon.",
+      "fa": "مالدیو — ویلاهای روی آب، صخره‌های مرجانی و افقی بی‌انتها."
+    },
+    "credit": {
+      "author": "Luka Peternel",
+      "license": "BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=90515220"
+    }
+  },
+  {
+    "id": "dest-tokyo-1",
+    "src": "/images/dest-tokyo-1.avif",
+    "width": 1600,
+    "height": 1067,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAsAA4BaJaQAAdF8f9y4AAD+kbUdIDlG0F4QlSc3UCm/L4zzcH8/Ud0sCJgufarp/0Hh7VTQ1K3t9rhSkDKAAAA=",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Tokyo, landmark",
+      "fa": "توکیو، landmark"
+    },
+    "credit": {
+      "author": "Eckhard Pecher - Arcimboldo",
+      "license": "BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=3918905"
+    }
+  },
+  {
+    "id": "dest-tokyo-2",
+    "src": "/images/dest-tokyo-2.avif",
+    "width": 1600,
+    "height": 1066,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJZACdAD0uHWylUp+AAD8Z1Pi6NcCSBc0aQsalUk2mlcaUQSWjo/XfxSeRASQ4PaHSVnHhUpMXcVHDBf1LfE80gA=",
+    "dominantColor": "#7898c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Tokyo, street",
+      "fa": "توکیو، street"
+    },
+    "credit": {
+      "author": "Morio",
+      "license": "BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=148026806"
+    }
+  },
+  {
+    "id": "dest-tokyo-3",
+    "src": "/images/dest-tokyo-3.avif",
+    "width": 1600,
+    "height": 1067,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAsAA4BaJbACdAYwwtbsX94AAM4Lrz/U7V6RWL8s2FoU50vyes4uoGHSc4Xv4qOGy0Y/A6IxzKDPFp7I0ldmp/VPsAj3m2UXA4QAAAA=",
+    "dominantColor": "#989888",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Tokyo, food",
+      "fa": "توکیو، food"
+    },
+    "credit": {
+      "author": "Daderot",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=70418930"
+    }
+  },
+  {
+    "id": "dest-tokyo-4",
+    "src": "/images/dest-tokyo-4.avif",
+    "width": 1600,
+    "height": 2007,
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYwDCgBjbLKRQsbH/+XgA/u+awN8i+Xjn0etdvCbUiJ/CxYMibJ3VUyd77l+Hy3R0LisXpDojulBJQufwk6ABNDKRTy2VPyG3EtO5k2KuE3D0GYmb4d4gAAA=",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Tokyo, nature",
+      "fa": "توکیو، nature"
+    },
+    "credit": {
+      "author": "Daderot",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=31596983"
+    }
+  },
+  {
+    "id": "dest-tokyo-5",
+    "src": "/images/dest-tokyo-5.avif",
+    "width": 1600,
+    "height": 1064,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAsAA4BaJYwCdAEO+xHZ6AD+9dq9e3qHPxRY49e9Rw7FP2WwgucymcDaaB9lYb4n+gMNKZZsMeyoMsQAAA==",
+    "dominantColor": "#282828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Tokyo, aerial",
+      "fa": "توکیو، aerial"
+    },
+    "credit": {
+      "author": "LuxTonnerre",
+      "license": "BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=4026652"
+    }
+  },
+  {
+    "id": "dest-tokyo-cover",
+    "src": "/images/dest-tokyo-cover.avif",
+    "width": 1600,
+    "height": 448,
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAAAQAgCdASoQAAQAA4BaJZQCdAEUo8MUGv5wAPjlcs1Qs2LWvTrD/ZSiv8nUChsoeWQoAA==",
+    "dominantColor": "#c8e8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Tokyo — Neighbourhoods, ramen counters and the quiet edges of a vast city.",
+      "fa": "توکیو — محله‌ها، رستوران‌های رامن و حاشیه‌های آرام یک شهر بزرگ."
+    },
+    "credit": {
+      "author": "tenaciousme from Toronto, Canada",
+      "license": "BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=75030635"
+    }
+  },
+  {
+    "id": "hero-1",
+    "src": "/images/hero-1.avif",
+    "width": 2400,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAQCdASoQAAsAA4BaJbACdAEWiyHUgDgA/ug0KW49k62sjD7hPmy+oqtMnHKukRIKFpfjouQf1uoNa6QhJWrmwSqf8fCoSszJ1k7CSNOhECEwvIFFs4qfFrTgLzIYXmlYyDmAAAA=",
+    "dominantColor": "#e8e8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Karvan journey",
+      "fa": "سفر کاروان"
+    },
+    "credit": {
+      "author": "Majid eslamdoust",
+      "license": "BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=94806861"
+    }
+  },
+  {
+    "id": "hero-2",
+    "src": "/images/hero-2.avif",
+    "width": 2400,
+    "height": 1581,
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQAgCdASoQAAsAA4BaJbACdG1/igAFIzZOHqBEAAD+9vNJJRupEnLcor4RtDT/pNygqY7Tfq2IAJTA7VAhB3QgEb/OqOxPk6qaczsvxz/P0zzT9SZPxyZqylYfe9iZLJY0LzwuMrrHTePku+rOaloAAAA=",
+    "dominantColor": "#080818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Karvan journey",
+      "fa": "سفر کاروان"
+    },
+    "credit": {
+      "author": "DuckMaestro",
+      "license": "BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=195155169"
+    }
+  },
+  {
+    "id": "hero-3",
+    "src": "/images/hero-3.avif",
+    "width": 2400,
+    "height": 1596,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJZgCdAEOxHtYAAD++LMUZhF3FplHMRYMjncNPjm3qOOEKjQ82dDxCa2uGoygZAJNgzAAAAA=",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Karvan journey",
+      "fa": "سفر کاروان"
+    },
+    "credit": {
+      "author": "No machine-readable author provided. Lviatour assumed (based on copyright claims).",
+      "license": "BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=972789"
+    }
+  },
+  {
+    "id": "hero-4",
+    "src": "/images/hero-4.avif",
+    "width": 2400,
+    "height": 1589,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAsAA4BaJagCdAEOzDHP8GwQAP6RcTTvGFfFgsUh+GL3JNk9bdEAK0E5h81G5aQpsEzLvJ6nhEWm3AAAAA==",
+    "dominantColor": "#b8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Karvan journey",
+      "fa": "سفر کاروان"
+    },
+    "credit": {
+      "author": "Norbert Nagel",
+      "license": "BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=22051216"
+    }
+  },
+  {
+    "id": "hero-5",
+    "src": "/images/hero-5.avif",
+    "width": 2400,
+    "height": 1870,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAwAA4BaJbACdAC9Rj3GqIgA/THJnTITjvFbczK51ewFvJo0b6DJFvqk5qwtB33K1EqBTwvTm/USKY41Hy5cfUTsP6oxOI/u5p/KG5e6/rAA",
+    "dominantColor": "#2868a8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Karvan journey",
+      "fa": "سفر کاروان"
+    },
+    "credit": {
+      "author": "Luka Peternel",
+      "license": "BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=90515220"
+    }
+  },
+  {
+    "id": "hero-6",
+    "src": "/images/hero-6.avif",
+    "width": 2048,
+    "height": 1365,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAsAA4BaJQBOgCICT1q4rzZgAP72Eq045QTYSAypnPi74lPNKjOzY1PwczomMQ5VxmP0ZOdYsv7PVOR5EgAA",
+    "dominantColor": "#f8e8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Karvan journey",
+      "fa": "سفر کاروان"
+    },
+    "credit": {
+      "author": "Eric Johnson",
+      "license": "BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=71414395"
+    }
+  }
+]

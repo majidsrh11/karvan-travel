@@ -11,12 +11,20 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest",
     "test:run": "vitest run",
-    "verify": "pnpm typecheck && pnpm lint && pnpm test:run && pnpm build"
+    "verify": "pnpm typecheck && pnpm lint && pnpm test:run && pnpm build",
+    "images:fetch": "tsx scripts/images/fetch.ts",
+    "images:build": "tsx scripts/images/build.ts",
+    "images:sheets": "tsx scripts/images/sheets.ts",
+    "images:all": "pnpm images:fetch && pnpm images:build && pnpm images:sheets"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
+    "@faker-js/faker": "10.6.0",
+    "@tanstack/react-query": "5.108.7",
     "class-variance-authority": "0.7.1",
     "clsx": "^2.1.1",
+    "date-fns": "4.4.0",
+    "date-fns-jalali": "4.4.0-2",
     "lucide-react": "1.91.0",
     "motion": "15.0.2",
     "next": "16.5.1",
@@ -26,6 +34,7 @@
     "react-dom": "19.3.1",
     "sonner": "2.0.8",
     "tailwind-merge": "^3.3.1",
+    "zod": "4.6.7",
     "zustand": "5.1.0"
   },
   "devDependencies": {
@@ -41,7 +50,9 @@
     "eslint-config-next": "16.5.1",
     "jsdom": "^27.1.0",
     "playwright": "1.66.0",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.3",
+    "tsx": "4.23.16",
     "typescript": "^5",
     "vitest": "^3.2.4"
   }

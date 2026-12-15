@@ -1,0 +1,113 @@
+import type { TourSeed } from "../tour-seed-types";
+
+/** Flagship 11 — Peru: Cusco & the Sacred Valley. */
+export const MACHU: TourSeed = {
+  id: "tour-peru-machu-picchu-sacred-valley",
+  slug: "peru-machu-picchu-sacred-valley",
+  title: ["Peru: Cusco & the Sacred Valley", "پرو: کوسکو و درهٔ مقدس"],
+  summary: [
+    "Eight days acclimatising slowly in the Sacred Valley before a sunrise at Machu Picchu.",
+    "هشت روز عادت کردن آرام به ارتفاع در درهٔ مقدس، پیش از طلوعی در ماچو پیچو.",
+  ],
+  destinationId: "machu-picchu",
+  destinationIds: ["machu-picchu"],
+  style: "cultural",
+  groupType: "small-group",
+  activityLevel: 4,
+  languages: ["en", "fa"],
+  startCity: ["Cusco", "کوسکو"],
+  endCity: ["Cusco", "کوسکو"],
+  durationDays: 8,
+  maxTravelersPerBooking: 10,
+  signature: true,
+  basePriceCents: 318000,
+  discountPercent: 0,
+  depositPercent: 25,
+  highlights: [
+    ["Sunrise at Machu Picchu before the first train", "طلوع در ماچو پیچو پیش از نخستین قطار"],
+    ["A day with a weaver in Chinchero", "روزی با یک بافنده در چینچرو"],
+    ["Salt pans at Maras, walked rather than driven", "حوضچه‌های نمک ماراس، با پیاده‌روی نه با ماشین"],
+    ["Two nights at altitude before any climb", "دو شب در ارتفاع پیش از هر صعودی"],
+  ],
+  inclusions: [
+    ["Seven nights in boutique hotels and a valley lodge", "هفت شب در هتل‌های بوتیک و یک لژ دره"],
+    ["Daily breakfast and five dinners", "صبحانهٔ روزانه و پنج شام"],
+    ["Machu Picchu entry and the Vistadome train", "بلیت ماچو پیچو و قطار ویستادوم"],
+    ["A guide for the whole route", "راهنما در تمام مسیر"],
+  ],
+  exclusions: [
+    ["International flights to Lima", "پروازهای بین‌المللی به لیما"],
+    ["Huayna Picchu climb permit", "مجوز صعود به هواینا پیچو"],
+    ["Travel insurance", "بیمهٔ سفر"],
+  ],
+  designerNote: [
+    "Most tours fly you to Cusco at 3,400m and start walking. We go down to the valley first for two nights, and it changes the whole week.",
+    "بیشتر تورها شما را به کوسکو در ارتفاع ۳۴۰۰ متری می‌برند و پیاده‌روی را شروع می‌کنند. ما اول دو شب به دره می‌رویم و این کل هفته را عوض می‌کند.",
+  ],
+  designerId: "staff-mahsa",
+  badges: ["signature"],
+  days: [
+    {
+      title: ["Cusco — arrival", "کوسکو — ورود"],
+      description: ["Arrive, a short walk only, coca tea, an early night.", "ورود، فقط یک پیاده‌روی کوتاه، چای کوکا و خواب زود."],
+      stops: [{ name: ["Cusco Plaza de Armas", "میدان اصلی کوسکو"], lat: -13.5167, lng: -71.9789 }],
+      meals: ["dinner"],
+      image: "cusco-plaza",
+    },
+    {
+      title: ["Down to the valley", "پایین به دره"],
+      description: ["Pisac market and ruins, then down to Urubamba to sleep lower.", "بازار و ویرانه‌های پیساک، سپس پایین به اوروبامبا برای خواب در ارتفاع کمتر."],
+      stops: [
+        { name: ["Pisac", "پیساک"], lat: -13.4225, lng: -71.8467 },
+        { name: ["Urubamba", "اوروبامبا"], lat: -13.3058, lng: -72.1161 },
+      ],
+      meals: ["breakfast", "lunch"],
+      image: "sacred-valley",
+    },
+    {
+      title: ["Maras and Moray", "ماراس و مورای"],
+      description: ["Walk the salt pans, then the circular terraces at Moray, lunch with a farming family.", "پیاده‌روی در حوضچه‌های نمک، سپس تراس‌های مدور مورای و ناهار با یک خانوادهٔ کشاورز."],
+      stops: [
+        { name: ["Maras Salt Pans", "حوضچه‌های نمک ماراس"], lat: -13.3, lng: -72.1667 },
+        { name: ["Moray", "مورای"], lat: -13.3297, lng: -72.1958 },
+      ],
+      meals: ["breakfast", "lunch"],
+      image: "maras-salt",
+    },
+    {
+      title: ["Chinchero weavers", "بافندگان چینچرو"],
+      description: ["A day with a weaving cooperative: dyeing, spinning, and the meaning of the patterns.", "روزی با تعاونی بافندگی: رنگرزی، ریسیدن و معنای نقش‌ها."],
+      stops: [{ name: ["Chinchero", "چینچرو"], lat: -13.3922, lng: -72.0472 }],
+      meals: ["breakfast", "dinner"],
+      image: "chinchero-weaving",
+    },
+    {
+      title: ["To Aguas Calientes", "به آگواس کالیئنتس"],
+      description: ["The Vistadome train along the river, a short climb, an early night below the ruins.", "قطار ویستادوم در کنار رود، صعودی کوتاه و خواب زود پایین ویرانه‌ها."],
+      stops: [{ name: ["Aguas Calientes", "آگواس کالیئنتس"], lat: -13.1547, lng: -72.5253 }],
+      meals: ["breakfast", "dinner"],
+      image: "vistadome-train",
+    },
+    {
+      title: ["Machu Picchu", "ماچو پیچو"],
+      description: ["The first bus up, the sun gate at sunrise, a guided walk, back down for lunch.", "نخستین اتوبوس به بالا، دروازهٔ خورشید در طلوع، پیاده‌روی با راهنما و پایین برای ناهار."],
+      stops: [{ name: ["Machu Picchu", "ماچو پیچو"], lat: -13.1631, lng: -72.545 }],
+      meals: ["breakfast", "lunch"],
+      image: "machu-picchu",
+    },
+    {
+      title: ["Back to Cusco", "بازگشت به کوسکو"],
+      description: ["Train and drive back, a free afternoon at altitude now comfortable.", "قطار و رانندگی بازگشت، بعدازظهری آزاد در ارتفاعی که حالا راحت است."],
+      stops: [{ name: ["Cusco", "کوسکو"], lat: -13.5319, lng: -71.9675 }],
+      meals: ["breakfast", "dinner"],
+      image: "cusco-san-blas",
+    },
+    {
+      title: ["Departure", "خروج"],
+      description: ["Transfer to Cusco airport.", "انتقال به فرودگاه کوسکو."],
+      stops: [{ name: ["Cusco Airport", "فرودگاه کوسکو"], lat: -13.5357, lng: -71.9388 }],
+      meals: ["breakfast"],
+      image: "cusco-airport",
+    },
+  ],
+};

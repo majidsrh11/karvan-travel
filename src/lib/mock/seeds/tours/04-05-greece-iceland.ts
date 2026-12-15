@@ -1,0 +1,220 @@
+import type { TourSeed } from "../tour-seed-types";
+
+/** Flagships 4–5 — Santorini and Iceland. */
+export const SANTORINI: TourSeed = {
+  id: "tour-santorini-caldera-slow",
+  slug: "santorini-caldera-slow",
+  title: ["Santorini: The Caldera, Slowly", "سانتورینی: کالدرا، به‌آرامی"],
+  summary: [
+    "Six unhurried days on the caldera — village walks before the crowds, a catamaran at sunset, and a vineyard lunch.",
+    "شش روز بی‌عجله روی کالدرا — پیاده‌روی در روستاها پیش از ازدحام، کاتاماران در غروب و ناهار در تاکستان.",
+  ],
+  destinationId: "santorini",
+  destinationIds: ["santorini"],
+  style: "honeymoon",
+  groupType: "private",
+  activityLevel: 2,
+  languages: ["en", "fa"],
+  startCity: ["Fira", "فیرا"],
+  endCity: ["Oia", "ایا"],
+  durationDays: 6,
+  maxTravelersPerBooking: 8,
+  signature: true,
+  basePriceCents: 356000,
+  discountPercent: 0,
+  depositPercent: 30,
+  highlights: [
+    ["The Fira-to-Oia rim walk at seven, before the heat", "مسیر لبهٔ فیرا تا ایا ساعت هفت، پیش از گرما"],
+    ["A catamaran around the caldera at sunset", "کاتاماران دور کالدرا در غروب"],
+    ["Assyrtiko tasting in a family vineyard", "چشیدن آسیریتیکو در تاکستان خانوادگی"],
+    ["Akrotiri's Bronze Age town with an archaeologist", "شهر عصر برنز آکروتیری همراه با باستان‌شناس"],
+  ],
+  inclusions: [
+    ["Five nights in a cave suite with a caldera view", "پنج شب در سوئیت غاری با نمای کالدرا"],
+    ["Daily breakfast served on the terrace", "صبحانهٔ روزانه در تراس"],
+    ["Private transfers and a driver for two days", "انتقال خصوصی و راننده برای دو روز"],
+    ["Sunset catamaran with dinner on board", "کاتاماران غروب با شام روی عرشه"],
+  ],
+  exclusions: [
+    ["Flights to Santorini", "پرواز به سانتورینی"],
+    ["Travel insurance", "بیمهٔ سفر"],
+  ],
+  designerNote: [
+    "The rim walk is easy on paper and hard in August heat. We start at seven and finish before ten, with a swim stop at Skaros.",
+    "مسیر لبه روی کاغذ آسان است و در گرمای اوت سخت. ساعت هفت شروع می‌کنیم و پیش از ده تمام می‌کنیم، با توقف شنا در اسکاروس.",
+  ],
+  designerId: "staff-mahsa",
+  badges: ["signature"],
+  days: [
+    {
+      title: ["Fira and the rim", "فیرا و لبه"],
+      description: [
+        "Arrive, settle into the cave suite, and walk the rim to Skaros at golden hour.",
+        "ورود، اسکان در سوئیت غاری و پیاده‌روی لبه تا اسکاروس در ساعت طلایی.",
+      ],
+      stops: [
+        { name: ["Fira", "فیرا"], lat: 36.4167, lng: 25.4333 },
+        { name: ["Skaros Rock", "صخرهٔ اسکاروس"], lat: 36.4289, lng: 25.4225 },
+      ],
+      meals: ["dinner"],
+      image: "santorini-fira",
+    },
+    {
+      title: ["The rim walk", "پیاده‌روی لبه"],
+      description: [
+        "Seven to ten along the caldera edge, Imerovigli to Oia, then a long afternoon of nothing.",
+        "هفت تا ده در لبهٔ کالدرا، از ایمروویگلی تا ایا، سپس بعدازظهری طولانی بدون کار.",
+      ],
+      stops: [
+        { name: ["Imerovigli", "ایمروویگلی"], lat: 36.4389, lng: 25.4206 },
+        { name: ["Oia", "ایا"], lat: 36.4618, lng: 25.3753 },
+      ],
+      meals: ["breakfast", "lunch"],
+      image: "santorini-rim",
+    },
+    {
+      title: ["Catamaran day", "روز کاتاماران"],
+      description: [
+        "A private catamaran along the caldera, swimming at the hot springs, dinner on board at sunset.",
+        "کاتاماران خصوصی در کالدرا، شنا در چشمه‌های گرم و شام روی عرشه در غروب.",
+      ],
+      stops: [{ name: ["Nea Kameni", "نیا کامنی"], lat: 36.4047, lng: 25.3958 }],
+      meals: ["breakfast", "dinner"],
+      image: "santorini-catamaran",
+    },
+    {
+      title: ["Vineyards and Akrotiri", "تاکستان‌ها و آکروتیری"],
+      description: [
+        "Assyrtiko tasting in the morning, the Bronze Age town of Akrotiri after lunch.",
+        "چشیدن آسیریتیکو در صبح، شهر عصر برنز آکروتیری بعد از ناهار.",
+      ],
+      stops: [
+        { name: ["Pyrgos", "پیرگوس"], lat: 36.3725, lng: 25.4478 },
+        { name: ["Akrotiri", "آکروتیری"], lat: 36.3517, lng: 25.4036 },
+      ],
+      meals: ["breakfast", "lunch"],
+      image: "santorini-vineyard",
+    },
+    {
+      title: ["Oia at leisure", "ایا به دلخواه"],
+      description: [
+        "A free day, then the sunset from the castle ruin, timed so you are not in the crush.",
+        "روز آزاد، سپس غروب از ویرانهٔ قلعه، طوری که در ازدحام نباشید.",
+      ],
+      stops: [{ name: ["Oia Castle", "قلعهٔ ایا"], lat: 36.4625, lng: 25.3725 }],
+      meals: ["breakfast", "dinner"],
+      image: "santorini-oia",
+    },
+    {
+      title: ["Departure", "خروج"],
+      description: ["Slow breakfast, transfer to the airport.", "صبحانهٔ آرام و انتقال به فرودگاه."],
+      stops: [{ name: ["Santorini Airport", "فرودگاه سانتورینی"], lat: 36.3992, lng: 25.4793 }],
+      meals: ["breakfast"],
+      image: "santorini-airport",
+    },
+  ],
+};
+
+export const ICELAND: TourSeed = {
+  id: "tour-iceland-ring-road-south",
+  slug: "iceland-ring-road-south",
+  title: ["Iceland: The South Coast & Glacier Lagoon", "ایسلند: ساحل جنوبی و تالاب یخچال"],
+  summary: [
+    "Seven days on the south coast — black sand, glacier walks, and the aurora if the sky clears.",
+    "هفت روز در ساحل جنوبی — شن سیاه، پیاده‌روی یخچالی و شفق اگر آسمان صاف شود.",
+  ],
+  destinationId: "iceland",
+  destinationIds: ["iceland"],
+  style: "adventure",
+  groupType: "small-group",
+  activityLevel: 3,
+  languages: ["en", "fa"],
+  startCity: ["Reykjavik", "ریکیاویک"],
+  endCity: ["Reykjavik", "ریکیاویک"],
+  durationDays: 7,
+  maxTravelersPerBooking: 12,
+  signature: false,
+  basePriceCents: 312000,
+  discountPercent: 0,
+  depositPercent: 20,
+  highlights: [
+    ["Reynisfjara's black sand and basalt columns", "شن سیاه و ستون‌های بازالت رینیسفیوردا"],
+    ["A guided walk on the Solheimajokull glacier", "پیاده‌روی با راهنما روی یخچال سولهایمایوکول"],
+    ["Jokulsarlon's icebergs drifting to the sea", "کوه‌های یخی یوکولسارلون که به دریا می‌رسند"],
+    ["Aurora hunting with a forecast, not a hope", "شکار شفق با پیش‌بینی، نه با امید"],
+  ],
+  inclusions: [
+    ["Six nights in guesthouses along the coast", "شش شب در مهمان‌خانه‌های ساحل"],
+    ["Daily breakfast and four dinners", "صبحانهٔ روزانه و چهار شام"],
+    ["A 4x4 with a driver-guide and glacier gear", "خودروی چهارچرخ با راننده-راهنما و تجهیزات یخچال"],
+    ["Entrance to the glacier lagoon boat", "بلیت قایق تالاب یخچال"],
+  ],
+  exclusions: [
+    ["Flights to Keflavik", "پرواز به کفلاویک"],
+    ["Travel insurance", "بیمهٔ سفر"],
+    ["Lunches", "ناهار"],
+  ],
+  designerNote: [
+    "We book the glacier walk for day four, not day one. It gives the weather two more chances to cooperate.",
+    "پیاده‌روی یخچالی را برای روز چهارم می‌بندیم، نه روز اول. این دو شانس بیشتر به هوا می‌دهد.",
+  ],
+  designerId: "staff-daniel",
+  badges: ["best-seller"],
+  days: [
+    {
+      title: ["Reykjavik", "ریکیاویک"],
+      description: ["Arrive, settle in, walk the harbour and eat at a bakery that has been there since 1930.", "ورود، اسکان، قدم زدن در بندر و غذا در نانوایی‌ای که از ۱۹۳۰ هست."],
+      stops: [{ name: ["Reykjavik Harbour", "بندر ریکیاویک"], lat: 64.1508, lng: -21.9408 }],
+      meals: ["dinner"],
+      image: "iceland-reykjavik",
+    },
+    {
+      title: ["Golden Circle", "دایرهٔ طلایی"],
+      description: ["Thingvellir, Geysir and Gullfoss, with a stop at a tomato farm for lunch.", "تینگولیر، گیزر و گولفوس، با توقف در مزرعهٔ گوجه برای ناهار."],
+      stops: [
+        { name: ["Thingvellir", "تینگولیر"], lat: 64.2559, lng: -21.13 },
+        { name: ["Gullfoss", "گولفوس"], lat: 64.3271, lng: -20.1199 },
+      ],
+      meals: ["breakfast", "dinner"],
+      image: "iceland-gullfoss",
+    },
+    {
+      title: ["The south coast", "ساحل جنوبی"],
+      description: ["Seljalandsfoss, Skogafoss and Reynisfjara's black sand, ending in Vik.", "سلایالانسفوس، اسکوگافوس و شن سیاه رینیسفیوردا، پایان در ویک."],
+      stops: [
+        { name: ["Skogafoss", "اسکوگافوس"], lat: 63.5321, lng: -19.5114 },
+        { name: ["Reynisfjara", "رینیسفیوردا"], lat: 63.4044, lng: -19.0448 },
+      ],
+      meals: ["breakfast", "dinner"],
+      image: "iceland-black-sand",
+    },
+    {
+      title: ["Glacier walk", "پیاده‌روی یخچالی"],
+      description: ["Three hours on Solheimajokull with crampons, then the plane wreck at Solheimasandur.", "سه ساعت روی سولهایمایوکول با کرامپون، سپس لاشهٔ هواپیما در سولهایماساندور."],
+      stops: [{ name: ["Solheimajokull", "سولهایمایوکول"], lat: 63.5672, lng: -19.3075 }],
+      meals: ["breakfast"],
+      image: "iceland-glacier",
+    },
+    {
+      title: ["Jokulsarlon", "یوکولسارلون"],
+      description: ["The glacier lagoon by boat, Diamond Beach, and a long drive back east.", "تالاب یخچال با قایق، ساحل الماس و رانندگی طولانی به شرق."],
+      stops: [{ name: ["Jokulsarlon", "یوکولسارلون"], lat: 64.0784, lng: -16.2306 }],
+      meals: ["breakfast", "dinner"],
+      image: "iceland-lagoon",
+    },
+    {
+      title: ["Aurora night", "شب شفق"],
+      description: ["A free morning, then a chase with a forecast-driven guide after dark.", "صبح آزاد، سپس شکار شفق با راهنمایی که پیش‌بینی را می‌خواند."],
+      stops: [{ name: ["Vik", "ویک"], lat: 63.4187, lng: -19.006 }],
+      meals: ["breakfast"],
+      image: "iceland-aurora",
+    },
+    {
+      title: ["Return to Reykjavik", "بازگشت به ریکیاویک"],
+      description: ["Back west with a stop at the Blue Lagoon, then the airport.", "بازگشت به غرب با توقف در بلو لاگون و سپس فرودگاه."],
+      stops: [{ name: ["Blue Lagoon", "بلو لاگون"], lat: 63.8804, lng: -22.4495 }],
+      meals: ["breakfast"],
+      image: "iceland-blue-lagoon",
+    },
+  ],
+};
