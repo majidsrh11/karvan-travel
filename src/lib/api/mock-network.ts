@@ -1,0 +1,118 @@
+/**
+ * Mock-network behaviour for the demo (brief §3): a realistic delay on every
+ * call, and a seeded error switch so the loading and error states can actually
+ * be seen. Both are off by default in tests and on by default in the browser.
+ */
+
+/** Delay range the brief asks for. */
+export const MIN_LATENCY_MS = 150;
+export const MAX_LATENCY_MS = 600;
+
+const ERROR_STORAGE_KEY = "karvan-demo-error-rate";
+
+let forcedErrorRate: number | null = null;
+
+function browser(): boolean {
+  return typeof window !== "undefined";
+}
+
+/**
+ * Probability (0–1) that a call should fail. Read from the Demo Navigator's
+ * setting in localStorage, or forced for tests. 0 disables the toggle.
+ */
+export function getErrorRate(): number {
+  if (forcedErrorRate !== null) return forcedErrorRate;
+  if (!browser()) return 0;
+  const stored = window.localStorage.getItem(ERROR_STORAGE_KEY);
+  const parsed = stored === null ? Number.NaN : Number(stored);
+  return Number.isFinite(parsed) ? Math.min(1, Math.max(0, parsed)) : 0;
+}
+
+/** Sets the error rate; `null` restores reading it from storage. */
+export function setErrorRate(rate: number | null): void {
+  if (rate === null) {
+    forcedErrorRate = null;
+    if (browser()) window.localStorage.removeItem(ERROR_STORAGE_KEY);
+    return;
+  }
+  const clamped = Math.min(1, Math.max(0, rate));
+  forcedErrorRate = clamped;
+  if (browser()) window.localStorage.setItem(ERROR_STORAGE_KEY, String(clamped));
+}
+
+/** Random delay in [MIN_LATENCY_MS, MAX_LATENCY_MS]. */
+export function randomLatency(random: () => number = Math.random): number {
+  return Math.round(MIN_LATENCY_MS + random() * (MAX_LATENCY_MS - MIN_LATENCY_MS));
+}
+
+export class MockNetworkError extends Error {
+  constructor(path: string) {
+    super(`Simulated network error for ${path}`);
+    this.name = "MockNetworkError";
+  }
+}
+
+/**
+ * Wraps every async method of an adapter so it passes through the simulated
+ * network. Doing it once here keeps the adapter body free of delay/error noise
+ * and guarantees no method is accidentally left instant.
+ */
+export function wrapAdapterWithNetwork<T extends object>(adapter: T): T {
+  const wrapped: Record<string, unknown> = {};
+
+  for (const [key, value] of Object.entries(adapter)) {
+    if (typeof value === "function") {
+      // `resetDemoData` is a demo control, not a request: keep it instant.
+      if (key === "resetDemoData") {
+        wrapped[key] = value;
+        continue;
+      }
+      wrapped[key] = (...args: unknown[]) =>
+        throughMockNetwork(key, () => (value as (...inner: unknown[]) => unknown)(...args));
+      continue;
+    }
+
+    if (value && typeof value === "object") {
+      const nested: Record<string, unknown> = {};
+      for (const [innerKey, innerValue] of Object.entries(value as Record<string, unknown>)) {
+        if (typeof innerValue !== "function") {
+          nested[innerKey] = innerValue;
+          continue;
+        }
+        nested[innerKey] = (...args: unknown[]) =>
+          throughMockNetwork(`${key}.${innerKey}`, () =>
+            (innerValue as (...inner: unknown[]) => unknown).call(value, ...args),
+          );
+      }
+      wrapped[key] = nested;
+      continue;
+    }
+
+    wrapped[key] = value;
+  }
+
+  return wrapped as T;
+}
+
+/**
+ * Runs `fn` behind the simulated network. Disabled when `KARVAN_MOCK_INSTANT`
+ * is set (tests) so the suite stays fast.
+ */
+export async function throughMockNetwork<T>(
+  path: string,
+  fn: () => T | Promise<T>,
+  options: { instant?: boolean; random?: () => number } = {},
+): Promise<T> {
+  const instant = options.instant ?? process.env.KARVAN_MOCK_INSTANT === "1";
+  const random = options.random ?? Math.random;
+
+  if (!instant) {
+    const latency = randomLatency(random);
+    await new Promise((resolve) => setTimeout(resolve, latency));
+    if (random() < getErrorRate()) {
+      throw new MockNetworkError(path);
+    }
+  }
+
+  return fn();
+}

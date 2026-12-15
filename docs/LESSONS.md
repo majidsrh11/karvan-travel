@@ -341,3 +341,22 @@ verifiable and free of guesses.
 - **Evidence:** the two errors above; `pnpm typecheck` exit 0 after deleting the
   probes.
 - **Scope:** `scripts/**`; keep the repo free of one-off diagnostics.
+
+### L-019 · Wrapping the adapter beats adding a delay to every method
+- **Kind:** my-mistake
+- **Assumed:** the React Query hooks alone were enough, so the 150–600ms
+  simulation the brief asks for (§3) could wait.
+- **Happened:** the mock adapter returned synchronously, so no loading state
+  could ever be seen and there was no way to demo the error state at all. When
+  adding it, the tempting fix — a `setTimeout` in each of ~20 methods — would
+  have been easy to miss one method in.
+- **Why:** behaviour that must hold for *every* call belongs at the seam, not in
+  each implementation.
+- **Fix:** `wrapAdapterWithNetwork(adapter)` in `src/lib/api/mock-network.ts`
+  decorates every async method once and is exported as `mockApi`;
+  `KARVAN_MOCK_INSTANT=1` turns the simulation off for the test suite, and
+  `resetDemoData` is deliberately left instant.
+- **Evidence:** `pnpm test:run` with `KARVAN_MOCK_INSTANT=1` → 8 files /
+  48 tests, including `src/lib/api/mock-network.test.ts (8 tests)`; the timing
+  test asserts a call takes at least `MIN_LATENCY_MS`.
+- **Scope:** `src/lib/api/*` and any future adapter.

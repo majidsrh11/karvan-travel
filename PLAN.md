@@ -34,9 +34,6 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] Seeded mock db (fixed faker seed) + hand-written flagship content
 - [x] Typed service layer `src/lib/api/*` with mockAdapter + httpAdapter stub
 - [x] React Query hooks, simulated latency, seeded error toggle
-  - `[~]` hooks exist and are typed; the 150–600ms simulated latency and the
-    seeded error toggle are **not** wired yet — do in Phase 3 when the shell
-    starts consuming them.
 - [x] Currency + number + date formatting (`Intl`, Jalali for `fa`)
 - [x] Image manifest (`scripts/images/manifest.ts`) — 267 slots
 - [x] `pnpm images:fetch` — Openverse + Wikimedia (no key), lock file

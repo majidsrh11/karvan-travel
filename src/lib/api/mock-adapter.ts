@@ -6,6 +6,7 @@
 import type { KarvanApi, NewBookingInput, NewLeadInput, Paginated, TourFilter } from "./types";
 import type { Booking, Lead, Tour } from "@/lib/schemas";
 import { getDatabase } from "@/lib/mock/db";
+import { wrapAdapterWithNetwork } from "./mock-network";
 
 const bookingsOverlay = new Map<string, Booking>();
 const leadsOverlay: Lead[] = [];
@@ -278,3 +279,9 @@ export const mockAdapter: KarvanApi = {
     leadsOverlay.length = 0;
   },
 };
+
+/**
+ * The adapter every caller sees: identical API, but each request passes through
+ * the simulated 150–600ms delay and the seeded error toggle (brief §3).
+ */
+export const mockApi = wrapAdapterWithNetwork(mockAdapter);

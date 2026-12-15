@@ -87,3 +87,13 @@ currencies keep `style: "currency"` so symbols and placement stay correct.
 Provider titles are file names as often as descriptions (`426A0864`). `build.ts`
 reads alt text from the manifest slot (EN + FA) and only falls back to the
 provider title if a slot is missing, which keeps every `KarvanImage` accessible.
+
+### D-014 · The mock network wraps the adapter once, not each method
+The brief asks for 150–600ms latency and a seeded error toggle (§3). Rather than
+scattering delays through twenty adapter methods, `wrapAdapterWithNetwork`
+decorates every async method of `mockAdapter` in one place and is exported as
+`mockApi`. Two escape hatches keep it usable:
+`KARVAN_MOCK_INSTANT=1` disables the simulation entirely (used by the test
+suite), and `resetDemoData` stays instant because it is a demo control rather
+than a request. `setErrorRate(0–1)` drives the toggle; the Demo Navigator will
+bind it to a slider in Phase 3.
