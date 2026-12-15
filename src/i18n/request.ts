@@ -2,14 +2,55 @@ import { getRequestConfig } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { routing } from "./routing";
 
+/** Deep-merges message files; later objects win on conflicts. */
+function mergeMessages(
+  base: Record<string, unknown>,
+  extra: Record<string, unknown>,
+): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...base };
+  for (const [key, value] of Object.entries(extra)) {
+    const current = out[key];
+    if (
+      current &&
+      typeof current === "object" &&
+      !Array.isArray(current) &&
+      value &&
+      typeof value === "object" &&
+      !Array.isArray(value)
+    ) {
+      out[key] = mergeMessages(
+        current as Record<string, unknown>,
+        value as Record<string, unknown>,
+      );
+    } else {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
+/**
+ * Messages are split per feature so no file grows unmanageable:
+ * `messages/<locale>.json` is the core, `messages/<locale>.<area>.json` adds a
+ * namespace. Adding a language means adding the same set of files.
+ */
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
   const locale = hasLocale(routing.locales, requested)
     ? requested
     : routing.defaultLocale;
 
+  const core = (await import(`../../messages/${locale}.json`)).default as Record<
+    string,
+    unknown
+  >;
+  const shell = (await import(`../../messages/${locale}.shell.json`)).default as Record<
+    string,
+    unknown
+  >;
+
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    messages: mergeMessages(core, shell),
   };
 });

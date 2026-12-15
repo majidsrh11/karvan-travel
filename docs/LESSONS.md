@@ -360,3 +360,104 @@ verifiable and free of guesses.
   48 tests, including `src/lib/api/mock-network.test.ts (8 tests)`; the timing
   test asserts a call takes at least `MIN_LATENCY_MS`.
 - **Scope:** `src/lib/api/*` and any future adapter.
+
+### L-020 · Under Cache Components, any layout-level runtime read blocks every page in the group
+- **Kind:** newer
+- **Assumed:** a `(site)` layout could `await getTranslations("nav")` to warm the
+  shell's messages.
+- **Happened:** `pnpm build` failed with
+  `Route "/[locale]/design-system": Next.js encountered uncached or runtime data during prerendering`
+  and listed `params`, `headers`, `cookies` and `connection()` as causes.
+- **Why:** with `cacheComponents: true`, a layout runs outside a Suspense
+  boundary during prerender, so anything request-scoped there poisons the route
+  for every page beneath it.
+- **Fix:** keep the layout free of params, headers, translations and the current
+  time; let each page call `setRequestLocale` itself. When a page genuinely needs
+  runtime data, wrap the reading part in `<Suspense>` or mark it `"use cache"`.
+- **Evidence:** the build error above against
+  `src/app/[locale]/(site)/layout.tsx`; `pnpm build` exit 0 after removing the
+  `getTranslations` call.
+- **Scope:** every layout under `[locale]`; Phase 4–7 as pages are added.
+
+### L-021 · `new Date().getFullYear()` in a client component still fails prerender
+- **Kind:** newer
+- **Assumed:** a `"use client"` footer reading the year was safe because it
+  hydrates on the client.
+- **Happened:** build failed with
+  `This value can change between renders ... blocking-prerender-current-time`
+  pointing at `site-footer.tsx:70`, then again when the same call moved into the
+  server layout.
+- **Why:** client components are still server-rendered for the initial HTML, so
+  the call happens during prerender; Cache Components treats "current time" as
+  non-deterministic data wherever it is read.
+- **Fix:** read the year in a tiny component through `useSyncExternalStore` with a
+  constant server snapshot (`<CopyrightYear>`), or pass it from a cached server
+  computation. Reading it in the layout moves the problem, it does not solve it.
+- **Evidence:** `blocking-prerender-current-time` at `site-footer.tsx:70` and
+  again at `layout.tsx:16`; `pnpm build` exit 0 after moving it into
+  `copyright-year.tsx`.
+- **Scope:** footers, "since" copy, relative dates in server components.
+
+### L-022 · A `Math.random()` in the mock adapter is "non-deterministic" to the build
+- **Kind:** newer
+- **Assumed:** the simulated 150–600 ms latency added in Phase 2 was harmless
+  everywhere.
+- **Happened:** once a server component (`page.tsx`) started reading through the
+  adapter, `pnpm build` failed at
+  `src/lib/api/mock-network.ts:62` with `blocking-prerender-random`.
+- **Why:** the delay calls `Math.random()`; during prerender that is impure
+  runtime data, exactly like the current time.
+- **Fix:** `throughMockNetwork` is now instant whenever `typeof window ===
+  "undefined"`, so the delay exists only in the browser demo. The test escape
+  hatch (`KARVAN_MOCK_INSTANT=1`) still works.
+- **Evidence:** the build error naming `randomLatency`; `pnpm build` exit 0 after
+  the server guard, with `pnpm dev` still showing the delay client-side.
+- **Scope:** the mock adapter and any future seam that uses randomness or time.
+
+### L-023 · lucide-react 1.x dropped brand icons
+- **Kind:** newer
+- **Assumed:** `Instagram`, `Youtube` and `Twitter` were exported like the other
+  ~7,500 icons.
+- **Happened:** `pnpm typecheck` failed with
+  `Module '"lucide-react"' has no exported member 'Instagram'` (and the other
+  two), which broke the footer.
+- **Why:** brand marks were removed from the Lucide set for trademark reasons;
+  only the generic glyphs (`Rss`, `Music2`, `MessageCircle`, `Pin`) remain.
+- **Fix:** draw the six social marks as small hand-written SVGs in
+  `src/components/icons/social.tsx` (`currentColor`, 1em) instead of adding a
+  second icon package for six shapes.
+- **Evidence:** the TS2305 errors; `node -e` listing of exports showing no brand
+  names; `pnpm typecheck` exit 0 after the swap. lucide-react 1.91.0.
+- **Scope:** footer, share menus, any social icon in later phases.
+
+### L-024 · React Compiler lint rejects `Date.now()` in render, not just `setState`
+- **Kind:** not-in-docs
+- **Assumed:** only effects were policed by the compiler rules.
+- **Happened:** `pnpm lint` reported `Cannot call impure function during render`
+  twice in `concierge.tsx`, on `id: \`u-${Date.now()}\`` and the matching
+  assistant id.
+- **Why:** message ids were computed in the render body, so two renders could
+  produce different keys.
+- **Fix:** keep a `useRef(0)` counter and derive ids from `++counter.current`
+  inside the event handler, not in render.
+- **Evidence:** the two `react-hooks` errors; `pnpm lint` exit 0 after the change.
+  eslint 10.17.0 / eslint-config-next 16.5.1.
+- **Scope:** any list key or id derived from time or randomness.
+
+### L-025 · Prefetching links to routes that do not exist yet logs 404s in every screenshot run
+- **Kind:** my-mistake
+- **Assumed:** a clean console meant the shell was wired correctly.
+- **Happened:** all 10 QA targets logged between 2 and 9
+  `Failed to load resource: ... 404 (Not Found)`, while a manual probe found
+  none. Capturing response URLs showed they were
+  `/tours?_rsc=…`, `/deals?_rsc=…`, `/journal?_rsc=…`, `/compare?_rsc=…`,
+  `/account/wishlist?_rsc=…` and three `/tours/<slug>?_rsc=…` — Next's prefetch
+  of links whose pages arrive in Phase 4.
+- **Why:** `next/link` prefetches in-view links; the header and home cards point
+  at real routes that simply have no `page.tsx` yet.
+- **Fix:** expected at this stage. Until those pages exist, the QA script should
+  ignore `_rsc` 404s for undeclared routes, or the links should use
+  `prefetch={false}`. Do not "fix" it by removing the links.
+- **Evidence:** the response-URL capture above; the manual `networkidle` probe on
+  `/` returning `[]` because it does not wait for prefetches the same way.
+- **Scope:** Phase 3–4 QA runs; revisit when the public pages land.

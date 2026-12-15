@@ -9,6 +9,7 @@ export const MIN_LATENCY_MS = 150;
 export const MAX_LATENCY_MS = 600;
 
 const ERROR_STORAGE_KEY = "karvan-demo-error-rate";
+const ERROR_EVENT = "karvan:error-rate-change";
 
 let forcedErrorRate: number | null = null;
 
@@ -32,12 +33,28 @@ export function getErrorRate(): number {
 export function setErrorRate(rate: number | null): void {
   if (rate === null) {
     forcedErrorRate = null;
-    if (browser()) window.localStorage.removeItem(ERROR_STORAGE_KEY);
+    if (browser()) {
+      window.localStorage.removeItem(ERROR_STORAGE_KEY);
+      window.dispatchEvent(new Event(ERROR_EVENT));
+    }
     return;
   }
   const clamped = Math.min(1, Math.max(0, rate));
   forcedErrorRate = clamped;
-  if (browser()) window.localStorage.setItem(ERROR_STORAGE_KEY, String(clamped));
+  if (browser()) {
+    window.localStorage.setItem(ERROR_STORAGE_KEY, String(clamped));
+    window.dispatchEvent(new Event(ERROR_EVENT));
+  }
+}
+
+/** Subscribe to error-rate changes (used by the Demo Navigator slider). */
+export function subscribeErrorRate(callback: () => void): () => void {
+  window.addEventListener("storage", callback);
+  window.addEventListener(ERROR_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(ERROR_EVENT, callback);
+  };
 }
 
 /** Random delay in [MIN_LATENCY_MS, MAX_LATENCY_MS]. */
@@ -96,14 +113,19 @@ export function wrapAdapterWithNetwork<T extends object>(adapter: T): T {
 
 /**
  * Runs `fn` behind the simulated network. Disabled when `KARVAN_MOCK_INSTANT`
- * is set (tests) so the suite stays fast.
+ * is set (tests) so the suite stays fast, and skipped entirely on the server:
+ * the build prerenders pages, and a random delay there is both pointless and
+ * rejected by Cache Components as non-deterministic runtime data (learned the
+ * hard way in Phase 3 — it failed `pnpm build`).
  */
 export async function throughMockNetwork<T>(
   path: string,
   fn: () => T | Promise<T>,
   options: { instant?: boolean; random?: () => number } = {},
 ): Promise<T> {
-  const instant = options.instant ?? process.env.KARVAN_MOCK_INSTANT === "1";
+  const onServer = typeof window === "undefined";
+  const instant =
+    options.instant ?? (onServer || process.env.KARVAN_MOCK_INSTANT === "1");
   const random = options.random ?? Math.random;
 
   if (!instant) {

@@ -1,0 +1,247 @@
+{
+  "nav": {
+    "destinations": "مقصدها",
+    "tours": "تورها",
+    "travelStyles": "سبک سفر",
+    "deals": "پیشنهادها",
+    "planATrip": "طراحی سفر",
+    "journal": "مجله",
+    "viewAllDestinations": "همهٔ مقصدها",
+    "viewAllTours": "همهٔ تورها",
+    "talkToDesigner": "گفتگو با طراح سفر",
+    "regions": {
+      "asia": "آسیا",
+      "europe": "اروپا",
+      "mena": "خاورمیانه و شمال آفریقا",
+      "africa": "آفریقا",
+      "americas": "قارهٔ آمریکا",
+      "oceania": "اقیانوسیه"
+    },
+    "dest": {
+      "kyoto": "کیوتو",
+      "kyotoTag": "معابد و کوچه‌های فانوس‌روشن",
+      "tokyo": "توکیو",
+      "tokyoTag": "محله‌ها و غذای کوچه‌ای",
+      "bali": "بالی",
+      "baliTag": "شالیزار و صخرهٔ مرجانی",
+      "haLongBay": "خلیج هالونگ",
+      "santorini": "سانتورینی",
+      "amalfi": "ساحل آمالفی",
+      "iceland": "ایسلند",
+      "norway": "فیوردهای نروژ",
+      "isfahan": "اصفهان",
+      "shiraz": "شیراز",
+      "yazd": "یزد",
+      "marrakech": "مراکش"
+    },
+    "byDuration": {
+      "title": "بر اساس مدت",
+      "weekend": "آخر هفته",
+      "oneWeek": "یک هفته",
+      "twoPlus": "دو هفته یا بیشتر"
+    },
+    "byGroup": {
+      "title": "بر اساس نوع گروه",
+      "small": "گروه کوچک",
+      "private": "خصوصی",
+      "family": "خانوادگی"
+    },
+    "byStyle": {
+      "title": "بر اساس موضوع",
+      "signature": "تورهای ویژه",
+      "deals": "پیشنهادهای لحظهٔ آخر",
+      "new": "تازه‌های ۲۰۲۷"
+    },
+    "styles": {
+      "title": "هشت راه برای سفر",
+      "adventure": "ماجراجویی",
+      "cultural": "فرهنگی",
+      "beach": "ساحلی",
+      "honeymoon": "ماه‌عسل",
+      "wildlife": "حیات وحش",
+      "family": "خانوادگی",
+      "wellness": "سلامت و آرامش",
+      "luxury": "لوکس"
+    }
+  },
+  "header": {
+    "skipToContent": "پرش به محتوا",
+    "openSearch": "جستجو",
+    "openMenu": "باز کردن منو",
+    "closeMenu": "بستن منو",
+    "searchPlaceholder": "جستجوی تور، مقصد، راهنما…",
+    "signIn": "ورود",
+    "planTrip": "طراحی سفر من",
+    "wishlist": "علاقه‌مندی‌ها",
+    "compare": "مقایسه",
+    "account": "حساب من",
+    "myTrips": "سفرهای من",
+    "rewards": "باشگاه مشتریان",
+    "settings": "تنظیمات",
+    "adminConsole": "پنل مدیریت",
+    "signOut": "خروج",
+    "language": "زبان",
+    "currency": "ارز",
+    "close": "بستن",
+    "app": "اپلیکیشن"
+  },
+  "commandPalette": {
+    "title": "جستجو در کاروان",
+    "placeholder": "جستجوی تور، مقصد، مقالهٔ راهنما…",
+    "empty": "چیزی پیدا نشد. نام مقصد یا تور را امتحان کنید.",
+    "groups": {
+      "destinations": "مقصدها",
+      "tours": "تورها",
+      "pages": "صفحه‌ها",
+      "actions": "دستورها"
+    },
+    "actions": {
+      "theme": "تغییر حالت تاریک",
+      "language": "تغییر زبان",
+      "recent": "پاک کردن بازدیدهای اخیر"
+    },
+    "hint": "هر جا ⌘K یا Ctrl K را بزنید · / برای جستجو",
+    "askAi": "پرسش از هوش مصنوعی کاروان"
+  },
+  "concierge": {
+    "button": "از کاروان بپرس",
+    "title": "هوش مصنوعی کاروان",
+    "subtitle": "دستیار برنامه‌ریزی — فقط پیشنهاد، هیچ رزروی انجام نمی‌شود.",
+    "placeholder": "سفری که در ذهن دارید را بگویید…",
+    "send": "ارسال",
+    "suggestions": {
+      "japan": "ده روز ژاپن در فروردین زیر ۳٬۰۰۰ دلار",
+      "honeymoon": "ماه‌عسل با ساحل و فرهنگ",
+      "family": "دو هفته اروپا همراه کودکان"
+    },
+    "disclaimer": "تولیدشده با هوش مصنوعی و به‌روشنی برچسب خورده. بدون تأیید شما چیزی رزرو نمی‌شود.",
+    "close": "بستن"
+  },
+  "footer": {
+    "ctaTitle": "مطمئن نیستید کجا بروید؟",
+    "ctaBody": "با یک طراح سفر گفتگو کنید. حدود چهار ساعت پاسخ می‌دهیم، هفت روز هفته.",
+    "ctaPlan": "طراحی سفر",
+    "ctaCall": "رزرو تماس",
+    "responseTime": "میانگین پاسخ: ۴ ساعت",
+    "newsletterTitle": "نامه‌هایی از راه",
+    "newsletterBody": "ماهی یک ایمیل سنجیده. بدون شلوغی.",
+    "newsletterPlaceholder": "you@example.com",
+    "newsletterSubmit": "عضویت",
+    "newsletterSuccess": "ثبت شد. برای تأیید ایمیل خود را ببینید.",
+    "newsletterPrivacy": "نشانی شما را با کسی در میان نمی‌گذاریم. با یک کلیک لغو کنید.",
+    "interests": {
+      "deals": "پیشنهادها",
+      "inspiration": "الهام",
+      "newTours": "تورهای تازه"
+    },
+    "columns": {
+      "destinations": "مقصدها",
+      "travelStyles": "سبک سفر",
+      "company": "دربارهٔ ما",
+      "support": "پشتیبانی",
+      "account": "حساب"
+    },
+    "styleNames": {
+      "adventure": "ماجراجویی",
+      "cultural": "فرهنگی",
+      "beach": "ساحلی",
+      "honeymoon": "ماه‌عسل",
+      "wildlife": "حیات وحش",
+      "family": "خانوادگی",
+      "wellness": "سلامت و آرامش",
+      "luxury": "لوکس"
+    },
+    "links": {
+      "about": "دربارهٔ کاروان",
+      "careers": "فرصت‌های شغلی",
+      "partners": "همکاران",
+      "giftCards": "کارت هدیه",
+      "help": "مرکز راهنما",
+      "trackBooking": "پیگیری رزرو",
+      "contact": "تماس با ما",
+      "bookingConditions": "شرایط رزرو",
+      "insurance": "بیمهٔ سفر",
+      "myTrips": "سفرهای من",
+      "wishlist": "علاقه‌مندی‌ها",
+      "rewards": "باشگاه مشتریان",
+      "signIn": "ورود"
+    },
+    "trust": {
+      "address": "کاروان سفر پارس · تهران، کریم‌خان زند، پلاک ۱۴",
+      "phone": "+98 21 8888 2041",
+      "email": "hello@karvanjourneys.example",
+      "hours": "شنبه تا پنجشنبه، ۹ تا ۱۸ (GMT+3:30)",
+      "license": "مجوز رسمی تورگردانی شمارهٔ TO-2041",
+      "member": "عضو انجمن جهانی طراحان سفر",
+      "secure": "پرداخت امن · ویزا، مسترکارت، امریکن اکسپرس",
+      "rating": "۴٫۹ از ۵ بر پایهٔ ۱۲٬۴۸۰ نظر"
+    },
+    "app": {
+      "title": "کاروان در جیب شما",
+      "body": "برنامهٔ سفر آفلاین، بلیت الکترونیکی و به‌روزرسانی زنده.",
+      "scan": "برای نصب اسکن کنید"
+    },
+    "legal": {
+      "rights": "© {year} کاروان سفر پارس",
+      "terms": "شرایط استفاده",
+      "privacy": "حریم خصوصی",
+      "cookies": "کوکی‌ها",
+      "bookingConditions": "شرایط رزرو",
+      "sitemap": "نقشهٔ سایت"
+    },
+    "social": {
+      "instagram": "اینستاگرام",
+      "youtube": "یوتیوب",
+      "tiktok": "تیک‌تاک",
+      "x": "ایکس",
+      "pinterest": "پینترست",
+      "whatsapp": "واتساپ"
+    },
+    "backToTop": "بازگشت به بالا"
+  },
+  "cookies": {
+    "title": "چند کوکی، با تصمیم شما",
+    "body": "برای کارکرد سایت از کوکی‌های ضروری استفاده می‌کنیم. کوکی‌های تحلیلی و تبلیغاتی تا انتخاب شما خاموش‌اند.",
+    "acceptAll": "پذیرش همه",
+    "essentialOnly": "فقط ضروری",
+    "customise": "انتخاب دستی",
+    "save": "ذخیرهٔ انتخاب‌ها",
+    "analytics": "تحلیلی",
+    "marketing": "تبلیغاتی",
+    "essential": "ضروری (همیشه فعال)"
+  },
+  "demo": {
+    "title": "راهنمای دمو",
+    "subtitle": "همهٔ مسیرهای قالب، به‌همراه کلیدهایی که نمایش‌پذیرش می‌کنند.",
+    "open": "دمو",
+    "close": "بستن",
+    "groups": {
+      "site": "سایت",
+      "booking": "رزرو",
+      "auth": "ورود",
+      "account": "حساب",
+      "admin": "مدیریت",
+      "system": "سیستمی"
+    },
+    "role": "نقش",
+    "roles": {
+      "guest": "مهمان",
+      "traveler": "مسافر",
+      "admin": "مدیر"
+    },
+    "preset": "پیش‌تنظیم تم",
+    "locale": "زبان",
+    "errorRate": "نرخ خطای شبیه‌سازی‌شده",
+    "reset": "بازنشانی داده‌های دمو",
+    "resetDone": "داده‌های دمو بازنشانی شد",
+    "compareTray": "سبد مقایسه",
+    "compareEmpty": "هنوز چیزی برای مقایسه نیست",
+    "clearCompare": "پاک کردن"
+  },
+  "a11y": {
+    "breadcrumb": "مسیر صفحه",
+    "mainNav": "ناوبری اصلی",
+    "footerNav": "پابرگ",
+    "loading": "در حال بارگذاری"
+  }
+}

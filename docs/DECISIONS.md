@@ -88,7 +88,20 @@ Provider titles are file names as often as descriptions (`426A0864`). `build.ts`
 reads alt text from the manifest slot (EN + FA) and only falls back to the
 provider title if a slot is missing, which keeps every `KarvanImage` accessible.
 
-### D-014 · The mock network wraps the adapter once, not each method
+### D-015 · The site layout holds no runtime reads
+Under `cacheComponents`, a layout runs outside Suspense during prerender, so
+reading params, headers, translations or the current time there blocks
+prerendering for every page in the `(site)` group (L-020, L-021). The layout is
+therefore a pure wrapper; pages call `setRequestLocale`, and `<CopyrightYear>`
+reads the year on the client through `useSyncExternalStore`. Shared shell
+messages live in `messages/<locale>.shell.json` and are deep-merged in
+`src/i18n/request.ts`, so no feature file grows unbounded.
+
+### D-016 · Social marks are hand-drawn, not imported
+lucide-react 1.x removed brand icons (L-023). Six small SVGs in
+`src/components/icons/social.tsx` cover the footer instead of adding a whole
+icon pack for six shapes; they use `currentColor` and `1em` so they theme and
+scale like the rest of the icon set.
 The brief asks for 150–600ms latency and a seeded error toggle (§3). Rather than
 scattering delays through twenty adapter methods, `wrapAdapterWithNetwork`
 decorates every async method of `mockAdapter` in one place and is exported as

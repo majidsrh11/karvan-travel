@@ -49,15 +49,22 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
   scheduled for Phase 8. See `docs/IMAGES.md`.
 
 ## Phase 3 — Global shell
-- [ ] Header: liquid glass, scroll morph, hide-on-scroll
-- [ ] Mega menus (Destinations, Tours, Travel Styles) with hover intent + keyboard
-- [ ] Mobile nav sheet + signed-in bottom tab bar
-- [ ] Currency & language popover
-- [ ] Command palette (⌘K, `/`), search across tours/destinations/help/pages
-- [ ] Karvan AI Concierge panel with `MockAIProvider`
-- [ ] Rich footer (pre-footer CTA, newsletter, 5-col links, trust, app row, legal)
-- [ ] Demo Navigator (gated by `NEXT_PUBLIC_DEMO_MODE`)
-- [ ] Cookie consent, toasts, back-to-top, route progress bar, skip link
+- [x] Header: liquid glass, scroll morph, hide-on-scroll
+- [x] Mega menus (Destinations, Tours, Travel Styles) with hover intent + keyboard
+- [x] Mobile nav sheet + signed-in bottom tab bar
+- [x] Currency & language popover
+- [x] Command palette (⌘K, `/`), search across tours/destinations/pages
+  - `[~]` help articles are not in the palette yet — they ship with the help
+    content in Phase 4.
+- [x] Karvan AI Concierge panel with `MockAIProvider`
+- [x] Rich footer (pre-footer CTA, newsletter, 5-col links, trust, app row, legal)
+  - `[~]` the App Store / Google Play badges are text pills, not real badge
+    artwork, and the QR code is not drawn yet (needs `qrcode.react`).
+- [x] Demo Navigator (gated by `NEXT_PUBLIC_DEMO_MODE`)
+- [x] Cookie consent, toasts, back-to-top, route progress bar, skip link
+- [ ] Announcement bar above the header (countdown + rotating messages)
+- [ ] Wishlist / compare popovers with real contents (the counters work; the
+      preview panels need Phase 4's tour data on the client)
 
 ## Phase 4 — Public site
 - [ ] `/` home (15 sections per brief §8.1)

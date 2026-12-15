@@ -1,0 +1,247 @@
+{
+  "nav": {
+    "destinations": "Destinations",
+    "tours": "Tours",
+    "travelStyles": "Travel styles",
+    "deals": "Deals",
+    "planATrip": "Plan a trip",
+    "journal": "Journal",
+    "viewAllDestinations": "View all destinations",
+    "viewAllTours": "View all tours",
+    "talkToDesigner": "Talk to a designer",
+    "regions": {
+      "asia": "Asia",
+      "europe": "Europe",
+      "mena": "Middle East & North Africa",
+      "africa": "Africa",
+      "americas": "Americas",
+      "oceania": "Oceania"
+    },
+    "dest": {
+      "kyoto": "Kyoto",
+      "kyotoTag": "Temples and lantern-lit lanes",
+      "tokyo": "Tokyo",
+      "tokyoTag": "Neighbourhoods and backstreet food",
+      "bali": "Bali",
+      "baliTag": "Rice terraces and reef",
+      "haLongBay": "Ha Long Bay",
+      "santorini": "Santorini",
+      "amalfi": "Amalfi Coast",
+      "iceland": "Iceland",
+      "norway": "Norwegian Fjords",
+      "isfahan": "Isfahan",
+      "shiraz": "Shiraz",
+      "yazd": "Yazd",
+      "marrakech": "Marrakech"
+    },
+    "byDuration": {
+      "title": "By duration",
+      "weekend": "Weekend",
+      "oneWeek": "One week",
+      "twoPlus": "Two weeks or more"
+    },
+    "byGroup": {
+      "title": "By group type",
+      "small": "Small group",
+      "private": "Private",
+      "family": "Family"
+    },
+    "byStyle": {
+      "title": "By theme",
+      "signature": "Signature tours",
+      "deals": "Last-minute deals",
+      "new": "New for 2027"
+    },
+    "styles": {
+      "title": "Eight ways to travel",
+      "adventure": "Adventure",
+      "cultural": "Cultural",
+      "beach": "Beach",
+      "honeymoon": "Honeymoon",
+      "wildlife": "Wildlife",
+      "family": "Family",
+      "wellness": "Wellness",
+      "luxury": "Luxury"
+    }
+  },
+  "header": {
+    "skipToContent": "Skip to content",
+    "openSearch": "Search",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "searchPlaceholder": "Search tours, destinations, help…",
+    "signIn": "Sign in",
+    "planTrip": "Plan my trip",
+    "wishlist": "Wishlist",
+    "compare": "Compare",
+    "account": "Account",
+    "myTrips": "My trips",
+    "rewards": "Rewards",
+    "settings": "Settings",
+    "adminConsole": "Admin console",
+    "signOut": "Sign out",
+    "language": "Language",
+    "currency": "Currency",
+    "close": "Close",
+    "app": "Get the app"
+  },
+  "commandPalette": {
+    "title": "Search Karvan",
+    "placeholder": "Search tours, destinations, help articles…",
+    "empty": "Nothing matched. Try a destination or a tour name.",
+    "groups": {
+      "destinations": "Destinations",
+      "tours": "Tours",
+      "pages": "Pages",
+      "actions": "Actions"
+    },
+    "actions": {
+      "theme": "Toggle dark mode",
+      "language": "Switch language",
+      "recent": "Clear recently viewed"
+    },
+    "hint": "Press ⌘K or Ctrl K anywhere · / to focus",
+    "askAi": "Ask Karvan AI"
+  },
+  "concierge": {
+    "button": "Ask Karvan",
+    "title": "Karvan AI",
+    "subtitle": "A planning assistant — suggestions only, never a booking.",
+    "placeholder": "Tell me the trip you are imagining…",
+    "send": "Send",
+    "suggestions": {
+      "japan": "10 days in Japan in April under $3k",
+      "honeymoon": "Honeymoon with beaches and culture",
+      "family": "Two weeks in Europe with children"
+    },
+    "disclaimer": "AI-generated and clearly labelled. Nothing is booked without you.",
+    "close": "Close"
+  },
+  "footer": {
+    "ctaTitle": "Not sure where to go?",
+    "ctaBody": "Talk to a travel designer. We answer in about four hours, seven days a week.",
+    "ctaPlan": "Plan a trip",
+    "ctaCall": "Book a call",
+    "responseTime": "Average response: 4 hours",
+    "newsletterTitle": "Letters from the road",
+    "newsletterBody": "One thoughtful email a month. No noise.",
+    "newsletterPlaceholder": "you@example.com",
+    "newsletterSubmit": "Subscribe",
+    "newsletterSuccess": "You're in. Check your inbox to confirm.",
+    "newsletterPrivacy": "We never share your address. Unsubscribe in one click.",
+    "interests": {
+      "deals": "Deals",
+      "inspiration": "Inspiration",
+      "newTours": "New tours"
+    },
+    "columns": {
+      "destinations": "Destinations",
+      "travelStyles": "Travel styles",
+      "company": "Company",
+      "support": "Support",
+      "account": "Account"
+    },
+    "styleNames": {
+      "adventure": "Adventure",
+      "cultural": "Cultural",
+      "beach": "Beach",
+      "honeymoon": "Honeymoon",
+      "wildlife": "Wildlife",
+      "family": "Family",
+      "wellness": "Wellness",
+      "luxury": "Luxury"
+    },
+    "links": {
+      "about": "About",
+      "careers": "Careers",
+      "partners": "Partners",
+      "giftCards": "Gift cards",
+      "help": "Help centre",
+      "trackBooking": "Track booking",
+      "contact": "Contact",
+      "bookingConditions": "Booking conditions",
+      "insurance": "Travel insurance",
+      "myTrips": "My trips",
+      "wishlist": "Wishlist",
+      "rewards": "Rewards",
+      "signIn": "Sign in"
+    },
+    "trust": {
+      "address": "Karvan Journeys Ltd. · 14 Karim Khan Zand, Tehran 15948",
+      "phone": "+98 21 8888 2041",
+      "email": "hello@karvanjourneys.example",
+      "hours": "Sat–Thu, 09:00–18:00 (GMT+3:30)",
+      "license": "Licensed Tour Operator No. TO-2041",
+      "member": "Member — Global Association of Travel Designers",
+      "secure": "Secure payment · Visa, Mastercard, Amex",
+      "rating": "4.9/5 from 12,480 reviews"
+    },
+    "app": {
+      "title": "Karvan in your pocket",
+      "body": "Offline itineraries, e-tickets and live updates.",
+      "scan": "Scan to install"
+    },
+    "legal": {
+      "rights": "© {year} Karvan Journeys Ltd.",
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "cookies": "Cookies",
+      "bookingConditions": "Booking conditions",
+      "sitemap": "Sitemap"
+    },
+    "social": {
+      "instagram": "Instagram",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "x": "X",
+      "pinterest": "Pinterest",
+      "whatsapp": "WhatsApp"
+    },
+    "backToTop": "Back to top"
+  },
+  "cookies": {
+    "title": "A few cookies, on your terms",
+    "body": "We use essential cookies to run the site. Analytics and marketing cookies are off until you choose them.",
+    "acceptAll": "Accept all",
+    "essentialOnly": "Essential only",
+    "customise": "Customise",
+    "save": "Save choices",
+    "analytics": "Analytics",
+    "marketing": "Marketing",
+    "essential": "Essential (always on)"
+  },
+  "demo": {
+    "title": "Demo navigator",
+    "subtitle": "Every route in the template, plus the switches that make it demonstrable.",
+    "open": "Demo",
+    "close": "Close",
+    "groups": {
+      "site": "Site",
+      "booking": "Booking",
+      "auth": "Auth",
+      "account": "Account",
+      "admin": "Admin",
+      "system": "System"
+    },
+    "role": "Role",
+    "roles": {
+      "guest": "Guest",
+      "traveler": "Traveler",
+      "admin": "Admin"
+    },
+    "preset": "Theme preset",
+    "locale": "Locale",
+    "errorRate": "Simulated error rate",
+    "reset": "Reset demo data",
+    "resetDone": "Demo data reset",
+    "compareTray": "Compare tray",
+    "compareEmpty": "Nothing to compare yet",
+    "clearCompare": "Clear"
+  },
+  "a11y": {
+    "breadcrumb": "Breadcrumb",
+    "mainNav": "Main navigation",
+    "footerNav": "Footer",
+    "loading": "Loading"
+  }
+}
