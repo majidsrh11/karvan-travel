@@ -17,17 +17,17 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] `docs/LESSONS.md` — running log of everything learned while building
 
 ## Phase 1 — Foundation
-- [ ] Scaffold move: `[locale]` segment, `(site)` group
-- [ ] Design tokens in OKLCH, light + dark (`src/styles/globals.css`)
-- [ ] Six theme presets: Firouzeh, Lapis & Gold, Sahara, Fjord, Jungle, Noir Luxe
-- [ ] Fonts: Instrument Serif (display), Geist (UI), Geist Mono, Vazirmatn (fa)
-- [ ] Dark mode (class strategy, no flash, respects system)
-- [ ] `next-intl` with `en` + `fa`, locale switcher that preserves the route
-- [ ] RTL plumbing: logical utilities, mirrored icons, `dir` per locale
-- [ ] Motion primitives + `prefers-reduced-motion`
-- [ ] shadcn/ui (Base UI) installed and restyled to Karvan tokens
-- [ ] Brand: logo (full/mark/mono/inverted), favicons, PWA icons, OG image route
-- [ ] `/design-system` page: tokens, type scale, buttons, inputs, cards, badges, charts, motion, RTL preview
+- [x] Scaffold move: `[locale]` segment, `(site)` group
+- [x] Design tokens in OKLCH, light + dark (`src/styles/globals.css`)
+- [x] Six theme presets: Firouzeh, Lapis & Gold, Sahara, Fjord, Jungle, Noir Luxe
+- [x] Fonts: Instrument Serif (display), Geist (UI), Geist Mono, Vazirmatn (fa)
+- [x] Dark mode (class strategy, no flash, respects system)
+- [x] `next-intl` with `en` + `fa`, locale switcher that preserves the route
+- [x] RTL plumbing: logical utilities, mirrored icons, `dir` per locale
+- [x] Motion primitives + `prefers-reduced-motion`
+- [x] shadcn/ui (Base UI) installed and restyled to Karvan tokens
+- [x] Brand: logo (full/mark/mono/inverted), favicons, PWA icons, OG image route
+- [x] `/design-system` page: tokens, type scale, buttons, inputs, cards, badges, charts, motion, RTL preview
 
 ## Phase 2 — Data & media
 - [ ] zod schemas for every entity

@@ -102,3 +102,139 @@ verifiable and free of guesses.
 - **Scope:** every `pnpm install`, CI, Phase 1+ when `sharp` is added
   (`sharp` also has a postinstall script — approve it the same way).
 
+
+### L-005 · `@base-ui-components/react` is deprecated — the package is now `@base-ui/react`
+- **Kind:** newer
+- **Assumed:** the scoped package `@base-ui-components/react@1.0.0-rc.0`
+  (`npm view` latest) was the Base UI to use for shadcn-style primitives.
+- **Happened:** pnpm printed
+  `✗ 2 packages are deprecated: @base-ui-components/react@1.0.0-rc.0 and @base-ui-components/utils@0.2.2`,
+  and `pnpm view @base-ui-components/react deprecated` answered
+  `Package was renamed to @base-ui/react`. The stable new name is 1.9.0.
+- **Why:** MUI moved Base UI out of the `-components` name; the old scope is a
+  release-candidate tombstone.
+- **Fix:** `pnpm remove @base-ui-components/react && pnpm add @base-ui/react@1.9.0`;
+  import from `@base-ui/react/<part>` (e.g. `@base-ui/react/checkbox`,
+  `@base-ui/react/tabs`, `@base-ui/react/dialog`). The part namespace is the
+  PascalCase export `Checkbox`, `Tabs`, `Dialog`, `Accordion`, `Switch`,
+  `Tooltip`, `Menu`, `Select`, `Progress`, `Popover`, `Separator`, and each has
+  `.Root`, `.Trigger`, `.Popup`, `.Panel`, etc.
+- **Evidence:** the two pnpm outputs above; `pnpm view @base-ui/react version`
+  → `1.9.0`; `pnpm typecheck` clean after the swap.
+- **Scope:** Phase 1+, every UI primitive in `src/components/ui/`.
+
+### L-006 · Next 16 generates `PageProps`/`LayoutProps` only in `.next/types`, so `tsc` fails on a clean checkout
+- **Kind:** not-in-docs
+- **Assumed:** `tsc --noEmit` on its own is a valid typecheck script.
+- **Happened:** after deleting `.next` and moving the app under `[locale]`,
+  `tsc` failed with `error TS2304: Cannot find name 'PageProps'` and
+  `error TS2304: Cannot find name 'LayoutProps'`, and stale types produced
+  `Type '"/[locale]"' does not satisfy the constraint '"/"'`.
+- **Why:** Next 16 writes global `PageProps<'/route'>` / `LayoutProps<'/route'>`
+  helpers into `.next/types` during `next build` (and `next typegen`). If
+  `.next` is missing or stale, `tsc` sees either nothing or the previous route
+  tree.
+- **Fix:** run typegen first: `"typecheck": "next typegen && tsc --noEmit"`.
+  `next typegen` regenerates the route types in ~2s without a full build, and
+  deleting `.next` is then safe.
+- **Evidence:** `pnpm typecheck` → `Generating route types... ✓ Types generated
+  successfully`, exit 0; the same command without typegen → the two TS2304
+  errors. Next.js 16.5.1.
+- **Scope:** every phase; CI and new checkouts must use the script, not bare `tsc`.
+
+### L-007 · Tailwind v4 `@utility` rejects an empty body with a cryptic Node error
+- **Kind:** newer
+- **Assumed:** a placeholder `@utility grain-after {}` was harmless while the
+  real rule lived in plain CSS.
+- **Happened:** `pnpm build` failed inside Tailwind's `lib.js` with
+  `` Error: `@utility grain-after` is empty. Utilities should include at least one property. ``,
+  surfaced through Turbopack as `Error evaluating Node.js code`.
+- **Why:** Tailwind v4 parses every `@utility` eagerly and throws on an empty
+  declaration rather than ignoring it.
+- **Fix:** delete the empty `@utility` block; keep `.grain::after` as ordinary
+  CSS (custom utilities that are only a `position: relative` are fine). If you
+  need a variant, give `@utility` at least one declaration.
+- **Evidence:** `pnpm build` after adding the empty block → the error above;
+  after removing it → `✓ Compiled successfully`. tailwindcss 4.3.3,
+  @tailwindcss/turbopack 4.3.3.
+- **Scope:** `src/styles/globals.css` and any phase that adds token utilities.
+
+### L-008 · React Compiler lint bans `setState` in an effect body — three patterns that fixed it here
+- **Kind:** not-in-docs
+- **Assumed:** the common `useEffect(() => setMounted(true), [])` mount guard
+  and `useState(reduced ? to : 0)` + effect sync were fine.
+- **Happened:** `pnpm lint` failed with
+  `react-hooks/set-state-in-effect: Calling setState synchronously within an
+  effect can trigger cascading renders` in three files.
+- **Why:** the React Compiler lint rule treats a synchronous `setState` in an
+  effect as a cascading-render smell; it is an error in this config.
+- **Fix:** (1) `ThemeToggle`: render both icons and let CSS pick with
+  `dark:block` / `dark:hidden` — no mounted state, and the first click works.
+  (2) `ThemePresetProvider`: read `localStorage` through `useSyncExternalStore`
+  with a custom event, so the effect only writes `data-theme` to the DOM.
+  (3) `CountUp`: keep a separate `animated` state updated inside the rAF
+  callback and derive `value = reduced ? to : animated`, no synchronous setState.
+- **Evidence:** the three lint errors; after the rewrite `pnpm lint` exit 0 and
+  `pnpm exec tsc --noEmit` exit 0. eslint 10.17.0, eslint-config-next 16.5.1.
+- **Scope:** all client components; especially anything that syncs to
+  localStorage or `prefers-reduced-motion`.
+
+### L-009 · Playwright `chromium install` timed out on a slow link — use the system Chrome channel
+- **Kind:** tools
+- **Assumed:** `pnpm exec playwright install chromium` would finish in a minute.
+- **Happened:** the command was killed after 10 min at 600000 ms with only
+  `.links` and `__dirlock` in `%LOCALAPPDATA%\ms-playwright`, so no browser
+  binary existed. Edge and Chrome are already installed on this machine
+  (`C:\Program Files\Google\Chrome\Application\chrome.exe`).
+- **Why:** the Chromium download (~150 MB) was far slower than the command
+  timeout allowed; the system browser needs no download.
+- **Fix:** launch with `chromium.launch({ channel: "chrome" })` (or `"msedge"`),
+  which Playwright supports and which uses the installed browser.
+- **Evidence:** `Test-Path` on the Chrome and Edge executables → `True`;
+  `scripts/qa-phase1.mts` with `channel: "chrome"` captured 10 screenshots and
+  reported zero console errors and zero horizontal overflow. playwright 1.66.0.
+- **Scope:** all phases' screenshot QA; `pnpm qa:screens` should accept a
+  `QA_CHANNEL` env or default to `chrome` on Windows.
+
+### L-010 · A missing `app/icon.svg` makes every Chromium page log a `/favicon.ico` 404
+- **Kind:** not-in-docs
+- **Assumed:** a favicon in `public/icon.svg` plus `manifest.ts` was enough, and
+  that the favicon had to live in `public/`.
+- **Happened:** the first QA run logged
+  `Failed to load resource: the server responded with a status of 404 (Not Found)`
+  on the home page only, while `/favicon.ico` returned 404 and `/icon.svg`
+  returned 200. After the move the `<head>` contained
+  `rel="icon" href="/icon.svg?..."`.
+- **Why:** Chrome requests `/favicon.ico` implicitly when no icon link is in
+  the document; Next's App Router file convention `src/app/icon.svg` is what
+  emits that link. A file in `public/` alone is not linked.
+- **Fix:** move the file to `src/app/icon.svg` (delete the `public/` copy);
+  Next serves it and injects the `<link rel="icon">`, and the console 404 goes
+  away. A real `.ico` in `src/app/favicon.ico` also works.
+- **Evidence:** `WebRequest /favicon.ico` → 404 before; after the move, the QA
+  run reports `errors: []` for all 10 targets. Next.js 16.5.1.
+- **Scope:** any app with a Playwright console check; all phases' QA.
+
+### L-011 · `next-intl` 4 uses `requestLocale` and ships `proxy.ts`-compatible middleware
+- **Kind:** newer
+- **Assumed:** `getRequestConfig` would read `locale` directly and that Next 16
+  no longer recognised `middleware.ts`.
+- **Happened:** the `next-intl` typings show `getRequestConfig(params)` with
+  `requestLocale: Promise<string | undefined>` (and `locale` documented as
+  deprecated in favour of `next/root-params`); Next 16.5.1 still defines both
+  `MIDDLEWARE_FILENAME = 'middleware'` and `PROXY_FILENAME = 'proxy'` in
+  `next/dist/lib/constants.js`, and the build lists `ƒ Proxy (Middleware)`.
+- **Why:** Next 16 renamed the convention to `proxy.ts` but kept
+  `middleware.ts` working; next-intl's `middleware` entry still returns the
+  same `(request: NextRequest) => NextResponse`.
+- **Fix:** in `src/i18n/request.ts` validate the awaited `requestLocale` with
+  `hasLocale(routing.locales, requested)` before loading messages; put the
+  handler in `src/proxy.ts` with `export default createMiddleware(routing)` and
+  a `matcher` that skips `api`, `_next`, `_vercel` and file extensions. Wire the
+  plugin in `next.config.ts`: `withNextIntl(nextConfig)` with
+  `./src/i18n/request.ts`. `localePrefix: "as-needed"` yields `/` for English
+  and `/fa` for Persian.
+- **Evidence:** `next-intl` 4.17.3 `dist/.../getRequestConfig.d.ts` and
+  `next/dist/lib/constants.js` lines 295–298; `pnpm build` lists
+  `/[locale]` and `/en` `/fa` as static, `ƒ Proxy (Middleware)` present.
+- **Scope:** Phase 1 onward, every route under `[locale]`.

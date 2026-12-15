@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "siteName": "Karvan",
+    "title": "Karvan — Journeys, beautifully orchestrated",
+    "description": "A complete bilingual booking template for travel agencies and tour operators."
+  },
+  "common": {
+    "language": "Language",
+    "english": "EN",
+    "persian": "فا",
+    "brand": "Karvan"
+  },
+  "presets": {
+    "firouzeh": "Firouzeh",
+    "lapis": "Lapis & Gold",
+    "sahara": "Sahara",
+    "fjord": "Fjord",
+    "jungle": "Jungle",
+    "noir": "Noir Luxe"
+  },
+  "home": {
+    "overline": "Travel, thoughtfully handled",
+    "title": "Journeys, beautifully orchestrated.",
+    "subtitle": "Expert-designed tours across the Silk Road and beyond — every detail handled end-to-end.",
+    "cta": "Explore the design system"
+  },
+  "designSystem": {
+    "title": "Design system",
+    "subtitle": "Silk Road Modern — the tokens, type and components every Karvan screen is built from.",
+    "sections": {
+      "tokens": "Colour tokens",
+      "presets": "Theme presets",
+      "typography": "Typography",
+      "buttons": "Buttons",
+      "inputs": "Inputs & fields",
+      "surfaces": "Cards & surfaces",
+      "badges": "Badges",
+      "tabs": "Tabs & accordion",
+      "overlays": "Dialog, tooltip & toggles",
+      "motion": "Motion",
+      "chart": "Chart palette"
+    },
+    "tokenLabels": {
+      "primary": "Primary",
+      "accent": "Accent",
+      "highlight": "Highlight",
+      "lapis": "Lapis",
+      "success": "Success",
+      "warning": "Warning",
+      "destructive": "Destructive",
+      "info": "Info",
+      "night": "Night",
+      "muted": "Muted",
+      "primarySoft": "Primary soft"
+    },
+    "typeSample": {
+      "display": "Journeys, beautifully orchestrated",
+      "heading": "The Silk Road, retold",
+      "body": "Warm sand neutrals, Persian turquoise and saffron gold — the palette carries the story of the caravans that crossed Persia for a thousand years.",
+      "caption": "Caption · 12px · tabular figures 1,480.50"
+    },
+    "buttonLabels": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "outline": "Outline",
+      "ghost": "Ghost",
+      "soft": "Soft",
+      "destructive": "Destructive",
+      "link": "Link",
+      "loading": "Searching…",
+      "disabled": "Disabled",
+      "error": "Error state",
+      "success": "Confirmed"
+    },
+    "fieldLabels": {
+      "name": "Full name",
+      "email": "Email address",
+      "emailHint": "We will only use this for your booking.",
+      "emailError": "Please enter a valid email address.",
+      "namePlaceholder": "Sara Ahmadi",
+      "notes": "Special requests"
+    },
+    "cardSummary": "Trip summary",
+    "cardSummaryText": "Kyoto in autumn · 8 days · 2 travellers",
+    "cardAction": "View details",
+    "badgeLabels": {
+      "bestSeller": "Best seller",
+      "new": "New",
+      "signature": "Signature",
+      "deals": "20% off",
+      "pending": "Pending",
+      "guaranteed": "Guaranteed"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "itinerary": "Itinerary",
+      "dates": "Dates & prices"
+    },
+    "tabContent": {
+      "overview": "An eight-day journey through Kyoto's temples and lantern-lit lanes.",
+      "itinerary": "Day 1 · Arrival · Day 2 · Eastern hills · Day 3 · Arashiyama …",
+      "dates": "Next departure 4 Apr 2027 — 6 seats left."
+    },
+    "accordion": {
+      "q1": "What is included in the price?",
+      "a1": "Accommodation, daily breakfast, all internal transfers and an English-speaking tour leader.",
+      "q2": "What is the cancellation policy?",
+      "a2": "Free cancellation up to 60 days before departure; 90% refund up to 30 days."
+    },
+    "dialog": {
+      "trigger": "Open dialog",
+      "title": "Your seats are held",
+      "description": "We keep your seats reserved for 15 minutes while you finish checkout.",
+      "confirm": "Continue to checkout",
+      "close": "Close"
+    },
+    "aria": {
+      "progress": "Booking progress",
+      "toggleTheme": "Toggle dark mode"
+    },
+    "surfaces": {
+      "nightOverline": "Night band · grain",
+      "nightTitle": "Your next adventure",
+      "topoOverline": "Topo texture"
+    },
+    "tooltipText": "Free cancellation up to 60 days before departure",
+    "tooltipTrigger": "Hover for booking terms",
+    "toggles": {
+      "newsletter": "Email me travel inspiration",
+      "sms": "Trip reminders by SMS",
+      "darkMode": "Dark mode"
+    },
+    "motion": {
+      "revealTitle": "Scroll to reveal",
+      "revealBody": "Elements rise 12px and fade in once, with a 50ms stagger.",
+      "stats": {
+        "travellers": "Travellers hosted",
+        "rating": "Average rating",
+        "experts": "Local experts"
+      }
+    },
+    "chart": {
+      "title": "Bookings by month",
+      "description": "Monthly bookings for the last six months.",
+      "turquoise": "Turquoise",
+      "saffron": "Saffron",
+      "lapis": "Lapis",
+      "pomegranate": "Pomegranate",
+      "sage": "Sage",
+      "clay": "Clay"
+    },
+    "rtl": {
+      "label": "Text-direction preview",
+      "body": "This row is right-aligned in Persian and left-aligned in English, using logical properties only."
+    }
+  }
+}

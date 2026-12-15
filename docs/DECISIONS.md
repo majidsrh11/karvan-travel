@@ -42,3 +42,28 @@ Matches the brief (§0.2). The initial scaffold had `dir="rtl"` on the root
 The brief's architecture (§4) puts styles in `src/styles/`. The Phase 0 sand/ink/
 teal palette was a placeholder from the first session; Phase 1 replaces it with
 the OKLCH "Silk Road Modern" tokens and the six presets.
+
+### D-007 · `typecheck` runs `next typegen` before `tsc`
+Next 16 only generates the `PageProps`/`LayoutProps` route helpers in
+`.next/types`. Prefixing the script makes a clean checkout typecheckable
+without a prior build. See L-006.
+
+### D-008 · Presets use `data-theme` on `<html>`, dark mode uses `.dark`
+`next-themes` owns the `.dark` class; the brand preset is a separate attribute
+so the two never overwrite each other. "firouzeh" is the default and has no
+attribute. Preset choice persists in `localStorage` (`karvan-theme-preset`).
+See `src/config/themes.ts` and `src/components/theme/preset-provider.tsx`.
+
+### D-009 · UI primitives are hand-styled Base UI wrappers, not the shadcn CLI output
+The shadcn CLI (`shadcn@4.24.1`) was available, but the primitives needed the
+Karvan tokens (20px cards, 12px controls, teal/saffron/highlight states) and
+several had to follow the `.dark` class custom variant. The wrappers in
+`src/components/ui/` import `@base-ui/react/*` directly and carry the token
+styling; that keeps the dependency tree small (no Radix) and the styling honest.
+Revisit if a later phase needs a primitive that is cheaper to take from the
+registry than to wrap.
+
+### D-010 · Screenshot QA uses the installed Chrome channel on this machine
+The Playwright Chromium download timed out (L-009). `scripts/qa-phase1.mts`
+launches `chromium.launch({ channel: "chrome" })`. The Phase 8 `qa:screens`
+script should try `QA_CHANNEL` first and fall back to the bundled browser on CI.
