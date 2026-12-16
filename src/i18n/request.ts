@@ -48,9 +48,13 @@ export default getRequestConfig(async ({ requestLocale }) => {
     string,
     unknown
   >;
+  const pages = (await import(`../../messages/${locale}.pages.json`)).default as Record<
+    string,
+    unknown
+  >;
 
   return {
     locale,
-    messages: mergeMessages(core, shell),
+    messages: mergeMessages(mergeMessages(core, shell), pages),
   };
 });

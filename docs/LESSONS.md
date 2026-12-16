@@ -461,3 +461,95 @@ verifiable and free of guesses.
 - **Evidence:** the response-URL capture above; the manual `networkidle` probe on
   `/` returning `[]` because it does not wait for prefetches the same way.
 - **Scope:** Phase 3–4 QA runs; revisit when the public pages land.
+
+### L-026 · `generateStaticParams` must return real params under Cache Components
+- **Kind:** newer
+- **Not in docs (well hidden):** the error appears only during "Collecting page data", after a successful compile and typecheck.
+- **Assumed:** `export function generateStaticParams() { return []; }` was a
+  harmless way to say "render these dynamically".
+- **Happened:** four builds in a row failed with
+  `When using Cache Components, all generateStaticParams functions must return at least one result`,
+  one route at a time (`journal/[slug]`, `help/[category]/[article]`,
+  `destinations/[slug]`, `tours/[slug]`, `travel-styles/[slug]`), plus
+  `A required parameter (slug) was not provided as a string received object`
+  for `/legal/[slug]`.
+- **Why:** with Cache Components, Next uses the returned params to validate the
+  route at build time, so an empty list is a hard error rather than "no paths".
+  And a single-segment route takes `{ slug: "x" }`, not `{ slug: ["x"] }` —
+  array params are only for catch-all segments.
+- **Fix:** return real seeded slugs (`getDatabase().tours.slice(0, 8).map(…)`),
+  and a plain string for single segments. Any slug outside the list still
+  resolves dynamically.
+- **Evidence:** five consecutive `pnpm build` failures naming exactly those
+  routes; `pnpm build` exit 0 afterwards with `○ /en/tours/kyoto-autumn-lanterns`
+  and `◐ [+16 more paths]` in the route summary.
+- **Scope:** every dynamic route in Phases 4–7.
+
+### L-027 · A page reading `searchParams` needs `export const instant = false`
+- **Kind:** newer
+- **Assumed:** a server page could read `searchParams` for filters and still be
+  prerendered.
+- **Happened:** build failed with
+  `Route "/[locale]/destinations": Next.js encountered uncached or runtime data during prerendering`,
+  pointing at the shell rather than the page, which made it look like a layout
+  problem when it was the listing's `await searchParams`.
+- **Why:** `searchParams` is per-request; Cache Components refuses to prerender a
+  route that reads it outside Suspense.
+- **Fix:** Next's own suggested `[block]` option — `export const instant = false`
+  in `tours/page.tsx` and `destinations/page.tsx`. The alternative (client-side
+  filtering) would have broken shareable filtered URLs, which matters more for a
+  listing page than a few ms of server render.
+- **Evidence:** the error above; `pnpm build` exit 0 with `ƒ /[locale]/tours`
+  (dynamic) in the summary, which is the intended trade-off.
+- **Scope:** every listing page with URL-driven filters (Phases 4, 6, 7).
+
+### L-028 · `new Date()` as a default parameter counts as "current time" to the build
+- **Kind:** my-mistake
+- **Assumed:** `formatRelative(iso, locale)` defaulting `now = new Date()` was
+  harmless because the caller passed nothing.
+- **Happened:** build failed on the tour detail page with
+  `Next.js encountered the unstable value new Date() while prerendering`,
+  stack pointing at `formatRelative`'s default argument.
+- **Why:** the default is evaluated when the function is called, which here is
+  during prerender; the same Cache Components rule that catches `Date.now()` in
+  components applies to library helpers.
+- **Fix:** show an absolute date on review cards (`formatDate`), which is more
+  honest for a review than "3 days ago" anyway. `formatRelative` keeps its
+  signature for client-side use.
+- **Evidence:** the error naming `src/lib/format/index.ts:89`; `pnpm build`
+  exit 0 after the change.
+- **Scope:** any helper with a clock or randomness in its default arguments.
+
+### L-029 · A JSON file that starts with `import` was silently written corrupt
+- **Kind:** my-mistake
+- **Assumed:** `messages/en.pages.json` was valid because the sibling Arabic file
+  and the shell files parsed.
+- **Happened:** build failed with
+  `./messages/en.pages.json:1:1 Error: Unable to make a module from invalid JSON`
+  showing the file begins with `import {`. Typecheck and lint had both passed,
+  because JSON is only validated when a module imports it.
+- **Why:** the file was written in two passes and the first characters were
+  mangled; nothing in the fast checks parses message files.
+- **Fix:** repaired the first line, then validated all six message files with
+  `node -e "JSON.parse(require('fs').readFileSync(f))"`.
+- **Evidence:** the build error; all six files report `OK` under the JSON.parse
+  loop; `pnpm build` exit 0.
+- **Scope:** `messages/**`; add a message-file parse check to `pnpm verify`.
+
+### L-030 · Prefetch noise hides real 404s unless the QA run separates them
+- **Kind:** my-mistake
+- **Assumed:** a console message containing "404" meant the page was broken.
+- **Happened:** the first Phase 4 QA sweep reported `0/25 pages clean` while
+  every page returned 200 with correct `h1`, no overflow and no broken images.
+  Capturing response URLs showed the only misses were `?_rsc=` prefetches for
+  `/account/wishlist`, `/checkout`, `/login` — routes that arrive in Phases 5–6.
+- **Why:** Next prefetches in-view links, and my filter looked for the string
+  "_rsc" in the console text, which never contains a URL.
+- **Fix:** listen to the `response` event, sort 4xx into `real404s` (documents and
+  assets) and `prefetch404s` (`?_rsc=`), and fail only on the former. Ignore
+  "Failed to load resource" console text entirely, since it duplicates the
+  response with less information.
+- **Evidence:** `0/25 pages clean` before, `25/25 pages clean` after, with
+  `prefetch-misses:1` shown per page and 12 on `/sitemap` (it links every route).
+- **Scope:** `scripts/qa-phase4.mjs`; the Phase 8 `qa:links` script must do the
+  same split.

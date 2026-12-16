@@ -102,6 +102,24 @@ lucide-react 1.x removed brand icons (L-023). Six small SVGs in
 `src/components/icons/social.tsx` cover the footer instead of adding a whole
 icon pack for six shapes; they use `currentColor` and `1em` so they theme and
 scale like the rest of the icon set.
+
+### D-017 · Listing pages that read `searchParams` opt out of prerendering
+`/tours` and `/destinations` read the query string for filters and sort, which
+Cache Components treats as request-time data (L-027). They declare
+`export const instant = false` instead of moving filtering into the client,
+because a shareable, server-rendered filtered URL matters more on a listing page
+than a few milliseconds. The rest of the public site stays prerendered.
+
+### D-018 · Review dates are absolute, not relative
+`formatRelative` needs the current clock, which the build rejects during
+prerender (L-028). Review cards therefore show a real date. This is also the
+better default for a review: "12 Oct 2026" stays true, "3 days ago" does not.
+
+### D-019 · Placeholders are explicit, never silently swapped
+Tour cards currently render the branded placeholder because their image slots
+have no file yet (Decision D-011). `KarvanImage` renders a labelled, on-brand
+block for a missing slot rather than a broken image or a grey square, so the gap
+is visible during review and in the demo — the honest choice over hiding it.
 The brief asks for 150–600ms latency and a seeded error toggle (§3). Rather than
 scattering delays through twenty adapter methods, `wrapAdapterWithNetwork`
 decorates every async method of `mockAdapter` in one place and is exported as

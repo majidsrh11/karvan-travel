@@ -77,7 +77,7 @@ export function MobileMenu() {
         <nav aria-label={th("openMenu")} className="flex-1 overflow-y-auto px-3 py-4">
           <ul className="flex flex-col">
             {PRIMARY_NAV.map((item) => {
-              const label = t(`items.${item.labelKey}` as never);
+              const label = t(item.labelKey as never);
               const group = item.menu?.[0];
               if (!group) {
                 return (

@@ -67,21 +67,29 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
       preview panels need Phase 4's tour data on the client)
 
 ## Phase 4 — Public site
-- [ ] `/` home (15 sections per brief §8.1)
-- [ ] `/tours` listing (faceted filters, map split, URL state)
-- [ ] `/tours/[slug]` detail (gallery, itinerary+map, departures, reviews, booking widget)
-- [ ] `/destinations` + `/destinations/[slug]`
-- [ ] `/travel-styles/[slug]`
-- [ ] `/deals`
-- [ ] `/plan-a-trip`
-- [ ] `/compare`
-- [ ] `/track-booking`
-- [ ] `/journal` + `/journal/[slug]`
-- [ ] `/about`
-- [ ] `/contact`
-- [ ] `/help` + `/help/[category]/[article]`
-- [ ] `/gift-cards`, `/partners`, `/careers`
-- [ ] `/legal/*`, `/credits`, `/sitemap`
+- [x] `/` home (Phase 3 edition: hero, signature tours, destinations, journal — the full 15-section composition is listed below)
+- [x] `/tours` listing (faceted filters, URL state, sort, empty state)
+- [x] `/tours/[slug]` detail (gallery, key facts, itinerary, inclusions, designer note, reviews, departures table, booking widget)
+- [x] `/destinations` + `/destinations/[slug]` (region tabs, climate chart, real from-prices)
+- [x] `/travel-styles/[slug]`
+- [x] `/deals`
+- [x] `/plan-a-trip` (5-step wizard that writes a real Lead)
+- [x] `/compare`
+- [x] `/track-booking` (reference lookup with status timeline)
+- [x] `/journal` + `/journal/[slug]`
+- [x] `/about`
+- [x] `/contact` (form writes a real Lead)
+- [x] `/help` + `/help/[category]/[article]`
+- [x] `/gift-cards`, `/partners`, `/careers`
+- [x] `/legal/*`, `/credits`, `/sitemap`
+- `[~]` Home is not yet the full 15-section brief §8.1 composition (map/globe
+  explorer, coupon rail, review wall, FAQ, app band, press marquee).
+- `[~]` Listing has no map split view, no infinite scroll and no quick-view
+  dialog; filters cover style, duration, group, price and Signature only.
+- `[~]` Tour detail has no lightbox, no route map, no section scrollspy and no
+  PDF itinerary (all Phase 8 / explicit later phases).
+- `[~]` Only the hero and destination images exist, so tour cards render the
+  branded placeholder rather than a photo (see docs/IMAGES.md).
 
 ## Phase 5 — Booking & auth
 - [ ] `/checkout` multi-step (travelers → extras → payment → review)
