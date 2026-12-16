@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PageHero, EmptyState } from "@/components/site/page-hero";
-import { TourCard } from "@/components/site/tour-card";
+import { PageHero } from "@/components/site/page-hero";
 import { TourFilters, TourToolbar, type FilterState } from "@/components/site/tour-filters";
+import { TourResults } from "@/components/site/tour-results";
 import { api } from "@/lib/api/client";
-import { Link } from "@/i18n/navigation";
-
-/**
- * Reads `searchParams` for the filters, which Cache Components treats as
- * request-time data; `instant = false` is Next's documented escape hatch for a
- * page that must block (the alternative would break shareable filtered URLs).
- */
-export const instant = false;
 
 export async function generateMetadata({
   params,
@@ -22,6 +14,13 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "tours" });
   return { title: t("title"), description: t("lede") };
 }
+
+/**
+ * Reads `searchParams` for the filters, which Cache Components treats as
+ * request-time data; `instant = false` is Next's documented escape hatch for a
+ * page that must block (the alternative would break shareable filtered URLs).
+ */
+export const instant = false;
 
 function readFilters(searchParams: Record<string, string | string[] | undefined>): FilterState {
   const one = (key: string) => {
@@ -34,6 +33,7 @@ function readFilters(searchParams: Record<string, string | string[] | undefined>
     return Number.isFinite(parsed) ? parsed : undefined;
   };
   return {
+    destinationId: one("destinationId"),
     style: one("style"),
     groupType: one("groupType"),
     signature: one("signature") === "true" ? true : undefined,
@@ -45,9 +45,9 @@ function readFilters(searchParams: Record<string, string | string[] | undefined>
 }
 
 /**
- * Tours listing (brief §8.2). Filters, sort and pagination live in the query
- * string, so a filtered view is shareable and survives a refresh. The page is a
- * server component reading the seeded catalog through the service layer.
+ * Tours listing (brief §8.2). Filters, sort and view mode live in the query
+ * string so a filtered view is shareable and survives a refresh. The page renders
+ * the first batch for search engines; the client appends the rest.
  */
 export default async function ToursPage({
   params,
@@ -57,27 +57,35 @@ export default async function ToursPage({
   setRequestLocale(locale);
 
   const t = await getTranslations("tours");
+  const fa = locale === "fa";
   const resolvedSearch = (await searchParams) as Record<string, string | string[] | undefined>;
   const filters = readFilters(resolvedSearch);
 
-  const page = await api.tours.list({
-    style: filters.style as never,
-    groupType: filters.groupType as never,
-    signature: filters.signature,
-    maxPriceCents: filters.maxPrice,
-    minDays: filters.minDays,
-    maxDays: filters.maxDays,
-    sort: (filters.sort as never) ?? "recommended",
-    pageSize: 24,
-  });
+  const [page, destinations] = await Promise.all([
+    api.tours.list({
+      destinationId: filters.destinationId,
+      style: filters.style as never,
+      groupType: filters.groupType as never,
+      signature: filters.signature,
+      maxPriceCents: filters.maxPrice,
+      minDays: filters.minDays,
+      maxDays: filters.maxDays,
+      sort: (filters.sort as never) ?? "recommended",
+      pageSize: 200,
+    }),
+    api.destinations.list(),
+  ]);
 
   return (
     <>
       <PageHero
-        overline={locale === "fa" ? "کاروان" : "Karvan"}
+        overline={fa ? "کاروان" : "Karvan"}
         title={t("title")}
         lede={t("lede")}
-        breadcrumb={[{ label: locale === "fa" ? "خانه" : "Home", href: "/" }, { label: t("breadcrumb") }]}
+        breadcrumb={[
+          { label: fa ? "خانه" : "Home", href: "/" },
+          { label: t("breadcrumb") },
+        ]}
       />
 
       <div className="mx-auto w-full max-w-[1320px] px-4 pb-20 sm:px-6">
@@ -86,32 +94,12 @@ export default async function ToursPage({
 
           <div>
             <TourToolbar initial={filters} total={page.total} />
-
-            {page.items.length === 0 ? (
-              <EmptyState
-                title={t("empty.title")}
-                body={t("empty.body")}
-                action={
-                  <Link
-                    href="/tours"
-                    className="inline-flex h-11 items-center rounded-[var(--radius-control)] bg-primary px-5 font-sans text-sm font-semibold text-primary-foreground"
-                  >
-                    {t("empty.action")}
-                  </Link>
-                }
-              />
-            ) : (
-              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                {page.items.map((tour, index) => (
-                  <TourCard
-                    key={tour.id}
-                    tour={tour}
-                    locale={locale}
-                    priority={index < 3}
-                  />
-                ))}
-              </div>
-            )}
+            <TourResults
+              initialTours={page.items.slice(0, 9)}
+              allTours={page.items}
+              destinations={destinations}
+              locale={locale}
+            />
           </div>
         </div>
       </div>

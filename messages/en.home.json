@@ -1,0 +1,185 @@
+{
+  "searchConsole": {
+    "label": "Search trips",
+    "submit": "Search",
+    "more": "Style & budget",
+    "tabs": {
+      "tours": "Tours",
+      "experiences": "Experiences",
+      "custom": "Custom trip"
+    },
+    "where": {
+      "label": "Where to",
+      "anywhere": "Anywhere",
+      "surprise": "Surprise me"
+    },
+    "when": {
+      "label": "When",
+      "flexible": "Flexible:",
+      "exact": "Exact dates"
+    },
+    "who": {
+      "label": "Travellers",
+      "adults": "Adults",
+      "children": "Children"
+    },
+    "style": {
+      "label": "Travel style",
+      "adventure": "Adventure",
+      "cultural": "Cultural",
+      "beach": "Beach",
+      "honeymoon": "Honeymoon",
+      "wildlife": "Wildlife",
+      "family": "Family",
+      "wellness": "Wellness",
+      "luxury": "Luxury"
+    },
+    "budget": {
+      "label": "Budget per person",
+      "any": "Any budget",
+      "upTo": "Up to ${value}"
+    }
+  },
+  "faq": {
+    "overline": "Questions",
+    "title": "What travellers ask us",
+    "search": "Search the questions",
+    "all": "All",
+    "empty": "No question matches that. Try a shorter phrase.",
+    "stillNeedHelp": "Still need help?",
+    "stillNeedHelpBody": "A designer answers in about four hours, seven days a week.",
+    "contactUs": "Talk to us"
+  },
+  "homeSections": {
+    "trust": {
+      "rating": "4.9 from 12,480 reviews",
+      "licensed": "Licensed operator",
+      "flexible": "Flexible booking",
+      "scroll": "Scroll to explore"
+    },
+    "discovery": {
+      "label": "Quick discovery",
+      "under1000": "Under $1,000",
+      "lastMinute": "Last minute",
+      "smallGroups": "Small groups",
+      "visaFree": "Visa-free for you"
+    },
+    "deals": {
+      "overline": "Deals",
+      "title": "Seats we would like to fill",
+      "viewAll": "All deals",
+      "weekend": "Weekend getaways",
+      "weekendBody": "Two nights, hand-picked, within three hours of home.",
+      "earlyBird": "Early bird 2027",
+      "earlyBirdBody": "Book the spring departures before the price rises.",
+      "honeymoon": "Honeymoon offers",
+      "honeymoonBody": "Private departures with one planned thing a day.",
+      "lastMinute": "Last-minute",
+      "lastMinuteBody": "Departures in the next six weeks.",
+      "off": "−15%"
+    },
+    "explorer": {
+      "overline": "Destinations",
+      "title": "Where the caravans went",
+      "body": "Thirty places we know well enough to plan around the crowds. Pick a region, or start with a map.",
+      "viewAll": "All destinations"
+    },
+    "rail": {
+      "overline": "Tours",
+      "title": "Journeys we would book ourselves",
+      "viewAll": "All tours",
+      "tabs": {
+        "trending": "Trending",
+        "bestsellers": "Best sellers",
+        "new": "New",
+        "lastMinute": "Last minute"
+      }
+    },
+    "why": {
+      "overline": "Why Karvan",
+      "title": "Travel that is planned, not improvised",
+      "body": "We run every route ourselves before we sell it. That is why we can tell you the quiet hour at a temple, and why our guides stay with us for years.",
+      "points": {
+        "guides": "Local guides, paid properly",
+        "guidesBody": "Not freelancers picked up at the airport.",
+        "pace": "Pace you can live with",
+        "paceBody": "One planned thing a day, and a real day off.",
+        "detail": "Details handled",
+        "detailBody": "Transfers, permits, dietary notes, the lot.",
+        "support": "Someone awake",
+        "supportBody": "24/7 support while you are on the road."
+      },
+      "stats": {
+        "travellers": "Travellers hosted",
+        "rating": "Average rating",
+        "experts": "Local experts",
+        "support": "Support"
+      }
+    },
+    "how": {
+      "overline": "How it works",
+      "title": "Four steps, no surprises",
+      "steps": {
+        "choose": "Choose",
+        "chooseBody": "Pick a journey or tell us the shape of one.",
+        "customise": "Customise",
+        "customiseBody": "Dates, travellers, extras — priced as you change them.",
+        "book": "Book securely",
+        "bookBody": "A deposit holds your place; the balance comes later.",
+        "travel": "Travel supported",
+        "travelBody": "A coordinator on WhatsApp for the whole trip."
+      }
+    },
+    "styles": {
+      "overline": "Travel styles",
+      "title": "Eight ways to travel",
+      "viewAll": "All styles"
+    },
+    "signature": {
+      "overline": "Signature",
+      "title": "One journey, in full",
+      "body": "Our flagship: eight days in Kyoto when the maples turn, timed so you reach Kinkaku-ji before the buses.",
+      "cta": "See the journey",
+      "highlights": {
+        "one": "Sunrise at Kinkaku-ji",
+        "two": "Private tea ceremony",
+        "three": "Fushimi Inari at first light"
+      }
+    },
+    "coupons": {
+      "overline": "Offers",
+      "title": "Codes worth keeping",
+      "body": "Real reductions on departures that still have seats."
+    },
+    "reviews": {
+      "overline": "Reviews",
+      "title": "What travellers say",
+      "summary": "{count} verified reviews",
+      "verified": "Verified traveller",
+      "photos": "Photos",
+      "withPhotos": "{count} photos",
+      "allRatings": "Show all ratings",
+      "notReviews": "No reviews at that rating."
+    },
+    "journal": {
+      "overline": "Journal",
+      "title": "Letters from the road",
+      "viewAll": "All stories"
+    },
+    "app": {
+      "title": "Karvan in your pocket",
+      "body": "Offline itineraries, e-tickets and live updates, even when the signal goes.",
+      "bullets": {
+        "one": "Itinerary and documents available offline",
+        "two": "Live departure updates",
+        "three": "Message your coordinator"
+      },
+      "scan": "Scan to install"
+    },
+    "press": {
+      "label": "As featured in",
+      "quote": "“The rare operator that tells you when not to go.”",
+      "source": "Travel Weekly, 2026"
+    }
+  }
+}

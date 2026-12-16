@@ -1,0 +1,177 @@
+"use client";
+
+import * as React from "react";
+import { useLocale } from "next-intl";
+
+type RailTour = { id: string; title: { en: string; fa: string } };
+
+type SortValue = "recommended" | "price-asc" | "rating";
+
+/**
+ * Budget histogram row (brief §8.1 reviews / §12 row 13). The bars are computed
+ * from the review data so the length of each bar is the real share of reviews at
+ * that score; the filter chips only narrow what is shown, they never invent
+ * counts.
+ */
+export function ReviewWall({
+  reviews,
+  labels,
+}: {
+  reviews: {
+    id: string;
+    rating: number;
+    title: string;
+    body: string;
+    language: string;
+    photos: string[];
+    operatorReply: string | null;
+    createdAt: string;
+  }[];
+  labels: {
+    title: string;
+    overline: string;
+    summary: string;
+    verified: string;
+    photos: string;
+    withPhotos: string;
+    allRatings: string;
+    notReviews: string;
+  };
+}) {
+  const locale = useLocale();
+  const fa = locale === "fa";
+  const [filter, setFilter] = React.useState<number | null>(null);
+  const [sort, setSort] = React.useState<SortValue>("recommended");
+
+  const total = reviews.length;
+  const average = total ? reviews.reduce((sum, review) => sum + review.rating, 0) / total : 0;
+  const distribution = [5, 4, 3, 2, 1].map((score) => ({
+    score,
+    count: reviews.filter((review) => Math.round(review.rating) === score).length,
+  }));
+
+  const visible = React.useMemo(() => {
+    let list = filter ? reviews.filter((review) => Math.round(review.rating) === filter) : reviews;
+    if (sort === "rating") list = [...list].sort((a, b) => b.rating - a.rating);
+    return [...list].slice(0, 6);
+  }, [reviews, filter, sort]);
+
+  if (total === 0) return null;
+
+  return (
+    <section aria-labelledby="reviews-heading" className="border-y border-border bg-muted/30">
+      <div className="mx-auto w-full max-w-[1320px] px-4 py-16 sm:px-6">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-overline text-primary">{labels.overline}</p>
+            <h2 id="reviews-heading" className="mt-2 font-display text-display-lg">
+              {labels.title}
+            </h2>
+          </div>
+          <label className="inline-flex items-center gap-2 font-sans text-sm">
+            <span className="text-muted-foreground">{fa ? "مرتب‌سازی" : "Sort"}</span>
+            <select
+              value={sort}
+              onChange={(event) => setSort(event.target.value as SortValue)}
+              className="rounded-[var(--radius-control)] border border-border bg-card px-3 py-1.5 text-sm"
+            >
+              <option value="recommended">{fa ? "پیشنهادی" : "Recommended"}</option>
+              <option value="rating">{fa ? "بالاترین امتیاز" : "Highest rating"}</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-[300px_1fr]">
+          <div className="rounded-[var(--radius-card)] border border-border bg-card p-5">
+            <p className="font-display text-4xl tabular">{average.toFixed(1)}</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {labels.summary.replace("{count}", String(total))}
+            </p>
+
+            <div className="mt-4 space-y-1.5">
+              {distribution.map((row) => {
+                const share = Math.round((row.count / total) * 100);
+                const active = filter === row.score;
+                return (
+                  <button
+                    key={row.score}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setFilter(active ? null : row.score)}
+                    className="flex w-full items-center gap-2 font-sans text-xs"
+                  >
+                    <span className="w-6 text-end text-muted-foreground tabular">{row.score}</span>
+                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                      <span
+                        className={active ? "block h-full bg-accent" : "block h-full bg-primary"}
+                        style={{ width: `${share}%` }}
+                      />
+                    </span>
+                    <span className="w-8 text-end text-muted-foreground tabular">{row.count}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {filter ? (
+              <button
+                type="button"
+                onClick={() => setFilter(null)}
+                className="mt-3 font-sans text-xs text-primary hover:underline"
+              >
+                {labels.allRatings}
+              </button>
+            ) : null}
+          </div>
+
+          <div>
+            {visible.length === 0 ? (
+              <p className="font-sans text-sm text-muted-foreground">{labels.notReviews}</p>
+            ) : (
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {visible.map((review) => (
+                  <li key={review.id} className="flex flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-card p-5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-0.5" aria-label={`${review.rating} / 5`}>
+                        {Array.from({ length: 5 }, (_, index) => (
+                          <span
+                            key={index}
+                            aria-hidden="true"
+                            className={
+                              index < Math.round(review.rating)
+                                ? "text-accent"
+                                : "text-border"
+                            }
+                          >
+                            ★
+                          </span>
+                        ))}
+                      </span>
+                      <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-medium text-primary">
+                        {labels.verified}
+                      </span>
+                    </div>
+                    <p className="font-sans text-sm font-semibold">{review.title}</p>
+                    <p className="line-clamp-4 font-sans text-sm text-muted-foreground">{review.body}</p>
+                    {review.photos.length > 0 ? (
+                      <p className="text-[11px] text-muted-foreground">
+                        {labels.withPhotos.replace("{count}", String(review.photos.length))}
+                      </p>
+                    ) : null}
+                    {review.operatorReply ? (
+                      <p className="mt-1 border-s-2 border-primary/40 ps-2 text-xs text-muted-foreground">
+                        {review.operatorReply}
+                      </p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export type { RailTour };

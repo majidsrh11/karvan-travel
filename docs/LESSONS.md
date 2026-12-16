@@ -553,3 +553,67 @@ verifiable and free of guesses.
   `prefetch-misses:1` shown per page and 12 on `/sitemap` (it links every route).
 - **Scope:** `scripts/qa-phase4.mjs`; the Phase 8 `qa:links` script must do the
   same split.
+
+### L-031 · A wrong i18n namespace renders the raw key on screen and passes every check
+- **Kind:** my-mistake
+- **Assumed:** asking for `itiT("showAll")` from the `itinerary` namespace would
+  throw during the build if the key lived in `gallery`.
+- **Happened:** typecheck, lint, tests and `pnpm build` all passed, and the
+  gallery button rendered the literal text `itinerary.showAll`. Only the browser
+  probe that dumped button labels found it.
+- **Why:** next-intl returns the key path when a message is missing rather than
+  failing the render, and the build never executes that client component's label.
+- **Fix:** read from the right namespace (`galT("showAll")`), and add a QA check
+  that matches rendered `main` text against `\b[a-z]+\.(showAll|label|title|…)`
+  so a raw key cannot ship again.
+- **Evidence:** `detail page buttons: [… "itinerary.showAll", "Download itinerary" …]`;
+  after the fix the label is "Show all 4 photos" and the QA key-scan is empty.
+- **Scope:** every `getTranslations("…")` handle; remind later phases.
+
+### L-032 · A partial JSX edit leaves an unclosed tag that only `tsc` reports
+- **Kind:** my-mistake
+- **Assumed:** inserting a `<section id="overview">` wrapper around existing facts
+  would be safe because the fragment looked balanced.
+- **Happened:** `tsc` failed with
+  `JSX element 'section' has no corresponding closing tag` at the wrapper I had
+  just added — twice, because the first fix closed it in the wrong place.
+- **Why:** the surrounding markup was one long block; adding an opening tag
+  without re-reading the closing sequence moved the error far from the edit.
+- **Fix:** read the whole block, then close `overview` immediately after the
+  `<dl>` so `highlights` stays a sibling section. `pnpm typecheck` is the check
+  that catches this in seconds.
+- **Evidence:** two consecutive TS17008 errors; typecheck exit 0 after the
+  corrected close.
+- **Scope:** any surgical JSX edit; run typecheck immediately after.
+
+### L-033 · Two QA assertions were wrong, not the UI
+- **Kind:** my-mistake
+- **Assumed:** `document.querySelectorAll('[role="dialog"]').length === 0` meant
+  the quick view had closed, and `img === 0` on a listing meant broken cards.
+- **Happened:** both reported FAIL on a working page. The cookie banner is also a
+  `role="dialog"`, so one always remained; and listing cards render the branded
+  placeholder (Decision D-011), so there is no `<img>` until image slots are
+  filled. A third false positive came from scanning `document.body.textContent`,
+  which includes Next's inline `<script>` bodies and matched JavaScript
+  identifiers like `document.documentElement`.
+- **Why:** the assertions described the implementation rather than the behaviour.
+- **Fix:** match the dialog by `aria-label` (`[role="dialog"][aria-label="Photo
+  gallery"]`), treat placeholders as legitimate, and scan only
+  `document.querySelector("main").innerText`.
+- **Evidence:** `FAIL tours-grid … img=0 ph=11` and
+  `RAWKEYS=["document.documentElement", …]` before; 6/6 clean after, with the
+  interaction block reporting `lightbox-open=true closed-on-esc=true`.
+- **Scope:** every QA script; assert user-visible behaviour, not DOM counts.
+
+### L-034 · A `.mjs` QA script cannot contain TypeScript syntax
+- **Kind:** my-mistake
+- **Assumed:** writing `(element as HTMLElement | null)?.innerText` inside a
+  `page.evaluate` arrow was fine because the repository is TypeScript.
+- **Happened:** `SyntaxError: Unexpected identifier 'as'` at module load, before
+  Playwright even launched.
+- **Why:** `.mjs` is plain ESM; there is no transform step for scripts.
+- **Fix:** keep browser-evaluated callbacks plain JavaScript, or rename the file
+  to `.mts` and run it with `tsx`.
+- **Evidence:** the SyntaxError pointing at the cast; the run passed after
+  replacing it with `const main = document.querySelector("main")`.
+- **Scope:** `scripts/qa-*.mjs`; prefer `.mts` when types are wanted.

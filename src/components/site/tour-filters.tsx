@@ -6,6 +6,7 @@ import { useRouter, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
 export interface FilterState {
+  destinationId?: string;
   style?: string;
   groupType?: string;
   signature?: boolean;

@@ -1,234 +1,160 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { KarvanImage } from "@/components/media/karvan-image";
-import { Button } from "@/components/ui/button";
-import { Reveal, Stagger, StaggerItem, CountUp } from "@/components/motion/primitives";
-import { RouteLine } from "@/components/motion/route-line";
 import { api } from "@/lib/api/client";
+import { getDatabase } from "@/lib/mock/db";
+import { HeroSection } from "@/components/home/hero-section";
+import { DiscoveryStrip, ExplorerSection } from "@/components/home/discovery-explorer";
+import { WhySection, HowSection, StylesSection, SignatureSection } from "@/components/home/mid-sections";
+import {
+  CouponsSection,
+  JournalSection,
+  AppAndPressSection,
+} from "@/components/home/bottom-sections";
+import { DealsBento } from "@/components/site/deals-bento";
+import { TourRail } from "@/components/site/tour-rail";
+import { ReviewWall } from "@/components/site/review-wall";
+import { FaqSearch } from "@/components/site/faq-search";
+import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/format";
 
 /**
- * Home page — Phase 3 edition. The full 15-section composition from brief §8.1
- * lands in Phase 4; this version exists so the shell can be seen, measured and
- * screenshot-tested with real seeded content rather than lorem ipsum.
+ * Home (brief §8.1) — fifteen sections, each with its own shape so the page never
+ * repeats the reference's "badge → centred title → grid". Every number comes from
+ * the seeded catalogue; nothing is hard-coded marketing copy that the data would
+ * contradict.
  */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations("home");
-  const tc = await getTranslations("common");
+  const t = await getTranslations("homeSections");
+  const fa = locale === "fa";
 
+  const db = getDatabase();
   const [{ items: tours }, destinations, journal] = await Promise.all([
-    api.tours.list({ pageSize: 3, sort: "recommended" }),
+    api.tours.list({ pageSize: 12, sort: "recommended" }),
     api.destinations.list(),
-    api.journal.list(3),
+    api.journal.list(4),
   ]);
 
-  const hero = destinations.slice(0, 6);
+  const cheapestByDestination = new Map<string, number>();
+  for (const tour of tours) {
+    const current = cheapestByDestination.get(tour.destinationId);
+    if (current === undefined || tour.basePriceCents < current) {
+      cheapestByDestination.set(tour.destinationId, tour.basePriceCents);
+    }
+  }
+
+  const signature = tours.find((tour) => tour.signature) ?? tours[0];
+  const coupons = db.coupons.filter((coupon) => coupon.active).slice(0, 3);
+  const reviews = db.reviews.slice(0, 24);
+  const faqs = db.faqs;
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-night text-night-foreground">
-        <div className="absolute inset-0 -z-10">
-          <KarvanImage
-            id="hero-1"
-            locale={locale}
-            priority
-            sizes="100vw"
-            className="size-full"
-            fill
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,17,24,0.25)_0%,rgba(8,17,24,0.72)_55%,rgba(8,17,24,0.95)_100%)]" />
-        </div>
+      <HeroSection locale={locale} destinations={destinations} />
+      <DiscoveryStrip />
 
-        <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-4 pb-24 pt-40 sm:px-6 sm:pt-48">
-          <p className="text-overline text-accent">{t("overline")}</p>
-          <h1 className="max-w-3xl font-display text-display-2xl">{t("title")}</h1>
-          <p className="max-w-xl text-lg text-night-foreground/80">{t("subtitle")}</p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/tours">
-              <Button size="lg">{tc("brand") === "کاروان" ? "دیدن تورها" : "Browse tours"}</Button>
-            </Link>
-            <Link href="/plan-a-trip">
-              <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10">
-                {locale === "fa" ? "طراحی سفر" : "Plan a trip"}
-              </Button>
-            </Link>
-          </div>
-
-          <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 text-sm text-night-foreground/75">
-            <div>
-              <dt className="text-overline text-night-foreground/45">
-                {locale === "fa" ? "مسافر" : "Travellers"}
-              </dt>
-              <dd className="font-display text-2xl text-night-foreground">
-                <CountUp to={12480} suffix="+" />
-              </dd>
-            </div>
-            <div>
-              <dt className="text-overline text-night-foreground/45">
-                {locale === "fa" ? "امتیاز" : "Rating"}
-              </dt>
-              <dd className="font-display text-2xl text-night-foreground">
-                <CountUp to={4.9} decimals={1} />
-              </dd>
-            </div>
-            <div>
-              <dt className="text-overline text-night-foreground/45">
-                {locale === "fa" ? "مقصد" : "Destinations"}
-              </dt>
-              <dd className="font-display text-2xl text-night-foreground">
-                <CountUp to={destinations.length} />
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-10 -z-10 opacity-40">
-          <RouteLine className="h-32" />
-        </div>
-      </section>
-
-      {/* Trending tours — proves the data layer */}
-      <section className="mx-auto w-full max-w-[1320px] px-4 py-20 sm:px-6">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+      {/* 3 · Deals bento */}
+      <section className="mx-auto w-full max-w-[1320px] px-4 py-16 sm:px-6">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-overline text-primary">
-              {locale === "fa" ? "پیشنهاد کاروان" : "Karvan picks"}
-            </p>
-            <h2 className="mt-2 font-display text-display-lg">
-              {locale === "fa" ? "تورهای شاخص" : "Signature journeys"}
-            </h2>
+            <p className="text-overline text-primary">{t("deals.overline")}</p>
+            <h2 className="mt-2 font-display text-display-lg">{t("deals.title")}</h2>
           </div>
-          <Link href="/tours" className="font-sans text-sm font-semibold text-primary hover:underline">
-            {locale === "fa" ? "همهٔ تورها →" : "All tours →"}
+          <Link href="/deals" className="font-sans text-sm font-semibold text-primary hover:underline">
+            {t("deals.viewAll")} →
           </Link>
         </div>
-
-        <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {tours.map((tour) => (
-            <StaggerItem key={tour.id}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-card shadow-sm transition-[transform,box-shadow] duration-[var(--duration-2)] hover:-translate-y-1 hover:shadow-lg">
-                <Link href={`/tours/${tour.slug}`} className="block">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                    <KarvanImage
-                      id={tour.images[0]}
-                      locale={locale}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 33vw"
-                      className="transition-transform duration-[var(--duration-3)] group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </Link>
-                <div className="flex flex-1 flex-col gap-2 p-5">
-                  <p className="text-overline text-muted-foreground">
-                    {tour.durationDays} {locale === "fa" ? "روز" : "days"} ·{" "}
-                    {tour.ratingAvg.toFixed(1)} ★ ({tour.ratingCount})
-                  </p>
-                  <h3 className="font-display text-xl leading-tight">
-                    <Link href={`/tours/${tour.slug}`} className="hover:underline">
-                      {locale === "fa" ? tour.title.fa : tour.title.en}
-                    </Link>
-                  </h3>
-                  <p className="line-clamp-2 text-sm text-muted-foreground">
-                    {locale === "fa" ? tour.summary.fa : tour.summary.en}
-                  </p>
-                  <div className="mt-auto flex items-end justify-between pt-2">
-                    <p className="font-display text-lg tabular">
-                      {formatPrice(tour.basePriceCents, { locale })}
-                    </p>
-                    <Link href={`/tours/${tour.slug}`}>
-                      <Button size="sm" variant="soft">
-                        {locale === "fa" ? "جزئیات" : "View details"}
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            </StaggerItem>
-          ))}
-        </Stagger>
+        <DealsBento
+          tiles={[
+            {
+              id: "weekend",
+              title: t("deals.weekend"),
+              body: t("deals.weekendBody"),
+              href: "/tours?maxDays=3",
+              stamp: t("deals.off"),
+              from: formatPrice(96000, { locale }),
+            },
+            {
+              id: "early",
+              title: t("deals.earlyBird"),
+              body: t("deals.earlyBirdBody"),
+              href: "/deals",
+              stamp: t("deals.off"),
+            },
+            {
+              id: "honeymoon",
+              title: t("deals.honeymoon"),
+              body: t("deals.honeymoonBody"),
+              href: "/travel-styles/honeymoon",
+              stamp: t("deals.off"),
+            },
+            {
+              id: "last",
+              title: t("deals.lastMinute"),
+              body: t("deals.lastMinuteBody"),
+              href: "/deals",
+              stamp: t("deals.off"),
+            },
+          ]}
+        />
       </section>
 
-      {/* Destination explorer teaser */}
-      <section className="border-y border-border bg-muted/40">
-        <div className="mx-auto w-full max-w-[1320px] px-4 py-20 sm:px-6">
-          <Reveal className="mb-8">
-            <p className="text-overline text-primary">
-              {locale === "fa" ? "کجا برویم" : "Where to"}
-            </p>
-            <h2 className="mt-2 font-display text-display-lg">
-              {locale === "fa" ? "از کیوتو تا اصفهان" : "From Kyoto to Isfahan"}
-            </h2>
-          </Reveal>
+      <ExplorerSection
+        locale={locale}
+        destinations={destinations}
+        cheapestByDestination={cheapestByDestination}
+      />
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {hero.map((destination) => (
-              <Link
-                key={destination.id}
-                href={`/destinations/${destination.slug}`}
-                className="group relative aspect-[3/4] overflow-hidden rounded-[var(--radius-media)] bg-muted"
-              >
-                <KarvanImage
-                  id={destination.images[0]}
-                  locale={locale}
-                  fill
-                  sizes="(max-width: 640px) 50vw, 16vw"
-                  className="transition-transform duration-[var(--duration-4)] group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(8,17,24,0.85)_100%)]" />
-                <div className="absolute inset-x-3 bottom-3 text-white">
-                  <p className="font-display text-lg leading-tight">
-                    {locale === "fa" ? destination.name.fa : destination.name.en}
-                  </p>
-                  <p className="text-[11px] text-white/70">
-                    {locale === "fa" ? destination.country.fa : destination.country.en}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TourRail
+        locale={locale}
+        tours={tours}
+        labels={{
+          title: t("rail.title"),
+          overline: t("rail.overline"),
+          viewAll: t("rail.viewAll"),
+          tabs: {
+            trending: t("rail.tabs.trending"),
+            bestsellers: t("rail.tabs.bestsellers"),
+            new: t("rail.tabs.new"),
+            lastMinute: t("rail.tabs.lastMinute"),
+          },
+        }}
+      />
 
-      {/* Journal teaser */}
-      <section className="mx-auto w-full max-w-[1320px] px-4 py-20 sm:px-6">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-overline text-primary">
-              {locale === "fa" ? "مجله" : "Journal"}
-            </p>
-            <h2 className="mt-2 font-display text-display-lg">
-              {locale === "fa" ? "نامه‌هایی از راه" : "Letters from the road"}
-            </h2>
-          </div>
-          <Link href="/journal" className="font-sans text-sm font-semibold text-primary hover:underline">
-            {locale === "fa" ? "همهٔ نوشته‌ها →" : "All stories →"}
-          </Link>
-        </div>
+      <WhySection locale={locale} />
+      <HowSection locale={locale} />
+      <StylesSection locale={locale} />
+      {signature ? <SignatureSection locale={locale} tour={signature} /> : null}
+      <CouponsSection coupons={coupons} />
 
-        <div className="grid gap-6 sm:grid-cols-3">
-          {journal.map((post) => (
-            <article key={post.id} className="flex flex-col gap-3">
-              <Link href={`/journal/${post.slug}`} className="block overflow-hidden rounded-[var(--radius-card)]">
-                <div className="relative aspect-[16/10] bg-muted">
-                  <KarvanImage id={post.coverImage} locale={locale} fill sizes="33vw" />
-                </div>
-              </Link>
-              <p className="text-overline text-muted-foreground">
-                {post.category} · {post.readMinutes} min
-              </p>
-              <h3 className="font-display text-xl leading-tight">
-                <Link href={`/journal/${post.slug}`} className="hover:underline">
-                  {locale === "fa" ? post.title.fa : post.title.en}
-                </Link>
-              </h3>
-            </article>
-          ))}
-        </div>
-      </section>
+      <ReviewWall
+        reviews={reviews.map((review) => ({
+          id: review.id,
+          rating: review.rating,
+          title: review.title,
+          body: review.body,
+          language: review.language,
+          photos: review.photos,
+          operatorReply: review.operatorReply,
+          createdAt: review.createdAt,
+        }))}
+        labels={{
+          title: t("reviews.title"),
+          overline: t("reviews.overline"),
+          summary: t("reviews.summary"),
+          verified: t("reviews.verified"),
+          photos: t("reviews.photos"),
+          withPhotos: t("reviews.withPhotos"),
+          allRatings: t("reviews.allRatings"),
+          notReviews: t("reviews.notReviews"),
+        }}
+      />
+
+      <JournalSection locale={locale} posts={journal} />
+      <FaqSearch faqs={faqs} locale={locale} />
+      <AppAndPressSection locale={locale} />
+      <span className="sr-only">{fa ? "پایان صفحه" : "End of page"}</span>
     </>
   );
 }

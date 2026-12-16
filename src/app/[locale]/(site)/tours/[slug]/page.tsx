@@ -6,6 +6,9 @@ import { PageHero, SectionHeading } from "@/components/site/page-hero";
 import { KarvanImage } from "@/components/media/karvan-image";
 import { BookingWidget } from "@/components/site/booking-widget";
 import { TourCard } from "@/components/site/tour-card";
+import { TourGallery } from "@/components/site/tour-gallery";
+import { SectionNav } from "@/components/site/section-nav";
+import { ItineraryPanel } from "@/components/site/itinerary-panel";
 import { Badge } from "@/components/ui/badge";
 import { api } from "@/lib/api/client";
 import { getDatabase } from "@/lib/mock/db";
@@ -46,6 +49,8 @@ export default async function TourDetailPage({
 
   const t = await getTranslations("tourDetail");
   const td = await getTranslations("destinations");
+  const itiT = await getTranslations("itinerary");
+  const galT = await getTranslations("gallery");
   const fa = locale === "fa";
 
   const [departures, reviews, similar, destinations] = await Promise.all([
@@ -62,18 +67,13 @@ export default async function TourDetailPage({
 
   return (
     <>
-      {/* Gallery: 1 large + 3 small (brief §8.3) */}
+      {/* Gallery: 1 large + 3 small, with a fullscreen lightbox (brief §8.3) */}
       <section className="mx-auto w-full max-w-[1320px] px-4 pt-6 sm:px-6">
-        <div className="grid gap-2 sm:grid-cols-4 sm:grid-rows-2">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-media)] bg-muted sm:col-span-2 sm:row-span-2 sm:aspect-auto">
-            <KarvanImage id={tour.images[0]} locale={locale} fill priority sizes="(max-width: 640px) 100vw, 50vw" />
-          </div>
-          {tour.images.slice(1, 4).map((image) => (
-            <div key={image} className="relative hidden aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-muted sm:block">
-              <KarvanImage id={image} locale={locale} fill sizes="25vw" />
-            </div>
-          ))}
-        </div>
+        <TourGallery
+          images={tour.images}
+          locale={locale}
+          showAllLabel={galT("showAll")}
+        />
       </section>
 
       <PageHero
@@ -99,10 +99,26 @@ export default async function TourDetailPage({
         }
       />
 
+      <div className="mx-auto w-full max-w-[1320px] px-4 pb-20 sm:px-6">
+        <SectionNav
+          items={[
+            { id: "overview", label: t("overview") },
+            { id: "itinerary", label: t("itinerary") },
+            { id: "inclusions", label: t("inclusions") },
+            { id: "reviews", label: t("reviews") },
+            { id: "departures", label: t("departures") },
+          ]}
+        />
+      </div>
+
       <div className="mx-auto grid w-full max-w-[1320px] gap-10 px-4 pb-20 sm:px-6 lg:grid-cols-[1fr_360px]">
         <div className="flex flex-col gap-14">
           {/* Key facts */}
-          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <section id="overview" aria-labelledby="overview-heading">
+            <h2 id="overview-heading" className="sr-only">
+              {t("overview")}
+            </h2>
+            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               { label: fa ? "مدت" : "Duration", value: t("days", { count: tour.durationDays }) },
               { label: fa ? "گروه" : "Group", value: fa ? `${tour.maxTravelersPerBooking} نفر` : `max ${tour.maxTravelersPerBooking}` },
@@ -114,7 +130,8 @@ export default async function TourDetailPage({
                 <dd className="mt-1 font-sans text-sm font-medium">{fact.value}</dd>
               </div>
             ))}
-          </dl>
+            </dl>
+          </section>
 
           {/* Highlights */}
           <section aria-labelledby="highlights">
@@ -136,7 +153,23 @@ export default async function TourDetailPage({
             <h2 id="itinerary" className="font-display text-2xl">
               {t("itinerary")}
             </h2>
-            <ol className="mt-4 flex flex-col gap-3">
+            <div className="mt-4">
+              <ItineraryPanel
+                days={tour.itinerary}
+                title={title}
+                locale={locale}
+                labels={{
+                  download: itiT("download"),
+                  print: itiT("print"),
+                  hint: itiT("hint"),
+                  heading: itiT("heading"),
+                  day: itiT("day"),
+                  route: itiT("route"),
+                  selectDay: itiT("selectDay"),
+                }}
+              />
+            </div>
+            <ol className="mt-6 flex flex-col gap-3">
               {tour.itinerary.map((day) => (
                 <li
                   key={day.day}

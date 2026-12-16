@@ -120,6 +120,28 @@ Tour cards currently render the branded placeholder because their image slots
 have no file yet (Decision D-011). `KarvanImage` renders a labelled, on-brand
 block for a missing slot rather than a broken image or a grey square, so the gap
 is visible during review and in the demo — the honest choice over hiding it.
+
+### D-020 · The map and the route map are real interactions over a styled panel
+MapLibre needs tiles and a key-less style URL that is a Phase 8 concern. Rather
+than ship a dead placeholder, the listing map projects each tour's destination
+coordinates to a marker with clustering-free hover/click behaviour, and the
+itinerary map draws the real day-stop polyline with a day selector. Both read
+timezone-correct lat/lng from the seed, so swapping in MapLibre later replaces
+the canvas, not the logic.
+
+### D-021 · The itinerary "download" is a print-ready document for now
+`@react-pdf/renderer` adds a large dependency and a server route. What ships in
+Phase 4 opens a branded, print-styled document built from the same itinerary data
+and hands it to the browser's print-to-PDF, and the UI says so ("Print-ready; save
+as PDF from the print dialog") instead of pretending to be a PDF. The branded PDF
+route is tracked in PLAN.md for Phase 8.
+
+### D-022 · Home is composed from section components, not one page file
+The 15-section home was split into `src/components/home/*` (hero, discovery +
+explorer, mid-sections, bottom-sections). A single 600-line page file was both
+unwritable in one edit and impossible to review; each section now owns its own
+markup and reads messages under `homeSections.*`, with the new copy in
+`messages/<locale>.home.json` merged by `src/i18n/request.ts`.
 The brief asks for 150–600ms latency and a seeded error toggle (§3). Rather than
 scattering delays through twenty adapter methods, `wrapAdapterWithNetwork`
 decorates every async method of `mockAdapter` in one place and is exported as

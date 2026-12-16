@@ -81,6 +81,22 @@
     "helpful": "Helpful",
     "included": "Included"
   },
+  "gallery": {
+    "label": "Photo gallery",
+    "close": "Close gallery",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "showAll": "Show all {count} photos"
+  },
+  "itinerary": {
+    "download": "Download itinerary",
+    "print": "Print",
+    "hint": "Print-ready; save as PDF from the print dialog.",
+    "heading": "Itinerary",
+    "day": "Day",
+    "route": "Route map",
+    "selectDay": "Select day {number}"
+  },
   "destinations": {
     "title": "Destinations",
     "lede": "Thirty places we know well enough to plan around the crowds.",

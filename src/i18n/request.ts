@@ -52,9 +52,13 @@ export default getRequestConfig(async ({ requestLocale }) => {
     string,
     unknown
   >;
+  const home = (await import(`../../messages/${locale}.home.json`)).default as Record<
+    string,
+    unknown
+  >;
 
   return {
     locale,
-    messages: mergeMessages(mergeMessages(core, shell), pages),
+    messages: mergeMessages(mergeMessages(mergeMessages(core, shell), pages), home),
   };
 });
