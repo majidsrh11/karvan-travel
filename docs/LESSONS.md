@@ -617,3 +617,38 @@ verifiable and free of guesses.
 - **Evidence:** the SyntaxError pointing at the cast; the run passed after
   replacing it with `const main = document.querySelector("main")`.
 - **Scope:** `scripts/qa-*.mjs`; prefer `.mts` when types are wanted.
+
+### L-035 · A form that writes a query string the page never reads is a dead end
+- **Kind:** my-mistake
+- **Assumed:** because `/help` had a search form with `name="q"`, search worked.
+- **Happened:** the page took only `params`, never `searchParams`, so submitting
+  `/help?q=passport` re-rendered the identical unfiltered list. Typecheck, lint,
+  tests, build and both earlier QA scripts all passed — none of them submitted
+  the form and compared the result.
+- **Why:** a `GET` form that changes the URL looks like working search in the
+  DOM; only an interaction test that compares before/after counts catches it.
+  The brief calls this out directly ("no dead ends", §0.4).
+- **Fix:** read `searchParams.q`, filter one list that feeds both sections, echo
+  the query back into the input with `defaultValue`, show an explicit empty
+  state, and add `export const instant = false` because the page now reads
+  request data (L-027).
+- **Evidence:** `scripts/qa-phase4c.mjs` — unfiltered 8 articles, `?q=passport`
+  → 6 with the heading `Popular articles — “passport”`, `?q=zzzznothing` → empty
+  state shown. Before the fix the count was 8 in all three cases.
+- **Scope:** every page with a search or filter form; assert the *result*, not
+  the presence of the input.
+
+### L-036 · An anchor in the section nav must be checked against the DOM, not assumed
+- **Kind:** my-mistake
+- **Assumed:** `SectionNav` listing `#departures` meant the section existed —
+  the table was clearly on the page.
+- **Happened:** the departures `<section>` had no `id`, so four of the five nav
+  anchors resolved and the fifth silently did nothing. No console error, no
+  failing check; nothing in the build looks at `href="#…"` targets.
+- **Why:** a missing fragment identifier is invisible to every static check.
+- **Fix:** added `id="departures"` plus `scroll-mt-24` so the sticky header does
+  not cover the heading, and a QA step that resolves every `nav[aria-label=
+  "Sections"]` href with `document.getElementById` and then clicks one.
+- **Evidence:** `scripts/qa-phase4c.mjs` reports all five anchors `ok` and
+  `click #departures → scrolled: true`.
+- **Scope:** every scrollspy nav; the Phase 6/7 shells will use the same pattern.

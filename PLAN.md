@@ -88,7 +88,8 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] `/journal` + `/journal/[slug]`
 - [x] `/about`
 - [x] `/contact` (form writes a real Lead)
-- [x] `/help` + `/help/[category]/[article]`
+- [x] `/help` + `/help/[category]/[article]` — the index search reads `?q=`,
+      filters both lists, echoes the query and shows an empty state (L-035).
 - [x] `/gift-cards`, `/partners`, `/careers`
 - [x] `/legal/*`, `/credits`, `/sitemap`
 - `[~]` MapLibre tiles: the map, markers, clustering interaction and route

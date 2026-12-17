@@ -311,8 +311,12 @@ export default async function TourDetailPage({
         </section>
       ) : null}
 
-      {/* Departures table for scanners */}
-      <section className="mx-auto w-full max-w-[1320px] px-4 pb-24 sm:px-6">
+      {/* Departures table for scanners. The `id` is what SectionNav links to;
+          without it the "Dep dates & prices" anchor lands nowhere. */}
+      <section
+        id="departures"
+        className="mx-auto w-full max-w-[1320px] scroll-mt-24 px-4 pb-24 sm:px-6"
+      >
         <SectionHeading title={t("departures")} />
         <div className="overflow-x-auto rounded-[var(--radius-card)] border border-border">
           <table className="w-full min-w-[560px] border-collapse font-sans text-sm">

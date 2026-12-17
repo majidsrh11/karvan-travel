@@ -15,8 +15,18 @@ export async function generateMetadata({
   return { title: t("title"), description: t("lede") };
 }
 
-/** Help centre (brief §8.13): search-first, categories, popular articles. */
-export default async function HelpPage({ params }: PageProps<"/[locale]/help">) {
+/**
+ * Help centre (brief §8.13): search-first, categories, popular articles.
+ *
+ * The search form submits `?q=`, so the page must read it — a form that changes
+ * the URL and a page that ignores it is a dead end (brief §0.4).
+ */
+export const instant = false;
+
+export default async function HelpPage({
+  params,
+  searchParams,
+}: PageProps<"/[locale]/help">) {
   const { locale } = await params;
   setRequestLocale(locale);
 
@@ -24,8 +34,23 @@ export default async function HelpPage({ params }: PageProps<"/[locale]/help">) 
   const fa = locale === "fa";
   const db = getDatabase();
 
+  const resolved = (await searchParams) as Record<string, string | string[] | undefined>;
+  const rawQuery = Array.isArray(resolved.q) ? resolved.q[0] : resolved.q;
+  const query = (rawQuery ?? "").trim();
+  const needle = query.toLowerCase();
+
   const categories = [...new Set(db.help.map((article) => article.category))];
-  const popular = [...db.help].sort((a, b) => b.helpful - a.helpful).slice(0, 8);
+
+  // One filtered list feeds both sections, so a search never leaves stale
+  // results sitting under a "popular" heading.
+  const matches = db.help.filter((article) => {
+    if (!needle) return true;
+    const title = (fa ? article.title.fa : article.title.en).toLowerCase();
+    const body = (fa ? article.body.fa : article.body.en).toLowerCase();
+    return title.includes(needle) || body.includes(needle) || article.category.includes(needle);
+  });
+
+  const popular = [...matches].sort((a, b) => b.helpful - a.helpful).slice(0, 8);
 
   return (
     <>
@@ -47,6 +72,7 @@ export default async function HelpPage({ params }: PageProps<"/[locale]/help">) 
               id="help-search"
               name="q"
               type="search"
+              defaultValue={query}
               placeholder={t("search")}
               className="h-12 flex-1 rounded-[var(--radius-control)] border border-input bg-card px-4 font-sans text-sm focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             />
@@ -63,11 +89,13 @@ export default async function HelpPage({ params }: PageProps<"/[locale]/help">) 
           <SectionHeading title={t("categories")} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((category) => {
-              const count = db.help.filter((article) => article.category === category).length;
+              const count = matches.filter((article) => article.category === category).length;
+              const first = matches.find((article) => article.category === category);
+              if (count === 0 || !first) return null;
               return (
                 <Link
                   key={category}
-                  href={`/help/${category}/${db.help.find((a) => a.category === category)?.slug ?? "general"}`}
+                  href={`/help/${category}/${first.slug}`}
                   className="rounded-[var(--radius-card)] border border-border bg-card p-5 hover:border-primary/40"
                 >
                   <p className="font-display text-lg capitalize">{category.replace("-", " ")}</p>
@@ -81,7 +109,14 @@ export default async function HelpPage({ params }: PageProps<"/[locale]/help">) 
         </section>
 
         <section>
-          <SectionHeading title={t("popular")} />
+          <SectionHeading
+            title={query ? `${t("popular")} — “${query}”` : t("popular")}
+          />
+          {popular.length === 0 ? (
+            <p className="rounded-[var(--radius-card)] border border-dashed border-border bg-card px-5 py-8 font-sans text-sm text-muted-foreground">
+              {fa ? "مقاله‌ای با این عبارت پیدا نشد." : "No article matches that search."}
+            </p>
+          ) : (
           <ul className="divide-y divide-border rounded-[var(--radius-card)] border border-border bg-card">
             {popular.map((article) => (
               <li key={article.id}>
@@ -99,6 +134,7 @@ export default async function HelpPage({ params }: PageProps<"/[locale]/help">) 
               </li>
             ))}
           </ul>
+          )}
         </section>
 
         <div className="mt-10 rounded-[var(--radius-card)] border border-border bg-primary-soft p-6">
