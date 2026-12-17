@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Karvan — travel & tour operator template
 
-## Getting Started
+A bilingual (English / Persian) booking website, traveller account area and
+operations console for travel agencies and tour operators. Built with Next.js 16
+(App Router), React 19, TypeScript and Tailwind CSS v4.
 
-First, run the development server:
+> **Status: work in progress.** Phases 0–4 of 8 are complete. The public site is
+> built and verified; the checkout, auth, traveller area and admin console are
+> not. See [`docs/HANDOVER.md`](docs/HANDOVER.md) for exactly what exists, what
+> is missing and what to do next, and [`PLAN.md`](PLAN.md) for the checklist.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Requires Node 22+ and pnpm 12 (the only package manager this repo uses).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | What it does |
+|---|---|
+| `pnpm dev` | Development server |
+| `pnpm build` / `pnpm start` | Production build and server |
+| `pnpm typecheck` | `next typegen && tsc --noEmit` |
+| `pnpm lint` | ESLint (must stay at zero errors **and** zero warnings) |
+| `pnpm test:run` | Vitest, 53 tests |
+| `pnpm verify` | typecheck → lint → tests → build |
+| `pnpm images:fetch` | Download photography into `.cache/images-raw` |
+| `pnpm images:build` | Optimise to AVIF/WebP + write `image-meta.json` |
+| `pnpm images:sheets` | HTML contact sheets for visual review |
 
-## Learn More
+## Layout
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/[locale]/            # en (no prefix) and fa (/fa, RTL)
+    (site)/                # public site: header, footer, 23 route folders
+  components/
+    ui/                    # Base UI primitives, restyled to Karvan tokens
+    site/                  # header, mega menus, palette, footer, cards, widgets
+    home/                  # the fifteen home sections
+    brand/ motion/ media/ icons/ theme/
+  config/routes.ts         # single route registry
+  i18n/                    # routing, request config, navigation
+  lib/
+    api/                   # typed service layer: mock + http adapters
+    mock/                  # seeded database, generators, image metadata
+    schemas/               # zod schemas (single source of truth for types)
+    format/ ai/
+  stores/                  # zustand: currency, recently viewed, demo, overlays
+  styles/globals.css       # OKLCH tokens, six theme presets
+messages/                  # en/fa split by area (.json, .shell, .pages, .home)
+scripts/                   # image pipeline + Playwright QA
+docs/                      # BRIEF, HANDOVER, STACK, DECISIONS, LESSONS, IMAGES, CREDITS
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | Point the app at a real API; unset means the mock adapter |
+| `NEXT_PUBLIC_DEMO_MODE` | `false` hides the Demo Navigator |
+| `NEXT_PUBLIC_SITE_URL` | Base URL used for metadata |
+| `UNSPLASH_ACCESS_KEY` / `PEXELS_API_KEY` | Optional; the image fetcher currently uses the keyless providers |
+| `KARVAN_MOCK_INSTANT` | `1` disables the simulated latency (used by tests) |
 
-## Deploy on Vercel
+Copy `.env.example` if present; no secrets are committed.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Docs
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [`docs/HANDOVER.md`](docs/HANDOVER.md) — status, gaps, next phase
+- [`docs/BRIEF.md`](docs/BRIEF.md) — the full product brief
+- [`docs/DECISIONS.md`](docs/DECISIONS.md) — 21 recorded decisions
+- [`docs/LESSONS.md`](docs/LESSONS.md) — 35 verified lessons from this build
+- [`docs/IMAGES.md`](docs/IMAGES.md) — image pipeline and what is still missing
+- [`docs/STACK.md`](docs/STACK.md) — pinned versions
+- [`docs/CREDITS.md`](docs/CREDITS.md) — photo credits
+
+## Photography
+
+Demo photography is downloaded from Openverse and Wikimedia Commons into this
+repository and credited in `docs/CREDITS.md`; **it is for preview only**. 31 of
+267 slots are filled; the rest render the branded placeholder until Phase 8.
+
+## License
+
+Not yet chosen. Do not redistribute until a license file is added.

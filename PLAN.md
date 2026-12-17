@@ -1,9 +1,12 @@
 # Karvan — PLAN
 
 Living checklist for the whole template. Source of truth for scope is
-`C:\majid\Karvan\KARVAN-travel-template-prompt.md`; this file is the resume point
-between sessions. Tick a box only when the thing exists, is wired to data, and
-has been looked at in a screenshot (for pages) or a test (for logic).
+`docs/BRIEF.md`; this file is the resume point between sessions. Tick a box only
+when the thing exists, is wired to data, and has been looked at in a screenshot
+(for pages) or a test (for logic).
+
+**Start a new session by reading [`docs/HANDOVER.md`](docs/HANDOVER.md)** — it has
+the commit history, the verified state, the known gaps and the next phase brief.
 
 Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 
