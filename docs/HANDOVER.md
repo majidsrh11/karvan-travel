@@ -1,7 +1,8 @@
 # Karvan — Handover
 
-Everything a fresh session needs to continue. Written at commit `8b39046`
-(end of Phase 4). Update this file at the end of every phase.
+Everything a fresh session needs to continue. Written at commit `6e8aa0f`,
+which is **the end of Phase 4** — all of §8.1–§8.14 of the brief is built and
+verified. Update this file at the end of every phase.
 
 - **Repo**: `https://github.com/majidsrh11/karvan-travel` (public, branch `main`)
 - **Folder**: `C:\majid\Karvan\karvan-travel`
@@ -13,7 +14,7 @@ Everything a fresh session needs to continue. Written at commit `8b39046`
 
 1. `PLAN.md` — the checklist; `[x]` done, `[~]` partly done with the gap stated.
 2. `docs/DECISIONS.md` — 21 decisions already made; do not re-litigate.
-3. `docs/LESSONS.md` — 35 lessons; read the ones for the area you touch.
+3. `docs/LESSONS.md` — 37 lessons; read the ones for the area you touch.
 4. `docs/STACK.md` — pinned versions.
 5. This file — status and the next phase brief.
 
@@ -29,6 +30,8 @@ Everything a fresh session needs to continue. Written at commit `8b39046`
 | `dba8ef0` | Phase 3: header, mega menus, palette, concierge, footer, demo navigator |
 | `319b57e` | Phase 4: public site (25 routes) |
 | `8b39046` | Phase 4: full home sections, map/list views, quick view, lightbox, route map, itinerary print |
+| `6bbaf18` | Docs: this handover, real README, `.env.example` |
+| `6e8aa0f` | Phase 4 fixes: `/help` search filters on `?q=`, `#departures` anchor resolves |
 
 Working tree clean, `main` in sync with `origin/main` as of this file.
 
@@ -97,9 +100,11 @@ pnpm build
 QA scripts (need a running server, `$env:PORT="3005"; pnpm start`):
 
 - `scripts/qa-phase4.mjs` — 25 public routes, real 404s vs `?_rsc=` prefetch
-  misses separated (L-030). 25/25 clean at this commit.
+  misses separated (L-030). 25/25 clean.
 - `scripts/qa-phase4b.mjs` — home sections, listing views, quick view, map
   markers, lightbox, section nav. 6/6 clean, all interactions verified.
+- `scripts/qa-phase4c.mjs` — `/help?q=` really filters, and every scrollspy
+  anchor resolves and scrolls. Prints `ALL GOOD`.
 
 Playwright uses the installed Chrome (`chromium.launch({ channel: "chrome" })`)
 because the bundled Chromium download times out here (L-009).
