@@ -108,7 +108,7 @@ inventory and the four fixes to apply when filling the rest.
 ```powershell
 pnpm typecheck        # next typegen && tsc --noEmit
 pnpm lint             # must be 0 errors AND 0 warnings
-$env:KARVAN_MOCK_INSTANT="1"; pnpm test:run   # 106 tests (Phase 6 baseline)
+$env:KARVAN_MOCK_INSTANT="1"; pnpm test:run   # 110 tests (Phase 6 baseline)
 pnpm build
 ```
 
@@ -126,9 +126,10 @@ QA scripts (need a running server, `$env:PORT="3005"; pnpm start`):
 - `scripts/qa-phase5.mjs` — checkout, auth and system pages in both locales.
   27/27 checks clean.
 - `scripts/qa-phase6.mjs` — 16 account routes × 2 locales, 5 mobile shots,
-  signed-out gate, and six flows (checkout booking → trips → trip detail,
+  signed-out gate, and seven flows (checkout booking → trips → trip detail,
   wishlist create/rename, message reply, notification preference, traveler save,
-  cancel). Signs in by seeding `karvan-session` in `localStorage`. 44/44 clean.
+  date change on Manage, cancel with refund). Signs in by seeding
+  `karvan-session` in `localStorage`. 45/45 clean.
   Uses the magic keys `karvan:account-threads`, `karvan:account-travelers`,
   `karvan:account-notification-prefs`, `karvan:account-wishlist-collections`.
 
@@ -163,17 +164,22 @@ Status: built, verified and committed as `feat(phase-6)` (`9ac452b`).
   topbar search/currency/language/notifications/book/avatar, mobile drawer +
   bottom tabs, signed-out gate linking to `/login`. Layout is a bare wrapper;
   all data reads happen in client views behind a hydration gate (L-021/L-042).
-- Checks: typecheck, lint (0 errors, 0 warnings), 106 tests, build all exit 0.
-- QA: `QA_BASE="http://localhost:3005" node scripts/qa-phase6.mjs` → `44/44 checks clean`.
+- Checks: typecheck, lint (0 errors, 0 warnings), 110 tests, build all exit 0.
+- QA: `QA_BASE="http://localhost:3005" node scripts/qa-phase6.mjs` → `45/45 checks clean`.
   Screenshots reviewed in `.cache/qa/phase-6/`.
+- Manage tab is wired: "Change departure" calls `api.bookings.changeDeparture`
+  (`fareAdjustment` changes only the unit-price delta; paid-in-full overpayment
+  becomes a refund row), and "Confirm cancellation" stores the reason and a
+  refund row from `calculateRefund`. Refund rows persist in the
+  `karvan:account-refunds` overlay and show in Payments.
 - Lessons added: L-045 (grid blowout on mobile), L-046 (`useSyncExternalStore`
   `Date.now()` snapshot → React #185; fixed in checkout `useNow`), L-047
   (Playwright `getByText` matches textarea), L-048 (missing status message key).
 - Decisions added: D-023 (client-only views, no QueryProvider), D-024
   (`bookings.cancel` + `unavailableNamespace` in HTTP adapter).
 - Not done / notes: the header wishlist popover preview is still pending
-  (Phase 8); date change on trip detail recalculates fare difference but does not
-  move the booking to another departure yet.
+  (Phase 8); extra payments for a pricier departure are added to the balance
+  due, not charged automatically.
 
 ## Phase 5 — Booking & auth (complete)
 

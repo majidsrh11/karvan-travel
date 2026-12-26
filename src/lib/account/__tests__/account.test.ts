@@ -3,6 +3,7 @@ import {
   calculateRefund,
   cardBrandFromNumber,
   cardIsExpired,
+  fareAdjustment,
   fareDifference,
   nextTierInfo,
   passportStatus,
@@ -12,6 +13,7 @@ import {
 } from "@/lib/account/logic";
 import { mockAdapter } from "@/lib/api/mock-adapter";
 import { ACCOUNT_KEYS } from "@/lib/mock/local-overlay";
+import { getDatabase } from "@/lib/mock/db";
 import { DEMO_TRAVELER_ID } from "@/lib/mock/build-people";
 
 const SARA = DEMO_TRAVELER_ID;
@@ -45,6 +47,18 @@ describe("refund calculator", () => {
       differenceCents: 12_000,
     });
     expect(fareDifference(50_000, 45_000, 2).differenceCents).toBe(-10_000);
+  });
+
+  it("adjusts an existing booking total by the unit-price delta only", () => {
+    // 8,560 total includes 200 of extras on top of 4,180 x 2; new unit 4,500.
+    expect(fareAdjustment(85_600, 41_800, 45_000, 2)).toEqual({
+      newTotalCents: 92_000,
+      differenceCents: 6_400,
+    });
+    expect(fareAdjustment(85_600, 42_800, 40_000, 2)).toEqual({
+      newTotalCents: 80_000,
+      differenceCents: -5_600,
+    });
   });
 });
 
@@ -193,6 +207,84 @@ describe("account persistence through local-overlay", () => {
     const prefs = await mockAdapter.settings.savePreferences(SARA, { seat: "aisle", room: "twin" });
     expect(prefs.seat).toBe("aisle");
     expect((await mockAdapter.settings.preferences(SARA)).room).toBe("twin");
+  });
+
+  it("moves a booking to another departure and updates its total", async () => {
+    const booking = (await mockAdapter.bookings.list(SARA)).find(
+      (item) => item.id === "bkg-sara-upcoming",
+    )!;
+    const departures = await mockAdapter.tours.departures(booking.tourId);
+    const tour = getDatabase().tours.find((row) => row.id === booking.tourId)!;
+    const current = departures.find((item) => item.id === booking.departureId);
+    const currentUnit = current?.priceCents ?? tour.basePriceCents;
+    // Pick an open departure whose effective price differs from the current one.
+    const alt = departures.find(
+      (item) =>
+        item.id !== booking.departureId &&
+        item.status !== "sold-out" &&
+        (item.priceCents ?? tour.basePriceCents) !== currentUnit,
+    );
+    expect(alt).toBeDefined();
+    const party = booking.adults + booking.children + booking.infants;
+    const expected = fareAdjustment(
+      booking.totalCents,
+      currentUnit,
+      alt!.priceCents ?? tour.basePriceCents,
+      party,
+    );
+    expect(expected.differenceCents).not.toBe(0);
+    const updated = await mockAdapter.bookings.changeDeparture(booking.id, alt!.id);
+    expect(updated.departureId).toBe(alt!.id);
+    expect(updated.totalCents).toBe(expected.newTotalCents);
+    expect(updated.status).toBe("deposit-paid");
+    expect(window.localStorage.getItem(ACCOUNT_KEYS.refunds) ?? "").not.toContain(booking.id);
+    expect(window.localStorage.getItem("karvan:bookings-overlay")).toContain(alt!.id);
+    await expect(mockAdapter.bookings.changeDeparture(booking.id, alt!.id)).rejects.toThrow();
+  });
+
+  it("records a fare-difference refund when a fully paid booking moves to a cheaper departure", async () => {
+    const booking = (await mockAdapter.bookings.list(SARA)).find(
+      (item) => item.id === "bkg-sara-upcoming",
+    )!;
+    const departures = await mockAdapter.tours.departures(booking.tourId);
+    const tour = getDatabase().tours.find((row) => row.id === booking.tourId)!;
+    const current = departures.find((item) => item.id === booking.departureId);
+    const currentUnit = current?.priceCents ?? tour.basePriceCents;
+    const cheaper = departures.find(
+      (item) =>
+        item.id !== booking.departureId &&
+        item.status !== "sold-out" &&
+        (item.priceCents ?? tour.basePriceCents) < currentUnit,
+    );
+    expect(cheaper).toBeDefined();
+    const paid = await mockAdapter.bookings.payBalance(
+      booking.id,
+      booking.totalCents - booking.paidCents,
+    );
+    expect(paid.status).toBe("fully-paid");
+    const updated = await mockAdapter.bookings.changeDeparture(booking.id, cheaper!.id);
+    expect(updated.totalCents).toBeLessThan(paid.totalCents);
+    expect(updated.status).toBe("fully-paid");
+    const refunds = await mockAdapter.accountPayments.refunds(SARA);
+    const refund = refunds.find((row) => row.bookingId === booking.id && row.reason === "Fare difference");
+    expect(refund).toBeDefined();
+    expect(refund!.amountCents).toBe(paid.totalCents - updated.totalCents);
+    expect(window.localStorage.getItem(ACCOUNT_KEYS.refunds)).toContain(refund!.id);
+  });
+
+  it("records the cancellation reason and refund when a booking is cancelled", async () => {
+    const bookings = await mockAdapter.bookings.list(SARA);
+    const booking = bookings.find((item) => item.status === "deposit-paid" && item.departureId);
+    expect(booking).toBeDefined();
+    const updated = await mockAdapter.bookings.cancel(booking!.id, { reason: "Change of plans" });
+    expect(updated.status).toBe("cancelled");
+    expect(updated.cancellationReason).toBe("Change of plans");
+    const refunds = await mockAdapter.accountPayments.refunds(SARA);
+    const refund = refunds.find((row) => row.bookingId === booking!.id);
+    expect(refund).toBeDefined();
+    expect(refund!.amountCents).toBeGreaterThan(0);
+    expect(refund!.reason).toBe("Change of plans");
+    expect(window.localStorage.getItem(ACCOUNT_KEYS.refunds)).toContain(refund!.id);
   });
 
   it("creates a review and can delete it", async () => {

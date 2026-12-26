@@ -411,6 +411,67 @@ async function travelerFlow(browser) {
   return { bad };
 }
 
+async function dateChangeFlow(browser) {
+  const context = await signedContext(browser);
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(String(error).slice(0, 160)));
+
+  await page.goto(`${BASE}/account/trips/KRN-8H4T2Q`, { waitUntil: "load" });
+  await page.getByRole("tab", { name: "Manage" }).waitFor({ timeout: 15000 });
+  await page.getByRole("tab", { name: "Manage" }).click();
+  const select = page.locator("select").first();
+  await select.waitFor({ timeout: 5000 });
+  const targetId = await select.inputValue();
+  const before = await page.evaluate(() => {
+    const raw = window.localStorage.getItem("karvan:bookings-overlay");
+    return raw ? JSON.parse(raw).find((row) => row.ref === "KRN-8H4T2Q")?.departureId ?? null : null;
+  });
+  await page.getByRole("button", { name: /change departure/i }).click();
+  const moved = await page
+    .getByText(/Departure changed/i)
+    .first()
+    .waitFor({ timeout: 15000 })
+    .then(() => true)
+    .catch(() => false);
+  const departureId = await page
+    .waitForFunction(
+      (id) => {
+        const raw = window.localStorage.getItem("karvan:bookings-overlay");
+        if (!raw) return false;
+        return JSON.parse(raw).some((row) => row.ref === "KRN-8H4T2Q" && row.departureId === id);
+      },
+      targetId,
+      { timeout: 10000 },
+    )
+    .then(() => targetId)
+    .catch(() => null);
+  // After the reload the new departure is the booking's current one, so it
+  // must drop out of the "New departure" select.
+  const headerUpdated = await page
+    .waitForFunction(
+      (id) => {
+        const select = document.querySelector("select");
+        return Boolean(select) && ![...select.options].some((option) => option.value === id);
+      },
+      targetId,
+      { timeout: 10000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${OUT}/flow-date-change.png`, fullPage: true });
+  const bad =
+    errors.length > 0 || !moved || !headerUpdated || !targetId || !departureId || targetId === before;
+  console.log(
+    `${bad ? "FAIL" : "ok  "} ${"date-change".padEnd(26)} moved=${moved} header=${headerUpdated} from=${before} to=${departureId}${
+      errors.length ? " ERRORS=" + JSON.stringify(errors) : ""
+    }`,
+  );
+  await context.close();
+  return { bad };
+}
+
 async function cancelFlow(browser) {
   const context = await signedContext(browser);
   const page = await context.newPage();
@@ -440,9 +501,17 @@ async function cancelFlow(browser) {
     .then(() => true)
     .catch(() => false);
   await page.screenshot({ path: `${OUT}/flow-cancel.png`, fullPage: true });
-  const bad = errors.length > 0 || !refundVisible || !cancelled || !pill;
+  const refundStored = await page
+    .waitForFunction(
+      () => (window.localStorage.getItem("karvan:account-refunds") ?? "").includes("bkg"),
+      undefined,
+      { timeout: 10000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  const bad = errors.length > 0 || !refundVisible || !cancelled || !pill || !refundStored;
   console.log(
-    `${bad ? "FAIL" : "ok  "} ${"cancel-flow".padEnd(26)} refund=${refundVisible} cancelled=${cancelled} pill=${pill}${
+    `${bad ? "FAIL" : "ok  "} ${"cancel-flow".padEnd(26)} refund=${refundVisible} cancelled=${cancelled} pill=${pill} refundStored=${refundStored}${
       errors.length ? " ERRORS=" + JSON.stringify(errors) : ""
     }`,
   );
@@ -467,6 +536,7 @@ async function main() {
     await messageFlow(browser),
     await notificationFlow(browser),
     await travelerFlow(browser),
+    await dateChangeFlow(browser),
     await cancelFlow(browser),
   ];
   for (const flow of flows) if (flow.bad) failures += 1;

@@ -112,6 +112,23 @@ export function fareDifference(
   return { currentTotalCents, newTotalCents, differenceCents: newTotalCents - currentTotalCents };
 }
 
+/**
+ * Fare change applied to an existing booking total: only the unit-price delta
+ * is added, so extras and coupons already in `currentTotalCents` stay intact.
+ */
+export function fareAdjustment(
+  currentTotalCents: number,
+  currentUnitCents: number,
+  newUnitCents: number,
+  travelers: number,
+): { newTotalCents: number; differenceCents: number } {
+  const count = Math.max(1, Math.trunc(travelers));
+  const delta =
+    (Math.max(0, Math.round(newUnitCents)) - Math.max(0, Math.round(currentUnitCents))) * count;
+  const newTotalCents = Math.max(0, Math.round(currentTotalCents) + delta);
+  return { newTotalCents, differenceCents: newTotalCents - Math.round(currentTotalCents) };
+}
+
 /* ------------------------------------------------------------ card helpers */
 
 export function cardBrandFromNumber(number: string): "visa" | "mastercard" | "amex" {

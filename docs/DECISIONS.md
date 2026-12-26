@@ -170,3 +170,14 @@ the other account/admin-only methods). The HTTP adapter exposes every new
 traveler-area namespace through `unavailableNamespace<T>()`, a Proxy that
 rejects each call, so a real backend can fill them in one by one without
 changing the components.
+
+### D-025 · Date changes and cancellations write both the booking and a refund row
+`bookings.changeDeparture(bookingId, departureId)` is the single path for the
+Manage tab's date change. It rejects cancelled/completed bookings, unknown or
+sold-out departures and the same departure; the new total uses
+`fareAdjustment`, which adds only the unit-price delta to the existing total so
+extras and coupons stay intact. Paid in full above the new total becomes a
+`requested` refund row. `bookings.cancel` now also accepts the traveler's reason
+and records a refund row from `calculateRefund`. Refund rows live in the
+`karvan:account-refunds` overlay, merged into `accountPayments.refunds` and
+cleared by `resetDemoData()`.

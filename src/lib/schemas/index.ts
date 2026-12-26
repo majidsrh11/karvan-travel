@@ -279,6 +279,8 @@ export const bookingSchema = z.object({
    */
   paymentMethod: paymentMethodSchema.optional(),
   extraIds: z.array(z.string()).optional(),
+  /** Set when the traveler cancels the booking from the account area. */
+  cancellationReason: z.string().optional(),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
 });

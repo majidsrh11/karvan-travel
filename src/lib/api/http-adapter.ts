@@ -95,8 +95,16 @@ export const httpAdapter: KarvanApi = {
         method: "POST",
         body: JSON.stringify({ amountCents }),
       }),
-    cancel: (bookingId) =>
-      request<Booking>(`/bookings/${bookingId}/cancel`, { method: "POST" }),
+    cancel: (bookingId, input) =>
+      request<Booking>(`/bookings/${bookingId}/cancel`, {
+        method: "POST",
+        body: JSON.stringify(input ?? {}),
+      }),
+    changeDeparture: (bookingId, departureId) =>
+      request<Booking>(`/bookings/${bookingId}/change-departure`, {
+        method: "POST",
+        body: JSON.stringify({ departureId }),
+      }),
   },
   customers: {
     byId: (id) => request<Customer | null>(`/customers/${id}`),

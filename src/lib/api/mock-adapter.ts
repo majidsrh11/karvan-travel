@@ -14,9 +14,9 @@ import type {
   WishlistCollection,
   WishlistItem,
 } from "@/lib/schemas/account";
-import type { Booking, Lead, Notification, Review, Tour, Traveler } from "@/lib/schemas";
+import type { Booking, Lead, Notification, Refund, Review, Tour, Traveler } from "@/lib/schemas";
 import { getDatabase } from "@/lib/mock/db";
-import { slugify } from "@/lib/account/logic";
+import { calculateRefund, fareAdjustment, slugify } from "@/lib/account/logic";
 import {
   ACCOUNT_KEYS,
   addDeletedId,
@@ -30,6 +30,7 @@ import {
   readNotificationPrefs,
   readPreferencesOverlay,
   readProfileOverlay,
+  readRefundOverlay,
   readReviewOverlay,
   readRewardOverlay,
   readSavedCards,
@@ -90,6 +91,23 @@ function loadOverlays(): void {
 
 function clone<T>(value: T): T {
   return structuredClone(value);
+}
+
+let refundSequence = 0;
+
+/** Appends a refund row to the persisted account overlay (tracked in Payments). */
+function recordAccountRefund(bookingId: string, amountCents: number, reason: string): Refund {
+  refundSequence += 1;
+  const refund: Refund = {
+    id: `ref-local-${Date.now().toString(36)}-${refundSequence}`,
+    bookingId,
+    amountCents: Math.max(0, Math.round(amountCents)),
+    reason,
+    status: "requested",
+    createdAt: new Date().toISOString(),
+  };
+  upsertOverlay(ACCOUNT_KEYS.refunds, refund);
+  return refund;
 }
 
 function matchesTour(tour: Tour, filter: TourFilter): boolean {
@@ -361,16 +379,84 @@ export const mockAdapter: KarvanApi = {
       upsertBookingOverlay(updated);
       return clone(updated);
     },
-    async cancel(bookingId) {
+    async cancel(bookingId, input) {
       const existing = mergedBookings().find((booking) => booking.id === bookingId);
       if (!existing) throw new Error(`Unknown booking ${bookingId}`);
+      if (existing.status === "cancelled") return clone(existing);
+      const now = new Date().toISOString();
+      const todayISO = now.slice(0, 10);
+      const db = getDatabase();
+      const departure = existing.departureId
+        ? db.departures.find((row) => row.id === existing.departureId)
+        : null;
       const updated: Booking = {
         ...existing,
         status: "cancelled",
-        updatedAt: new Date().toISOString(),
+        ...(input?.reason ? { cancellationReason: input.reason } : {}),
+        updatedAt: now,
       };
       bookingsOverlay.set(bookingId, updated);
       upsertBookingOverlay(updated);
+      // Record the refund the refund calculator says the traveler is owed, so
+      // the Payments refund tracker shows it right away.
+      if (existing.paidCents > 0) {
+        const refund = calculateRefund(
+          existing.paidCents,
+          departure?.startDate ?? todayISO,
+          todayISO,
+        );
+        if (refund.refundCents > 0) {
+          recordAccountRefund(bookingId, refund.refundCents, input?.reason ?? "Cancellation");
+        }
+      }
+      return clone(updated);
+    },
+    async changeDeparture(bookingId, departureId) {
+      const existing = mergedBookings().find((booking) => booking.id === bookingId);
+      if (!existing) throw new Error(`Unknown booking ${bookingId}`);
+      if (existing.status === "cancelled" || existing.status === "completed") {
+        throw new Error(`Booking ${bookingId} cannot be changed`);
+      }
+      if (existing.departureId === departureId) {
+        throw new Error("The booking is already on this departure");
+      }
+      const db = getDatabase();
+      const next = db.departures.find((row) => row.id === departureId);
+      if (!next) throw new Error(`Unknown departure ${departureId}`);
+      if (next.status === "sold-out") throw new Error(`Departure ${departureId} is sold out`);
+      const current = existing.departureId
+        ? db.departures.find((row) => row.id === existing.departureId)
+        : null;
+      const tour = db.tours.find((row) => row.id === existing.tourId);
+      const currentUnit = current?.priceCents ?? tour?.basePriceCents ?? 0;
+      const party = existing.adults + existing.children + existing.infants;
+      const { newTotalCents } = fareAdjustment(
+        existing.totalCents,
+        currentUnit,
+        next.priceCents ?? tour?.basePriceCents ?? 0,
+        party,
+      );
+      const now = new Date().toISOString();
+      const status: Booking["status"] =
+        existing.paidCents >= newTotalCents && newTotalCents > 0
+          ? "fully-paid"
+          : existing.paidCents > 0
+            ? "deposit-paid"
+            : existing.status;
+      const updated: Booking = {
+        ...existing,
+        departureId: next.id,
+        totalCents: newTotalCents,
+        status,
+        updatedAt: now,
+      };
+      bookingsOverlay.set(bookingId, updated);
+      upsertBookingOverlay(updated);
+      // Paid more than the new total? The overpayment becomes a refund row.
+      const refundCents = Math.max(0, existing.paidCents - newTotalCents);
+      if (refundCents > 0) {
+        recordAccountRefund(bookingId, refundCents, "Fare difference");
+      }
       return clone(updated);
     },
   },
@@ -540,11 +626,12 @@ export const mockAdapter: KarvanApi = {
     },
     async refunds(customerId) {
       const bookingIds = new Set(mergedBookings(customerId).map((booking) => booking.id));
-      return clone(
-        getDatabase()
-          .refunds.filter((row) => bookingIds.has(row.bookingId))
-          .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+      const rows = mergeRows(
+        getDatabase().refunds.filter((row) => bookingIds.has(row.bookingId)),
+        readRefundOverlay().filter((row) => bookingIds.has(row.bookingId)),
+        [],
       );
+      return clone(rows.sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
     },
     async giftCards(customerId) {
       const customer = getDatabase().customers.find((row) => row.id === customerId);

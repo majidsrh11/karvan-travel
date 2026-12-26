@@ -19,7 +19,7 @@ import { api } from "@/lib/api/client";
 import { formatDate, formatNumber, formatPrice } from "@/lib/format";
 import {
   calculateRefund,
-  fareDifference,
+  fareAdjustment,
   passportStatus,
   totalPartySize,
 } from "@/lib/account/logic";
@@ -86,7 +86,11 @@ export function TripDetailView({ reference }: { reference: string }) {
   const [payMessage, setPayMessage] = React.useState<string | null>(null);
   const [requestedAddons, setRequestedAddons] = React.useState<string[]>([]);
   const [newDepartureId, setNewDepartureId] = React.useState("");
-  const [changeRequested, setChangeRequested] = React.useState(false);
+  const [changing, setChanging] = React.useState(false);
+  const [changeMessage, setChangeMessage] = React.useState<{
+    key: "changedEven" | "changedExtra" | "changedLower" | "changedRefund" | "changeError";
+    amountCents: number;
+  } | null>(null);
   const [cancelReason, setCancelReason] = React.useState("change");
   const [cancelling, setCancelling] = React.useState(false);
   const [cancelMessage, setCancelMessage] = React.useState<string | null>(null);
@@ -155,12 +159,26 @@ export function TripDetailView({ reference }: { reference: string }) {
     }
   }
 
+  const cancelReasonLabel =
+    cancelReason === "medical"
+      ? t("trips.manage.reasonMedical")
+      : cancelReason === "other"
+        ? t("trips.manage.reasonOther")
+        : t("trips.manage.reasonChange");
+
   async function cancelBooking() {
     if (!booking) return;
     setCancelling(true);
     try {
-      await api.bookings.cancel(booking.id);
-      setCancelMessage(t("trips.manage.cancelled"));
+      await api.bookings.cancel(booking.id, { reason: cancelReasonLabel });
+      const refundNow = calculateRefund(booking.paidCents, departureISO, todayISO);
+      setCancelMessage(
+        refundNow.refundCents > 0
+          ? t("trips.manage.cancelledWithRefund", {
+              amount: formatPrice(refundNow.refundCents, { locale }),
+            })
+          : t("trips.manage.cancelled"),
+      );
       query.reload();
     } finally {
       setCancelling(false);
@@ -173,7 +191,36 @@ export function TripDetailView({ reference }: { reference: string }) {
   );
   const selectedDeparture = otherDepartures.find((item) => item.id === newDepartureId) ?? otherDepartures[0] ?? null;
   const newUnit = selectedDeparture?.priceCents ?? tour.basePriceCents;
-  const diff = fareDifference(unitPrice, newUnit, party);
+  const diff = {
+    currentTotalCents: booking.totalCents,
+    ...fareAdjustment(booking.totalCents, unitPrice, newUnit, party),
+  };
+
+  async function changeBooking() {
+    if (!booking || !selectedDeparture || changing) return;
+    setChanging(true);
+    setChangeMessage(null);
+    try {
+      const updated = await api.bookings.changeDeparture(booking.id, selectedDeparture.id);
+      const difference = updated.totalCents - booking.totalCents;
+      const overpaid = Math.max(0, booking.paidCents - updated.totalCents);
+      if (difference > 0) {
+        setChangeMessage({ key: "changedExtra", amountCents: difference });
+      } else if (difference < 0 && overpaid > 0) {
+        setChangeMessage({ key: "changedRefund", amountCents: overpaid });
+      } else if (difference < 0) {
+        setChangeMessage({ key: "changedLower", amountCents: -difference });
+      } else {
+        setChangeMessage({ key: "changedEven", amountCents: 0 });
+      }
+      setNewDepartureId("");
+      query.reload();
+    } catch {
+      setChangeMessage({ key: "changeError", amountCents: 0 });
+    } finally {
+      setChanging(false);
+    }
+  }
 
   const tabs = [
     { id: "itinerary", label: t("trips.tabs.itinerary") },
@@ -609,7 +656,7 @@ export function TripDetailView({ reference }: { reference: string }) {
                       value={selectedDeparture?.id ?? ""}
                       onChange={(value) => {
                         setNewDepartureId(value);
-                        setChangeRequested(false);
+                        setChangeMessage(null);
                       }}
                       options={otherDepartures.map((dep) => ({
                         value: dep.id,
@@ -639,15 +686,26 @@ export function TripDetailView({ reference }: { reference: string }) {
                   <div className="flex flex-wrap items-center gap-3">
                     <Button
                       variant="outline"
-                      onClick={() => setChangeRequested(true)}
-                      disabled={booking.status === "cancelled"}
+                      onClick={() => void changeBooking()}
+                      loading={changing}
+                      disabled={
+                        changing ||
+                        !selectedDeparture ||
+                        booking.status === "cancelled" ||
+                        booking.status === "completed"
+                      }
                     >
                       <Calendar className="size-4" aria-hidden="true" />
-                      {t("trips.manage.requestChange")}
+                      {changing ? t("trips.manage.changing") : t("trips.manage.requestChange")}
                     </Button>
-                    {changeRequested ? (
-                      <p role="status" className="font-sans text-xs text-success">
-                        {t("trips.manage.changeRequested")}
+                    {changeMessage ? (
+                      <p
+                        role="status"
+                        className={`font-sans text-xs ${changeMessage.key === "changeError" ? "text-destructive" : "text-success"}`}
+                      >
+                        {t(`trips.manage.${changeMessage.key}`, {
+                          amount: formatPrice(changeMessage.amountCents, { locale }),
+                        })}
                       </p>
                     ) : null}
                   </div>

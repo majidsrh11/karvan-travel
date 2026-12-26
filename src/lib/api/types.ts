@@ -106,7 +106,8 @@ export interface KarvanApi {
     byRef(ref: string): Promise<Booking | null>;
     create(input: NewBookingInput): Promise<Booking>;
     payBalance(bookingId: string, amountCents: number): Promise<Booking>;
-    cancel(bookingId: string): Promise<Booking>;
+    cancel(bookingId: string, input?: { reason?: string }): Promise<Booking>;
+    changeDeparture(bookingId: string, departureId: string): Promise<Booking>;
   };
   customers: {
     byId(id: string): Promise<Customer | null>;

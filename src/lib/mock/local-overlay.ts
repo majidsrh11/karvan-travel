@@ -15,7 +15,7 @@
  * saved cards, notification reads and preferences, message threads, saved
  * travelers, documents, reviews and settings (L-040).
  */
-import type { Booking, Lead, Notification, Review, Traveler } from "@/lib/schemas";
+import type { Booking, Lead, Notification, Refund, Review, Traveler } from "@/lib/schemas";
 import type {
   AccountDocument,
   AccountPreferences,
@@ -44,6 +44,7 @@ export const ACCOUNT_KEYS = {
   documents: "karvan:account-documents",
   reviews: "karvan:account-reviews",
   rewardEntries: "karvan:account-rewards",
+  refunds: "karvan:account-refunds",
   deleted: "karvan:account-deleted",
   profile: "karvan:account-profile",
   preferences: "karvan:account-preferences",
@@ -177,6 +178,7 @@ export const readTravelerOverlay = () => readOverlay<Traveler>(ACCOUNT_KEYS.trav
 export const readDocumentOverlay = () => readOverlay<AccountDocument>(ACCOUNT_KEYS.documents);
 export const readReviewOverlay = () => readOverlay<Review>(ACCOUNT_KEYS.reviews);
 export const readRewardOverlay = () => readOverlay<RewardEntry>(ACCOUNT_KEYS.rewardEntries);
+export const readRefundOverlay = () => readOverlay<Refund>(ACCOUNT_KEYS.refunds);
 
 export const readNotificationPrefs = () =>
   readObject<NotificationPreference>(ACCOUNT_KEYS.notificationPrefs);
