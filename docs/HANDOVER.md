@@ -1,8 +1,9 @@
 # Karvan — Handover
 
-Everything a fresh session needs to continue. Updated at the **end of Phase 5**
-(commit `f9d12f9`): §8.1–§8.17 of the brief is built and verified. **Next is
-Phase 6 (traveler area)** — read `docs/phases/phase-6-traveler-area.md`.
+Everything a fresh session needs to continue. Updated at the **end of Phase 6**
+(commit `9ac452b`): §8.1–§8.17 and §9 of the brief are built and verified.
+**Next is Phase 7 (ops console)** — write its phase brief as
+`docs/phases/phase-7-ops-console.md` from brief §10 before starting.
 Update this file at the end of every phase.
 
 - **Repo**: `https://github.com/majidsrh11/karvan-travel` (public, branch `main`)
@@ -14,8 +15,8 @@ Update this file at the end of every phase.
 ## Where to read first
 
 1. `PLAN.md` — the checklist; `[x]` done, `[~]` partly done with the gap stated.
-2. `docs/DECISIONS.md` — 21 decisions already made; do not re-litigate.
-3. `docs/LESSONS.md` — 44 lessons; read the ones for the area you touch.
+2. `docs/DECISIONS.md` — 24 decisions already made; do not re-litigate.
+3. `docs/LESSONS.md` — 48 lessons; read the ones for the area you touch.
 4. `docs/STACK.md` — pinned versions.
 5. This file — status and the next phase brief.
 
@@ -36,17 +37,18 @@ Update this file at the end of every phase.
 | `3e95f5b` | Docs: handover marks Phase 4 complete |
 | `f9d12f9` | Phase 5: checkout, auth and system pages |
 | `2e5c804` | Docs: Phase 6 (traveler area) session brief |
+| `9ac452b` | Phase 6: traveler area (16 `/account` routes, data layer, QA, lessons L-045..L-048) |
 
 Working tree clean, `main` in sync with `origin/main` as of this file.
 
-**Pending doc edit (not committed yet):** the Phase 6 brief
-`docs/phases/phase-6-traveler-area.md` now has a mandatory section "Record
-every lesson in UpFork at once" — each lesson added to `docs/LESSONS.md` must
-also be created right away as a private draft with the MCP tool `draft_lesson`
-(server `majid.upfork.dev`, no product, kind `tools`, `learned_by: ai`,
-search `search_lessons` first, 10 drafts a day, list drafts in the final
+**Lesson-draft rule (in effect, Karvan only):** the Phase 6 brief
+`docs/phases/phase-6-traveler-area.md` has a mandatory section "Record every
+lesson in UpFork at once" — each lesson added to `docs/LESSONS.md` must also be
+created right away as a private draft with the MCP tool `draft_lesson` (server
+`majid.upfork.dev`, no product, `learned_by: ai`, search `search_lessons`
+first, max 200 characters for `rule`, 10 drafts a day, list drafts in the final
 report, publishing is done by the user on upfork.dev/developer/lessons).
-This rule is **for the Karvan project only** (rule 12 in the user's rules).
+Drafts from Phase 6: four waiting (One quick test: `my_lesson_drafts`).
 
 ## What exists (verified)
 
@@ -106,7 +108,7 @@ inventory and the four fixes to apply when filling the rest.
 ```powershell
 pnpm typecheck        # next typegen && tsc --noEmit
 pnpm lint             # must be 0 errors AND 0 warnings
-$env:KARVAN_MOCK_INSTANT="1"; pnpm test:run   # 90 tests (Phase 5 baseline)
+$env:KARVAN_MOCK_INSTANT="1"; pnpm test:run   # 106 tests (Phase 6 baseline)
 pnpm build
 ```
 
@@ -122,7 +124,13 @@ QA scripts (need a running server, `$env:PORT="3005"; pnpm start`):
 - `scripts/qa-phase4c.mjs` — `/help?q=` really filters, and every scrollspy
   anchor resolves and scrolls. Prints `ALL GOOD`.
 - `scripts/qa-phase5.mjs` — checkout, auth and system pages in both locales.
-  27/27 checks clean. `scripts/qa-phase6.mjs` does not exist yet.
+  27/27 checks clean.
+- `scripts/qa-phase6.mjs` — 16 account routes × 2 locales, 5 mobile shots,
+  signed-out gate, and six flows (checkout booking → trips → trip detail,
+  wishlist create/rename, message reply, notification preference, traveler save,
+  cancel). Signs in by seeding `karvan-session` in `localStorage`. 44/44 clean.
+  Uses the magic keys `karvan:account-threads`, `karvan:account-travelers`,
+  `karvan:account-notification-prefs`, `karvan:account-wishlist-collections`.
 
 Playwright uses the installed Chrome (`chromium.launch({ channel: "chrome" })`)
 because the bundled Chromium download times out here (L-009).
@@ -136,25 +144,36 @@ because the bundled Chromium download times out here (L-009).
 | Itinerary PDF | Print-ready document, not a branded PDF | Phase 8 (`@react-pdf/renderer`) |
 | Voucher / invoice | Print-ready text download, not a branded PDF | Phase 8 |
 | Announcement bar | Not built (countdown + rotating messages, brief §7.1) | Phase 8 |
-| Wishlist / compare popovers | Counters work; preview panels need client tour data | Phase 6 |
+| Wishlist / compare popovers | Counters work and `/account/wishlist` is built (Phase 6); the header preview panels are still pending | Phase 8 |
 | Help articles in palette | Still not included | Phase 8 |
 | App store badges | Text pills, not artwork; QR is a decorative pattern | Phase 8 |
 
-## Phase 6 — Traveler area (next, not started)
+## Phase 6 — Traveler area (complete)
 
-The session prompt is `docs/phases/phase-6-traveler-area.md`.
-- Not built yet: the account shell (sidebar / bottom tabs, tier card) and the
-  pages overview, trips, trip detail, wishlist, payments, rewards, reviews,
-  travelers, messages, notifications, settings ×4.
-- `scripts/qa-phase6.mjs` does not exist yet; the session must create it.
-- A booking lives in browser `localStorage` (L-040, L-042); account pages that
-  show a booking need a client fallback.
-- Every lesson (from L-045) goes into `docs/LESSONS.md` **and** into UpFork as a
-  `draft_lesson` draft right away (see the section in the Phase 6 brief and the
-  pending doc edit above).
-- After the session: the leader runs typecheck, lint, tests, build, starts the
-  server on port 3005, runs `scripts/qa-phase6.mjs`, reads screenshots and docs,
-  then asks the user before commit and push.
+Status: built, verified and committed as `feat(phase-6)` (`9ac452b`).
+- Files: `src/app/[locale]/(account)/` (layout + 16 pages), `src/components/account/`
+  (shell + 13 views + `ui.tsx`), `src/lib/schemas/account.ts`,
+  `src/lib/account/{logic.ts,__tests__/account.test.ts}`, `src/lib/mock/build-account.ts`,
+  `messages/{en,fa}.account.json` (merged in `src/i18n/request.ts`), `scripts/qa-phase6.mjs`.
+- Data: `api.{wishlist,accountPayments,rewards,accountTravelers,documents,messages,
+  notifications,settings}` plus `reviews.mine/create/update/remove` and
+  `bookings.cancel`; account mutations persist to `localStorage` overlay arrays
+  (upsert by id + `deleted` tombstones) and `resetDemoData()` clears them.
+- Shell: collapsible sidebar with tier card (Voyager 2,340 pts → Nomad Elite),
+  topbar search/currency/language/notifications/book/avatar, mobile drawer +
+  bottom tabs, signed-out gate linking to `/login`. Layout is a bare wrapper;
+  all data reads happen in client views behind a hydration gate (L-021/L-042).
+- Checks: typecheck, lint (0 errors, 0 warnings), 106 tests, build all exit 0.
+- QA: `QA_BASE="http://localhost:3005" node scripts/qa-phase6.mjs` → `44/44 checks clean`.
+  Screenshots reviewed in `.cache/qa/phase-6/`.
+- Lessons added: L-045 (grid blowout on mobile), L-046 (`useSyncExternalStore`
+  `Date.now()` snapshot → React #185; fixed in checkout `useNow`), L-047
+  (Playwright `getByText` matches textarea), L-048 (missing status message key).
+- Decisions added: D-023 (client-only views, no QueryProvider), D-024
+  (`bookings.cancel` + `unavailableNamespace` in HTTP adapter).
+- Not done / notes: the header wishlist popover preview is still pending
+  (Phase 8); date change on trip detail recalculates fare difference but does not
+  move the booking to another departure yet.
 
 ## Phase 5 — Booking & auth (complete)
 
