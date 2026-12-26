@@ -9,12 +9,47 @@
  * So the overlay is mirrored into `localStorage` in the browser and left
  * untouched on the server (where it must stay deterministic for prerender,
  * L-021/L-022). Reads always merge seed + overlay, so the demo still starts
- * from the same 321 bookings every time.
+ * from the same seed every time.
+ *
+ * Phase 6 extends the same mechanism to every traveler-area mutation: wishlist,
+ * saved cards, notification reads and preferences, message threads, saved
+ * travelers, documents, reviews and settings (L-040).
  */
-import type { Booking, Lead } from "@/lib/schemas";
+import type { Booking, Lead, Notification, Review, Traveler } from "@/lib/schemas";
+import type {
+  AccountDocument,
+  AccountPreferences,
+  AccountProfile,
+  AccountSecurity,
+  MessageThread,
+  NotificationPreference,
+  RewardEntry,
+  SavedCard,
+  WishlistCollection,
+  WishlistItem,
+} from "@/lib/schemas/account";
 
 export const BOOKINGS_KEY = "karvan:bookings-overlay";
 export const LEADS_KEY = "karvan:leads-overlay";
+
+/** One key per mutable account collection. */
+export const ACCOUNT_KEYS = {
+  wishlistCollections: "karvan:account-wishlist-collections",
+  wishlistItems: "karvan:account-wishlist-items",
+  cards: "karvan:account-cards",
+  notifications: "karvan:account-notifications",
+  notificationPrefs: "karvan:account-notification-prefs",
+  threads: "karvan:account-threads",
+  travelers: "karvan:account-travelers",
+  documents: "karvan:account-documents",
+  reviews: "karvan:account-reviews",
+  rewardEntries: "karvan:account-rewards",
+  deleted: "karvan:account-deleted",
+  profile: "karvan:account-profile",
+  preferences: "karvan:account-preferences",
+  security: "karvan:account-security",
+  profileDeleted: "karvan:account-deleted",
+} as const;
 
 function storage(): Storage | null {
   try {
@@ -51,16 +86,76 @@ function writeArray<T>(key: string, value: T[]): void {
   }
 }
 
+export function readObject<T>(key: string): T | null {
+  const store = storage();
+  if (!store) return null;
+  const raw = store.getItem(key);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    store.removeItem(key);
+    return null;
+  }
+}
+
+export function writeObject<T>(key: string, value: T): void {
+  const store = storage();
+  if (!store) return;
+  try {
+    store.setItem(key, JSON.stringify(value));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+export function readOverlay<T>(key: string): T[] {
+  return readArray<T>(key);
+}
+
+/** Deleted seed ids per collection, so a seed row can be removed as well as edited. */
+function readDeletedMap(): Record<string, string[]> {
+  return readObject<Record<string, string[]>>(ACCOUNT_KEYS.deleted) ?? {};
+}
+
+export function readDeletedIds(collection: string): string[] {
+  return readDeletedMap()[collection] ?? [];
+}
+
+export function addDeletedId(collection: string, id: string): void {
+  const map = readDeletedMap();
+  const list = map[collection] ?? [];
+  if (!list.includes(id)) map[collection] = [...list, id];
+  writeObject(ACCOUNT_KEYS.deleted, map);
+}
+
+export function writeOverlay<T>(key: string, value: T[]): void {
+  writeArray(key, value);
+}
+
+export function upsertOverlay<T extends { id: string }>(key: string, item: T): void {
+  const current = readArray<T>(key);
+  const index = current.findIndex((entry) => entry.id === item.id);
+  if (index >= 0) current[index] = item;
+  else current.push(item);
+  writeArray(key, current);
+}
+
+export function removeFromOverlay(key: string, id: string): void {
+  writeArray(
+    key,
+    readArray<{ id: string }>(key).filter((entry) => entry.id !== id),
+  );
+}
+
+/* ------------------------------------------------------------- bookings/leads */
+
 export function readBookingsOverlay(): Booking[] {
   return readArray<Booking>(BOOKINGS_KEY);
 }
 
 export function upsertBookingOverlay(booking: Booking): void {
-  const current = readBookingsOverlay();
-  const index = current.findIndex((item) => item.id === booking.id);
-  if (index >= 0) current[index] = booking;
-  else current.push(booking);
-  writeArray(BOOKINGS_KEY, current);
+  upsertOverlay(BOOKINGS_KEY, booking);
 }
 
 export function readLeadsOverlay(): Lead[] {
@@ -71,9 +166,29 @@ export function addLeadOverlay(lead: Lead): void {
   writeArray(LEADS_KEY, [lead, ...readLeadsOverlay()]);
 }
 
+/* ------------------------------------------------------ typed account readers */
+
+export const readWishlistCollections = () => readOverlay<WishlistCollection>(ACCOUNT_KEYS.wishlistCollections);
+export const readWishlistItems = () => readOverlay<WishlistItem>(ACCOUNT_KEYS.wishlistItems);
+export const readSavedCards = () => readOverlay<SavedCard>(ACCOUNT_KEYS.cards);
+export const readNotificationOverlay = () => readOverlay<Notification>(ACCOUNT_KEYS.notifications);
+export const readThreadOverlay = () => readOverlay<MessageThread>(ACCOUNT_KEYS.threads);
+export const readTravelerOverlay = () => readOverlay<Traveler>(ACCOUNT_KEYS.travelers);
+export const readDocumentOverlay = () => readOverlay<AccountDocument>(ACCOUNT_KEYS.documents);
+export const readReviewOverlay = () => readOverlay<Review>(ACCOUNT_KEYS.reviews);
+export const readRewardOverlay = () => readOverlay<RewardEntry>(ACCOUNT_KEYS.rewardEntries);
+
+export const readNotificationPrefs = () =>
+  readObject<NotificationPreference>(ACCOUNT_KEYS.notificationPrefs);
+export const readProfileOverlay = () => readObject<AccountProfile>(ACCOUNT_KEYS.profile);
+export const readPreferencesOverlay = () =>
+  readObject<AccountPreferences>(ACCOUNT_KEYS.preferences);
+export const readSecurityOverlay = () => readObject<AccountSecurity>(ACCOUNT_KEYS.security);
+
 export function clearOverlays(): void {
   const store = storage();
   if (!store) return;
   store.removeItem(BOOKINGS_KEY);
   store.removeItem(LEADS_KEY);
+  for (const key of Object.values(ACCOUNT_KEYS)) store.removeItem(key);
 }

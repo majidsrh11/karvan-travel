@@ -4,17 +4,73 @@
  * it in the account and admin areas; `resetDemoData()` returns to the seed.
  */
 import type { KarvanApi, NewBookingInput, NewLeadInput, Paginated, TourFilter } from "./types";
-import type { Booking, Lead, Tour } from "@/lib/schemas";
+import type {
+  AccountTransaction,
+  MessageAttachment,
+  MessageThread,
+  NotificationPreference,
+  RewardEntry,
+  SavedCard,
+  WishlistCollection,
+  WishlistItem,
+} from "@/lib/schemas/account";
+import type { Booking, Lead, Notification, Review, Tour, Traveler } from "@/lib/schemas";
 import { getDatabase } from "@/lib/mock/db";
+import { slugify } from "@/lib/account/logic";
 import {
+  ACCOUNT_KEYS,
+  addDeletedId,
   addLeadOverlay,
   clearOverlays,
   readBookingsOverlay,
+  readDeletedIds,
+  readDocumentOverlay,
   readLeadsOverlay,
+  readNotificationOverlay,
+  readNotificationPrefs,
+  readPreferencesOverlay,
+  readProfileOverlay,
+  readReviewOverlay,
+  readRewardOverlay,
+  readSavedCards,
+  readSecurityOverlay,
+  readThreadOverlay,
+  readTravelerOverlay,
+  readWishlistCollections,
+  readWishlistItems,
   upsertBookingOverlay,
+  upsertOverlay,
+  writeObject,
 } from "@/lib/mock/local-overlay";
 import { makeBookingRef } from "@/lib/checkout/pricing";
 import { wrapAdapterWithNetwork } from "./mock-network";
+
+/** Seed rows minus deleted ids, overwritten by overlay rows with the same id. */
+function mergeRows<T extends { id: string }>(
+  seed: T[],
+  overlay: T[],
+  deleted: string[] = [],
+): T[] {
+  const map = new Map<string, T>();
+  for (const row of seed) if (!deleted.includes(row.id)) map.set(row.id, row);
+  for (const row of overlay) if (!deleted.includes(row.id)) map.set(row.id, row);
+  return Array.from(map.values());
+}
+
+function accountTransactionSeed(): AccountTransaction[] {
+  return getDatabase().account.transactions;
+}
+
+/** Seed + persisted bookings for one customer, without going through `this` (L-040). */
+function mergedBookings(customerId?: string): Booking[] {
+  loadOverlays();
+  const db = getDatabase();
+  const merged = [
+    ...Array.from(bookingsOverlay.values()),
+    ...db.bookings.filter((booking) => !bookingsOverlay.has(booking.id)),
+  ];
+  return customerId ? merged.filter((booking) => booking.customerId === customerId) : merged;
+}
 
 /**
  * In-tab cache of the persisted overlay. `localStorage` is the source of truth
@@ -179,6 +235,48 @@ export const mockAdapter: KarvanApi = {
           .slice(0, limit),
       );
     },
+    async mine(customerId) {
+      const rows = mergeRows(
+        getDatabase().reviews.filter((review) => review.customerId === customerId),
+        readReviewOverlay(),
+        readDeletedIds("reviews"),
+      );
+      return clone(rows.sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+    },
+    async create(customerId, input) {
+      const review: Review = {
+        id: `rev-local-${Date.now().toString(36)}`,
+        tourId: input.tourId,
+        customerId,
+        bookingId: input.bookingId,
+        rating: input.rating,
+        categories: input.categories,
+        title: input.title,
+        body: input.body,
+        language: "en",
+        photos: input.photos,
+        operatorReply: null,
+        status: "published",
+        helpfulVotes: 0,
+        createdAt: new Date().toISOString(),
+      };
+      upsertOverlay(ACCOUNT_KEYS.reviews, review);
+      return clone(review);
+    },
+    async update(id, patch) {
+      const current = mergeRows(
+        getDatabase().reviews,
+        readReviewOverlay(),
+        readDeletedIds("reviews"),
+      ).find((review) => review.id === id);
+      if (!current) throw new Error(`Unknown review ${id}`);
+      const updated: Review = { ...current, ...patch };
+      upsertOverlay(ACCOUNT_KEYS.reviews, updated);
+      return clone(updated);
+    },
+    async remove(id) {
+      addDeletedId("reviews", id);
+    },
   },
 
   journal: {
@@ -263,6 +361,18 @@ export const mockAdapter: KarvanApi = {
       upsertBookingOverlay(updated);
       return clone(updated);
     },
+    async cancel(bookingId) {
+      const existing = mergedBookings().find((booking) => booking.id === bookingId);
+      if (!existing) throw new Error(`Unknown booking ${bookingId}`);
+      const updated: Booking = {
+        ...existing,
+        status: "cancelled",
+        updatedAt: new Date().toISOString(),
+      };
+      bookingsOverlay.set(bookingId, updated);
+      upsertBookingOverlay(updated);
+      return clone(updated);
+    },
   },
 
   customers: {
@@ -274,6 +384,397 @@ export const mockAdapter: KarvanApi = {
       return clone(
         getDatabase().travelers.filter((traveler) => traveler.customerId === customerId),
       );
+    },
+  },
+
+  /* --------------------------------------------------------- traveler area */
+  wishlist: {
+    async collections(customerId) {
+      const rows = mergeRows(
+        getDatabase().account.wishlistCollections.filter((row) => row.customerId === customerId),
+        readWishlistCollections(),
+        readDeletedIds("wishlistCollections"),
+      );
+      return clone(rows.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)));
+    },
+    async items(customerId) {
+      return clone(
+        mergeRows(
+          getDatabase().account.wishlistItems.filter((row) => row.customerId === customerId),
+          readWishlistItems(),
+          readDeletedIds("wishlistItems"),
+        ),
+      );
+    },
+    async createCollection(customerId, input) {
+      const now = new Date().toISOString();
+      const id = `col-local-${Date.now().toString(36)}`;
+      const collection: WishlistCollection = {
+        id,
+        customerId,
+        slug: slugify(input.name) || id,
+        name: input.name.trim(),
+        description: input.description?.trim() ?? "",
+        coverImages: [],
+        shared: false,
+        createdAt: now,
+        updatedAt: now,
+      };
+      upsertOverlay(ACCOUNT_KEYS.wishlistCollections, collection);
+      return clone(collection);
+    },
+    async updateCollection(id, patch) {
+      const current = mergeRows(
+        getDatabase().account.wishlistCollections,
+        readWishlistCollections(),
+        readDeletedIds("wishlistCollections"),
+      ).find((row) => row.id === id);
+      if (!current) throw new Error(`Unknown collection ${id}`);
+      const updated: WishlistCollection = {
+        ...current,
+        ...patch,
+        name: patch.name?.trim() || current.name,
+        updatedAt: new Date().toISOString(),
+      };
+      upsertOverlay(ACCOUNT_KEYS.wishlistCollections, updated);
+      return clone(updated);
+    },
+    async deleteCollection(id) {
+      addDeletedId("wishlistCollections", id);
+      const items = mergeRows(
+        getDatabase().account.wishlistItems,
+        readWishlistItems(),
+        readDeletedIds("wishlistItems"),
+      ).filter((item) => item.collectionId === id);
+      for (const item of items) addDeletedId("wishlistItems", item.id);
+    },
+    async addItem(customerId, input) {
+      const db = getDatabase();
+      const tour = db.tours.find((row) => row.id === input.tourId);
+      if (!tour) throw new Error(`Unknown tour ${input.tourId}`);
+      const id = `wli-local-${Date.now().toString(36)}`;
+      const item: WishlistItem = {
+        id,
+        customerId,
+        collectionId: input.collectionId,
+        tourId: input.tourId,
+        note: input.note ?? "",
+        priceDropAlert: input.priceDropAlert ?? true,
+        priceAtAddCents: tour.basePriceCents,
+        addedAt: new Date().toISOString(),
+      };
+      upsertOverlay(ACCOUNT_KEYS.wishlistItems, item);
+      return clone(item);
+    },
+    async updateItem(id, patch) {
+      const current = mergeRows(
+        getDatabase().account.wishlistItems,
+        readWishlistItems(),
+        readDeletedIds("wishlistItems"),
+      ).find((row) => row.id === id);
+      if (!current) throw new Error(`Unknown wishlist item ${id}`);
+      const updated: WishlistItem = { ...current, ...patch };
+      upsertOverlay(ACCOUNT_KEYS.wishlistItems, updated);
+      return clone(updated);
+    },
+    async removeItem(id) {
+      addDeletedId("wishlistItems", id);
+    },
+  },
+
+  accountPayments: {
+    async cards(customerId) {
+      const rows = mergeRows(
+        getDatabase().account.cards.filter((row) => row.customerId === customerId),
+        readSavedCards(),
+        readDeletedIds("cards"),
+      );
+      return clone(rows.sort((a, b) => Number(b.isDefault) - Number(a.isDefault)));
+    },
+    async addCard(customerId, input) {
+      const existing = mergeRows(
+        getDatabase().account.cards.filter((row) => row.customerId === customerId),
+        readSavedCards(),
+        readDeletedIds("cards"),
+      );
+      const card: SavedCard = {
+        id: `card-local-${Date.now().toString(36)}`,
+        customerId,
+        brand: input.brand,
+        last4: input.last4,
+        holder: input.holder.trim().toUpperCase(),
+        expiryMonth: input.expiryMonth,
+        expiryYear: input.expiryYear,
+        isDefault: existing.length === 0,
+      };
+      upsertOverlay(ACCOUNT_KEYS.cards, card);
+      return clone(card);
+    },
+    async removeCard(id) {
+      addDeletedId("cards", id);
+    },
+    async setDefaultCard(customerId, id) {
+      const rows = mergeRows(
+        getDatabase().account.cards.filter((row) => row.customerId === customerId),
+        readSavedCards(),
+        readDeletedIds("cards"),
+      );
+      for (const row of rows) {
+        upsertOverlay(ACCOUNT_KEYS.cards, { ...row, isDefault: row.id === id });
+      }
+      return this.cards(customerId);
+    },
+    async transactions(customerId) {
+      return clone(
+        accountTransactionSeed()
+          .filter((row) => row.customerId === customerId)
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+      );
+    },
+    async invoices(customerId) {
+      return clone(
+        getDatabase()
+          .invoices.filter((row) => row.customerId === customerId)
+          .sort((a, b) => b.issuedAt.localeCompare(a.issuedAt)),
+      );
+    },
+    async refunds(customerId) {
+      const bookingIds = new Set(mergedBookings(customerId).map((booking) => booking.id));
+      return clone(
+        getDatabase()
+          .refunds.filter((row) => bookingIds.has(row.bookingId))
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+      );
+    },
+    async giftCards(customerId) {
+      const customer = getDatabase().customers.find((row) => row.id === customerId);
+      const name = customer ? `${customer.firstName} ${customer.lastName}` : "";
+      return clone(
+        getDatabase().giftCards.filter((card) => card.recipientName === name || card.status === "active").slice(0, 3),
+      );
+    },
+  },
+
+  rewards: {
+    async entries(customerId) {
+      const rows = mergeRows(
+        getDatabase().account.rewardEntries.filter((row) => row.customerId === customerId),
+        readRewardOverlay(),
+        readDeletedIds("rewardEntries"),
+      );
+      return clone(rows.sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+    },
+    async referral(customerId) {
+      void customerId;
+      return clone(getDatabase().account.referral);
+    },
+    async redeem(customerId, points, rewardId) {
+      const entry: RewardEntry = {
+        id: `rew-local-${Date.now().toString(36)}`,
+        customerId,
+        points: -Math.abs(points),
+        reason: { en: `Redeemed: ${rewardId}`, fa: `استفاده از امتیاز: ${rewardId}` },
+        kind: "redeem",
+        createdAt: new Date().toISOString(),
+      };
+      upsertOverlay(ACCOUNT_KEYS.rewardEntries, entry);
+      return clone(entry);
+    },
+  },
+
+  accountTravelers: {
+    async list(customerId) {
+      const rows = mergeRows(
+        getDatabase().travelers.filter((row) => row.customerId === customerId),
+        readTravelerOverlay(),
+        readDeletedIds("travelers"),
+      );
+      return clone(rows);
+    },
+    async save(customerId, input) {
+      const traveler: Traveler = { ...input, customerId };
+      upsertOverlay(ACCOUNT_KEYS.travelers, traveler);
+      return clone(traveler);
+    },
+    async remove(id) {
+      addDeletedId("travelers", id);
+    },
+  },
+
+  documents: {
+    async list(customerId) {
+      const rows = mergeRows(
+        getDatabase().account.documents.filter((row) => row.customerId === customerId),
+        readDocumentOverlay(),
+        readDeletedIds("documents"),
+      );
+      return clone(rows.sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt)));
+    },
+    async add(customerId, input) {
+      const document = {
+        id: `doc-local-${Date.now().toString(36)}`,
+        customerId,
+        travelerId: input.travelerId,
+        kind: input.kind,
+        title: input.title,
+        fileName: input.fileName,
+        expiresAt: input.expiresAt,
+        uploadedAt: new Date().toISOString(),
+        offlineReady: true,
+      };
+      upsertOverlay(ACCOUNT_KEYS.documents, document);
+      return clone(document);
+    },
+    async remove(id) {
+      addDeletedId("documents", id);
+    },
+  },
+
+  messages: {
+    async threads(customerId) {
+      const rows = mergeRows(
+        getDatabase().account.threads.filter((row) => row.customerId === customerId),
+        readThreadOverlay(),
+        readDeletedIds("threads"),
+      );
+      return clone(rows.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)));
+    },
+    async send(threadId, body, attachments: MessageAttachment[] = []) {
+      const current = mergeRows(
+        getDatabase().account.threads,
+        readThreadOverlay(),
+        readDeletedIds("threads"),
+      ).find((row) => row.id === threadId);
+      if (!current) throw new Error(`Unknown thread ${threadId}`);
+      const now = new Date().toISOString();
+      const updated: MessageThread = {
+        ...current,
+        status: "open",
+        messages: [
+          ...current.messages,
+          {
+            id: `msg-local-${Date.now().toString(36)}`,
+            author: "customer",
+            body,
+            attachments,
+            createdAt: now,
+          },
+        ],
+        updatedAt: now,
+      };
+      upsertOverlay(ACCOUNT_KEYS.threads, updated);
+      return clone(updated);
+    },
+    async markRead(threadId) {
+      const current = mergeRows(
+        getDatabase().account.threads,
+        readThreadOverlay(),
+        readDeletedIds("threads"),
+      ).find((row) => row.id === threadId);
+      if (!current) throw new Error(`Unknown thread ${threadId}`);
+      const updated: MessageThread = { ...current, unread: false };
+      upsertOverlay(ACCOUNT_KEYS.threads, updated);
+      return clone(updated);
+    },
+    async rate(threadId, rating) {
+      const current = mergeRows(
+        getDatabase().account.threads,
+        readThreadOverlay(),
+        readDeletedIds("threads"),
+      ).find((row) => row.id === threadId);
+      if (!current) throw new Error(`Unknown thread ${threadId}`);
+      const updated: MessageThread = {
+        ...current,
+        status: "resolved",
+        satisfactionRating: rating,
+      };
+      upsertOverlay(ACCOUNT_KEYS.threads, updated);
+      return clone(updated);
+    },
+  },
+
+  notifications: {
+    async list(customerId) {
+      const rows = mergeRows(
+        getDatabase().notifications.filter((row) => row.customerId === customerId),
+        readNotificationOverlay(),
+        readDeletedIds("notifications"),
+      );
+      return clone(rows.sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+    },
+    async markRead(id) {
+      const current = mergeRows(
+        getDatabase().notifications,
+        readNotificationOverlay(),
+        readDeletedIds("notifications"),
+      ).find((row) => row.id === id);
+      if (!current) throw new Error(`Unknown notification ${id}`);
+      const updated: Notification = { ...current, read: true };
+      upsertOverlay(ACCOUNT_KEYS.notifications, updated);
+      return clone(updated);
+    },
+    async markAllRead(customerId) {
+      const rows = mergeRows(
+        getDatabase().notifications.filter((row) => row.customerId === customerId),
+        readNotificationOverlay(),
+        readDeletedIds("notifications"),
+      );
+      for (const row of rows) {
+        if (!row.read) upsertOverlay(ACCOUNT_KEYS.notifications, { ...row, read: true });
+      }
+      return this.list(customerId);
+    },
+    async prefs(customerId) {
+      const stored = readNotificationPrefs();
+      if (stored && stored.customerId === customerId) return clone(stored);
+      return clone(getDatabase().account.notificationPrefs);
+    },
+    async savePrefs(customerId, prefs) {
+      const saved: NotificationPreference = { ...prefs, customerId };
+      writeObject(ACCOUNT_KEYS.notificationPrefs, saved);
+      return clone(saved);
+    },
+  },
+
+  settings: {
+    async profile(customerId) {
+      const stored = readProfileOverlay();
+      if (stored && stored.customerId === customerId) return clone(stored);
+      return clone(getDatabase().account.profile);
+    },
+    async saveProfile(customerId, patch) {
+      const stored = readProfileOverlay();
+      const base = stored && stored.customerId === customerId ? stored : getDatabase().account.profile;
+      const saved = { ...base, ...patch, customerId };
+      writeObject(ACCOUNT_KEYS.profile, saved);
+      return clone(saved);
+    },
+    async preferences(customerId) {
+      const stored = readPreferencesOverlay();
+      if (stored && stored.customerId === customerId) return clone(stored);
+      return clone(getDatabase().account.preferences);
+    },
+    async savePreferences(customerId, patch) {
+      const stored = readPreferencesOverlay();
+      const base = stored && stored.customerId === customerId ? stored : getDatabase().account.preferences;
+      const saved = { ...base, ...patch, customerId };
+      writeObject(ACCOUNT_KEYS.preferences, saved);
+      return clone(saved);
+    },
+    async security(customerId) {
+      const stored = readSecurityOverlay();
+      if (stored && stored.customerId === customerId) return clone(stored);
+      return clone(getDatabase().account.security);
+    },
+    async saveSecurity(customerId, patch) {
+      const stored = readSecurityOverlay();
+      const base = stored && stored.customerId === customerId ? stored : getDatabase().account.security;
+      const saved = { ...base, ...patch, customerId };
+      writeObject(ACCOUNT_KEYS.security, saved);
+      return clone(saved);
+    },
+    async deleteAccount() {
+      clearOverlays();
     },
   },
 

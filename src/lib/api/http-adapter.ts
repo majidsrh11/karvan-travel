@@ -21,6 +21,18 @@ import type {
 
 const BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
 
+/**
+ * Traveler-area endpoints are not part of this template's mock demo; a real
+ * backend plugs into these URLs later. Until then every call rejects with a
+ * clear message instead of returning undefined.
+ */
+function unavailableNamespace<T>(): T {
+  return new Proxy({} as Record<string, unknown>, {
+    get: () => () =>
+      Promise.reject(new Error("HTTP adapter: traveler-area endpoints are not implemented")),
+  }) as T;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${BASE}${path}`, {
     ...init,
@@ -64,6 +76,10 @@ export const httpAdapter: KarvanApi = {
   },
   reviews: {
     forTour: (tourId, limit = 20) => request<Review[]>(`/tours/${tourId}/reviews${query({ limit })}`),
+    mine: unavailableNamespace(),
+    create: unavailableNamespace(),
+    update: unavailableNamespace(),
+    remove: unavailableNamespace(),
   },
   journal: {
     list: (limit = 18) => request<JournalPost[]>(`/journal${query({ limit })}`),
@@ -79,11 +95,21 @@ export const httpAdapter: KarvanApi = {
         method: "POST",
         body: JSON.stringify({ amountCents }),
       }),
+    cancel: (bookingId) =>
+      request<Booking>(`/bookings/${bookingId}/cancel`, { method: "POST" }),
   },
   customers: {
     byId: (id) => request<Customer | null>(`/customers/${id}`),
     travelers: (customerId) => request<Traveler[]>(`/customers/${customerId}/travelers`),
   },
+  wishlist: unavailableNamespace(),
+  accountPayments: unavailableNamespace(),
+  rewards: unavailableNamespace(),
+  accountTravelers: unavailableNamespace(),
+  documents: unavailableNamespace(),
+  messages: unavailableNamespace(),
+  notifications: unavailableNamespace(),
+  settings: unavailableNamespace(),
   guides: {
     list: () => request<Guide[]>("/guides"),
   },

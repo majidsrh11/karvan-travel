@@ -20,7 +20,14 @@ export function useNow(intervalMs = 1000): number {
     },
     [intervalMs],
   );
-  const getSnapshot = React.useCallback(() => Date.now(), []);
+  // `getSnapshot` must return a cached, stable value for the whole render.
+  // Returning a raw `Date.now()` breaks React's snapshot consistency check and
+  // loops the render until React error #185 (maximum update depth). Bucketing
+  // to the tick keeps the value stable between renders and still ticks.
+  const getSnapshot = React.useCallback(
+    () => Math.floor(Date.now() / intervalMs) * intervalMs,
+    [intervalMs],
+  );
   return React.useSyncExternalStore(subscribe, getSnapshot, () => 0);
 }
 

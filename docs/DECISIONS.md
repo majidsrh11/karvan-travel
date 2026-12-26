@@ -150,3 +150,23 @@ decorates every async method of `mockAdapter` in one place and is exported as
 suite), and `resetDemoData` stays instant because it is a demo control rather
 than a request. `setErrorRate(0–1)` drives the toggle; the Demo Navigator will
 bind it to a slider in Phase 3.
+
+### D-023 · Account pages are server wrappers around client-only views
+Every `/account` page is a small server component that calls `setRequestLocale`
+and renders a `"use client"` view. The views gate their first render on a
+`useSyncExternalStore` hydration flag, so `new Date()`, `window` and the
+localStorage overlay never run during prerender (L-021, L-042). No
+`QueryProvider` is mounted in the account layout: the views share a small
+`useAccountQuery(load, deps)` hook with `reload()` instead of adding a second
+data-fetching layer. Mutations that must survive navigation write to the same
+`localStorage` overlay as bookings (upsert arrays keyed by id plus `deleted` id
+tombstones), and `resetDemoData()` clears all of them.
+
+### D-024 · Removing a booking goes through the shared service layer
+The Manage tab needed a cancel action that `/account/trips`, Payments and the
+Phase 7 admin console all read, so `bookings.cancel(bookingId)` was added to the
+API types, the mock adapter (overlay upsert) and the HTTP adapter (throws, like
+the other account/admin-only methods). The HTTP adapter exposes every new
+traveler-area namespace through `unavailableNamespace<T>()`, a Proxy that
+rejects each call, so a real backend can fill them in one by one without
+changing the components.

@@ -9,14 +9,36 @@ import type {
   Destination,
   Departure,
   Extra,
+  GiftCard,
   Guide,
+  Invoice,
   JournalPost,
   Lead,
+  Notification,
+  Refund,
   Review,
   Stay,
   Tour,
   Traveler,
 } from "@/lib/schemas";
+import type {
+  AccountDocument,
+  AccountPreferences,
+  AccountProfile,
+  AccountSecurity,
+  AccountTransaction,
+  MessageAttachment,
+  MessageThread,
+  NewDocumentInput,
+  NewReviewInput,
+  NewSavedCardInput,
+  NotificationPreference,
+  Referral,
+  RewardEntry,
+  SavedCard,
+  WishlistCollection,
+  WishlistItem,
+} from "@/lib/schemas/account";
 
 export interface TourFilter {
   destinationId?: string;
@@ -62,6 +84,18 @@ export interface KarvanApi {
   };
   reviews: {
     forTour(tourId: string, limit?: number): Promise<Review[]>;
+    mine(customerId: string): Promise<Review[]>;
+    create(customerId: string, input: NewReviewInput): Promise<Review>;
+    update(
+      id: string,
+      patch: {
+        rating: number;
+        categories: Review["categories"];
+        title: string;
+        body: string;
+      },
+    ): Promise<Review>;
+    remove(id: string): Promise<void>;
   };
   journal: {
     list(limit?: number): Promise<JournalPost[]>;
@@ -72,10 +106,91 @@ export interface KarvanApi {
     byRef(ref: string): Promise<Booking | null>;
     create(input: NewBookingInput): Promise<Booking>;
     payBalance(bookingId: string, amountCents: number): Promise<Booking>;
+    cancel(bookingId: string): Promise<Booking>;
   };
   customers: {
     byId(id: string): Promise<Customer | null>;
     travelers(customerId: string): Promise<Traveler[]>;
+  };
+  /* ------------------------------------------------------- traveler area */
+  wishlist: {
+    collections(customerId: string): Promise<WishlistCollection[]>;
+    items(customerId: string): Promise<WishlistItem[]>;
+    createCollection(
+      customerId: string,
+      input: { name: string; description?: string },
+    ): Promise<WishlistCollection>;
+    updateCollection(
+      id: string,
+      patch: { name?: string; description?: string; shared?: boolean },
+    ): Promise<WishlistCollection>;
+    deleteCollection(id: string): Promise<void>;
+    addItem(
+      customerId: string,
+      input: { collectionId: string; tourId: string; note?: string; priceDropAlert?: boolean },
+    ): Promise<WishlistItem>;
+    updateItem(
+      id: string,
+      patch: { note?: string; priceDropAlert?: boolean; collectionId?: string },
+    ): Promise<WishlistItem>;
+    removeItem(id: string): Promise<void>;
+  };
+  accountPayments: {
+    cards(customerId: string): Promise<SavedCard[]>;
+    addCard(customerId: string, input: NewSavedCardInput): Promise<SavedCard>;
+    removeCard(id: string): Promise<void>;
+    setDefaultCard(customerId: string, id: string): Promise<SavedCard[]>;
+    transactions(customerId: string): Promise<AccountTransaction[]>;
+    invoices(customerId: string): Promise<Invoice[]>;
+    refunds(customerId: string): Promise<Refund[]>;
+    giftCards(customerId: string): Promise<GiftCard[]>;
+  };
+  rewards: {
+    entries(customerId: string): Promise<RewardEntry[]>;
+    referral(customerId: string): Promise<Referral>;
+    redeem(customerId: string, points: number, rewardId: string): Promise<RewardEntry>;
+  };
+  accountTravelers: {
+    list(customerId: string): Promise<Traveler[]>;
+    save(customerId: string, input: Traveler): Promise<Traveler>;
+    remove(id: string): Promise<void>;
+  };
+  documents: {
+    list(customerId: string): Promise<AccountDocument[]>;
+    add(customerId: string, input: NewDocumentInput): Promise<AccountDocument>;
+    remove(id: string): Promise<void>;
+  };
+  messages: {
+    threads(customerId: string): Promise<MessageThread[]>;
+    send(
+      threadId: string,
+      body: string,
+      attachments?: MessageAttachment[],
+    ): Promise<MessageThread>;
+    markRead(threadId: string): Promise<MessageThread>;
+    rate(threadId: string, rating: number): Promise<MessageThread>;
+  };
+  notifications: {
+    list(customerId: string): Promise<Notification[]>;
+    markRead(id: string): Promise<Notification>;
+    markAllRead(customerId: string): Promise<Notification[]>;
+    prefs(customerId: string): Promise<NotificationPreference>;
+    savePrefs(
+      customerId: string,
+      prefs: NotificationPreference,
+    ): Promise<NotificationPreference>;
+  };
+  settings: {
+    profile(customerId: string): Promise<AccountProfile>;
+    saveProfile(customerId: string, patch: Partial<AccountProfile>): Promise<AccountProfile>;
+    preferences(customerId: string): Promise<AccountPreferences>;
+    savePreferences(
+      customerId: string,
+      patch: Partial<AccountPreferences>,
+    ): Promise<AccountPreferences>;
+    security(customerId: string): Promise<AccountSecurity>;
+    saveSecurity(customerId: string, patch: Partial<AccountSecurity>): Promise<AccountSecurity>;
+    deleteAccount(customerId: string): Promise<void>;
   };
   guides: {
     list(): Promise<Guide[]>;

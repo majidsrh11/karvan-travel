@@ -38,6 +38,7 @@ import {
   buildSupport,
 } from "./build-commerce";
 import { STAY_SEEDS, EXTRA_SEEDS } from "./seeds/stays-extras";
+import { buildAccount, type AccountData } from "./build-account";
 import { CURRENCIES } from "@/lib/format";
 import { daysAgoISO } from "./dates";
 
@@ -70,6 +71,8 @@ export interface MockDatabase {
   notifications: Notification[];
   audit: AuditEvent[];
   currencies: CurrencyRate[];
+  /** Seeded traveler-area data (Phase 6). */
+  account: AccountData;
 }
 
 function buildStays(): Stay[] {
@@ -116,6 +119,8 @@ export function createDatabase(): MockDatabase {
   const reviews = buildReviews(tours);
   const partners = buildPartners();
   const commerce = buildCommerce();
+  const sara = people.customers.find((item) => item.id === "cus-sara-ahmadi") ?? people.customers[0];
+  const account = buildAccount(tours, people.bookings, departures, sara);
 
   return {
     destinations,
@@ -144,6 +149,7 @@ export function createDatabase(): MockDatabase {
     notifications: buildNotifications(),
     audit: buildAudit(),
     currencies: CURRENCIES,
+    account,
   };
 }
 

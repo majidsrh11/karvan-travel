@@ -827,3 +827,96 @@ verifiable and free of guesses.
 - **Evidence:** `27/27 checks clean`, `QA_EXIT=0`.
 - **Scope:** every QA script that checks 404 pages or async client views
   (account and admin QA in Phase 6/7).
+
+### L-045 · A CSS grid with no `grid-cols-1` lets one long child widen the whole mobile page
+- **Kind:** not-in-docs
+- **Assumed:** `grid gap-5 lg:grid-cols-2` was a single column on mobile and
+  would shrink to the viewport, because the cards inside already had
+  `overflow-hidden` and `truncate` text.
+- **Happened:** `scripts/qa-phase6.mjs` at a 390px viewport reported
+  `overflow=true` on `/account`, `/account/messages` and `/account/notifications`:
+  `document.documentElement.scrollWidth` was 420, 547 and 452 against a 390px
+  `clientWidth`. A bounding-box probe showed the `Panel` cards 404–531px wide
+  with the header stopping at 390px.
+- **Why:** a grid with no explicit `grid-template-columns` gets an implicit
+  `auto` column. Its minimum size is the largest item's `min-content`, not 0.
+  A truncating title inside a flex row without `min-w-0` on every flex/grid
+  ancestor sets a large `min-content`, so the column — and the page — grows
+  wider than the viewport. `grid-cols-1` in Tailwind 4.3 is
+  `repeat(1, minmax(0, 1fr))`, which caps that minimum at 0.
+- **Fix:** every collapsing grid in `src/components/account/*.tsx` now starts
+  `grid grid-cols-1 gap-…` (28 grids, applied with `sed`), and `Panel` in
+  `ui.tsx` carries `min-w-0`.
+- **Evidence:** `QA_BASE="http://localhost:3005" node scripts/qa-phase6.mjs` →
+  `overview-mobile`, `messages-mobile`, `notifications-mobile` all
+  `overflow=false`, `44/44 checks clean`; Tailwind CSS 4.3.3, Chrome (Playwright
+  1.66.0).
+- **Scope:** any responsive grid whose children contain truncating text or
+  tables — account, admin and public pages.
+
+### L-046 · `useSyncExternalStore` whose `getSnapshot` returns `Date.now()` loops in production and throws React error #185
+- **Kind:** tools
+- **Assumed:** `useSyncExternalStore(subscribe, () => Date.now(), () => 0)` was
+  a safe ticking clock: subscribe fires once a second and the server snapshot
+  is 0.
+- **Happened:** after the extras step, clicking Continue to the payment step
+  produced `Minified React error #185; visit https://react.dev/errors/185`
+  and the page fell to the error boundary (`Something broke … Reference:
+  ERR-13FWAJ`). `#card-number` never mounted. The same step passed on some runs
+  and failed on others.
+- **Why:** React calls `getSnapshot` more than once per render and compares the
+  results with `Object.is`. `Date.now()` changes between two calls that cross a
+  millisecond boundary, so React treats the store as changed, schedules another
+  render, and repeats until it throws the maximum-update-depth error. It only
+  shows when rendering takes more than a millisecond, which is why it was
+  intermittent and did not appear in the dev build.
+- **Fix:** bucket the snapshot to the tick so it is stable within a render:
+  `() => Math.floor(Date.now() / intervalMs) * intervalMs` in `useNow`
+  (`src/components/checkout/hold-timer.tsx`).
+- **Evidence:** after the change, `pnpm build` exit 0 and
+  `QA_BASE="http://localhost:3005" node scripts/qa-phase6.mjs` →
+  `booking-to-trip ref=KRN-BSG5JG inTrips=true detail=true refOnDetail=true`,
+  `44/44 checks clean`; react@19.3.1, react-dom@19.3.1, next@16.5.1.
+- **Scope:** any `useSyncExternalStore` snapshot built from `Date.now()`,
+  `Math.random()` or a fresh object — bucket or cache it.
+
+### L-047 · Playwright `getByText` matches a textarea's live value, so the wait resolves before send finishes
+- **Kind:** tools
+- **Assumed:** waiting for `page.getByText(reply)` after clicking Send proved
+  the message had been saved and rendered in the thread.
+- **Happened:** QA reported `shown=true stored=false` for `message-reply`: the
+  reply text was still in the composer and `karvan:account-threads` in
+  localStorage did not contain it; a debug run showed
+  `textarea value after send: QA reply 1798315217504`. Nothing was wrong in the
+  app — the simulated API was still in flight.
+- **Why:** Playwright 1.66's `getByText` matches `<textarea>` by its current
+  value, not only by text nodes, so the locator found the draft in the
+  composer before `api.messages.send` resolved and cleared it.
+- **Fix:** in `scripts/qa-phase6.mjs`, wait for the sent bubble inside a list
+  item (`locator("li", { hasText: reply })`) and wait for the overlay write with
+  `page.waitForFunction(...)`. The traveler check waits for parsed
+  `firstName === "Qa" && lastName === "Tester"` because name parts are stored
+  separately.
+- **Evidence:** `QA_BASE="http://localhost:3005" node scripts/qa-phase6.mjs` →
+  `message-reply shown=true stored=true`, `traveler-save shown=true stored=true`,
+  `44/44 checks clean`.
+- **Scope:** any QA flow that sends a message, or checks a form value before
+  the async submit resolves.
+
+### L-048 · A new enum value needs its `next-intl` key before QA passes: missing keys appear only when mock data hits that state
+- **Kind:** not-in-docs
+- **Assumed:** every `account.status.*` key was already present because `pnpm
+  build` and the sign-in smoke test passed.
+- **Happened:** `payments-en` and `payments-fa` failed the raw-key probe with
+  `KEYS=["account.status.redeemed"]` and console error
+  `MISSING_MESSAGE: account.status.redeemed (en)`. `next-intl` renders the key
+  string itself when the key is missing.
+- **Why:** the seeded gift cards include a `redeemed` status that only the
+  Payments page renders; no build-time check validates keys against seed data.
+- **Fix:** added `"redeemed"` to `messages/en.account.json`
+  (`"Redeemed"`) and `messages/fa.account.json` (`"استفاده‌شده"`), and parsed
+  both JSON files before rebuilding.
+- **Evidence:** `payments-en` / `payments-fa` → `rawKeys=0`, no console error;
+  `44/44 checks clean`; next-intl@4.17.3, next@16.5.1.
+- **Scope:** every page that renders enum/status values from seeded data in
+  both locales.

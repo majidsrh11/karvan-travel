@@ -109,8 +109,8 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] System pages: 404, 500, maintenance, coming soon, offline
 
 ## Phase 6 — Traveler area
-- [ ] Account shell (sidebar/bottom tabs, tier card)
-- [ ] Overview, trips, trip detail, wishlist, payments, rewards, reviews, travelers, messages, notifications, settings ×4
+- [x] Account shell (sidebar/bottom tabs, tier card)
+- [x] Overview, trips, trip detail, wishlist, payments, rewards, reviews, travelers, messages, notifications, settings ×4
 
 ## Phase 7 — Ops console
 - [ ] Admin shell + dashboard
@@ -177,14 +177,14 @@ Every row must be implemented; see the brief for the exact expectation.
 - [ ] 31 Know-before-you-go + cancellation timeline
 - [ ] 32 Auth split screens with distinct photos
 - [ ] 33 Editorial 404 + 500/maintenance/coming-soon/offline
-- [ ] 34 Dedicated account shell
-- [ ] 35 Next-trip countdown + readiness checklist
-- [ ] 36 Trip cards with payment progress
-- [ ] 37 Boarding-pass summary + status timeline
-- [ ] 38 Wallet with card visuals
-- [ ] 39 Notification center + matrix
-- [ ] 40 Profile + security + preferences + privacy
-- [ ] 41 Rewards hub with referral
+- [x] 34 Dedicated account shell
+- [x] 35 Next-trip countdown + readiness checklist
+- [x] 36 Trip cards with payment progress
+- [x] 37 Boarding-pass summary + status timeline
+- [x] 38 Wallet with card visuals
+- [x] 39 Notification center + matrix
+- [x] 40 Profile + security + preferences + privacy
+- [x] 41 Rewards hub with referral
 - [ ] 42 KPI cards with sparkline + compare
 - [ ] 43 Revenue & bookings combo chart
 - [ ] 44 Action center
