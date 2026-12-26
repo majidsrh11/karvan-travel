@@ -1,0 +1,38 @@
+{
+  "forms": {
+    "errors": {
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "That does not look like an email address.",
+      "passwordRequired": "Enter your password.",
+      "passwordTooShort": "Use at least 10 characters.",
+      "passwordTooLong": "Use no more than 128 characters.",
+      "passwordNeedsLetter": "Include at least one letter.",
+      "passwordNeedsDigit": "Include at least one number.",
+      "passwordsDoNotMatch": "The two passwords do not match.",
+      "nameRequired": "Enter your full name.",
+      "nameTooLong": "That name is too long.",
+      "countryRequired": "Choose your country.",
+      "termsRequired": "Please accept the terms to continue.",
+      "tokenRequired": "This reset link is incomplete.",
+      "codeSixDigits": "Enter the six-digit code.",
+      "codeInvalid": "That code is not the right shape.",
+      "interestsRequired": "Pick at least one interest.",
+      "interestsTooMany": "Pick up to four interests.",
+      "budgetRequired": "Choose a budget.",
+      "budgetTooLow": "That budget is below our shortest journeys.",
+      "budgetTooHigh": "Please contact us directly for journeys above this budget.",
+      "airportInvalid": "Use the three-letter airport code, like IKA.",
+      "firstNameRequired": "Enter the first name as printed in the passport.",
+      "lastNameRequired": "Enter the last name as printed in the passport.",
+      "dateInvalid": "Use the format YYYY-MM-DD.",
+      "nationalityRequired": "Choose a nationality.",
+      "passportInvalid": "Passport numbers are 6–12 letters and digits.",
+      "phoneRequired": "Enter a phone number we can reach you on.",
+      "cardNumberInvalid": "Enter a card number of 13–19 digits.",
+      "cardNameRequired": "Enter the name on the card.",
+      "cardExpiryInvalid": "Use MM/YY.",
+      "cardCvcInvalid": "Enter the three or four digit security code.",
+      "postcodeRequired": "Enter the billing postcode."
+    }
+  }
+}

@@ -97,6 +97,16 @@ export interface NewBookingInput {
   infants: number;
   totalCents: number;
   couponCode?: string | null;
+  /**
+   * Phase 5: a checkout that takes a deposit is `deposit-paid` from the first
+   * second, a full payment is `fully-paid`. Defaults to `pending` so older
+   * callers keep their behaviour.
+   */
+  status?: Booking["status"];
+  /** Only the amount actually charged now (deposit or full). */
+  paidCents?: number;
+  paymentMethod?: Booking["paymentMethod"];
+  extraIds?: string[];
 }
 
 export interface NewLeadInput {

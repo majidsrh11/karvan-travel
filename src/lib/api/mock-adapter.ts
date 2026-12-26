@@ -6,10 +6,31 @@
 import type { KarvanApi, NewBookingInput, NewLeadInput, Paginated, TourFilter } from "./types";
 import type { Booking, Lead, Tour } from "@/lib/schemas";
 import { getDatabase } from "@/lib/mock/db";
+import {
+  addLeadOverlay,
+  clearOverlays,
+  readBookingsOverlay,
+  readLeadsOverlay,
+  upsertBookingOverlay,
+} from "@/lib/mock/local-overlay";
+import { makeBookingRef } from "@/lib/checkout/pricing";
 import { wrapAdapterWithNetwork } from "./mock-network";
 
+/**
+ * In-tab cache of the persisted overlay. `localStorage` is the source of truth
+ * (so a booking survives a navigation or a reload and shows up in the account
+ * and admin areas); this map only avoids re-parsing on every read.
+ */
 const bookingsOverlay = new Map<string, Booking>();
 const leadsOverlay: Lead[] = [];
+let overlaysLoaded = false;
+
+function loadOverlays(): void {
+  if (overlaysLoaded) return;
+  overlaysLoaded = true;
+  for (const booking of readBookingsOverlay()) bookingsOverlay.set(booking.id, booking);
+  leadsOverlay.push(...readLeadsOverlay());
+}
 
 function clone<T>(value: T): T {
   return structuredClone(value);
@@ -176,6 +197,7 @@ export const mockAdapter: KarvanApi = {
 
   bookings: {
     async list(customerId) {
+      loadOverlays();
       const db = getDatabase();
       const merged = [
         ...Array.from(bookingsOverlay.values()),
@@ -190,6 +212,7 @@ export const mockAdapter: KarvanApi = {
       return all.find((booking) => booking.ref === ref) ?? null;
     },
     async create(input: NewBookingInput) {
+      loadOverlays();
       const db = getDatabase();
       const tour = db.tours.find((item) => item.id === input.tourId);
       if (!tour) throw new Error(`Unknown tour ${input.tourId}`);
@@ -197,26 +220,35 @@ export const mockAdapter: KarvanApi = {
       const now = new Date().toISOString();
       const booking: Booking = {
         id,
-        ref: `KRN-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
+        // `makeBookingRef` takes an injectable random source so the shape stays
+        // testable; the prefix is the same one the seed data uses (L-024: never
+        // call randomness in a render, only inside this event-time path).
+        ref: makeBookingRef(),
         tourId: input.tourId,
         departureId: input.departureId,
         customerId: input.customerId,
-        status: "pending",
+        status: input.status ?? "pending",
         adults: input.adults,
         children: input.children,
         infants: input.infants,
         totalCents: input.totalCents,
-        paidCents: 0,
+        paidCents: input.paidCents ?? 0,
         currency: "USD",
         channel: "direct",
         couponCode: input.couponCode ?? null,
+        paymentMethod: input.paymentMethod,
+        extraIds: input.extraIds,
         createdAt: now,
         updatedAt: now,
       };
       bookingsOverlay.set(id, booking);
+      // Mirror into localStorage so the booking survives a navigation and shows
+      // up in `/account/trips` and `/admin/bookings` (brief §8.15).
+      upsertBookingOverlay(booking);
       return clone(booking);
     },
     async payBalance(bookingId, amountCents) {
+      loadOverlays();
       const all = await this.list();
       const existing = all.find((booking) => booking.id === bookingId);
       if (!existing) throw new Error(`Unknown booking ${bookingId}`);
@@ -228,6 +260,7 @@ export const mockAdapter: KarvanApi = {
         updatedAt: new Date().toISOString(),
       };
       bookingsOverlay.set(bookingId, updated);
+      upsertBookingOverlay(updated);
       return clone(updated);
     },
   },
@@ -269,7 +302,7 @@ export const mockAdapter: KarvanApi = {
         createdAt: now,
         updatedAt: now,
       };
-      leadsOverlay.unshift(lead);
+      addLeadOverlay(lead);
       return clone(lead);
     },
   },
@@ -277,6 +310,8 @@ export const mockAdapter: KarvanApi = {
   async resetDemoData() {
     bookingsOverlay.clear();
     leadsOverlay.length = 0;
+    overlaysLoaded = false;
+    clearOverlays();
   },
 };
 

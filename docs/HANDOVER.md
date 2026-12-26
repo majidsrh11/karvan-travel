@@ -121,7 +121,23 @@ because the bundled Chromium download times out here (L-009).
 | Help articles in palette | Not included | Phase 5/6 |
 | App store badges | Text pills, not artwork; QR is a decorative pattern | Phase 8 |
 
-## Phase 5 — Booking & auth (next)
+## Phase 5 — Booking & auth (complete)
+
+Status: built, verified and committed as `feat(phase-5)`. 
+- Files: `src/app/[locale]/(checkout)/`, `src/app/[locale]/(auth)/`,
+  `src/app/[locale]/{not-found,error,maintenance,coming-soon,offline}.tsx`,
+  `src/components/{checkout,auth,system}/`, `src/lib/{auth,checkout}/`,
+  `messages/*.{checkout,auth,system,forms}.json`, `scripts/qa-phase5.mjs`.
+- Checks: typecheck, lint (0 errors, 0 warnings), 90 tests, build all exit 0.
+- QA: `QA_BASE="http://localhost:3005" node scripts/qa-phase5.mjs` → `27/27 checks clean`.
+- Known gap: voucher and invoice are print-ready text downloads, not branded PDF
+  (Phase 8, same as the itinerary).
+- Lessons added in this phase: L-037 … L-044.
+- New lesson: a booking created in `/checkout` lives in browser `localStorage`;
+  any server page that must show it (account, admin) needs a client fallback
+  (L-040, L-042).
+
+### Original Phase 5 brief (kept for reference)
 
 Read brief §8.15, §8.16, §8.17 before starting. Build:
 

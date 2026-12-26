@@ -652,3 +652,178 @@ verifiable and free of guesses.
 - **Evidence:** `scripts/qa-phase4c.mjs` reports all five anchors `ok` and
   `click #departures → scrolled: true`.
 - **Scope:** every scrollspy nav; the Phase 6/7 shells will use the same pattern.
+
+## Phase 5
+
+### L-037 · A demo-credential constant that nobody checks drifts from the seed
+- **Kind:** my-mistake
+- **Assumed:** the login page's "demo credentials" chip could advertise
+  `sara@karvan.travel` / `daniel@karvan.travel`; the seed surely uses something
+  similar, and the password is the only thing that matters in a mock.
+- **Happened:** the Phase 5 test
+  `demo accounts > point at seeded customers so a signed-in checkout can prefill`
+  failed with
+  `AssertionError: expected 'sara.ahmadi@example.com' to be 'sara@karvan.travel'`.
+  The real seed values are `sara.ahmadi@example.com` (`build-people.ts:54`) and
+  `daniel@karvanjourneys.example` (`build-partners.ts:52`).
+- **Why:** the email is the only field that joins a sign-in to a row. A chip that
+  autofills an address no customer owns produces a session with no trips, and the
+  failure looks like "the account area is broken" rather than "the demo chip is
+  wrong". Nothing in typecheck, lint or the build compares a constant to seed
+  data — only a test that loads both can.
+- **Fix:** `DEMO_ACCOUNTS` in `src/lib/auth/validation.ts` now carries the seed
+  emails plus the `customerId` / `staffId` they resolve to, and the test asserts
+  the pairing against `mockAdapter.customers.byId`.
+- **Evidence:** the assertion failure above; after the change,
+  `KARVAN_MOCK_INSTANT=1 pnpm test:run` → `Test Files 12 passed (12)`,
+  `Tests 90 passed (90)`.
+- **Scope:** every demo credential chip (Phase 5 auth, Phase 6 account, Phase 7
+  admin); read the identifier from the seed, never type it by hand.
+
+### L-038 · `pnpm` on Windows PowerShell prints a `NativeCommandError` block on success
+- **Kind:** tools
+- **Assumed:** a red `RemoteException` / `NativeCommandError` in the output meant
+  the check had failed, so the first few runs looked broken.
+- **Happened:** every `pnpm <script>` run printed
+  ```
+  pnpm.exe : $ next typegen && tsc --noEmit
+  At C:\Users\MAJID\AppData\Roaming\npm\pnpm.ps1:14 char:3
+  +   & "$basedir/node_modules/pnpm/pnpm.exe"   $args
+  +   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : NotSpecified: ($ next typegen && tsc --noEmit:String) [], RemoteException
+  ```
+  and still exited `0` with the real output underneath.
+- **Why:** `pnpm.ps1` writes the resolved script line to stderr; PowerShell turns
+  any stderr line from a native command into an `ErrorRecord`. It is the script
+  echo, not an error.
+- **Fix:** judge a check by the exit code, not by the presence of red text —
+  `pnpm lint 2>&1 | Select-Object -Last 6; "EXIT: $LASTEXITCODE"` prints
+  `EXIT: 0`. Keep `Select-Object -Last N` so the real tail is not buried.
+- **Evidence:** `pnpm typecheck` → `✓ Types generated successfully`, then
+  `TYPECHECK EXIT: 0`; `pnpm lint` → `EXIT: 0`; `pnpm build` → `BUILD EXIT: 0`
+  with `○ /en/track-booking` and `ƒ Proxy (Middleware)` in the route summary.
+  pnpm 12.29.0, PowerShell 5.1.
+- **Scope:** every verification run on this machine; the Phase 8 `qa:*` scripts
+  must not treat stderr noise as failure either.
+
+### L-039 · Zod enum referenced before its declaration is a runtime TDZ crash, not a type error
+- **Kind:** not-in-docs
+- **Assumed:** adding `paymentMethod: paymentMethodSchema.optional()` to
+  `bookingSchema` was safe because the enum is declared in the same file.
+- **Happened:** TypeScript is happy with a forward `const` reference inside an
+  object literal's *type* position, but `z.object({...})` evaluates the shape at
+  module load, so `paymentMethodSchema` is read while still in its temporal dead
+  zone — `ReferenceError: Cannot access 'paymentMethodSchema' before
+  initialization` the first time anything imports the schemas module. Caught while
+  writing the edit; the enum was moved above `bookingSchema` before any run.
+- **Why:** `z.object` runs eagerly at import time, unlike a `type` which is erased.
+  A `const` declared below the call site is uninitialised at that moment.
+- **Fix:** declare the enum (and its inferred type) above the first schema that
+  uses it; a comment at the declaration says why the order matters.
+- **Evidence:** reading `src/lib/schemas/index.ts` after the first edit showed
+  `paymentMethodSchema` at line 289 and `bookingSchema` using it at 280;
+  `pnpm typecheck` → exit 0 and `KARVAN_MOCK_INSTANT=1 pnpm test:run` → 90 tests
+  pass after the reorder. **Unverified:** the exact ReferenceError text was not
+  reproduced by running the broken order.
+- **Scope:** `src/lib/schemas/index.ts` and every eager builder (`z.object`,
+  `z.enum`, module-level `Map`s) that reads a later declaration.
+
+### L-040 · A module-local `Map` overlay does not survive the navigation your own brief requires
+- **Kind:** not-in-docs
+- **Assumed:** Phase 2's `bookingsOverlay = new Map()` inside `mock-adapter.ts` was
+  enough to satisfy "the booking must appear in `/account/trips` and
+  `/admin/bookings`".
+- **Happened:** it is enough within one page session, but the requirement is about
+  a *different route after checkout*. A client-side navigation keeps the module
+  instance of an already-loaded chunk only by luck of bundling; a reload or a
+  fresh entry into `/account/trips` drops the Map and the booking vanishes.
+- **Why:** the overlay lives in memory of whichever JS context imported it — in
+  the App Router a server render and the browser are two different contexts, and
+  a hard load starts with an empty one.
+- **Fix:** mirror every write into `localStorage` under one key per collection
+  (`src/lib/mock/local-overlay.ts`), merge seed + overlay on read, keep the Map as
+  a write-through cache, and clear both in `resetDemoData()`. Reads stay
+  server-safe (`typeof window === "undefined"` returns no overlay) so prerender
+  remains deterministic (L-021/L-022).
+- **Evidence:** `src/lib/mock/__tests__/checkout.test.ts` →
+  `persists the booking to storage so a navigation does not lose it` asserts the
+  `karvan:bookings-overlay` key holds the new ref, and
+  `clears the overlay on resetDemoData` asserts it empties; both pass in the
+  90-test run.
+- **Scope:** every mock mutation that must be visible on another route —
+  bookings now, leads already, wishlist/reviews in Phase 6.
+
+### L-041 · `Field` clones its direct child, so a wrapper `<div>` steals the `id`
+- **Kind:** my-mistake
+- **Assumed:** wrapping an `<Input>` in a `<div className="relative">` for the
+  card-brand badge was harmless; `Field` still received the input.
+- **Happened:** `Field` calls `React.cloneElement(children, { id: htmlFor, … })`.
+  With a `<div>` as the direct child, the `id="card-number"` landed on the div and
+  the `<input>` had no id. The label's `htmlFor` pointed at a div, and QA failed
+  with `Element is not an <input> … locator resolved to <div id="card-number">`.
+- **Why:** `cloneElement` attaches props to the element it is given, not to
+  descendants. TypeScript cannot see the mismatch because the props type is
+  `Record<string, unknown>`.
+- **Fix:** `NumberInput` in `card-form.tsx` accepts the cloned props and spreads
+  them onto the real `<Input>`, keeping the badge in its wrapper.
+- **Evidence:** QA `booking-flow` filled `#card-number` and `#card-name` after the
+  fix; the failure before it is quoted above.
+- **Scope:** every `Field` whose child is a wrapper component (selects, comboboxes,
+  password-with-toggle in Phase 6/7); the direct child must forward `id`.
+
+### L-042 · A booking saved only in `localStorage` is invisible to a server page
+- **Kind:** not-in-docs
+- **Assumed:** L-040's persisted overlay would let `/checkout/success/[ref]`
+  resolve a fresh booking because the adapter merges seed + overlay on read.
+- **Happened:** the overlay is read only in the browser (`typeof window ===
+  "undefined"` returns none, L-021/L-022). The server RSC render of the success
+  page found no booking and called `notFound()`, so a real completed checkout
+  landed on 404 (`ref=KRN-… visible=false`, screenshot showed the dune 404).
+- **Why:** the App Router renders the page on the server first, even during a
+  client-side navigation. Server and browser are separate JS contexts, and the
+  server has no access to `localStorage`.
+- **Fix:** `SuccessView` is a client component; the server page renders it when
+  the seed has the ref, and otherwise renders `SuccessClient`, which resolves the
+  ref through `api.bookings.byRef` in the browser (plain `useEffect`, because no
+  `QueryProvider` is mounted in the checkout layout) and calls `notFound()` only
+  when the ref truly does not exist. It shows a skeleton while loading.
+- **Evidence:** `scripts/qa-phase5.mjs` → `booking-flow ref=KRN-J6QTF6
+  visible=true`, `27/27 checks clean`; the success screenshot shows the boarding
+  pass.
+- **Scope:** every route that reads a mock mutation made in another route
+  (`/account/trips`, `/admin/bookings` in Phase 6/7) — a server page must have a
+  client fallback or read the data on the client.
+
+### L-043 · A JSX prop named `ref` trips the React Hooks lint rule
+- **Kind:** tools
+- **Assumed:** `<SuccessClient ref={ref} />` was a normal prop pass.
+- **Happened:** `pnpm lint` failed with `react-hooks/refs`: `Passing a ref to a
+  function may read its value during render`, pointing at `api.bookings.byRef(ref)`
+  in the server page — the value was never touched like a React ref.
+- **Why:** the compiler-backed rule treats a prop or value it sees passed as
+  `ref=` as a React ref, escaping the page component's scope. Renaming the local
+  variable did not help; only removing `ref=` from the JSX did.
+- **Fix:** the prop is `reference` on `SuccessClient`.
+- **Evidence:** after the rename `pnpm lint` → exit 0 with zero warnings;
+  `pnpm typecheck` and `pnpm build` also exit 0.
+- **Scope:** any component prop named `ref` that is not a DOM/React ref — use
+  `reference` or a domain name instead.
+
+### L-044 · QA must wait for async UI, and must not count a 404 route's own document as a broken link
+- **Kind:** my-mistake
+- **Assumed:** fixed 600 ms waits and the `response` listener were safe for all
+  pages.
+- **Happened:** two failures in `qa-phase5.mjs`: (1) the 404 check listed
+  `/this-page-does-not-exist` as a real 404 even though that is the expected
+  status; (2) after the success page moved to a client lookup with simulated API
+  latency, the screenshot was taken during the skeleton and `refVisible` was
+  false; `#card-name` also timed out once on a fixed 500 ms wait.
+- **Why:** the listener recorded every status ≥ 400, and fixed timeouts race the
+  mock network (150–600 ms per call, L-025).
+- **Fix:** ignore the document response when the target is a `notfound` route;
+  wait on `getByText(ref).waitFor()` and `locator("#card-number").waitFor()`
+  instead of fixed delays; `SuccessClient` now fetches tour and departures with
+  `Promise.all`.
+- **Evidence:** `27/27 checks clean`, `QA_EXIT=0`.
+- **Scope:** every QA script that checks 404 pages or async client views
+  (account and admin QA in Phase 6/7).

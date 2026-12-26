@@ -100,11 +100,13 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
       empty (Decision D-011); hero, destinations and styles are filled.
 
 ## Phase 5 — Booking & auth
-- [ ] `/checkout` multi-step (travelers → extras → payment → review)
-- [ ] `/checkout/success/[ref]`, `/checkout/failed`
-- [ ] PDFs: itinerary, voucher, invoice
-- [ ] Auth pages (login, register, forgot, reset, verify, two-factor, magic-link, onboarding)
-- [ ] System pages: 404, 500, maintenance, coming soon, offline
+- [x] `/checkout` multi-step (travelers → extras → payment → review)
+- [x] `/checkout/success/[ref]`, `/checkout/failed`
+- `[~]` PDFs: itinerary, voucher, invoice — voucher and invoice download as
+      print-ready text documents in the browser; a branded PDF via
+      `@react-pdf/renderer` stays in Phase 8 (same gap as Phase 4's itinerary).
+- [x] Auth pages (login, register, forgot, reset, verify, two-factor, magic-link, onboarding)
+- [x] System pages: 404, 500, maintenance, coming soon, offline
 
 ## Phase 6 — Traveler area
 - [ ] Account shell (sidebar/bottom tabs, tier card)

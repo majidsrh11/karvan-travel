@@ -1,0 +1,60 @@
+{
+  "system": {
+    "notFound": {
+      "overline": "404",
+      "title": "This road leads nowhere — yet",
+      "lede": "The page you followed is not on our map. The dunes keep what they take.",
+      "search": "Search tours and destinations",
+      "searchCta": "Search",
+      "popular": "Popular destinations",
+      "home": "Back to the beginning"
+    },
+    "error": {
+      "overline": "Something broke",
+      "title": "We dropped the map",
+      "lede": "The page failed to load. Nothing is lost — try again, and if it keeps happening, quote the reference below.",
+      "retry": "Try again",
+      "status": "Check system status",
+      "id": "Reference",
+      "home": "Back to home"
+    },
+    "maintenance": {
+      "overline": "Scheduled work",
+      "title": "We are repaving the road",
+      "lede": "Karvan is offline for a short maintenance window. Bookings in progress are not affected.",
+      "backAt": "Back at {time}",
+      "countdown": {
+        "days": "days",
+        "hours": "hours",
+        "minutes": "minutes",
+        "seconds": "seconds"
+      },
+      "notify": "Email me when we are back",
+      "notifyPlaceholder": "you@example.com",
+      "notified": "We will write to you the moment we are back.",
+      "support": "Urgent? Call +1 555 0142"
+    },
+    "comingSoon": {
+      "overline": "Coming soon",
+      "title": "A new route is being drawn",
+      "lede": "Sign up and be first when it opens. No spam, one email.",
+      "countdown": {
+        "days": "days",
+        "hours": "hours",
+        "minutes": "minutes",
+        "seconds": "seconds"
+      },
+      "notify": "Tell me when it opens",
+      "notifyPlaceholder": "you@example.com",
+      "notified": "You are on the list."
+    },
+    "offline": {
+      "overline": "Offline",
+      "title": "The lighthouse is dark",
+      "lede": "You are offline. Anything you downloaded is still here — the rest will load when the signal returns.",
+      "cached": "Open your cached itinerary",
+      "retry": "Try again",
+      "hint": "This page is cached by the service worker, so it also works in a tunnel."
+    }
+  }
+}

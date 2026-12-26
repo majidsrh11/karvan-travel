@@ -241,6 +241,21 @@ export const bookingStatusSchema = z.enum([
 ]);
 export type BookingStatus = z.infer<typeof bookingStatusSchema>;
 
+/**
+ * Declared before `bookingSchema` on purpose: the booking row stores how it was
+ * paid, and `z.object({...})` evaluates its shape immediately, so a `const`
+ * declared further down the file would be in its temporal dead zone.
+ */
+export const paymentMethodSchema = z.enum([
+  "card",
+  "paypal",
+  "apple-pay",
+  "google-pay",
+  "bank-transfer",
+  "usdt",
+]);
+export type PaymentMethod = z.infer<typeof paymentMethodSchema>;
+
 export const bookingSchema = z.object({
   id: z.string(),
   ref: z.string(),
@@ -257,22 +272,19 @@ export const bookingSchema = z.object({
   currency: z.string().length(3),
   channel: z.enum(["direct", "organic", "paid", "agent", "referral"]),
   couponCode: z.string().nullable(),
+  /**
+   * Optional so the seed stays valid: bookings made in `/checkout` record how
+   * the deposit was taken and which add-ons were bought, the 321 seeded rows
+   * predate both fields (Phase 5).
+   */
+  paymentMethod: paymentMethodSchema.optional(),
+  extraIds: z.array(z.string()).optional(),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
 });
 export type Booking = z.infer<typeof bookingSchema>;
 
 /* ------------------------------------------------------- payment / refund */
-
-export const paymentMethodSchema = z.enum([
-  "card",
-  "paypal",
-  "apple-pay",
-  "google-pay",
-  "bank-transfer",
-  "usdt",
-]);
-export type PaymentMethod = z.infer<typeof paymentMethodSchema>;
 
 export const paymentSchema = z.object({
   id: z.string(),

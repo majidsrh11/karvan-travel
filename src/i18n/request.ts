@@ -56,9 +56,28 @@ export default getRequestConfig(async ({ requestLocale }) => {
     string,
     unknown
   >;
+  const checkout = (await import(`../../messages/${locale}.checkout.json`)).default as Record<
+    string,
+    unknown
+  >;
+  const auth = (await import(`../../messages/${locale}.auth.json`)).default as Record<
+    string,
+    unknown
+  >;
+  const system = (await import(`../../messages/${locale}.system.json`)).default as Record<
+    string,
+    unknown
+  >;
+  const forms = (await import(`../../messages/${locale}.forms.json`)).default as Record<
+    string,
+    unknown
+  >;
 
   return {
     locale,
-    messages: mergeMessages(mergeMessages(mergeMessages(core, shell), pages), home),
+    messages: [core, shell, pages, home, checkout, auth, system, forms].reduce(
+      (merged, next) => mergeMessages(merged, next),
+      {} as Record<string, unknown>,
+    ),
   };
 });

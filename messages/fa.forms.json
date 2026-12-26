@@ -1,0 +1,38 @@
+{
+  "forms": {
+    "errors": {
+      "emailRequired": "ایمیل خود را وارد کنید.",
+      "emailInvalid": "این نشانی ایمیل معتبر نیست.",
+      "passwordRequired": "گذرواژهٔ خود را وارد کنید.",
+      "passwordTooShort": "دست‌کم ۱۰ نویسه استفاده کنید.",
+      "passwordTooLong": "بیشتر از ۱۲۸ نویسه نباشد.",
+      "passwordNeedsLetter": "دست‌کم یک حرف داشته باشد.",
+      "passwordNeedsDigit": "دست‌کم یک رقم داشته باشد.",
+      "passwordsDoNotMatch": "دو گذرواژه یکسان نیستند.",
+      "nameRequired": "نام و نام خانوادگی خود را وارد کنید.",
+      "nameTooLong": "این نام بیش از حد بلند است.",
+      "countryRequired": "کشور خود را انتخاب کنید.",
+      "termsRequired": "برای ادامه، شرایط را بپذیرید.",
+      "tokenRequired": "این پیوند بازنشانی کامل نیست.",
+      "codeSixDigits": "کد شش‌رقمی را وارد کنید.",
+      "codeInvalid": "این کد قالب درستی ندارد.",
+      "interestsRequired": "دست‌کم یک علاقه انتخاب کنید.",
+      "interestsTooMany": "حداکثر چهار علاقه انتخاب کنید.",
+      "budgetRequired": "بودجه را انتخاب کنید.",
+      "budgetTooLow": "این بودجه از کوتاه‌ترین سفرهای ما کمتر است.",
+      "budgetTooHigh": "برای سفرهای بالاتر از این بودجه با ما تماس بگیرید.",
+      "airportInvalid": "کد سه‌حرفی فرودگاه را بنویسید، مانند IKA.",
+      "firstNameRequired": "نام را همان‌گونه که در گذرنامه آمده وارد کنید.",
+      "lastNameRequired": "نام خانوادگی را همان‌گونه که در گذرنامه آمده وارد کنید.",
+      "dateInvalid": "قالب تاریخ YYYY-MM-DD است.",
+      "nationalityRequired": "تابعیت را انتخاب کنید.",
+      "passportInvalid": "شمارهٔ گذرنامه ۶ تا ۱۲ حرف و رقم است.",
+      "phoneRequired": "شماره‌ای وارد کنید که بتوانیم با شما تماس بگیریم.",
+      "cardNumberInvalid": "شمارهٔ کارت باید ۱۳ تا ۱۹ رقم باشد.",
+      "cardNameRequired": "نام روی کارت را وارد کنید.",
+      "cardExpiryInvalid": "قالب ماه/سال را رعایت کنید: MM/YY.",
+      "cardCvcInvalid": "کد امنیتی سه یا چهاررقمی را وارد کنید.",
+      "postcodeRequired": "کد پستی صورتحساب را وارد کنید."
+    }
+  }
+}

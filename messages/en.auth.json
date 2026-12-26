@@ -1,0 +1,205 @@
+{
+  "auth": {
+    "backToSite": "Back to site",
+    "or": "or",
+    "demoTitle": "Demo credentials",
+    "demoTraveler": "Traveler",
+    "demoAdmin": "Admin",
+    "demoHint": "Autofills the form — nothing leaves this browser.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "quoteLabel": "From our travelers",
+    "quotes": {
+      "login": {
+        "location": "Kyoto, Japan",
+        "quote": "We arrived in the rain and the guide had umbrellas and a plan. That set the tone for nine days.",
+        "by": "Sara A., Tehran"
+      },
+      "register": {
+        "location": "Bali, Indonesia",
+        "quote": "I signed up for one trip and stayed for three. The account area kept every document in one place.",
+        "by": "Tom B., Manchester"
+      },
+      "forgot": {
+        "location": "Tokyo, Japan",
+        "quote": "Sixteen days, four cities, and not one moment where I had to work something out myself.",
+        "by": "Neda K., Isfahan"
+      },
+      "reset": {
+        "location": "Maldives",
+        "quote": "They moved our atoll when the weather turned, and it was better than the original plan.",
+        "by": "Jules M., Lyon"
+      },
+      "verify": {
+        "location": "Kerala, India",
+        "quote": "The backwaters were slow and the guide knew every family on the bank by name.",
+        "by": "Priya R., London"
+      },
+      "twoFactor": {
+        "location": "Ha Long Bay, Vietnam",
+        "quote": "Two clicks to pay the balance and the e-tickets were in my inbox before I closed the laptop.",
+        "by": "Omid S., Dubai"
+      },
+      "magicLink": {
+        "location": "Jaipur, India",
+        "quote": "No password to forget, and the link landed in under a minute.",
+        "by": "Clara V., Berlin"
+      },
+      "onboarding": {
+        "location": "Samarkand, Uzbekistan",
+        "quote": "It asked three questions and then only showed me the journeys I actually wanted.",
+        "by": "Ramin H., Toronto"
+      }
+    },
+    "locations": {
+      "kyoto": "Kyoto, Japan",
+      "isfahan": "Isfahan, Iran",
+      "marrakesh": "Marrakesh, Morocco",
+      "samarkand": "Samarkand, Uzbekistan",
+      "cappadocia": "Cappadocia, Türkiye",
+      "kerala": "Kerala, India"
+    },
+    "login": {
+      "title": "Welcome back",
+      "lede": "Sign in to see your trips, documents and payments.",
+      "email": "Email",
+      "password": "Password",
+      "remember": "Keep me signed in on this device",
+      "forgot": "Forgot your password?",
+      "submit": "Sign in",
+      "signingIn": "Signing in…",
+      "social": "Continue with {provider}",
+      "magicLink": "Email me a sign-in link",
+      "noAccount": "First time here?",
+      "createAccount": "Create an account",
+      "wrong": "That email and password do not match. Try the demo chip below.",
+      "success": "Signed in. Taking you to your trips…"
+    },
+    "register": {
+      "title": "Create your account",
+      "lede": "Save travelers, keep documents together and pay the balance in one click.",
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "confirm": "Repeat password",
+      "country": "Country",
+      "marketing": "Send me journey ideas a few times a year",
+      "terms": "I agree to the terms and the privacy policy",
+      "submit": "Create account",
+      "creating": "Creating your account…",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "strength": {
+        "label": "Password strength",
+        "empty": "—",
+        "weak": "Weak",
+        "fair": "Fair",
+        "strong": "Strong"
+      },
+      "rules": {
+        "length": "At least 10 characters",
+        "letter": "One letter",
+        "digit": "One number"
+      },
+      "checkEmail": "Check your inbox — we sent a six-digit code to {email}."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "lede": "Type the email on your account and we will send a reset link.",
+      "submit": "Send reset link",
+      "sending": "Sending…",
+      "sent": "If an account exists for {email}, the link is on its way. It expires in 30 minutes.",
+      "backToLogin": "Back to sign in",
+      "email": "Email",
+      "openMail": "Open your mail app"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "lede": "This link is single-use. Pick something you have not used elsewhere.",
+      "password": "New password",
+      "confirm": "Repeat new password",
+      "submit": "Save password",
+      "saving": "Saving…",
+      "done": "Password changed. You can sign in now.",
+      "invalid": "This reset link is not valid or has expired. Request a new one.",
+      "requestNew": "Request a new link"
+    },
+    "verify": {
+      "title": "Confirm your email",
+      "lede": "We sent a six-digit code to {email}.",
+      "code": "Six-digit code",
+      "submit": "Confirm email",
+      "verifying": "Verifying…",
+      "resend": "Send the code again",
+      "resendIn": "Send again in {time}",
+      "resent": "A new code is on its way.",
+      "openMail": "Open your mail app",
+      "wrong": "That code is not right. Codes expire after ten minutes.",
+      "skip": "I will do this later"
+    },
+    "twoFactor": {
+      "title": "Two-step verification",
+      "lede": "Enter the six-digit code from your authenticator app.",
+      "code": "Authentication code",
+      "submit": "Verify",
+      "verifying": "Checking…",
+      "useRecovery": "Use a recovery code instead",
+      "useApp": "Use the authenticator app",
+      "recovery": "Recovery code",
+      "recoveryHint": "One of the ten codes you saved when you turned this on.",
+      "trust": "Trust this device for 30 days",
+      "wrong": "That code is not valid. Check the clock on your phone.",
+      "pasteHint": "You can paste the whole code."
+    },
+    "magicLink": {
+      "title": "Sign in without a password",
+      "lede": "We email you a link that signs you in once. No password to remember.",
+      "email": "Email",
+      "submit": "Email me the link",
+      "sending": "Sending…",
+      "sent": "The link is on its way to {email}. It works once and expires in 15 minutes.",
+      "openMail": "Open your mail app",
+      "backToLogin": "Use a password instead"
+    },
+    "onboarding": {
+      "title": "Tell us how you travel",
+      "lede": "Three questions, then the home page is yours.",
+      "step": "Step {current} of {total}",
+      "interests": {
+        "title": "What pulls you in?",
+        "lede": "Pick up to four. We use them to order the tours you see.",
+        "culture": "Culture & history",
+        "food": "Food & markets",
+        "adventure": "Adventure & trekking",
+        "beach": "Beaches & islands",
+        "wildlife": "Wildlife",
+        "wellness": "Wellness & slow travel",
+        "photography": "Photography",
+        "shopping": "Craft & shopping"
+      },
+      "budget": {
+        "title": "Budget and pace",
+        "lede": "Roughly what do you spend per person on a two-week journey?",
+        "pace": "Preferred pace",
+        "pacies": {
+          "slow": "Slow — two or three bases, long stays",
+          "balanced": "Balanced — a new place every few days",
+          "full": "Full — see as much as possible"
+        }
+      },
+      "home": {
+        "title": "Where do you fly from?",
+        "lede": "So we can show flight times and visa notes that apply to you.",
+        "airport": "Home airport",
+        "airportHint": "Three-letter code, like IKA or LHR.",
+        "currency": "Currency",
+        "language": "Language"
+      },
+      "next": "Continue",
+      "back": "Back",
+      "finish": "See my journeys",
+      "finishing": "Setting things up…",
+      "done": "All set. Your home page is tuned to your answers."
+    }
+  }
+}
