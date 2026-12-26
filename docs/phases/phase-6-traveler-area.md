@@ -141,6 +141,26 @@ If a claim was not verified by running something, write **Unverified** and say
 so. Also append any real decisions to `docs/DECISIONS.md`, and record anything
 deferred in `PLAN.md` as `[~]` with the gap stated.
 
+### Record every lesson in UpFork at once (mandatory)
+Every lesson you add to `docs/LESSONS.md` must also be recorded **right away**
+as a private draft in the user's UpFork account with the MCP tool
+`draft_lesson` (server `majid.upfork.dev`). Do not wait for the end of the phase.
+- Call `search_lessons` first with the error text or package, so you do not
+  repeat a published lesson.
+- Use the user's earlier way: leave `product` out (no product), `kind`
+  `tools` (or the true kind if it is not a tools lesson), `learned_by` `ai`,
+  and `model` = your own model name.
+- Fill every field from the LESSONS.md entry: `title` (clear, up to 120 chars,
+  not a command line), `rule` (up to 200 chars), `snippet` (before/after,
+  up to 1500), `check` (up to 400), `applies_to`, `assumed`, `happened`,
+  `fix`, `evidence`, and `packages` / `topic` when they apply.
+- Limit: 10 drafts a day. If a draft still waits, pass its `id` to replace it.
+- If the MCP tools are not available in the session, say so in the final
+  report and list the lessons that still need a draft.
+- In the final report, include the list of drafts created (title, id, state)
+  from `my_lesson_drafts`. Publishing a draft is done by the user on
+  upfork.dev/developer/lessons; do not try to publish it.
+
 ## Done means
 1. `pnpm typecheck` → exit 0
 2. `pnpm lint` → exit 0 with **zero** errors and **zero** warnings
