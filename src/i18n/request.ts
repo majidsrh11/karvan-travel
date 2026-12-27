@@ -76,10 +76,14 @@ export default getRequestConfig(async ({ requestLocale }) => {
     string,
     unknown
   >;
+  const admin = (await import(`../../messages/${locale}.admin.json`)).default as Record<
+    string,
+    unknown
+  >;
 
   return {
     locale,
-    messages: [core, shell, pages, home, checkout, auth, system, forms, account].reduce(
+    messages: [core, shell, pages, home, checkout, auth, system, forms, account, admin].reduce(
       (merged, next) => mergeMessages(merged, next),
       {} as Record<string, unknown>,
     ),

@@ -920,3 +920,69 @@ verifiable and free of guesses.
   `44/44 checks clean`; next-intl@4.17.3, next@16.5.1.
 - **Scope:** every page that renders enum/status values from seeded data in
   both locales.
+
+### L-049 · A heatmap's `sr-only` spans escaped an `overflow-x-auto` rail and made the whole page 562px wide on a 390px phone
+- **Kind:** tools
+- **Assumed:** the occupancy heatmap rail (`overflow-x-auto`) clipped its cells,
+  so a 12-column heatmap could not widen the dashboard on mobile.
+- **Happened:** `dashboard-mobile` failed the QA overflow check. A probe read
+  `documentElement.scrollWidth = 562` while `body.scrollWidth = 390`, and
+  `getComputedStyle` on every ancestor showed `scrollWidth === clientWidth`.
+  Setting `overflow: hidden` anywhere changed nothing; hiding the heatmap grid
+  dropped the document back to 390.
+- **Why:** every heatmap cell carried `<span className="sr-only">{percent}%</span>`.
+  Tailwind's `sr-only` is `position: absolute`; the rail had no `position`, so the
+  spans were positioned against the nearest positioned ancestor — outside the
+  rail's clip.
+- **Fix:** `relative` on both scroll rails (`charts.tsx` heatmap, the top-tours
+  table wrapper), and the heatmap moved from `min-w` on the grid to fluid
+  `minmax(0,1fr)` tracks so the week labels never force a width.
+- **Evidence:** the same probe after the fix reads `documentElement.scrollWidth
+  = 390`; `QA_BASE="http://localhost:3005" node scripts/qa-phase7.mjs` →
+  `38/38 checks clean`, `dashboard-mobile: no horizontal overflow`.
+- **UpFork:** this is published lesson **L-R71P** ("Tailwind's sr-only is
+  position:absolute: a scroll rail without `relative` doesn't clip its cards'
+  hidden text"); it was confirmed against this build with tailwindcss@4.3.3,
+  next@16.5.1 and playwright@1.66.0 rather than redrafted.
+- **Scope:** every horizontal rail, table scroller or carousel whose children
+  contain `sr-only` or any absolutely positioned text.
+
+### L-050 · A "this week" dashboard widget was empty because the seeded departures skip the holiday week
+- **Kind:** not-in-docs
+- **Assumed:** 535 seeded departures over the next 12 months guarantee rows in
+  any seven-day window, so "Departures this week" will always fill.
+- **Happened:** on 2026-12-27 the dashboard showed only the empty state in
+  English, Persian and dark mode. A probe printed `in week 0`; the first future
+  departure was `2027-01-14` (Cairo), three weeks out.
+- **Why:** the seed builds departures from a fixed pattern, not from "today";
+  holiday weeks genuinely have none. An empty operations widget looks broken
+  even when it is honest.
+- **Fix:** `buildAdminDashboard` returns `departuresFallback: true` and the next
+  six future departures when the seven-day window is empty; the panel subtitle
+  says "No departures in the next seven days — showing the next ones"
+  (`admin.dashboard.departures.fallback`, en + fa).
+- **Evidence:** probe output `in week 0` then the next eight dates; the same
+  `qa-phase7.mjs` run shows six departures with the fallback subtitle in the
+  en/fa/dark screenshots, `38/38 checks clean`.
+- **Scope:** every widget with a relative time window over seeded demo data —
+  departures, "due this week", "new this month", leaderboards.
+
+### L-051 · Net revenue summed `booking.paidCents`, so refunds never left the figure
+- **Kind:** not-in-docs
+- **Assumed:** a booking row's `paidCents` is money the operator kept, so the
+  sum of `paidCents` in a period is net revenue.
+- **Happened:** the first KPI draft showed net revenue moving with gross and
+  never dropping when the refund queue grew; refunds lived in their own table
+  the dashboard never read.
+- **Why:** money enters through `payments` (status `succeeded`) and leaves
+  through `refunds` (status `approved` or `paid`). A booking total is the sale,
+  not the cash movement.
+- **Fix:** `buildAdminDashboard` computes net revenue as succeeded payments in
+  the range minus approved/paid refunds in the range, and every KPI is covered
+  by `src/lib/mock/admin.test.ts` (the test recomputes gross and bookings from
+  the same rows).
+- **Evidence:** `KARVAN_MOCK_INSTANT=1 pnpm test:run` → `116 passed` (six new
+  admin tests); dashboard 30-day figures gross `$391,207` vs net `$17,392`, which
+  is what the ledger holds.
+- **Scope:** any analytics layer over bookings/payments/refunds; never label a
+  sale total as revenue.

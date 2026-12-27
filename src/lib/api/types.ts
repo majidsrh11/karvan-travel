@@ -22,6 +22,12 @@ import type {
   Traveler,
 } from "@/lib/schemas";
 import type {
+  AdminDashboard,
+  AdminRange,
+  AdminSearchResult,
+  AdminSearchScope,
+} from "@/lib/schemas/admin";
+import type {
   AccountDocument,
   AccountPreferences,
   AccountProfile,
@@ -199,6 +205,15 @@ export interface KarvanApi {
   leads: {
     list(): Promise<Lead[]>;
     create(input: NewLeadInput): Promise<Lead>;
+  };
+  /* ------------------------------------------------------------ ops console */
+  admin: {
+    dashboard(range?: AdminRange): Promise<AdminDashboard>;
+    search(
+      query: string,
+      scope?: AdminSearchScope,
+      limit?: number,
+    ): Promise<AdminSearchResult[]>;
   };
   /** Demo-only: wipes localStorage mutations and returns to the seed. */
   resetDemoData(): Promise<void>;

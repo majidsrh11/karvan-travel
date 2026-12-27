@@ -113,7 +113,18 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] Overview, trips, trip detail, wishlist, payments, rewards, reviews, travelers, messages, notifications, settings ×4
 
 ## Phase 7 — Ops console
-- [ ] Admin shell + dashboard
+- [x] Admin shell — grouped searchable sidebar (collapsed state persisted), workspace switcher,
+      top bar with breadcrumbs, ⌘K global search over bookings/customers/tours/invoices,
+      quick-create menu, date-range context, notifications (fed by the action center),
+      theme/locale toggles, avatar menu, shortcuts dialog (`?`), mobile drawer
+- [x] Dashboard `/admin` — 6 KPI cards with sparkline + delta, revenue/bookings combo chart
+      with previous-period line, departures (7-day window, labelled fallback when empty),
+      pipeline donut, conversion funnel, top destinations (bubble map + ranked list),
+      top tours table, occupancy heatmap, action center, channel performance,
+      recent activity, team on duty. All figures computed from the seeded db
+- `[~]` Shell gaps: quick-create actions, `/admin/reports` and every module link are shown
+      as "Soon" (no dead links) until their modules ship; drag-to-rearrange and per-widget
+      menus are not built yet; global-search results show a peek but cannot open a record yet
 - [ ] Bookings (list/calendar/board/create/detail/edit)
 - [ ] Departures + manifest
 - [ ] Tours (list, builder wizard, overview)
@@ -185,14 +196,14 @@ Every row must be implemented; see the brief for the exact expectation.
 - [x] 39 Notification center + matrix
 - [x] 40 Profile + security + preferences + privacy
 - [x] 41 Rewards hub with referral
-- [ ] 42 KPI cards with sparkline + compare
-- [ ] 43 Revenue & bookings combo chart
-- [ ] 44 Action center
-- [ ] 45 Correct conversion funnel
-- [ ] 46 Departures seat-fill + occupancy heatmap
-- [ ] 47 Channel performance
-- [ ] 48 Bubble map + ranked destinations
-- [ ] 49 Top tours table
+- [x] 42 KPI cards with sparkline + compare
+- [x] 43 Revenue & bookings combo chart
+- [x] 44 Action center (rows are informational until their modules ship)
+- [x] 45 Correct conversion funnel
+- [x] 46 Departures seat-fill + occupancy heatmap
+- [x] 47 Channel performance
+- [x] 48 Bubble map + ranked destinations (styled panel, MapLibre basemap stays Phase 8)
+- [x] 49 Top tours table
 - [ ] 50 Month/Week/Timeline calendar + Kanban
 - [ ] 51 Booking wizard with diff review
 - [ ] 52 Booking detail with tabs + timeline

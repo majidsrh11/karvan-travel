@@ -1,9 +1,8 @@
 # Karvan — Handover
 
-Everything a fresh session needs to continue. Updated at the **end of Phase 6**
-(commit `9ac452b`): §8.1–§8.17 and §9 of the brief are built and verified.
-**Next is Phase 7 (ops console)** — write its phase brief as
-`docs/phases/phase-7-ops-console.md` from brief §10 before starting.
+Everything a fresh session needs to continue. Updated in **Phase 7, step 1**: the
+ops-console shell and dashboard at `/admin` are built and verified. Every other
+o module awaits its step in `docs/phases/phase-7-ops-console.md`.
 Update this file at the end of every phase.
 
 - **Repo**: `https://github.com/majidsrh11/karvan-travel` (public, branch `main`)
@@ -38,8 +37,72 @@ Update this file at the end of every phase.
 | `f9d12f9` | Phase 5: checkout, auth and system pages |
 | `2e5c804` | Docs: Phase 6 (traveler area) session brief |
 | `9ac452b` | Phase 6: traveler area (16 `/account` routes, data layer, QA, lessons L-045..L-048) |
+| `c1dc91b` | Phase 7 step 1: ops shell + dashboard with computed analytics (lessons L-049..L-051) |
 
 Working tree clean, `main` in sync with `origin/main` as of this file.
+
+## Session state — lesson drafts + Phase 7 start
+
+### Lesson drafts (UpFork)
+- Total lessons in `docs/LESSONS.md`: 51 (L-001..L-051).
+- Published in UpFork: 7 (L-018, L-026, L-038, L-045, L-046, L-047, L-048).
+- Drafted this session (waiting): 6 new → L-001, L-004, L-006, L-008, L-016, L-027.
+  Total waiting now 13 (6 new + 7 from earlier).
+- Remaining unsent: 35 lessons (L-002, L-003, L-005, L-007, L-009, L-010, L-011,
+  L-012, L-013, L-014, L-015, L-017, L-019, L-020, L-021, L-022, L-023, L-024,
+  L-025, L-027-already-drafted, L-028, L-029, L-030, L-031, L-032, L-033, L-034,
+  L-035, L-036, L-037, L-039, L-040, L-041, L-042, L-043, L-044).
+  Note: L-020 draft failed (rule > 200 chars) — redraft with shorter rule next day.
+- Daily cap: 10 drafts/day without a product. Today's cap reached (4 published earlier
+  today + 6 new = 10). User publishes 10/day from https://upfork.dev/developer/lessons.
+- Categorization of the 35 remaining (by topic):
+  - Tooling/env: L-001(drafted), L-002, L-003, L-004(drafted), L-009, L-012, L-017, L-018(pub)
+  - Next.js/build: L-006(drafted), L-020, L-021, L-022, L-026(pub), L-027(drafted), L-028, L-029, L-039
+  - React/compiler: L-008(drafted), L-024, L-043, L-046(pub)
+  - i18n: L-011, L-016(drafted), L-031, L-048(pub)
+  - Data/mock: L-019, L-037, L-040, L-042
+  - Images: L-013, L-014, L-015
+  - QA/testing: L-025, L-030, L-033, L-034, L-035, L-036, L-044, L-047(pub)
+  - UI/components: L-005, L-023, L-032, L-041, L-045(pub)
+  - Misc: L-010
+
+### Phase 7 — step 1 done (shell + dashboard)
+- **Shell** (`src/components/admin/admin-shell.tsx`): grouped sidebar with a menu
+  search and "Soon" badges, collapsed state persisted (`karvan-admin-ui`
+  zustand store), workspace switcher, "View live site" card, help/what's-new,
+  user card with role; top bar with breadcrumbs, ⌘K global search
+  (bookings/customers/tours/invoices from the seeded db), quick-create menu,
+  date-range context (shared with the dashboard through the same store),
+  notifications fed by the action center, theme + locale toggles, avatar menu;
+  `?` shortcuts dialog and `g d`; mobile drawer. Signed-out and wrong-role gate.
+- **Dashboard** (`src/components/admin/dashboard-view.tsx` + `charts.tsx` +
+  `ui.tsx`): 6 KPI cards (sparkline + delta vs previous period), revenue/bookings
+  combo chart with previous-period ghost line, departures widget (7-day window,
+  labelled fallback to the next departures), pipeline donut, conversion funnel
+  (traffic steps modelled, later steps counted — noted in the UI), top
+  destinations bubble panel + ranked list, top tours table, 12-week occupancy
+  heatmap, action center, channel performance, recent activity, team on duty.
+  CSV export of the series/KPIs, refresh, skeleton/error/empty states.
+- **Data**: `src/lib/schemas/admin.ts` view models, `src/lib/mock/build-admin.ts`
+  (every figure computed from the seeded db), `api.admin.dashboard(range)` and
+  `api.admin.search(query, scope)` on both adapters (`http` → unavailable).
+  Merged booking overlay is included (L-040).
+- **Messages**: `messages/{en,fa}.admin.json` (nav, shell, dashboard, statuses).
+- **Checks**: typecheck 0, lint 0 (0 warnings), `KARVAN_MOCK_INSTANT=1 pnpm
+  test:run` → 116 pass (6 new in `src/lib/mock/admin.test.ts`), build 0.
+- **QA**: `PORT=3005 pnpm start` then `QA_BASE="http://localhost:3005" node
+  scripts/qa-phase7.mjs` → `38/38 checks clean` (en/fa/mobile/dark, gate,
+  search, shortcuts, range). Screenshots in `.cache/qa/phase-7/` were reviewed.
+- **Honest gaps**: module links and quick-create actions are disabled with a
+  "Soon" badge (no dead routes); global-search results cannot open a record yet;
+  KPI cards do not click through to `/admin/reports`; drag-to-rearrange and
+  per-widget menus are not built; the destinations map is a styled panel
+  (MapLibre stays Phase 8); the conversion funnel's session/view counts are
+  modelled, labelled in the UI.
+- **Next**: bookings module (list + saved views + side peek, calendar, board,
+  create wizard, detail tabs, edit with diff) per `docs/phases/phase-7-ops-console.md` §1.
+- Admin credentials: demo admin email/password from seed (L-037) — read from
+  `DEMO_ACCOUNTS.admin`, never type by hand.
 
 **Lesson-draft rule (in effect, Karvan only):** the Phase 6 brief
 `docs/phases/phase-6-traveler-area.md` has a mandatory section "Record every

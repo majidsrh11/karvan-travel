@@ -110,6 +110,7 @@ export const httpAdapter: KarvanApi = {
     byId: (id) => request<Customer | null>(`/customers/${id}`),
     travelers: (customerId) => request<Traveler[]>(`/customers/${customerId}/travelers`),
   },
+  admin: unavailableNamespace(),
   wishlist: unavailableNamespace(),
   accountPayments: unavailableNamespace(),
   rewards: unavailableNamespace(),

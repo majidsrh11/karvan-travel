@@ -181,3 +181,14 @@ extras and coupons stay intact. Paid in full above the new total becomes a
 and records a refund row from `calculateRefund`. Refund rows live in the
 `karvan:account-refunds` overlay, merged into `accountPayments.refunds` and
 cleared by `resetDemoData()`.
+
+### D-026 · Console analytics are computed view models, and unbuilt modules are not links
+`api.admin.dashboard(range)` returns `AdminDashboard` (brief §10.3), built by
+`src/lib/mock/build-admin.ts` from the seeded database on every call — no KPI is
+typed by hand and nothing is cached in a new table. Net revenue comes from
+succeeded payments minus approved/paid refunds; the booking overlay is merged in
+so a checkout made in the same browser appears. The console's date range,
+compare toggle and collapsed sidebar live in one persisted zustand store
+(`karvan-admin-ui`) so the top bar and the dashboard cannot disagree.
+Modules that do not exist yet are rendered as disabled "Soon" items instead of
+links: a phase-in-progress console must not ship 404s from its own navigation.

@@ -4,10 +4,11 @@ A bilingual (English / Persian) booking website, traveller account area and
 operations console for travel agencies and tour operators. Built with Next.js 16
 (App Router), React 19, TypeScript and Tailwind CSS v4.
 
-> **Status: work in progress.** Phases 0–4 of 8 are complete. The public site is
-> built and verified; the checkout, auth, traveller area and admin console are
-> not. See [`docs/HANDOVER.md`](docs/HANDOVER.md) for exactly what exists, what
-> is missing and what to do next, and [`PLAN.md`](PLAN.md) for the checklist.
+> **Status: work in progress.** Phases 0–6 of 8 are complete and Phase 7 (ops
+> console) has started with its shell and dashboard. The ops modules (bookings,
+> departures, finance, settings, …) are the next step. See
+> [`docs/HANDOVER.md`](docs/HANDOVER.md) for exactly what exists, what is
+> missing and what to do next, and [`PLAN.md`](PLAN.md) for the checklist.
 
 ## Quick start
 
@@ -26,7 +27,7 @@ Requires Node 22+ and pnpm 12 (the only package manager this repo uses).
 | `pnpm build` / `pnpm start` | Production build and server |
 | `pnpm typecheck` | `next typegen && tsc --noEmit` |
 | `pnpm lint` | ESLint (must stay at zero errors **and** zero warnings) |
-| `pnpm test:run` | Vitest, 53 tests |
+| `pnpm test:run` | Vitest, 116 tests |
 | `pnpm verify` | typecheck → lint → tests → build |
 | `pnpm images:fetch` | Download photography into `.cache/images-raw` |
 | `pnpm images:build` | Optimise to AVIF/WebP + write `image-meta.json` |
@@ -74,7 +75,7 @@ Copy `.env.example` if present; no secrets are committed.
 - [`docs/HANDOVER.md`](docs/HANDOVER.md) — status, gaps, next phase
 - [`docs/BRIEF.md`](docs/BRIEF.md) — the full product brief
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — 21 recorded decisions
-- [`docs/LESSONS.md`](docs/LESSONS.md) — 35 verified lessons from this build
+- [`docs/LESSONS.md`](docs/LESSONS.md) — 51 verified lessons from this build
 - [`docs/IMAGES.md`](docs/IMAGES.md) — image pipeline and what is still missing
 - [`docs/STACK.md`](docs/STACK.md) — pinned versions
 - [`docs/CREDITS.md`](docs/CREDITS.md) — photo credits

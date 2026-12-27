@@ -1,0 +1,269 @@
+{
+  "admin": {
+    "title": "Karvan Ops",
+    "dashboard": "Dashboard",
+    "gate": {
+      "title": "Ops console",
+      "lede": "Sign in with an admin account to open the console.",
+      "signIn": "Sign in",
+      "home": "Back to site",
+      "wrongRole": "This account is not an operator."
+    },
+    "loading": "Loading console…",
+    "workspace": {
+      "label": "Workspace",
+      "name": "Karvan Journeys",
+      "office": "Istanbul office",
+      "switch": "Switch workspace",
+      "other": "London office (preview)"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "reports": "Reports",
+      "bookings": "Bookings",
+      "departures": "Departures",
+      "leads": "Leads",
+      "tours": "Tours",
+      "destinations": "Destinations",
+      "extras": "Extras",
+      "stays": "Stays",
+      "customers": "Customers",
+      "reviews": "Reviews",
+      "support": "Support",
+      "suppliers": "Suppliers",
+      "guides": "Guides",
+      "agents": "Agents",
+      "promotions": "Promotions",
+      "giftCards": "Gift cards",
+      "referrals": "Referrals",
+      "banners": "Banners",
+      "payments": "Payments",
+      "refunds": "Refunds",
+      "invoices": "Invoices",
+      "payouts": "Payouts",
+      "financeReports": "Finance reports",
+      "contentJournal": "Journal",
+      "settings": "Settings",
+      "viewSite": "View live site",
+      "help": "Help",
+      "whatsNew": "What's new",
+      "signOut": "Sign out",
+      "collapse": "Collapse",
+      "expand": "Expand",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "searchMenu": "Search menu",
+      "soon": "Soon"
+    },
+    "groups": {
+      "overview": "Overview",
+      "operations": "Operations",
+      "catalog": "Catalog",
+      "customers": "Customers",
+      "partners": "Partners",
+      "marketing": "Marketing",
+      "finance": "Finance",
+      "content": "Content",
+      "settings": "Settings"
+    },
+    "topbar": {
+      "search": "Search the console",
+      "searchPlaceholder": "Search bookings, customers, tours, invoices…",
+      "quickCreate": "Quick create",
+      "dateRange": "Date range",
+      "notifications": "Notifications",
+      "all": "All",
+      "mentions": "Mentions",
+      "system": "System",
+      "none": "Nothing needs you right now.",
+      "menu": "Account menu",
+      "signedInAs": "Signed in as",
+      "profile": "Your profile",
+      "shortcuts": "Keyboard shortcuts",
+      "theme": "Toggle theme",
+      "language": "Language",
+      "approve": "Open"
+    },
+    "quickCreate": {
+      "booking": "New booking",
+      "tour": "New tour",
+      "customer": "New customer",
+      "coupon": "New coupon",
+      "invoice": "New invoice"
+    },
+    "range": {
+      "label": "Range",
+      "7d": "7D",
+      "30d": "30D",
+      "90d": "90D",
+      "compare": "Compare",
+      "previous": "vs previous period"
+    },
+    "shortcuts": {
+      "title": "Keyboard shortcuts",
+      "close": "Close",
+      "search": "Open global search",
+      "help": "Show this dialog",
+      "goDashboard": "Go to dashboard",
+      "note": "Modules listed as Soon get their shortcuts when they ship."
+    },
+    "searchDialog": {
+      "title": "Global search",
+      "placeholder": "Type at least two characters…",
+      "empty": "No matches in bookings, customers, tours or invoices.",
+      "hint": "Search runs over the seeded demo data.",
+      "all": "All",
+      "booking": "Bookings",
+      "customer": "Customers",
+      "tour": "Tours",
+      "invoice": "Invoices",
+      "moduleSoon": "Module in the next step"
+    },
+    "dashboard": {
+      "greeting": "Good to see you, {name}",
+      "lede": "Live operations overview from the seeded demo data.",
+      "refresh": "Refresh",
+      "export": "Export CSV",
+      "updated": "Updated {time}",
+      "kpiHint": "Change against the previous {days} days",
+      "kpi": {
+        "gross": "Gross bookings value",
+        "net": "Net revenue",
+        "bookings": "Bookings",
+        "travelers": "Travelers",
+        "aov": "Avg. order value",
+        "conversion": "Conversion rate"
+      },
+      "chart": {
+        "title": "Revenue & bookings",
+        "subtitle": "Net revenue (area) and bookings (bars) per day.",
+        "revenue": "Revenue",
+        "bookings": "Bookings",
+        "previous": "Previous period",
+        "empty": "No activity in this range yet."
+      },
+      "departures": {
+        "title": "Departures this week",
+        "subtitle": "Seat fill and payment completeness.",
+        "fallback": "No departures in the next seven days — showing the next ones.",
+        "seats": "{sold} of {capacity} seats",
+        "paid": "{percent}% paid",
+        "guide": "Guide",
+        "noGuide": "Guide not assigned",
+        "open": "Open manifest",
+        "none": "No departures in the next seven days."
+      },
+      "pipeline": {
+        "title": "Booking pipeline",
+        "subtitle": "All seeded bookings by status.",
+        "total": "bookings"
+      },
+      "funnel": {
+        "title": "Conversion funnel",
+        "subtitle": "Sessions → Tour views → Checkout → Payment → Confirmed.",
+        "note": "Session and view counts are modelled from seeded leads and bookings; later steps are counted.",
+        "sessions": "Sessions",
+        "views": "Tour views",
+        "checkout": "Checkout started",
+        "payment": "Payment",
+        "confirmed": "Confirmed",
+        "step": "{percent}% of previous",
+        "drop": "{percent}% drop-off"
+      },
+      "destinations": {
+        "title": "Top destinations",
+        "subtitle": "Revenue in the selected range.",
+        "ranked": "Ranked list",
+        "revenue": "Revenue",
+        "growth": "Growth",
+        "empty": "No destination revenue in this range."
+      },
+      "tours": {
+        "title": "Top tours",
+        "subtitle": "By revenue in the selected range.",
+        "tour": "Tour",
+        "bookings": "Bookings",
+        "revenue": "Revenue",
+        "rating": "Rating",
+        "occupancy": "Occupancy",
+        "empty": "No tour revenue in this range."
+      },
+      "heatmap": {
+        "title": "Occupancy heatmap",
+        "subtitle": "Sold seats per departure week, next 12 weeks.",
+        "tooltip": "{sold} of {capacity} seats",
+        "empty": "No scheduled departures to plot."
+      },
+      "actions": {
+        "title": "Action center",
+        "subtitle": "Work waiting for the team.",
+        "refunds": "Refund requests to approve",
+        "unpaid": "Unpaid balances due in 7 days",
+        "reviews": "Reviews awaiting moderation",
+        "leads": "Leads with no reply for 24h",
+        "passports": "Passports expiring within 6 months",
+        "count": "{count} open",
+        "amount": "{amount} involved",
+        "soon": "Next step"
+      },
+      "channels": {
+        "title": "Channel performance",
+        "subtitle": "Bookings value by acquisition channel.",
+        "bookings": "{count} bookings",
+        "share": "{percent}% of revenue",
+        "empty": "No channel data in this range."
+      },
+      "activity": {
+        "title": "Recent activity",
+        "subtitle": "From the seeded audit log."
+      },
+      "team": {
+        "title": "Team on duty",
+        "subtitle": "Active operators.",
+        "lastActive": "Last active {time}"
+      },
+      "errorTitle": "The dashboard did not load",
+      "errorLede": "The mock network can fail on purpose. Try again.",
+      "retry": "Try again",
+      "noData": "No data for this range."
+    },
+    "status": {
+      "booking": {
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "deposit-paid": "Deposit paid",
+        "fully-paid": "Fully paid",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "departure": {
+        "guaranteed": "Guaranteed",
+        "few-seats": "Few seats",
+        "sold-out": "Sold out",
+        "waitlist": "Waitlist",
+        "on-request": "On request"
+      },
+      "channel": {
+        "direct": "Direct",
+        "organic": "Organic",
+        "paid": "Paid",
+        "agent": "Agents",
+        "referral": "Referrals"
+      },
+      "role": {
+        "admin": "Owner",
+        "manager": "Manager",
+        "sales-agent": "Sales agent",
+        "operations": "Operations",
+        "support": "Support",
+        "finance": "Finance",
+        "content-editor": "Content editor"
+      }
+    },
+    "common": {
+      "days": "days",
+      "open": "Open",
+      "soon": "Soon"
+    }
+  }
+}

@@ -16,6 +16,7 @@ import type {
 } from "@/lib/schemas/account";
 import type { Booking, Lead, Notification, Refund, Review, Tour, Traveler } from "@/lib/schemas";
 import { getDatabase } from "@/lib/mock/db";
+import { buildAdminDashboard, searchAdmin } from "@/lib/mock/build-admin";
 import { calculateRefund, fareAdjustment, slugify } from "@/lib/account/logic";
 import {
   ACCOUNT_KEYS,
@@ -892,6 +893,18 @@ export const mockAdapter: KarvanApi = {
       };
       addLeadOverlay(lead);
       return clone(lead);
+    },
+  },
+
+  admin: {
+    async dashboard(range = "30d") {
+      // The overlay carries bookings made in `/checkout`, so the dashboard
+      // summarises them as well (L-040).
+      const db = getDatabase();
+      return clone(buildAdminDashboard(db, range, mergedBookings()));
+    },
+    async search(query, scope = "all", limit = 8) {
+      return clone(searchAdmin(getDatabase(), query, scope, limit));
     },
   },
 
