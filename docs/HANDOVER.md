@@ -1,8 +1,9 @@
 # Karvan — Handover
 
-Everything a fresh session needs to continue. Updated in **Phase 7, step 2**: the
-ops-console shell, dashboard and bookings module are built and verified. The
-other ops modules await their step in `docs/phases/phase-7-ops-console.md`.
+Everything a fresh session needs to continue. Updated in **Phase 7, step 3**: the
+ops-console shell, dashboard, bookings module and departures module are built and
+verified. The other ops modules await their step in
+`docs/phases/phase-7-ops-console.md`.
 Update this file at the end of every phase.
 
 - **Repo**: `https://github.com/majidsrh11/karvan-travel` (public, branch `main`)
@@ -14,8 +15,8 @@ Update this file at the end of every phase.
 ## Where to read first
 
 1. `PLAN.md` — the checklist; `[x]` done, `[~]` partly done with the gap stated.
-2. `docs/DECISIONS.md` — 27 decisions already made; do not re-litigate.
-3. `docs/LESSONS.md` — 54 lessons; read the ones for the area you touch.
+2. `docs/DECISIONS.md` — 28 decisions already made; do not re-litigate.
+3. `docs/LESSONS.md` — 56 lessons; read the ones for the area you touch.
 4. `docs/STACK.md` — pinned versions.
 5. This file — status and the next phase brief.
 
@@ -39,18 +40,19 @@ Update this file at the end of every phase.
 | `9ac452b` | Phase 6: traveler area (16 `/account` routes, data layer, QA, lessons L-045..L-048) |
 | `63ecf2d` | Phase 7 step 1: ops shell + dashboard with computed analytics (lessons L-049..L-051) |
 | `c880c4f` | Phase 7 step 2: bookings module — six routes, data layer, QA, lessons L-052..L-054 |
+| `df83987` | Phase 7 step 3: departures module — list, calendar, manifest, QA, lessons L-055..L-056 |
 
 Working tree clean, `main` in sync with `origin/main` as of this file.
 
 ## Session state — lesson drafts + Phase 7 start
 
 ### Lesson drafts (UpFork)
-- Total lessons in `docs/LESSONS.md`: 54 (L-001..L-054).
-- **Not drafted yet (daily cap hit twice):** L-050..L-054 (5 lessons). The
+- Total lessons in `docs/LESSONS.md`: 56 (L-001..L-056).
+- **Not drafted yet (daily cap hit a third time):** L-050..L-056 (7 lessons). The
   `draft_lesson` call returns "10 lesson drafts without a product in a day is the
   most for one account… Try again tomorrow" even though `my_lesson_drafts` shows
-  `today: 0`. Draft them first thing next session, then check the list with
-  `my_lesson_drafts`.
+  `waiting: 0`, `today: 0`. Draft them first thing next session, then check the
+  list with `my_lesson_drafts`.
 - Published in UpFork: 7 (L-018, L-026, L-038, L-045, L-046, L-047, L-048).
 - Drafted this session (waiting): 6 new → L-001, L-004, L-006, L-008, L-016, L-027.
   Total waiting now 13 (6 new + 7 from earlier).
@@ -143,8 +145,37 @@ Working tree clean, `main` in sync with `origin/main` as of this file.
 - **Honest gaps**: bulk actions, column chooser, drag across months, editing the
   customer record, notes/attachments (no schema field) are not built; the board
   previews 10 cards per column; the calendar cannot create a departure.
-- **Next**: departures module (list, calendar, manifest) per
-  `docs/phases/phase-7-ops-console.md` §1.
+### Phase 7 — step 3 done (departures)
+- **Routes**: `/admin/departures` (list with filters, search, status chips and a
+  25-row page), `/admin/departures/calendar` (month, week, 8-week timeline) and
+  `/admin/departures/[id]` (detail with capacity, trip, passenger manifest and
+  bookings). Both locales, light + dark, 390px → 1440px; the detail route is
+  prerendered for the first seeded departure and renders other ids on demand.
+- **Data**: `src/lib/mock/build-departures.ts` builds `AdminDepartureRow`,
+  `AdminDepartureList`, calendar, options and detail from the seeded db plus the
+  booking overlay; `api.admin.departures.{list,byId,calendar,options}` on the
+  mock adapter. Seat counts are computed (`remaining = capacity − sold − held`),
+  cancelled bookings never count, and a party slot without a traveler record is
+  flagged `missing` instead of invented (D-028). Types in
+  `src/lib/schemas/admin.ts`.
+- **Components**: `src/components/admin/departures/*` (shared nav + capacity
+  bar, list with side peek, calendar, detail) on the shared `DataTable`.
+- **Shell**: both departures routes are in `READY_PATHS` and the
+  `/admin/departures/*` prefix is ready, so search results and the sidebar open
+  them.
+- **Messages**: `admin.departures.*` in both locales (filters, capacities,
+  statuses, calendar, detail, passengers, bookings).
+- **Checks**: typecheck 0, lint 0 (0 warnings), `KARVAN_MOCK_INSTANT=1 pnpm
+  test:run` → 132 pass (9 new in `src/lib/mock/build-departures.test.ts`),
+  build 0 (302 pages).
+- **QA**: `scripts/qa-phase7.mjs` → `179/179 checks clean`: 6 departures routes
+  × locales/mobile/dark, list search/clear/status chip/side peek/Escape, detail
+  discovered from a row with passengers, calendar chips + week/timeline.
+  Screenshots in `.cache/qa/phase-7/` were reviewed (list, calendar, detail).
+- **Honest gaps**: the module is read-only (no departure edit, guide assignment
+  or create); no saved views or CSV here; the calendar cannot create a departure.
+- **Next**: tours module (list, builder wizard, overview) per
+  `docs/phases/phase-7-ops-console.md` §2.
 
 **Lesson-draft rule (in effect, Karvan only):** the Phase 6 brief
 `docs/phases/phase-6-traveler-area.md` has a mandatory section "Record every
