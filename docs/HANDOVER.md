@@ -38,6 +38,7 @@ Update this file at the end of every phase.
 | `2e5c804` | Docs: Phase 6 (traveler area) session brief |
 | `9ac452b` | Phase 6: traveler area (16 `/account` routes, data layer, QA, lessons L-045..L-048) |
 | `63ecf2d` | Phase 7 step 1: ops shell + dashboard with computed analytics (lessons L-049..L-051) |
+| `c880c4f` | Phase 7 step 2: bookings module — six routes, data layer, QA, lessons L-052..L-054 |
 
 Working tree clean, `main` in sync with `origin/main` as of this file.
 
