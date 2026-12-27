@@ -42,37 +42,79 @@ Update this file at the end of every phase.
 | `c880c4f` | Phase 7 step 2: bookings module — six routes, data layer, QA, lessons L-052..L-054 |
 | `df83987` | Phase 7 step 3: departures module — list, calendar, manifest, QA, lessons L-055..L-056 |
 
-Working tree clean, `main` in sync with `origin/main` as of this file.
+`5f0bace` is pushed; the only uncommitted file after the lesson-draft backlog
+edit is this handover, until the user approves a docs commit.
 
 ## Session state — lesson drafts + Phase 7 start
 
 ### Lesson drafts (UpFork)
 - Total lessons in `docs/LESSONS.md`: 56 (L-001..L-056).
-- **Not drafted yet (daily cap hit a third time):** L-050..L-056 (7 lessons). The
-  `draft_lesson` call returns "10 lesson drafts without a product in a day is the
-  most for one account… Try again tomorrow" even though `my_lesson_drafts` shows
-  `waiting: 0`, `today: 0`. Draft them first thing next session, then check the
-  list with `my_lesson_drafts`.
-- Published in UpFork: 7 (L-018, L-026, L-038, L-045, L-046, L-047, L-048).
-- Drafted this session (waiting): 6 new → L-001, L-004, L-006, L-008, L-016, L-027.
-  Total waiting now 13 (6 new + 7 from earlier).
-- Remaining unsent: 35 lessons (L-002, L-003, L-005, L-007, L-009, L-010, L-011,
-  L-012, L-013, L-014, L-015, L-017, L-019, L-020, L-021, L-022, L-023, L-024,
-  L-025, L-027-already-drafted, L-028, L-029, L-030, L-031, L-032, L-033, L-034,
+- **Waiting drafts: 0.** `my_lesson_drafts` (waiting) returns `waiting: 0`,
+  `today: 0`, `drafts: []` — the earlier 13 were published or dropped by the user.
+- **Next action (first thing next session):** draft **L-050..L-056** in UpFork:
+  no product, `kind: tools`, `learned_by: ai`, `model` = the session's own name.
+  The cap blocked it on 2026-12-27 with "10 lesson drafts without a product in a
+  day is the most for one account… Try again tomorrow", while the list showed
+  `today: 0`. Run `search_lessons` for each topic first, then `draft_lesson`,
+  then show `my_lesson_drafts` (waiting) in the report. Publishing stays with the
+  user at https://upfork.dev/developer/lessons.
+- Full text for every field (assumed, happened, why, fix, evidence, snippet) is
+  in `docs/LESSONS.md`; use these titles, rules and package values as-is:
+
+| Code | Title (≤120) | Rule (≤200) | applies_to | topic |
+|---|---|---|---|---|
+| L-050 | A "this week" dashboard widget was empty because seeded departures skip the holiday week | If a relative-window widget over seeded demo data is empty, show the next rows with a fallback label instead of a blank panel. | other: seeded demo data with relative date windows | ui |
+| L-051 | Net revenue summed booking.paidCents, so refunds never left the figure | If net revenue never drops when refunds grow, compute succeeded payments minus approved/paid refunds, not booking totals. | other: finance analytics over payments and refunds | money |
+| L-052 | A 321-row admin table made a 22,000px page; paginate seeded lists and cap kanban columns | If an admin list or board renders every seeded row, page at ~25 rows and cap each column at ~10 cards; measure screenshot height. | other: admin data tables over seeded data | ui |
+| L-053 | A month calendar opened on an empty grid because seeded departures start weeks out | If a month calendar opens on an empty grid, anchor it on the first row with startDate >= today, not on today. | other: calendar UIs over relative seeded dates | ui |
+| L-054 | Playwright getByText(name, {exact:true}) found 0 rows that also render an amount in the same p | If an exact-text Playwright locator counts 0 on a visible row, match a regex: the element also holds a nested amount or count. | playwright@>=1.60 <2 | playwright |
+| L-055 | A Destination's country field is localized; copying it into a countryCode string fails typecheck | If TS2322 says countryCode is {en,fa} but string, map destination.countryCode, not destination.country: country is the display name. | next@>=16 <17, typescript@>=5 <6 | typescript |
+| L-056 | A Playwright detail check that reused the filtered list row opened a departure with no passengers | If a QA detail check fails with 0 rows, pick the source row by the data the assertion needs, not the first row after a filter. | playwright@>=1.60 <2 | playwright |
+
+- Published in UpFork before this session: 7 (L-018, L-026, L-038, L-045, L-046,
+  L-047, L-048).
+- Remaining unsent after L-050..L-056: 35 lessons (L-002, L-003, L-005, L-007,
+  L-009, L-010, L-011, L-012, L-013, L-014, L-015, L-017, L-019, L-020, L-021,
+  L-022, L-023, L-024, L-025, L-028, L-029, L-030, L-031, L-032, L-033, L-034,
   L-035, L-036, L-037, L-039, L-040, L-041, L-042, L-043, L-044).
-  Note: L-020 draft failed (rule > 200 chars) — redraft with shorter rule next day.
-- Daily cap: 10 drafts/day without a product. Today's cap reached (4 published earlier
-  today + 6 new = 10). User publishes 10/day from https://upfork.dev/developer/lessons.
-- Categorization of the 35 remaining (by topic):
-  - Tooling/env: L-001(drafted), L-002, L-003, L-004(drafted), L-009, L-012, L-017, L-018(pub)
-  - Next.js/build: L-006(drafted), L-020, L-021, L-022, L-026(pub), L-027(drafted), L-028, L-029, L-039
-  - React/compiler: L-008(drafted), L-024, L-043, L-046(pub)
-  - i18n: L-011, L-016(drafted), L-031, L-048(pub)
+  Note: L-020's earlier draft failed (rule > 200 chars) — redraft with a shorter
+  rule the same day as the batch above.
+- Daily cap: 10 drafts/day without a product; the user publishes from the panel.
+- The earlier drafts (L-001, L-004, L-006, L-008, L-016, L-027) are no longer
+  waiting, so the user has published or dropped them; do not redraft them without
+  checking `my_lesson_drafts (state: "all")` first.
+- Grouping of the 35 remaining (by topic, for picking search words):
+  - Tooling/env: L-002, L-003, L-009, L-012, L-017
+  - Next.js/build: L-020, L-021, L-022, L-028, L-029, L-039
+  - React/compiler: L-024, L-043
+  - i18n: L-011, L-031
   - Data/mock: L-019, L-037, L-040, L-042
   - Images: L-013, L-014, L-015
-  - QA/testing: L-025, L-030, L-033, L-034, L-035, L-036, L-044, L-047(pub)
-  - UI/components: L-005, L-023, L-032, L-041, L-045(pub)
+  - QA/testing: L-025, L-030, L-033, L-034, L-035, L-036, L-044
+  - UI/components: L-005, L-023, L-032, L-041
   - Misc: L-010
+
+## Phase 7 status — 2026-12-27
+
+**Done and verified:**
+- Step 1: shell + dashboard (`63ecf2d`, lessons L-049..L-051).
+- Step 2: bookings module (`c880c4f`, lessons L-052..L-054).
+- Step 3: departures module (`df83987`, lessons L-055..L-056): list, calendar,
+  detail with passenger manifest; 132 tests, build 0, QA `179/179 clean`.
+- Docs handover (`5f0bace`) and decisions up to D-028.
+
+**Remaining in Phase 7** (order from `docs/phases/phase-7-ops-console.md`):
+1. Tours module — list, builder wizard, overview (next).
+2. Destinations, extras, stays.
+3. Customers + segments, leads pipeline + proposal builder.
+4. Finance: payments, refunds, invoices, payouts, reports; promotions, gift
+   cards, referrals, banners.
+5. Suppliers, guides, agents; reviews moderation, support inbox.
+6. Content (journal, pages, FAQs, media), reports hub.
+7. Settings (16 sections incl. roles matrix, email templates, audit log).
+8. Shell gaps: quick-create opens the booking wizard only; global search opens
+   bookings and departures only; `/admin/reports` stays "Soon".
+9. UpFork drafts L-050..L-056, then the 35 older lessons (see the table above).
 
 ### Phase 7 — step 1 done (shell + dashboard)
 - **Shell** (`src/components/admin/admin-shell.tsx`): grouped sidebar with a menu
