@@ -37,7 +37,7 @@ Update this file at the end of every phase.
 | `f9d12f9` | Phase 5: checkout, auth and system pages |
 | `2e5c804` | Docs: Phase 6 (traveler area) session brief |
 | `9ac452b` | Phase 6: traveler area (16 `/account` routes, data layer, QA, lessons L-045..L-048) |
-| `c1dc91b` | Phase 7 step 1: ops shell + dashboard with computed analytics (lessons L-049..L-051) |
+| `63ecf2d` | Phase 7 step 1: ops shell + dashboard with computed analytics (lessons L-049..L-051) |
 
 Working tree clean, `main` in sync with `origin/main` as of this file.
 
