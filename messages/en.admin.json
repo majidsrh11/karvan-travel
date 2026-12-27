@@ -525,6 +525,148 @@
         "cancelled": "Cancelled"
       }
     },
+    "departures": {
+      "title": "Departures",
+      "lede": "Every scheduled departure with its seats, bookings and passenger manifest.",
+      "notFound": "Departure not found",
+      "notFoundLede": "This departure is not in the demo data. Check the id or go back to the list.",
+      "nav": {
+        "label": "Departures view",
+        "list": "List",
+        "calendar": "Calendar"
+      },
+      "actions": {
+        "refresh": "Refresh",
+        "back": "Back to departures"
+      },
+      "filters": {
+        "search": "Search",
+        "searchPlaceholder": "Tour, destination or departure id…",
+        "tour": "Tour",
+        "capacity": "Seats",
+        "any": "Any",
+        "allStatuses": "All statuses",
+        "clear": "Clear filters"
+      },
+      "capacity": {
+        "open": "Open seats",
+        "few": "Three or fewer",
+        "full": "Sold out"
+      },
+      "columns": {
+        "dates": "Start",
+        "dayCount": "{count} days",
+        "tour": "Tour",
+        "guide": "Guide",
+        "noGuide": "Guide not assigned",
+        "noDestination": "No destination",
+        "seats": "Seats",
+        "seatCount": "{sold} of {capacity}",
+        "remaining": "Left",
+        "remainingCount": "{count} left",
+        "full": "Full",
+        "bookings": "Bookings · pax",
+        "bookingCount": "{count} bookings",
+        "status": "Status",
+        "open": "Open departure"
+      },
+      "status": {
+        "guaranteed": "Guaranteed",
+        "few-seats": "Few seats",
+        "sold-out": "Sold out",
+        "waitlist": "Waitlist",
+        "on-request": "On request"
+      },
+      "table": {
+        "title": "All departures",
+        "summary": "{count} departures · {seats} seats sold · {amount} booked",
+        "emptyTitle": "No departures match these filters",
+        "emptyLede": "Clear a filter or move to another month.",
+        "hint": "Open a row for the side panel, or the start date for the full departure.",
+        "range": "Showing {from}–{to} of {total}",
+        "page": "Page {page} of {pages}",
+        "prev": "Previous",
+        "next": "Next"
+      },
+      "peek": {
+        "title": "Departure preview",
+        "close": "Close preview",
+        "loading": "Loading the departure…",
+        "capacity": "Seats",
+        "remaining": "Remaining",
+        "held": "Held",
+        "waitlist": "Waitlist",
+        "guests": "Passengers",
+        "party": "{adults} adults, {children} children, {infants} infants",
+        "bookings": "{count} bookings",
+        "trip": "Trip",
+        "openFull": "Open the full departure"
+      },
+      "calendar": {
+        "lede": "Departures by month. Each chip is one departure.",
+        "mode": "Calendar view",
+        "month": "Month",
+        "week": "Week",
+        "timeline": "Timeline",
+        "prev": "Previous",
+        "next": "Next",
+        "today": "Today",
+        "window": "Next eight weeks",
+        "more": "+{count} more",
+        "seats": "{sold} of {capacity} seats",
+        "free": "No departure",
+        "empty": "No departures in this window",
+        "emptyLede": "Move to another month or week.",
+        "footnote": "{count} departures · {amount} booked so far."
+      },
+      "detail": {
+        "seats": "Seats sold",
+        "remaining": "Remaining",
+        "passengers": "Passengers",
+        "revenue": "Booked value",
+        "capacity": "Capacity",
+        "capacityLede": "Sold, held and remaining seats for this departure.",
+        "sold": "Sold",
+        "held": "Held",
+        "waitlist": "Waitlist",
+        "remainingFormula": "{capacity} capacity − {sold} sold − {held} held",
+        "trip": "Trip",
+        "destination": "Destination",
+        "dates": "Dates",
+        "duration": "Duration",
+        "guide": "Guide",
+        "price": "Adult price",
+        "override": "Override",
+        "party": "Party",
+        "bookings": "Bookings"
+      },
+      "passengers": {
+        "title": "Passenger list",
+        "summary": "{count} passengers · {missing} without passport details",
+        "name": "Name",
+        "kind": {
+          "adult": "Adult",
+          "child": "Child",
+          "infant": "Infant"
+        },
+        "booking": "Booking",
+        "customer": "Customer",
+        "nationality": "Nationality",
+        "passport": "Passport",
+        "dietary": "Dietary",
+        "status": "Booking status",
+        "missing": "Details missing",
+        "empty": "No passengers yet",
+        "emptyLede": "Bookings on this departure add passengers here."
+      },
+      "bookings": {
+        "title": "Bookings on this departure",
+        "summary": "{count} active bookings",
+        "pax": "{count} pax",
+        "empty": "No bookings on this departure",
+        "emptyLede": "The departure is still open for sale."
+      }
+    },
     "status": {
       "booking": {
         "pending": "Pending",

@@ -525,6 +525,148 @@
         "cancelled": "لغوشده"
       }
     },
+    "departures": {
+      "title": "حرکت‌ها",
+      "lede": "همه حرکت‌های برنامه‌ریزی‌شده همراه با صندلی‌ها، رزروها و لیست مسافران.",
+      "notFound": "حرکت پیدا نشد",
+      "notFoundLede": "این حرکت در داده نمونه نیست. شناسه را بررسی کنید یا به فهرست برگردید.",
+      "nav": {
+        "label": "نمای حرکت‌ها",
+        "list": "فهرست",
+        "calendar": "تقویم"
+      },
+      "actions": {
+        "refresh": "تازه‌سازی",
+        "back": "بازگشت به حرکت‌ها"
+      },
+      "filters": {
+        "search": "جستجو",
+        "searchPlaceholder": "تور، مقصد یا شناسه حرکت…",
+        "tour": "تور",
+        "capacity": "صندلی",
+        "any": "همه",
+        "allStatuses": "همه وضعیت‌ها",
+        "clear": "پاک کردن فیلترها"
+      },
+      "capacity": {
+        "open": "صندلی آزاد",
+        "few": "سه یا کمتر",
+        "full": "تکمیل"
+      },
+      "columns": {
+        "dates": "شروع",
+        "dayCount": "{count} روز",
+        "tour": "تور",
+        "guide": "راهنما",
+        "noGuide": "راهنما تعیین نشده",
+        "noDestination": "بدون مقصد",
+        "seats": "صندلی",
+        "seatCount": "{sold} از {capacity}",
+        "remaining": "باقی‌مانده",
+        "remainingCount": "{count} جا مانده",
+        "full": "تکمیل",
+        "bookings": "رزرو · مسافر",
+        "bookingCount": "{count} رزرو",
+        "status": "وضعیت",
+        "open": "باز کردن حرکت"
+      },
+      "status": {
+        "guaranteed": "تضمین‌شده",
+        "few-seats": "صندلی کم",
+        "sold-out": "تکمیل",
+        "waitlist": "لیست انتظار",
+        "on-request": "با درخواست"
+      },
+      "table": {
+        "title": "همه حرکت‌ها",
+        "summary": "{count} حرکت · {seats} صندلی فروخته‌شده · {amount} رزرو",
+        "emptyTitle": "حرکتی با این فیلترها نیست",
+        "emptyLede": "فیلتر را پاک کنید یا به ماه دیگری بروید.",
+        "hint": "برای پنل کناری روی سطر بزنید؛ برای صفحه کامل روی تاریخ شروع.",
+        "range": "{from} تا {to} از {total}",
+        "page": "صفحه {page} از {pages}",
+        "prev": "قبلی",
+        "next": "بعدی"
+      },
+      "peek": {
+        "title": "پیش‌نمایش حرکت",
+        "close": "بستن پیش‌نمایش",
+        "loading": "در حال بارگذاری حرکت…",
+        "capacity": "صندلی‌ها",
+        "remaining": "باقی‌مانده",
+        "held": "نگه‌داشته‌شده",
+        "waitlist": "لیست انتظار",
+        "guests": "مسافران",
+        "party": "{adults} بزرگسال، {children} کودک، {infants} نوزاد",
+        "bookings": "{count} رزرو",
+        "trip": "سفر",
+        "openFull": "باز کردن صفحه کامل حرکت"
+      },
+      "calendar": {
+        "lede": "حرکت‌ها به ترتیب ماه. هر برچسب یک حرکت است.",
+        "mode": "نمای تقویم",
+        "month": "ماه",
+        "week": "هفته",
+        "timeline": "تایم‌لاین",
+        "prev": "قبلی",
+        "next": "بعدی",
+        "today": "امروز",
+        "window": "هشت هفته آینده",
+        "more": "{count}+ بیشتر",
+        "seats": "{sold} از {capacity} صندلی",
+        "free": "بدون حرکت",
+        "empty": "در این بازه حرکتی نیست",
+        "emptyLede": "به ماه یا هفته دیگری بروید.",
+        "footnote": "{count} حرکت · {amount} رزرو تا این لحظه."
+      },
+      "detail": {
+        "seats": "صندلی فروخته‌شده",
+        "remaining": "باقی‌مانده",
+        "passengers": "مسافران",
+        "revenue": "ارزش رزروها",
+        "capacity": "ظرفیت",
+        "capacityLede": "صندلی فروخته‌شده، نگه‌داشته‌شده و باقی‌مانده این حرکت.",
+        "sold": "فروخته‌شده",
+        "held": "نگه‌داشته‌شده",
+        "waitlist": "لیست انتظار",
+        "remainingFormula": "{capacity} ظرفیت − {sold} فروخته − {held} نگه‌داشته",
+        "trip": "سفر",
+        "destination": "مقصد",
+        "dates": "تاریخ‌ها",
+        "duration": "مدت",
+        "guide": "راهنما",
+        "price": "قیمت بزرگسال",
+        "override": "نرخ ویژه",
+        "party": "مسافران",
+        "bookings": "رزروها"
+      },
+      "passengers": {
+        "title": "لیست مسافران",
+        "summary": "{count} مسافر · {missing} نفر بدون اطلاعات گذرنامه",
+        "name": "نام",
+        "kind": {
+          "adult": "بزرگسال",
+          "child": "کودک",
+          "infant": "نوزاد"
+        },
+        "booking": "رزرو",
+        "customer": "مشتری",
+        "nationality": "ملیت",
+        "passport": "گذرنامه",
+        "dietary": "رژیم غذایی",
+        "status": "وضعیت رزرو",
+        "missing": "اطلاعات ناقص",
+        "empty": "هنوز مسافری نیست",
+        "emptyLede": "رزروهای این حرکت مسافران را اینجا نشان می‌دهند."
+      },
+      "bookings": {
+        "title": "رزروهای این حرکت",
+        "summary": "{count} رزرو فعال",
+        "pax": "{count} مسافر",
+        "empty": "رزروی برای این حرکت نیست",
+        "emptyLede": "این حرکت هنوز برای فروش باز است."
+      }
+    },
     "status": {
       "booking": {
         "pending": "در انتظار",

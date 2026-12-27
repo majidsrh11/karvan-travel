@@ -210,3 +210,18 @@ the list, calendar, board and dashboard. Edit sends only the changed fields
 drop below the amount already paid. Bookings are real routes now (`READY_PATHS`
 plus the `/admin/bookings/*` prefix), so the shell's search results and quick
 create open them.
+
+### D-028 · Departures: one row builder, filters computed in memory, manifest from booking parties
+Every departures surface reads the same `AdminDepartureRow`, built by
+`src/lib/mock/build-departures.ts` from the departure joined with its tour,
+destination and guide. Seat numbers are never typed: `remaining = capacity -
+sold - held` (never below zero), `fillPercent` is sold over capacity, and
+`endDate` comes from the tour's `durationDays`. Revenue and passenger counts use
+only non-cancelled bookings, and a booking party larger than the stored traveler
+records yields passengers with `missing: true` instead of invented identities.
+The list keeps its filter state in the component, sorts by start date and pages
+at 25 rows (L-052); the calendar opens on the first future departure (L-053);
+the detail route is prerendered for the first seeded departure via
+`generateStaticParams`, with other ids rendered on demand and an honest not-found
+panel. The module is read-only: editing a departure or assigning a guide is
+left for the guides/tours modules.

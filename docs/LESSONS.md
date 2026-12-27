@@ -1040,3 +1040,41 @@ verifiable and free of guesses.
   `ok` in a `127/127 checks clean` run on Playwright 1.66.0.
 - **Scope:** every text assertion over a row that renders a secondary value
   (amount, count, date) inside the same element.
+
+### L-055 · The destination row carries a localized `country`, so copying it into a `countryCode: string` field broke the build
+- **Kind:** my-mistake
+- **Assumed:** `destination.country` in the seeded db is the ISO country code,
+  because the departures detail type calls its field `countryCode`.
+- **Happened:** `pnpm typecheck` and `next build` both failed with
+  `src/lib/mock/build-departures.ts(246,5): error TS2322: Type
+  '{ ... countryCode: { en: string; fa: string; }; }' is not assignable to type
+  '{ ... countryCode: string; }'`.
+- **Why:** the `Destination` schema has three country fields: `country`
+  (localized display name), `countryCode` (ISO 3166-1 alpha-2) and the flag
+  needs the code. The builder passed the display name into the code slot, so the
+  type error was right and the UI would have printed an object.
+- **Fix:** `countryCode: destination.countryCode` in
+  `adminDepartureDetail` (`src/lib/mock/build-departures.ts`).
+- **Evidence:** the failing `pnpm typecheck` output above; after the one-line
+  change `pnpm typecheck` → 0, `pnpm build` → 0.
+- **Scope:** any join that copies a `Destination` field; read
+  `src/lib/schemas/index.ts` before mapping localized keys to plain strings.
+
+### L-056 · A detail-page QA check that followed the filtered row found an empty manifest
+- **Kind:** my-mistake
+- **Assumed:** after filtering the departures list by "Sold out", the first row
+  is a good sample for the detail page and its passenger table.
+- **Happened:** `qa-phase7.mjs` printed
+  `FAIL departure-detail: passenger rows drawn — 0` while the page itself was
+  fine: the chosen departure had no active booking, so its manifest was
+  legitimately empty.
+- **Why:** the QA step opened the side panel on a sold-out row, then reused the
+  first row link after the filter; sold-out departures in the seed can have zero
+  bookings. The assertion tested data, not the rendering.
+- **Fix:** reopen the unfiltered list and walk the rows until one shows a
+  non-zero "Bookings · pax" cell, then open that row's detail link.
+- **Evidence:** before the change `178/179 checks clean` with the single FAIL;
+  after it `179/179 checks clean` (`QA_BASE="http://127.0.0.1:3005" node
+  scripts/qa-phase7.mjs`).
+- **Scope:** every QA flow that discovers a route from a filtered list; choose a
+  row that contains the data the assertion needs.

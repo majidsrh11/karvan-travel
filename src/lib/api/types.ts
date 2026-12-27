@@ -31,6 +31,11 @@ import type {
   AdminBookingPatch,
   AdminBookingRow,
   AdminDashboard,
+  AdminDepartureCalendar,
+  AdminDepartureDetail,
+  AdminDepartureFilters,
+  AdminDepartureList,
+  AdminDepartureOptions,
   AdminRange,
   AdminSearchResult,
   AdminSearchScope,
@@ -229,6 +234,12 @@ export interface KarvanApi {
       calendar(): Promise<AdminBookingCalendar>;
       create(input: AdminBookingCreateInput): Promise<AdminBookingRow>;
       update(ref: string, patch: AdminBookingPatch): Promise<AdminBookingRow>;
+    };
+    departures: {
+      list(filters?: AdminDepartureFilters): Promise<AdminDepartureList>;
+      byId(id: string): Promise<AdminDepartureDetail | null>;
+      calendar(): Promise<AdminDepartureCalendar>;
+      options(): Promise<AdminDepartureOptions>;
     };
   };
   /** Demo-only: wipes localStorage mutations and returns to the seed. */

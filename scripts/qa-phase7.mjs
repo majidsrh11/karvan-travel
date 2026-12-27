@@ -144,6 +144,139 @@ async function main() {
     await context.close();
   }
 
+  /* Departures module: list, calendar and one real detail page. */
+  const departuresTargets = [
+    { name: "departures-en", path: "/admin/departures" },
+    { name: "departures-fa", path: "/fa/admin/departures", locale: "fa-IR" },
+    { name: "departures-mobile", path: "/admin/departures", width: 390 },
+    { name: "departures-dark", path: "/admin/departures", dark: true },
+    { name: "departures-calendar", path: "/admin/departures/calendar" },
+    { name: "departures-calendar-mobile", path: "/admin/departures/calendar", width: 390 },
+  ];
+
+  for (const target of departuresTargets) {
+    const context = await signedContext(browser, target);
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    const response = await page.goto(`${BASE}${target.path}`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(800);
+    const info = await inspect(page);
+    await page.screenshot({ path: `${OUT}/${target.name}.png`, fullPage: true });
+
+    check(`${target.name}: 200`, response?.status() === 200, String(response?.status()));
+    check(`${target.name}: h1 present`, Boolean(info.h1), info.h1 ?? "none");
+    check(`${target.name}: no horizontal overflow`, !info.overflow);
+    check(`${target.name}: no raw i18n keys`, info.rawKeys.length === 0, info.rawKeys.join(", "));
+    check(`${target.name}: no broken images`, info.brokenImages === 0, String(info.brokenImages));
+    check(`${target.name}: no page errors`, errors.length === 0, errors[0]);
+    await context.close();
+  }
+
+  /* Departures list: search, status chip, side panel, detail page. */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(`${BASE}/admin/departures`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+
+    const rows = await page.locator("main table tbody tr").count();
+    check("departures: list has seeded rows", rows > 5, String(rows));
+
+    await page.getByLabel("Search", { exact: true }).fill("no-such-departure-xyz");
+    await page.waitForTimeout(900);
+    check(
+      "departures: search shows the empty state",
+      (await page.getByText("No departures match these filters").count()) > 0,
+    );
+    await page.getByRole("button", { name: "Clear filters", exact: true }).click();
+    await page.waitForTimeout(900);
+    check(
+      "departures: clearing filters restores the rows",
+      (await page.locator("main table tbody tr").count()) > 5,
+    );
+
+    await page.getByRole("button", { name: /^Sold out/ }).first().click();
+    await page.waitForTimeout(900);
+    const pressed = await page
+      .getByRole("button", { name: /^Sold out/ })
+      .first()
+      .getAttribute("aria-pressed");
+    check("departures: status chip filters the list", pressed === "true");
+
+    await page.getByRole("button", { name: /^Open departure/ }).first().click();
+    const peek = page.getByRole("dialog", { name: "Departure preview" });
+    check("departures: side panel opens", await peek.isVisible().catch(() => false));
+    await page.screenshot({ path: `${OUT}/departures-peek.png` });
+    await page.keyboard.press("Escape");
+    check("departures: Escape closes the panel", !(await peek.isVisible().catch(() => false)));
+
+    /* Pick a row that has passengers, so the manifest check means something. */
+    await page.goto(`${BASE}/admin/departures`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    const rowLocator = page.locator("main table tbody tr");
+    const rowTotal = await rowLocator.count();
+    let href = null;
+    for (let index = 0; index < rowTotal && !href; index += 1) {
+      const cells = await rowLocator.nth(index).locator("td").allInnerTexts();
+      const bookingsCell = cells[cells.length - 3] ?? "";
+      if (/^[1-9]\d*/.test(bookingsCell.trim())) {
+        href = await rowLocator
+          .nth(index)
+          .locator("a[href*='/admin/departures/']")
+          .first()
+          .getAttribute("href");
+      }
+    }
+    check("departures: rows link to a detail page", Boolean(href), href ?? "none");
+    if (href) {
+      const response = await page.goto(`${BASE}${href}`, { waitUntil: "networkidle" });
+      await page.waitForTimeout(800);
+      const info = await inspect(page);
+      const passengers = await page.locator("main table tbody tr").count();
+      await page.screenshot({ path: `${OUT}/departure-detail.png`, fullPage: true });
+      check("departure-detail: 200", response?.status() === 200, String(response?.status()));
+      check("departure-detail: h1 present", Boolean(info.h1), info.h1 ?? "none");
+      check("departure-detail: passenger rows drawn", passengers > 0, String(passengers));
+      check("departure-detail: no raw i18n keys", info.rawKeys.length === 0, info.rawKeys.join(", "));
+      check("departure-detail: no horizontal overflow", !info.overflow);
+    }
+    check("departures: no page errors", errors.length === 0, errors[0]);
+    await context.close();
+  }
+
+  /* Departures calendar modes and chips. */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/admin/departures/calendar`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+
+    const chips = await page.locator("main a[href*='/admin/departures/']").count();
+    check("departures calendar: chips link to departures", chips > 0, String(chips));
+
+    await page.getByRole("button", { name: "Week", exact: true }).click();
+    await page.waitForTimeout(400);
+    check(
+      "departures calendar: week view selected",
+      (await page.getByRole("button", { name: "Week", exact: true }).getAttribute("aria-pressed")) ===
+        "true",
+    );
+
+    await page.getByRole("button", { name: "Timeline", exact: true }).click();
+    await page.waitForTimeout(400);
+    check(
+      "departures calendar: timeline selected",
+      (await page
+        .getByRole("button", { name: "Timeline", exact: true })
+        .getAttribute("aria-pressed")) === "true",
+    );
+    await page.screenshot({ path: `${OUT}/departures-calendar-timeline.png`, fullPage: true });
+    await context.close();
+  }
+
   /* Bookings list: search, saved view, side panel. */
   {
     const context = await signedContext(browser);

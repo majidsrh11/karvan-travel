@@ -24,6 +24,12 @@ import {
   listAdminBookings,
   toBookingRow,
 } from "@/lib/mock/build-bookings";
+import {
+  adminDepartureCalendar,
+  adminDepartureDetail,
+  adminDepartureOptions,
+  listAdminDepartures,
+} from "@/lib/mock/build-departures";
 import { calculateRefund, fareAdjustment, slugify } from "@/lib/account/logic";
 import {
   ACCOUNT_KEYS,
@@ -988,6 +994,21 @@ export const mockAdapter: KarvanApi = {
         bookingsOverlay.set(updated.id, updated);
         upsertBookingOverlay(updated);
         return clone(toBookingRow(getDatabase(), updated));
+      },
+    },
+    departures: {
+      async list(filters = {}) {
+        // Bookings made in the wizard count toward a departure's booked value.
+        return clone(listAdminDepartures(getDatabase(), mergedBookings(), filters));
+      },
+      async byId(id) {
+        return clone(adminDepartureDetail(getDatabase(), mergedBookings(), id));
+      },
+      async calendar() {
+        return clone(adminDepartureCalendar(getDatabase(), mergedBookings()));
+      },
+      async options() {
+        return clone(adminDepartureOptions(getDatabase()));
       },
     },
   },

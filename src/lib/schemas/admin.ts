@@ -322,6 +322,113 @@ export interface AdminBookingPatch {
   totalCents?: number;
 }
 
+/* --------------------------------------------------------- departures module */
+
+export type AdminDepartureCapacityState = "open" | "few" | "full";
+
+/** One row in the departures list, joined with its tour and destination. */
+export interface AdminDepartureRow {
+  id: string;
+  tourId: string;
+  tourSlug: string;
+  tourTitle: Localized;
+  destinationId: string;
+  destinationName: Localized;
+  startDate: string;
+  /** Last day of the trip, inclusive. */
+  endDate: string;
+  durationDays: number;
+  capacity: number;
+  sold: number;
+  held: number;
+  waitlist: number;
+  /** capacity - sold - held, never below zero. */
+  remaining: number;
+  /** Sold over capacity, 0–100. */
+  fillPercent: number;
+  status: DepartureStatus;
+  guideId: string | null;
+  guideName: string | null;
+  /** Non-cancelled bookings on this departure. */
+  bookingCount: number;
+  paxCount: number;
+  revenueCents: number;
+  /** Effective adult price: the departure override, or the tour base price. */
+  priceCents: number;
+  priceIsOverride: boolean;
+}
+
+/** Filters are plain JSON; the list keeps them in component state. */
+export interface AdminDepartureFilters {
+  search?: string;
+  status?: DepartureStatus[];
+  tourId?: string;
+  capacity?: AdminDepartureCapacityState;
+  /** Start date range, YYYY-MM-DD. */
+  from?: string;
+  to?: string;
+}
+
+export interface AdminDepartureCount {
+  status: DepartureStatus | "all";
+  count: number;
+}
+
+export interface AdminDepartureList {
+  rows: AdminDepartureRow[];
+  counts: AdminDepartureCount[];
+  filteredTotal: number;
+  capacityTotal: number;
+  soldTotal: number;
+  /** Booked value on the filtered departures. */
+  revenueCents: number;
+}
+
+export interface AdminDepartureCalendar {
+  departures: AdminDepartureRow[];
+  today: string;
+}
+
+export interface AdminDepartureOptions {
+  tours: { id: string; title: Localized }[];
+  today: string;
+}
+
+export type AdminDeparturePassengerKind = "adult" | "child" | "infant";
+
+export interface AdminDeparturePassenger {
+  id: string;
+  name: string;
+  kind: AdminDeparturePassengerKind;
+  bookingId: string;
+  bookingRef: string;
+  customerName: string;
+  status: BookingStatus;
+  nationality: string | null;
+  passportLast4: string | null;
+  passportExpiry: string | null;
+  dietary: string | null;
+  /** True when the party slot has no traveler record yet. */
+  missing: boolean;
+}
+
+export interface AdminDepartureDetail {
+  row: AdminDepartureRow;
+  tour: { id: string; slug: string; title: Localized; durationDays: number };
+  destination: { id: string; name: Localized; countryCode: string } | null;
+  guide: { id: string; name: string; languages: string[]; rating: number } | null;
+  passengers: AdminDeparturePassenger[];
+  bookings: {
+    id: string;
+    ref: string;
+    customerName: string;
+    pax: number;
+    status: BookingStatus;
+    totalCents: number;
+  }[];
+  party: { adults: number; children: number; infants: number };
+}
+
 export interface AdminDashboard {
   range: AdminRange;
   periodStart: string;

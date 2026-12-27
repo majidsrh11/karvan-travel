@@ -141,7 +141,16 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
         changes and validation against the paid amount
   - [~] Gaps: bulk actions, column chooser, per-view pinning, drag across months and editing the
         customer record are not built; booking notes/attachments have no field in the schema
-- [ ] Departures + manifest
+- [x] Departures module (brief §10.2: list/calendar/[id])
+  - [x] List `/admin/departures`: shared DataTable + cards on mobile, 25-row pagination,
+        debounced search (tour, destination, id), status chips with stable counts, tour and
+        seat-capacity filters, computed seat bar, side-peek drawer
+  - [x] Calendar `/admin/departures/calendar`: month / week / 8-week timeline, opens on the
+        next departure, chips link to the detail, booked-value footnote
+  - [x] Detail `/admin/departures/[id]`: stats, capacity panel (sold/held/remaining), trip
+        panel, passenger manifest with passport gaps flagged, bookings on the departure
+  - [~] Gaps: read-only (no edit or guide assignment); no departure create; no saved views
+        or CSV for this module
 - [ ] Tours (list, builder wizard, overview)
 - [ ] Destinations, extras, stays
 - [ ] Customers + segments

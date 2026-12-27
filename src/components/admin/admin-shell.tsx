@@ -64,11 +64,17 @@ const READY_PATHS = new Set([
   "/admin/bookings/calendar",
   "/admin/bookings/board",
   "/admin/bookings/new",
+  "/admin/departures",
+  "/admin/departures/calendar",
 ]);
 
-/** Booking detail and edit pages are real routes too, matched by prefix. */
+/** Booking and departure detail pages are real routes too, matched by prefix. */
 function isReadyHref(href: string): boolean {
-  return READY_PATHS.has(href) || href.startsWith("/admin/bookings/");
+  return (
+    READY_PATHS.has(href) ||
+    href.startsWith("/admin/bookings/") ||
+    href.startsWith("/admin/departures/")
+  );
 }
 
 interface NavItem {
