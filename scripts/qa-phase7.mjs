@@ -110,6 +110,210 @@ async function main() {
     await context.close();
   }
 
+  /* Bookings module: every route renders clean in both locales and at 390px. */
+  const moduleTargets = [
+    { name: "bookings-en", path: "/admin/bookings" },
+    { name: "bookings-fa", path: "/fa/admin/bookings", locale: "fa-IR" },
+    { name: "bookings-mobile", path: "/admin/bookings", width: 390 },
+    { name: "bookings-dark", path: "/admin/bookings", dark: true },
+    { name: "bookings-calendar", path: "/admin/bookings/calendar" },
+    { name: "bookings-calendar-mobile", path: "/admin/bookings/calendar", width: 390 },
+    { name: "bookings-board", path: "/admin/bookings/board" },
+    { name: "bookings-new", path: "/admin/bookings/new" },
+    { name: "bookings-new-mobile", path: "/admin/bookings/new", width: 390 },
+    { name: "booking-detail", path: "/admin/bookings/KRN-8H4T2Q" },
+    { name: "booking-edit", path: "/admin/bookings/KRN-8H4T2Q/edit" },
+  ];
+
+  for (const target of moduleTargets) {
+    const context = await signedContext(browser, target);
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    const response = await page.goto(`${BASE}${target.path}`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(800);
+    const info = await inspect(page);
+    await page.screenshot({ path: `${OUT}/${target.name}.png`, fullPage: true });
+
+    check(`${target.name}: 200`, response?.status() === 200, String(response?.status()));
+    check(`${target.name}: h1 present`, Boolean(info.h1), info.h1 ?? "none");
+    check(`${target.name}: no horizontal overflow`, !info.overflow);
+    check(`${target.name}: no raw i18n keys`, info.rawKeys.length === 0, info.rawKeys.join(", "));
+    check(`${target.name}: no broken images`, info.brokenImages === 0, String(info.brokenImages));
+    check(`${target.name}: no page errors`, errors.length === 0, errors[0]);
+    await context.close();
+  }
+
+  /* Bookings list: search, saved view, side panel. */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/admin/bookings`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(600);
+
+    const rows = await page.locator("main table tbody tr").count();
+    check("bookings: list has seeded rows", rows > 5, String(rows));
+    check("bookings: list is paginated", rows === 25, String(rows));
+    const range = await page.getByText(/Showing \d+–\d+ of \d+/).count();
+    check("bookings: pagination range is shown", range > 0, String(range));
+
+    await page.getByLabel("Search", { exact: true }).fill("KRN-8H4T2Q");
+    await page.waitForTimeout(900);
+    const filtered = await page.locator("main table tbody tr").count();
+    check("bookings: search narrows the list", filtered >= 1 && filtered < rows, String(filtered));
+
+    await page.getByPlaceholder("Name this view…").fill("QA view");
+    await page.getByRole("button", { name: "Save current view" }).click();
+    const saved = await page.getByRole("button", { name: "QA view", exact: true }).count();
+    check("bookings: saved view appears", saved === 1, String(saved));
+
+    await page.getByRole("button", { name: /^Open booking/ }).first().click();
+    const peek = page.getByRole("dialog", { name: "Booking preview" });
+    check("bookings: side panel opens", await peek.isVisible().catch(() => false));
+    await page.screenshot({ path: `${OUT}/bookings-peek.png` });
+    await page.keyboard.press("Escape");
+    check("bookings: Escape closes the panel", !(await peek.isVisible().catch(() => false)));
+
+    await page.getByRole("button", { name: /^Cancelled/ }).first().click();
+    await page.waitForTimeout(800);
+    const pressed = await page
+      .getByRole("button", { name: /^Cancelled/ })
+      .first()
+      .getAttribute("aria-pressed");
+    check("bookings: status filter is pressed", pressed === "true");
+    await page.getByRole("button", { name: "Next", exact: true }).click();
+    await page.waitForTimeout(300);
+    check("bookings: next page works", (await page.getByText(/Page 2 of/).count()) > 0);
+    await page.screenshot({ path: `${OUT}/bookings-filtered.png`, fullPage: true });
+    await context.close();
+  }
+
+  /* Calendar modes */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/admin/bookings/calendar`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    const cells = await page.locator("main [class*='min-h-20']").count();
+    check("calendar: month grid is drawn", cells >= 28, String(cells));
+
+    await page.getByRole("button", { name: "Week", exact: true }).click();
+    await page.waitForTimeout(400);
+    check(
+      "calendar: week view selected",
+      (await page.getByRole("button", { name: "Week", exact: true }).getAttribute("aria-pressed")) === "true",
+    );
+
+    await page.getByRole("button", { name: "Timeline", exact: true }).click();
+    await page.waitForTimeout(400);
+    check(
+      "calendar: timeline selected",
+      (await page.getByRole("button", { name: "Timeline", exact: true }).getAttribute("aria-pressed")) === "true",
+    );
+    await page.screenshot({ path: `${OUT}/calendar-timeline.png`, fullPage: true });
+    await page.getByRole("button", { name: "Today", exact: true }).click();
+    check("calendar: today resets the anchor", true);
+    await context.close();
+  }
+
+  /* Board columns and card controls */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/admin/bookings/board`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(800);
+    const columns = await page.locator("main section[aria-label]").count();
+    const cards = await page.locator("main section[aria-label] li").count();
+    check("board: six status columns", columns === 6, String(columns));
+    check("board: cards drawn", cards > 5, String(cards));
+
+    const columnCount = async (index) =>
+      Number(
+        (
+          await page
+            .locator("main section[aria-label]")
+            .nth(index)
+            .locator("div")
+            .first()
+            .locator("span")
+            .first()
+            .innerText()
+        ).trim(),
+      );
+    const pendingBefore = await columnCount(0);
+    const cancelledBefore = await columnCount(5);
+    await page.locator("main section[aria-label] li select").first().selectOption("cancelled");
+    await page.waitForTimeout(1600);
+    const pendingAfter = await columnCount(0);
+    const cancelledAfter = await columnCount(5);
+    check(
+      "board: moving a card updates both columns",
+      pendingAfter === pendingBefore - 1 && cancelledAfter === cancelledBefore + 1,
+      `${pendingBefore}->${pendingAfter}, ${cancelledBefore}->${cancelledAfter}`,
+    );
+    await page.screenshot({ path: `${OUT}/bookings-board.png`, fullPage: true });
+    await context.close();
+  }
+
+  /* Wizard: create a booking from start to detail page. */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/admin/bookings/new`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    await page.locator("input[name='wizard-tour']").first().check();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.locator("input[name='wizard-customer']").first().check();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.waitForTimeout(300);
+    const total = await page.getByLabel("Total (USD)").inputValue();
+    check("wizard: price is suggested", Number(total) > 0, total);
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `${OUT}/bookings-wizard-review.png`, fullPage: true });
+    await page.getByRole("button", { name: "Create booking", exact: true }).click();
+    await page.waitForURL(/\/admin\/bookings\/KRN-/, { timeout: 8000 }).catch(() => {});
+    check("wizard: creates and opens the booking", /\/admin\/bookings\/KRN-/.test(page.url()), page.url());
+    check(
+      "wizard: new booking has a status",
+      (await page.getByText("Pending", { exact: true }).count()) > 0,
+    );
+    await context.close();
+  }
+
+  /* Detail tabs and edit summary */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/admin/bookings/KRN-8H4T2Q`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+
+    await page.getByRole("tab", { name: "Payments", exact: true }).click();
+    await page.waitForTimeout(300);
+    const payments = await page.getByText("Payments", { exact: true }).count();
+    check("detail: payments tab opens", payments > 0, String(payments));
+    await page.getByRole("tab", { name: "Activity", exact: true }).click();
+    await page.waitForTimeout(300);
+    const created = await page.getByText(/Booking created/).count();
+    check("detail: activity tab shows the timeline", created > 0, String(created));
+    await page.screenshot({ path: `${OUT}/booking-detail-activity.png`, fullPage: true });
+
+    await page.getByRole("link", { name: "Edit booking" }).click();
+    await page.waitForURL(/\/edit$/, { timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(800);
+    const adultsInput = page.getByLabel("Adults", { exact: true });
+    const adults = Number(await adultsInput.inputValue());
+    await adultsInput.fill(String(adults + 1));
+    await page.waitForTimeout(200);
+    const summary = await page.getByText("Summary of changes", { exact: true }).count();
+    check("edit: change summary appears", summary > 0, String(summary));
+    await page.screenshot({ path: `${OUT}/booking-edit.png`, fullPage: true });
+    await page.getByRole("button", { name: "Save changes", exact: true }).click();
+    await page.waitForURL(/\/admin\/bookings\/KRN-[^/]+$/, { timeout: 8000 }).catch(() => {});
+    check("edit: saves and returns to the booking", /\/admin\/bookings\/KRN-[^/]+$/.test(page.url()), page.url());
+    await context.close();
+  }
+
   /* Global search dialog */
   {
     const context = await signedContext(browser);

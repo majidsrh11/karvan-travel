@@ -22,6 +22,14 @@ import type {
   Traveler,
 } from "@/lib/schemas";
 import type {
+  AdminBookingCalendar,
+  AdminBookingCreateInput,
+  AdminBookingDetail,
+  AdminBookingFilters,
+  AdminBookingList,
+  AdminBookingOptions,
+  AdminBookingPatch,
+  AdminBookingRow,
   AdminDashboard,
   AdminRange,
   AdminSearchResult,
@@ -214,6 +222,14 @@ export interface KarvanApi {
       scope?: AdminSearchScope,
       limit?: number,
     ): Promise<AdminSearchResult[]>;
+    bookings: {
+      list(filters?: AdminBookingFilters): Promise<AdminBookingList>;
+      byRef(ref: string): Promise<AdminBookingDetail | null>;
+      options(): Promise<AdminBookingOptions>;
+      calendar(): Promise<AdminBookingCalendar>;
+      create(input: AdminBookingCreateInput): Promise<AdminBookingRow>;
+      update(ref: string, patch: AdminBookingPatch): Promise<AdminBookingRow>;
+    };
   };
   /** Demo-only: wipes localStorage mutations and returns to the seed. */
   resetDemoData(): Promise<void>;

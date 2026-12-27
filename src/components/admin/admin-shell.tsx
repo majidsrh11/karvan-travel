@@ -58,7 +58,18 @@ const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
 /** Routes that exist today. Anything else renders as a "Soon" item (no 404). */
-const READY_PATHS = new Set(["/admin"]);
+const READY_PATHS = new Set([
+  "/admin",
+  "/admin/bookings",
+  "/admin/bookings/calendar",
+  "/admin/bookings/board",
+  "/admin/bookings/new",
+]);
+
+/** Booking detail and edit pages are real routes too, matched by prefix. */
+function isReadyHref(href: string): boolean {
+  return READY_PATHS.has(href) || href.startsWith("/admin/bookings/");
+}
 
 interface NavItem {
   href: string;
@@ -163,6 +174,9 @@ const SEGMENT_KEYS: Record<string, string> = {
   finance: "financeReports",
   content: "contentJournal",
   settings: "settings",
+  calendar: "calendar",
+  board: "board",
+  new: "newBooking",
 };
 
 const SEARCH_SCOPES: { id: AdminSearchScope; key: string }[] = [
@@ -173,13 +187,13 @@ const SEARCH_SCOPES: { id: AdminSearchScope; key: string }[] = [
   { id: "invoice", key: "invoice" },
 ];
 
-const QUICK_CREATE = [
-  { key: "booking", icon: ClipboardList },
+const QUICK_CREATE: { key: string; icon: LucideIcon; href?: string }[] = [
+  { key: "booking", icon: ClipboardList, href: "/admin/bookings/new" },
   { key: "tour", icon: Plane },
   { key: "customer", icon: Users },
   { key: "coupon", icon: Tag },
   { key: "invoice", icon: FileText },
-] as const;
+];
 
 function isActive(pathname: string, href: string): boolean {
   if (href === "/admin") return pathname === "/admin" || pathname === "/admin/";
@@ -240,9 +254,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         lastG = Date.now();
         return;
       }
-      if (event.key.toLowerCase() === "d" && Date.now() - lastG < 1200) {
-        lastG = 0;
-        router.push("/admin");
+      if (Date.now() - lastG < 1200) {
+        const key = event.key.toLowerCase();
+        if (key === "d") {
+          lastG = 0;
+          router.push("/admin");
+        } else if (key === "b") {
+          lastG = 0;
+          router.push("/admin/bookings");
+        }
       }
     }
     window.addEventListener("keydown", onKey);
@@ -373,7 +393,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   function renderNavItem(item: NavItem) {
     const active = isActive(pathname, item.href);
-    const ready = READY_PATHS.has(item.href);
+    const ready = isReadyHref(item.href);
     const Icon = item.icon;
     const label = t(`nav.${item.key}` as never);
     const badge = item.badge === "refunds" && pendingRefunds > 0 ? pendingRefunds : 0;
@@ -666,7 +686,26 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 <div className="absolute end-0 top-11 z-40 w-56 rounded-[var(--radius-card)] border border-border bg-card p-1.5 shadow-lg">
                   {QUICK_CREATE.map((item) => {
                     const Icon = item.icon;
-                    return (
+                    const content = (
+                      <>
+                        <Icon className="size-3.5" aria-hidden="true" />
+                        <span className="flex-1 text-start">{t(`quickCreate.${item.key}` as never)}</span>
+                        {!item.href ? (
+                          <span className="rounded-full bg-muted px-1.5 py-0.5 font-sans text-[9px] font-semibold uppercase text-muted-foreground">
+                            {t("nav.soon")}
+                          </span>
+                        ) : null}
+                      </>
+                    );
+                    return item.href ? (
+                      <Link
+                        key={item.key}
+                        href={item.href}
+                        className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 font-sans text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+                      >
+                        {content}
+                      </Link>
+                    ) : (
                       <button
                         key={item.key}
                         type="button"
@@ -674,11 +713,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                         title={t("common.soon")}
                         className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 font-sans text-sm text-muted-foreground/70"
                       >
-                        <Icon className="size-3.5" aria-hidden="true" />
-                        <span className="flex-1 text-start">{t(`quickCreate.${item.key}` as never)}</span>
-                        <span className="rounded-full bg-muted px-1.5 py-0.5 font-sans text-[9px] font-semibold uppercase text-muted-foreground">
-                          {t("nav.soon")}
-                        </span>
+                        {content}
                       </button>
                     );
                   })}
@@ -916,25 +951,44 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </p>
               ) : (
                 <ul className="flex flex-col gap-0.5">
-                  {results.map((result) => (
-                    <li
-                      key={`${result.type}-${result.id}`}
-                      className="flex items-center gap-2.5 rounded-lg px-2.5 py-2"
-                    >
-                      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary-soft font-sans text-[9px] font-bold uppercase text-primary">
-                        {t(`searchDialog.${result.type}` as never).slice(0, 2)}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate font-sans text-sm font-medium">{result.label}</span>
-                        <span className="block truncate font-sans text-[11px] text-muted-foreground">
-                          {result.sublabel}
+                  {results.map((result) => {
+                    const ready = isReadyHref(result.href);
+                    const row = (
+                      <>
+                        <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary-soft font-sans text-[9px] font-bold uppercase text-primary">
+                          {t(`searchDialog.${result.type}` as never).slice(0, 2)}
                         </span>
-                      </span>
-                      <span className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 font-sans text-[9px] font-semibold text-muted-foreground">
-                        {t("searchDialog.moduleSoon")}
-                      </span>
-                    </li>
-                  ))}
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-sans text-sm font-medium">{result.label}</span>
+                          <span className="block truncate font-sans text-[11px] text-muted-foreground">
+                            {result.sublabel}
+                          </span>
+                        </span>
+                        {!ready ? (
+                          <span className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 font-sans text-[9px] font-semibold text-muted-foreground">
+                            {t("searchDialog.moduleSoon")}
+                          </span>
+                        ) : null}
+                      </>
+                    );
+                    return (
+                      <li key={`${result.type}-${result.id}`}>
+                        {ready ? (
+                          <Link
+                            href={result.href}
+                            onClick={() => setSearchOpen(false)}
+                            className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+                          >
+                            {row}
+                          </Link>
+                        ) : (
+                          <span className="flex items-center gap-2.5 rounded-lg px-2.5 py-2">
+                            {row}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>
@@ -973,6 +1027,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 { keys: ["⌘", "K"], label: t("shortcuts.search") },
                 { keys: ["?"], label: t("shortcuts.help") },
                 { keys: ["G", "D"], label: t("shortcuts.goDashboard") },
+                { keys: ["G", "B"], label: t("shortcuts.goBookings") },
               ].map((row) => (
                 <li key={row.label} className="flex items-center justify-between gap-3">
                   <span>{row.label}</span>

@@ -17,6 +17,13 @@ import type {
 import type { Booking, Lead, Notification, Refund, Review, Tour, Traveler } from "@/lib/schemas";
 import { getDatabase } from "@/lib/mock/db";
 import { buildAdminDashboard, searchAdmin } from "@/lib/mock/build-admin";
+import {
+  adminBookingCalendar,
+  adminBookingDetail,
+  adminBookingOptions,
+  listAdminBookings,
+  toBookingRow,
+} from "@/lib/mock/build-bookings";
 import { calculateRefund, fareAdjustment, slugify } from "@/lib/account/logic";
 import {
   ACCOUNT_KEYS,
@@ -61,6 +68,11 @@ function mergeRows<T extends { id: string }>(
 
 function accountTransactionSeed(): AccountTransaction[] {
   return getDatabase().account.transactions;
+}
+
+/** Seed refunds plus the ones recorded when a booking was cancelled. */
+function mergedRefunds(): Refund[] {
+  return mergeRows(getDatabase().refunds, readRefundOverlay());
 }
 
 /** Seed + persisted bookings for one customer, without going through `this` (L-040). */
@@ -905,6 +917,78 @@ export const mockAdapter: KarvanApi = {
     },
     async search(query, scope = "all", limit = 8) {
       return clone(searchAdmin(getDatabase(), query, scope, limit));
+    },
+    bookings: {
+      async list(filters = {}) {
+        // Overlay bookings made in `/checkout` or in the ops wizard show up here
+        // too (L-040).
+        return clone(listAdminBookings(getDatabase(), mergedBookings(), filters));
+      },
+      async byRef(ref) {
+        return clone(
+          adminBookingDetail(getDatabase(), mergedBookings(), mergedRefunds(), ref),
+        );
+      },
+      async options() {
+        return clone(adminBookingOptions(getDatabase()));
+      },
+      async calendar() {
+        return clone(adminBookingCalendar(getDatabase(), mergedBookings()));
+      },
+      async create(input) {
+        loadOverlays();
+        const db = getDatabase();
+        if (!db.tours.some((tour) => tour.id === input.tourId)) {
+          throw new Error(`Unknown tour ${input.tourId}`);
+        }
+        if (input.departureId && !db.departures.some((row) => row.id === input.departureId)) {
+          throw new Error(`Unknown departure ${input.departureId}`);
+        }
+        const now = new Date().toISOString();
+        const totalCents = Math.max(0, Math.round(input.totalCents));
+        const booking: Booking = {
+          id: `bkg-local-${Date.now().toString(36)}`,
+          // Event-time randomness only (L-024): this runs on submit, never render.
+          ref: makeBookingRef(),
+          tourId: input.tourId,
+          departureId: input.departureId,
+          customerId: input.customerId,
+          status: input.status,
+          adults: input.adults,
+          children: input.children,
+          infants: input.infants,
+          totalCents,
+          paidCents: Math.min(totalCents, Math.max(0, Math.round(input.paidCents))),
+          currency: "USD",
+          channel: input.channel,
+          couponCode: input.couponCode ?? null,
+          paymentMethod: input.paymentMethod,
+          createdAt: now,
+          updatedAt: now,
+        };
+        bookingsOverlay.set(booking.id, booking);
+        upsertBookingOverlay(booking);
+        return clone(toBookingRow(db, booking));
+      },
+      async update(ref, patch) {
+        const existing = mergedBookings().find((booking) => booking.ref === ref);
+        if (!existing) throw new Error(`Unknown booking ${ref}`);
+        const updated: Booking = {
+          ...existing,
+          ...(patch.status ? { status: patch.status } : {}),
+          ...(patch.departureId !== undefined ? { departureId: patch.departureId } : {}),
+          ...(patch.adults !== undefined ? { adults: patch.adults } : {}),
+          ...(patch.children !== undefined ? { children: patch.children } : {}),
+          ...(patch.infants !== undefined ? { infants: patch.infants } : {}),
+          ...(patch.totalCents !== undefined
+            ? { totalCents: Math.max(0, Math.round(patch.totalCents)) }
+            : {}),
+          updatedAt: new Date().toISOString(),
+        };
+        bookingsOverlay.set(updated.id, updated);
+        upsertBookingOverlay(updated);
+        return clone(toBookingRow(getDatabase(), updated));
+      },
     },
   },
 

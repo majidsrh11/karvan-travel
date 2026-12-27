@@ -192,3 +192,21 @@ compare toggle and collapsed sidebar live in one persisted zustand store
 (`karvan-admin-ui`) so the top bar and the dashboard cannot disagree.
 Modules that do not exist yet are rendered as disabled "Soon" items instead of
 links: a phase-in-progress console must not ship 404s from its own navigation.
+
+### D-027 · Bookings: one row builder, filter-only saved views, paginated list, wizard writes the overlay
+Every bookings surface reads the same `AdminBookingRow`, built by
+`src/lib/mock/build-bookings.ts` from the booking joined with its customer, tour
+and departure. The list, the board and the side peek call `api.admin.bookings.list`;
+the calendar, detail and edit use the same rows, so a status change in one place
+is visible in all of them after `reload()`. Saved views store filter JSON only
+(`karvan-admin-bookings` zustand store) and are applied to the list, so a view
+can never show a different dataset than the list would. The list paginates at 25
+rows and each board column shows 10 cards with the full count in the header:
+321 seeded rows must not make a 20,000px page (L-052). The create wizard posts
+`AdminBookingCreateInput`; the mock adapter builds the booking and writes the
+same localStorage overlay as `/checkout` (D-023), so the new booking appears in
+the list, calendar, board and dashboard. Edit sends only the changed fields
+(`AdminBookingPatch`) after showing a before/after summary, and the total cannot
+drop below the amount already paid. Bookings are real routes now (`READY_PATHS`
+plus the `/admin/bookings/*` prefix), so the shell's search results and quick
+create open them.

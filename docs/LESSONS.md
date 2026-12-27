@@ -986,3 +986,57 @@ verifiable and free of guesses.
   is what the ledger holds.
 - **Scope:** any analytics layer over bookings/payments/refunds; never label a
   sale total as revenue.
+
+### L-052 · A 321-row admin table made a 22,000px page; paginate seeded lists and cap kanban columns
+- **Kind:** tools
+- **Assumed:** a client table over 321 in-memory bookings is fine because there
+  is no network round trip and no server paging.
+- **Happened:** the QA screenshots of `/admin/bookings` were 4.9 MB and
+  `21,510px` tall (`38,226px` at 390px): all 321 rows rendered at once, and the
+  board drew every card in each of six columns.
+- **Why:** the list rendered the whole array and the board rendered every card;
+  nothing limited rows per page or cards per column. Long pages paint slowly,
+  cannot be reviewed as one screenshot and push the footer controls far away.
+- **Fix:** the list slices to `PAGE_SIZE = 25` with a footer ("Showing 15–39 of
+  321", Previous/Next, page reset on filter change); each board column shows its
+  first 10 cards plus "+N more in the list" while the header keeps the full count.
+- **Evidence:** the full-page screenshot fell from `21,510px` to `2,245px`
+  (mobile `38,226px` → `3,947px`); `qa-phase7.mjs` checks "list is paginated"
+  (`tbody tr === 25`) and "next page works"; `127/127 checks clean`.
+- **Scope:** any console list or kanban over seeded data; a demo with hundreds
+  of rows is the normal case, not the exception.
+
+### L-053 · A month calendar opened on an empty grid because seeded departures start weeks out
+- **Kind:** not-in-docs
+- **Assumed:** defaulting a month calendar to today shows available departures,
+  because the seed spans the next 12 months.
+- **Happened:** on 2026-12-27 the month view at `/admin/bookings/calendar` drew
+  42 empty cells: the first seeded departure is `2027-01-14` (the seed starts at
+  least ~17 days out), so December has none.
+- **Why:** `buildDepartures` places departures by an offset pattern after today,
+  so a late-month "today" always lands in an empty month.
+- **Fix:** the default anchor is the first departure with
+  `startDate >= today` (falling back to today when none exists); the Today button
+  still sets the anchor to today so the empty current month stays reachable.
+- **Evidence:** `bookings-calendar.png` before the fix was an empty December
+  grid, after it opens on January 2027 with chips in the cells; calendar QA
+  checks pass in the same `127/127` run.
+- **Scope:** every calendar/timeline over relative seeded dates; pick the view
+  window from the data, not from the clock alone.
+
+### L-054 · Playwright `getByText(name, {exact:true})` found 0 rows that also render an amount in the same `<p>`
+- **Kind:** tools
+- **Assumed:** `getByText("Booking created", { exact: true })` matches the
+  activity row, because the label is its own text.
+- **Happened:** QA printed `FAIL detail: activity tab shows the timeline — 0`
+  while the row was on screen: the `<p>` also contains a nested amount span, so
+  its full text is `Booking created $9,537`.
+- **Why:** Playwright's text engine compares the element's full normalized text,
+  including nested children, and `exact: true` rejects the longer string. The
+  tab click also renders on the next frame.
+- **Fix:** match a regex (`getByText(/Booking created/)`) or a row locator, and
+  add a short wait after switching tabs before counting.
+- **Evidence:** the failing check counts 0; after the change the same check is
+  `ok` in a `127/127 checks clean` run on Playwright 1.66.0.
+- **Scope:** every text assertion over a row that renders a secondary value
+  (amount, count, date) inside the same element.

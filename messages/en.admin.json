@@ -53,6 +53,9 @@
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
       "searchMenu": "Search menu",
+      "calendar": "Calendar",
+      "board": "Board",
+      "newBooking": "New booking",
       "soon": "Soon"
     },
     "groups": {
@@ -105,6 +108,7 @@
       "search": "Open global search",
       "help": "Show this dialog",
       "goDashboard": "Go to dashboard",
+      "goBookings": "Go to bookings",
       "note": "Modules listed as Soon get their shortcuts when they ship."
     },
     "searchDialog": {
@@ -226,6 +230,300 @@
       "errorLede": "The mock network can fail on purpose. Try again.",
       "retry": "Try again",
       "noData": "No data for this range."
+    },
+    "bookings": {
+      "title": "Bookings",
+      "lede": "Every booking from the seeded demo data, joined with its customer and tour.",
+      "notFound": "Booking not found",
+      "notFoundLede": "This reference is not in the demo data. Check the code or go back to the list.",
+      "nav": {
+        "label": "Bookings view",
+        "list": "List",
+        "calendar": "Calendar",
+        "board": "Board"
+      },
+      "actions": {
+        "new": "New booking",
+        "export": "Export CSV",
+        "refresh": "Refresh",
+        "back": "Back to bookings",
+        "edit": "Edit booking"
+      },
+      "channel": {
+        "direct": "Direct",
+        "organic": "Organic",
+        "paid": "Paid",
+        "agent": "Agent",
+        "referral": "Referral"
+      },
+      "savedViews": {
+        "title": "Views",
+        "save": "Save current view",
+        "namePlaceholder": "Name this view…",
+        "remove": "Remove view",
+        "hint": "Views are saved in this browser.",
+        "builtin": {
+          "all": "All",
+          "unpaid": "Unpaid balance",
+          "deposit": "Deposit paid",
+          "cancelled": "Cancelled"
+        }
+      },
+      "filters": {
+        "search": "Search",
+        "searchPlaceholder": "Reference, customer or tour…",
+        "channel": "Channel",
+        "payment": "Payment",
+        "tour": "Tour",
+        "any": "Any",
+        "allStatuses": "All statuses",
+        "clear": "Clear filters"
+      },
+      "paymentState": {
+        "paid": "Paid in full",
+        "partial": "Partly paid",
+        "unpaid": "Unpaid"
+      },
+      "columns": {
+        "ref": "Reference",
+        "customer": "Customer",
+        "tour": "Tour",
+        "departure": "Departure",
+        "noDeparture": "No departure",
+        "pax": "Pax",
+        "total": "Total",
+        "balance": "Balance",
+        "status": "Status",
+        "channel": "Channel",
+        "created": "Created",
+        "open": "Open booking"
+      },
+      "table": {
+        "title": "All bookings",
+        "summary": "{count} bookings · {amount} in total value",
+        "emptyTitle": "No bookings match these filters",
+        "emptyLede": "Clear a filter or save this view for later.",
+        "hint": "Open a row for the side panel, or the reference for the full booking.",
+        "range": "Showing {from}–{to} of {total}",
+        "page": "Page {page} of {pages}",
+        "prev": "Previous",
+        "next": "Next"
+      },
+      "peek": {
+        "title": "Booking preview",
+        "close": "Close preview",
+        "loading": "Loading the booking…",
+        "customer": "Customer",
+        "trip": "Trip",
+        "amounts": "Amounts",
+        "travelers": "Party",
+        "party": "{adults} adults, {children} children, {infants} infants",
+        "paymentLines": "{count} payments taken",
+        "openFull": "Open the full booking"
+      },
+      "calendar": {
+        "lede": "Departures and the bookings that ride on them.",
+        "mode": "Calendar view",
+        "month": "Month",
+        "week": "Week",
+        "timeline": "Timeline",
+        "prev": "Previous",
+        "next": "Next",
+        "today": "Today",
+        "window": "Next eight weeks",
+        "more": "+{count} more",
+        "seats": "{sold} of {capacity} seats",
+        "free": "No departure",
+        "empty": "No departures in this window",
+        "emptyLede": "Move to another month or week.",
+        "unscheduled": "{count} bookings have no departure and cannot sit on the calendar."
+      },
+      "board": {
+        "lede": "Move a booking between statuses with drag and drop or the selector on its card.",
+        "moveTo": "Move to another status",
+        "failed": "The status did not change. Try again.",
+        "more": "+{count} more in the list",
+        "hint": "Drag a card to another column, or use the selector inside the card on touch screens."
+      },
+      "wizard": {
+        "title": "New booking",
+        "lede": "Take a booking for an existing customer in four steps.",
+        "stepsLabel": "Booking steps",
+        "steps": {
+          "tour": "Tour",
+          "customer": "Customer",
+          "party": "Party & price",
+          "review": "Review"
+        },
+        "stepOf": "Step {current} of {total}",
+        "selectTour": "Pick a tour",
+        "searchTour": "Find a tour",
+        "searchTourPlaceholder": "Tour name…",
+        "noTour": "No tour matches this search.",
+        "tourMeta": "{days} days · from {price}",
+        "selectDeparture": "Departure",
+        "noDeparture": "No departure — sell on request",
+        "searchCustomer": "Find a customer",
+        "searchCustomerPlaceholder": "Name, email or tier…",
+        "selectCustomer": "Pick a customer",
+        "noCustomer": "No customer matches this search.",
+        "party": "Travelers",
+        "adults": "Adults",
+        "children": "Children",
+        "infants": "Infants",
+        "pricing": "Price and payment",
+        "totalUsd": "Total (USD)",
+        "paidUsd": "Paid now (USD)",
+        "status": "Status",
+        "channel": "Channel",
+        "paymentMethod": "Payment method",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Optional code",
+        "suggested": "Suggested total from the tour price: {amount}. Edit the total to override it.",
+        "customer": "Customer",
+        "reviewHint": "The booking is saved in this browser and appears in the list, calendar and board.",
+        "errors": {
+          "tour": "Pick a tour before you continue.",
+          "customer": "Pick a customer before you continue.",
+          "adults": "A booking needs at least one adult.",
+          "paid": "The paid amount cannot be more than the total."
+        },
+        "failed": "The booking was not created. Try again.",
+        "back": "Back",
+        "next": "Continue",
+        "create": "Create booking",
+        "creating": "Creating…"
+      },
+      "detail": {
+        "tabsLabel": "Booking sections",
+        "tabs": {
+          "overview": "Overview",
+          "travelers": "Travelers",
+          "payments": "Payments",
+          "activity": "Activity"
+        },
+        "total": "Total",
+        "paid": "Paid",
+        "balance": "Balance",
+        "departure": "Departure",
+        "tour": "Tour",
+        "duration": "Duration",
+        "days": "{count} days",
+        "guide": "Guide",
+        "noGuide": "Guide not assigned",
+        "seats": "Seats sold",
+        "departureStatus": "Departure status",
+        "party": "Party",
+        "channel": "Channel",
+        "coupon": "Coupon",
+        "customer": "Customer",
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "country": "Country",
+        "tier": "Tier",
+        "ltv": "Lifetime value",
+        "since": "Customer since",
+        "trip": "Trip",
+        "extras": "Add-ons",
+        "extrasEmpty": "No add-ons on this booking.",
+        "travelers": "Travelers",
+        "travelersEmpty": "No traveler records on this customer.",
+        "passport": "Passport",
+        "passportExpiry": "Passport expiry",
+        "dietary": "Dietary",
+        "relationship": {
+          "self": "Self",
+          "partner": "Partner",
+          "child": "Child",
+          "parent": "Parent",
+          "friend": "Friend"
+        },
+        "payments": "Payments",
+        "paymentsEmpty": "No payment records on this booking.",
+        "paymentDate": "Date",
+        "paymentMethod": "Method",
+        "paymentStatus": "Status",
+        "amount": "Amount",
+        "refunds": "Refunds",
+        "refundsEmpty": "No refunds on this booking.",
+        "invoices": "Invoices",
+        "invoicesEmpty": "No invoices on this booking.",
+        "activity": "Activity",
+        "activityEmpty": "No events yet.",
+        "kinds": {
+          "created": "Booking created",
+          "updated": "Booking updated",
+          "payment": "Payment received",
+          "refund": "Refund recorded",
+          "invoice": "Invoice issued"
+        }
+      },
+      "edit": {
+        "title": "Edit {ref}",
+        "lede": "Change the status, departure, party or total. The summary shows every change before you save.",
+        "fields": "Booking fields",
+        "field": {
+          "status": "Status",
+          "departure": "Departure",
+          "adults": "Adults",
+          "children": "Children",
+          "infants": "Infants",
+          "total": "Total (USD)",
+          "pax": "Party"
+        },
+        "paidNote": "Already paid: {amount}. The new total cannot be lower than this.",
+        "errors": {
+          "totalBelowPaid": "The total cannot be lower than the amount already paid.",
+          "totalZero": "The total must be more than zero."
+        },
+        "failed": "The changes were not saved. Try again.",
+        "changes": "Summary of changes",
+        "noChanges": "Nothing has changed yet.",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "hint": "Changes are saved in this browser, like the other demo edits."
+      },
+      "paymentMethod": {
+        "card": "Card",
+        "paypal": "PayPal",
+        "apple-pay": "Apple Pay",
+        "google-pay": "Google Pay",
+        "bank-transfer": "Bank transfer",
+        "usdt": "USDT"
+      },
+      "paymentStatus": {
+        "pending": "Pending",
+        "succeeded": "Succeeded",
+        "failed": "Failed",
+        "refunded": "Refunded"
+      },
+      "refundStatus": {
+        "requested": "Requested",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "paid": "Paid"
+      },
+      "invoiceStatus": {
+        "draft": "Draft",
+        "sent": "Sent",
+        "paid": "Paid",
+        "overdue": "Overdue",
+        "void": "Void"
+      },
+      "tier": {
+        "explorer": "Explorer",
+        "voyager": "Voyager",
+        "nomad-elite": "Nomad Elite"
+      },
+      "status": {
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "deposit-paid": "Deposit paid",
+        "fully-paid": "Fully paid",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      }
     },
     "status": {
       "booking": {

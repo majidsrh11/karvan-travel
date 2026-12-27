@@ -1,8 +1,8 @@
 # Karvan — Handover
 
-Everything a fresh session needs to continue. Updated in **Phase 7, step 1**: the
-ops-console shell and dashboard at `/admin` are built and verified. Every other
-o module awaits its step in `docs/phases/phase-7-ops-console.md`.
+Everything a fresh session needs to continue. Updated in **Phase 7, step 2**: the
+ops-console shell, dashboard and bookings module are built and verified. The
+other ops modules await their step in `docs/phases/phase-7-ops-console.md`.
 Update this file at the end of every phase.
 
 - **Repo**: `https://github.com/majidsrh11/karvan-travel` (public, branch `main`)
@@ -14,8 +14,8 @@ Update this file at the end of every phase.
 ## Where to read first
 
 1. `PLAN.md` — the checklist; `[x]` done, `[~]` partly done with the gap stated.
-2. `docs/DECISIONS.md` — 24 decisions already made; do not re-litigate.
-3. `docs/LESSONS.md` — 48 lessons; read the ones for the area you touch.
+2. `docs/DECISIONS.md` — 27 decisions already made; do not re-litigate.
+3. `docs/LESSONS.md` — 54 lessons; read the ones for the area you touch.
 4. `docs/STACK.md` — pinned versions.
 5. This file — status and the next phase brief.
 
@@ -44,7 +44,12 @@ Working tree clean, `main` in sync with `origin/main` as of this file.
 ## Session state — lesson drafts + Phase 7 start
 
 ### Lesson drafts (UpFork)
-- Total lessons in `docs/LESSONS.md`: 51 (L-001..L-051).
+- Total lessons in `docs/LESSONS.md`: 54 (L-001..L-054).
+- **Not drafted yet (daily cap hit twice):** L-050..L-054 (5 lessons). The
+  `draft_lesson` call returns "10 lesson drafts without a product in a day is the
+  most for one account… Try again tomorrow" even though `my_lesson_drafts` shows
+  `today: 0`. Draft them first thing next session, then check the list with
+  `my_lesson_drafts`.
 - Published in UpFork: 7 (L-018, L-026, L-038, L-045, L-046, L-047, L-048).
 - Drafted this session (waiting): 6 new → L-001, L-004, L-006, L-008, L-016, L-027.
   Total waiting now 13 (6 new + 7 from earlier).
@@ -99,10 +104,46 @@ Working tree clean, `main` in sync with `origin/main` as of this file.
   per-widget menus are not built; the destinations map is a styled panel
   (MapLibre stays Phase 8); the conversion funnel's session/view counts are
   modelled, labelled in the UI.
-- **Next**: bookings module (list + saved views + side peek, calendar, board,
-  create wizard, detail tabs, edit with diff) per `docs/phases/phase-7-ops-console.md` §1.
+- **Next**: the bookings module — done in step 2, see below.
 - Admin credentials: demo admin email/password from seed (L-037) — read from
   `DEMO_ACCOUNTS.admin`, never type by hand.
+
+### Phase 7 — step 2 done (bookings)
+- **Routes**: `/admin/bookings` (list), `/admin/bookings/calendar` (month, week,
+  8-week timeline), `/admin/bookings/board` (kanban), `/admin/bookings/new`
+  (4-step wizard), `/admin/bookings/[ref]` (detail with tabs) and
+  `/admin/bookings/[ref]/edit` (diff summary). Both locales, light + dark,
+  390px → 1440px, all prerendered (`generateStaticParams` returns the seeded
+  `KRN-8H4T2Q` for the two dynamic routes, L-026).
+- **Data**: `src/lib/mock/build-bookings.ts` builds `AdminBookingRow` / detail /
+  options / calendar from the seeded db plus the booking overlay (L-040);
+  `api.admin.bookings.{list,byRef,options,calendar,create,update}` on the mock
+  adapter, `unavailable` on HTTP. Types in `src/lib/schemas/admin.ts`.
+- **Components**: `src/components/admin/data-table.tsx` (sortable, card list on
+  mobile) and `src/components/admin/bookings/*` (list with saved views + filters
+  + CSV + side peek, calendar, board, wizard, detail, edit). Saved views live in
+  `karvan-admin-bookings` (filter JSON only). List paginates at 25 (L-052), the
+  board shows 10 cards per column, the calendar opens on the next departure
+  month (L-053).
+- **Shell**: bookings routes are in `READY_PATHS` (detail/edit by prefix), quick
+  create opens the wizard, search results open bookings, `g b` jumps to the list.
+- **Messages**: `admin.bookings.*` in both locales (channel, payment, refund and
+  invoice statuses, wizard, detail, edit, tier) — every seeded status has a key
+  before QA (L-048).
+- **Checks**: typecheck 0, lint 0 (0 warnings), `KARVAN_MOCK_INSTANT=1 pnpm
+  test:run` → 123 pass (7 new in `src/lib/mock/build-bookings.test.ts`), build 0
+  (291 pages).
+- **QA**: `scripts/qa-phase7.mjs` → `127/127 checks clean`: 4 dashboard + 11
+  bookings routes x locales/mobile/dark, list search/saved view/side peek/filter/
+  pagination, calendar modes, board move, wizard create → detail, detail tabs,
+  edit diff → save, plus the earlier shell checks. Screenshots in
+  `.cache/qa/phase-7/` were reviewed and drove four fixes (pagination, nowrap
+  reference, wizard tour search, timeline clipping).
+- **Honest gaps**: bulk actions, column chooser, drag across months, editing the
+  customer record, notes/attachments (no schema field) are not built; the board
+  previews 10 cards per column; the calendar cannot create a departure.
+- **Next**: departures module (list, calendar, manifest) per
+  `docs/phases/phase-7-ops-console.md` §1.
 
 **Lesson-draft rule (in effect, Karvan only):** the Phase 6 brief
 `docs/phases/phase-6-traveler-area.md` has a mandatory section "Record every

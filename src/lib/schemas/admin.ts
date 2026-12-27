@@ -6,7 +6,17 @@
  * from the seeded database, so the dashboard can never drift from the data it
  * summarises (brief §11: KPIs computed, never typed by hand).
  */
-import type { BookingStatus, DepartureStatus, Localized } from "./index";
+import type {
+  BookingStatus,
+  DepartureStatus,
+  Invoice,
+  Localized,
+  Payment,
+  PaymentMethod,
+  Refund,
+  Tier,
+  Traveler,
+} from "./index";
 
 export type AdminRange = "7d" | "30d" | "90d";
 export type AdminCompare = boolean;
@@ -132,6 +142,184 @@ export interface AdminTeamMember {
   name: string;
   role: string;
   lastActiveAt: string;
+}
+
+/* ----------------------------------------------------------- bookings module */
+
+export type AdminBookingChannel = "direct" | "organic" | "paid" | "agent" | "referral";
+export type AdminBookingPaymentState = "paid" | "partial" | "unpaid";
+
+/** One row in the bookings list, joined with its customer and tour. */
+export interface AdminBookingRow {
+  id: string;
+  ref: string;
+  status: BookingStatus;
+  customerId: string;
+  customerName: string;
+  customerEmail: string;
+  customerTier: Tier;
+  tourId: string;
+  tourTitle: Localized;
+  tourSlug: string;
+  departureId: string | null;
+  departureStart: string | null;
+  departureStatus: DepartureStatus | null;
+  adults: number;
+  children: number;
+  infants: number;
+  pax: number;
+  totalCents: number;
+  paidCents: number;
+  balanceCents: number;
+  channel: AdminBookingChannel;
+  couponCode: string | null;
+  paymentMethod: PaymentMethod | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Filters are plain JSON so a saved view can live in localStorage. */
+export interface AdminBookingFilters {
+  search?: string;
+  status?: BookingStatus[];
+  channel?: AdminBookingChannel[];
+  payment?: AdminBookingPaymentState;
+  tourId?: string;
+  /** Departure start date range, YYYY-MM-DD. */
+  from?: string;
+  to?: string;
+}
+
+export interface AdminBookingCount {
+  status: BookingStatus | "all";
+  count: number;
+}
+
+export interface AdminBookingList {
+  rows: AdminBookingRow[];
+  counts: AdminBookingCount[];
+  /** Sum of the filtered rows. */
+  totalCents: number;
+  /** Rows matching the filters. */
+  filteredTotal: number;
+}
+
+export interface AdminBookingOptionDeparture {
+  id: string;
+  startDate: string;
+  capacity: number;
+  sold: number;
+  priceCents: number | null;
+  status: DepartureStatus;
+}
+
+export interface AdminBookingOptionTour {
+  id: string;
+  slug: string;
+  title: Localized;
+  durationDays: number;
+  basePriceCents: number;
+  childPercent: number;
+  infantPercent: number;
+  departures: AdminBookingOptionDeparture[];
+}
+
+export interface AdminBookingOptionCustomer {
+  id: string;
+  name: string;
+  email: string;
+  tier: Tier;
+}
+
+export interface AdminBookingOptions {
+  tours: AdminBookingOptionTour[];
+  customers: AdminBookingOptionCustomer[];
+  today: string;
+}
+
+export interface AdminBookingCalendarDeparture {
+  id: string;
+  tourId: string;
+  tourTitle: Localized;
+  startDate: string;
+  durationDays: number;
+  capacity: number;
+  sold: number;
+  status: DepartureStatus;
+  guideName: string | null;
+  bookingCount: number;
+  revenueCents: number;
+}
+
+export interface AdminBookingCalendar {
+  departures: AdminBookingCalendarDeparture[];
+  /** Bookings with no departure attached (they cannot sit on the calendar). */
+  unscheduled: AdminBookingRow[];
+  today: string;
+}
+
+export type AdminBookingTimelineKind =
+  | "created"
+  | "updated"
+  | "payment"
+  | "refund"
+  | "invoice";
+
+export interface AdminBookingTimelineEntry {
+  id: string;
+  kind: AdminBookingTimelineKind;
+  at: string;
+  amountCents: number | null;
+  /** Invoice number or payment method, when the row has one. */
+  detail: string | null;
+}
+
+export interface AdminBookingDetail {
+  row: AdminBookingRow;
+  tour: { id: string; slug: string; title: Localized; durationDays: number };
+  departure: AdminBookingCalendarDeparture | null;
+  customer: {
+    id: string;
+    name: string;
+    email: string;
+    phone: string;
+    country: string;
+    tier: Tier;
+    ltvCents: number;
+    since: string;
+  };
+  travelers: Traveler[];
+  payments: Payment[];
+  refunds: Refund[];
+  invoices: Invoice[];
+  extras: { id: string; name: Localized; priceCents: number }[];
+  timeline: AdminBookingTimelineEntry[];
+}
+
+/** What the create wizard posts; the adapter builds the booking from it. */
+export interface AdminBookingCreateInput {
+  tourId: string;
+  departureId: string | null;
+  customerId: string;
+  adults: number;
+  children: number;
+  infants: number;
+  totalCents: number;
+  paidCents: number;
+  status: BookingStatus;
+  channel: AdminBookingChannel;
+  paymentMethod?: PaymentMethod;
+  couponCode?: string | null;
+}
+
+/** The edit form only touches these fields. */
+export interface AdminBookingPatch {
+  status?: BookingStatus;
+  departureId?: string | null;
+  adults?: number;
+  children?: number;
+  infants?: number;
+  totalCents?: number;
 }
 
 export interface AdminDashboard {

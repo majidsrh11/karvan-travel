@@ -122,10 +122,25 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
       pipeline donut, conversion funnel, top destinations (bubble map + ranked list),
       top tours table, occupancy heatmap, action center, channel performance,
       recent activity, team on duty. All figures computed from the seeded db
-- `[~]` Shell gaps: quick-create actions, `/admin/reports` and every module link are shown
-      as "Soon" (no dead links) until their modules ship; drag-to-rearrange and per-widget
-      menus are not built yet; global-search results show a peek but cannot open a record yet
-- [ ] Bookings (list/calendar/board/create/detail/edit)
+- `[~]` Shell gaps: quick create opens the booking wizard only (the other four actions and
+      `/admin/reports` stay "Soon"); drag-to-rearrange and per-widget menus are not built yet;
+      global-search results open bookings only, the other three types still show a peek
+- [~] Bookings module (brief §10.2: list/calendar/board/new/[ref]/[ref]/edit)
+  - [x] List `/admin/bookings`: shared sortable DataTable + cards on mobile, 25-row pagination,
+        saved views (4 built-in + user views persisted in this browser), status/channel/payment/
+        tour filters, debounced search, CSV export, side-peek drawer
+  - [x] Calendar `/admin/bookings/calendar`: month / week / 8-week timeline over seeded
+        departures, opens on the next departure month, Today + prev/next, unscheduled count
+  - [x] Board `/admin/bookings/board`: six status columns, drag and drop, per-card status select,
+        column totals, first 10 cards per column (full counts kept)
+  - [x] Create `/admin/bookings/new`: four-step wizard (tour + departure, customer, party + price
+        with suggested total, review) writing through the booking overlay
+  - [x] Detail `/admin/bookings/[ref]`: summary cards + tabs (overview, travelers, payments,
+        activity timeline), traveler passports, payments/refunds/invoices
+  - [x] Edit `/admin/bookings/[ref]/edit`: status, departure, party, total with a live summary of
+        changes and validation against the paid amount
+  - [~] Gaps: bulk actions, column chooser, per-view pinning, drag across months and editing the
+        customer record are not built; booking notes/attachments have no field in the schema
 - [ ] Departures + manifest
 - [ ] Tours (list, builder wizard, overview)
 - [ ] Destinations, extras, stays
