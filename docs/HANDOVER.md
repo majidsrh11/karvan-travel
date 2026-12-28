@@ -1,9 +1,11 @@
 # Karvan — Handover
 
-Everything a fresh session needs to continue. Updated in **Phase 7, step 3**: the
-ops-console shell, dashboard, bookings module and departures module are built and
-verified. The other ops modules await their step in
-`docs/phases/phase-7-ops-console.md`.
+Everything a fresh session needs to continue. Updated at the **close of Phase 7**:
+the ops-console shell, dashboard, bookings, departures, tours, catalog
+(destinations/extras/stays), customers, finance, leads, reviews/support, partners,
+marketing, content, reports and settings are built and verified (179/179 QA
+checks clean, 132 tests). Phase 7 remaining gaps are listed as `[~]` in `PLAN.md`;
+the next phase is Phase 8 (Polish & QA).
 Update this file at the end of every phase.
 
 - **Repo**: `https://github.com/majidsrh11/karvan-travel` (public, branch `main`)
@@ -16,7 +18,7 @@ Update this file at the end of every phase.
 
 1. `PLAN.md` — the checklist; `[x]` done, `[~]` partly done with the gap stated.
 2. `docs/DECISIONS.md` — 28 decisions already made; do not re-litigate.
-3. `docs/LESSONS.md` — 56 lessons; read the ones for the area you touch.
+3. `docs/LESSONS.md` — 63 lessons; read the ones for the area you touch.
 4. `docs/STACK.md` — pinned versions.
 5. This file — status and the next phase brief.
 
@@ -48,16 +50,20 @@ edit is this handover, until the user approves a docs commit.
 ## Session state — lesson drafts + Phase 7 start
 
 ### Lesson drafts (UpFork)
-- Total lessons in `docs/LESSONS.md`: 56 (L-001..L-056).
-- **Waiting drafts: 0.** `my_lesson_drafts` (waiting) returns `waiting: 0`,
-  `today: 0`, `drafts: []` — the earlier 13 were published or dropped by the user.
-- **Next action (first thing next session):** draft **L-050..L-056** in UpFork:
-  no product, `kind: tools`, `learned_by: ai`, `model` = the session's own name.
-  The cap blocked it on 2026-12-27 with "10 lesson drafts without a product in a
-  day is the most for one account… Try again tomorrow", while the list showed
-  `today: 0`. Run `search_lessons` for each topic first, then `draft_lesson`,
-  then show `my_lesson_drafts` (waiting) in the report. Publishing stays with the
-  user at https://upfork.dev/developer/lessons.
+- Total lessons in `docs/LESSONS.md`: 63 (L-001..L-063).
+- **Waiting drafts: 10**, filed 2026-12-28: L-050, L-051, L-052, L-053, L-054,
+  L-055, L-056, L-059, L-060, L-061 (`my_lesson_drafts` → `waiting: 10`,
+  `today: 0`, `dailyCap: 10`). Publishing stays with the user at
+  https://upfork.dev/developer/lessons.
+- **Next action (first thing next session):** draft **L-062, L-063** and the
+  backlog in `docs/lessons/DRAFT-QUEUE.md` (10 per day; no product, `kind: tools`,
+  `learned_by: ai`, `model` = the session's own name). Run `search_lessons` for
+  each topic first, then `draft_lesson`, then show `my_lesson_drafts` (waiting)
+  in the report.
+- New lessons this session: L-059 (overlay-backed admin create/update), L-060
+  (normalize persisted widget order in `merge`), L-061 (search invoice href uses
+  `invoice.id`), L-062 (`AdminStayRow.amenities` for edit prefill), L-063 (do not
+  rebuild a message file from git HEAD or shallow-merge nested keys).
 - Full text for every field (assumed, happened, why, fix, evidence, snippet) is
   in `docs/LESSONS.md`; use these titles, rules and package values as-is:
 
@@ -80,6 +86,9 @@ edit is this handover, until the user approves a docs commit.
   Note: L-020's earlier draft failed (rule > 200 chars) — redraft with a shorter
   rule the same day as the batch above.
 - Daily cap: 10 drafts/day without a product; the user publishes from the panel.
+- Lesson store: `docs/lessons/` holds a copy of `docs/LESSONS.md` plus
+  `DRAFT-QUEUE.md`. At the end of every session, copy `docs/LESSONS.md` into
+  `docs/lessons/LESSONS.md` and refresh the queue.
 - The earlier drafts (L-001, L-004, L-006, L-008, L-016, L-027) are no longer
   waiting, so the user has published or dropped them; do not redraft them without
   checking `my_lesson_drafts (state: "all")` first.
@@ -428,3 +437,15 @@ All four checks exit 0, a QA script covers every new route in both locales with
 no overflow/broken images/raw keys/real 404s, screenshots reviewed, lessons and
 decisions appended, `PLAN.md` ticked with honest `[~]` for anything deferred,
 committed as `feat(phase-5): …` and pushed.
+
+## Phase 7 — step 4 (destinations, extras, stays) — 2026-12-27
+
+**Done and verified (uncommitted):**
+- Routes: `/admin/destinations`, `/admin/destinations/[id]`, `/admin/extras`, `/admin/stays`. Both locales, light+dark, 390→1440, prerendered.
+- Data: `src/lib/mock/build-admin-catalog.ts` (`listAdminDestinations`, `adminDestinationDetail`, `listAdminExtras`, `listAdminStays`); `api.admin.destinations/extras/stays` on the mock adapter (unavailable on HTTP).
+- View models: `AdminDestinationList/Detail`, `AdminExtraList`, `AdminStayList` in `src/lib/schemas/admin.ts`.
+- Components: `src/components/admin/catalog/*`.
+- Shell: destinations/extras/stays routes marked ready in `READY_PATHS`.
+- Messages: `admin.destinations/extras/stays` in both locales.
+- Checks: typecheck 0, lint 0, tests 132 pass, build 0, QA baseline 179/179 still green.
+- Honest gaps: read-only (no edit/create); destination detail shows tours/stays/revenue but no climate editor; extras/stays have no detail routes.

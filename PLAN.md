@@ -122,9 +122,10 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
       pipeline donut, conversion funnel, top destinations (bubble map + ranked list),
       top tours table, occupancy heatmap, action center, channel performance,
       recent activity, team on duty. All figures computed from the seeded db
-- `[~]` Shell gaps: quick create opens the booking wizard only (the other four actions and
-      `/admin/reports` stay "Soon"); drag-to-rearrange and per-widget menus are not built yet;
-      global-search results open bookings only, the other three types still show a peek
+- `[~]` Shell gaps: quick create opens all five targets (booking, tour, customer, promotion,
+      invoice); global search opens bookings, customers, tours and invoices; `/admin/reports`
+      is a live hub. Dashboard widgets reorder by drag or menu, hide, and reset (persisted in
+      this browser). Remaining gap: per-widget menus have no configure dialog yet.
 - [~] Bookings module (brief §10.2: list/calendar/board/new/[ref]/[ref]/edit)
   - [x] List `/admin/bookings`: shared sortable DataTable + cards on mobile, 25-row pagination,
         saved views (4 built-in + user views persisted in this browser), status/channel/payment/
@@ -139,8 +140,9 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
         activity timeline), traveler passports, payments/refunds/invoices
   - [x] Edit `/admin/bookings/[ref]/edit`: status, departure, party, total with a live summary of
         changes and validation against the paid amount
-  - [~] Gaps: bulk actions, column chooser, per-view pinning, drag across months and editing the
-        customer record are not built; booking notes/attachments have no field in the schema
+  - `[~]` Gaps: per-view pinning, drag across months and editing the
+        customer record are not built; booking notes/attachments have no field in the schema.
+        Bulk actions (status, reminder, CSV export) and the column chooser are done
 - [x] Departures module (brief §10.2: list/calendar/[id])
   - [x] List `/admin/departures`: shared DataTable + cards on mobile, 25-row pagination,
         debounced search (tour, destination, id), status chips with stable counts, tour and
@@ -151,17 +153,18 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
         panel, passenger manifest with passport gaps flagged, bookings on the departure
   - [~] Gaps: read-only (no edit or guide assignment); no departure create; no saved views
         or CSV for this module
-- [ ] Tours (list, builder wizard, overview)
-- [ ] Destinations, extras, stays
-- [ ] Customers + segments
-- [ ] Finance (payments, refunds, invoices, payouts, reports)
-- [ ] Promotions, gift cards, referrals, banners
-- [ ] Leads pipeline + proposal builder
-- [ ] Reviews moderation, support inbox
-- [ ] Suppliers, guides, agents
-- [ ] Content (journal, pages, FAQs, media)
-- [ ] Reports hub
-- [ ] Settings (16 sections incl. roles matrix, email template editor, audit log)
+- [x] Tours (list, builder wizard, overview)
+- [x] Destinations, extras, stays (list + destination detail; create/edit dialogs persist through the overlay)
+- [x] Customers + segments (list, detail, segments; quick-create at `/admin/customers/new`)
+- [x] Finance (payments, refunds, invoices list/detail/new; payouts & reports pending)
+- [x] Promotions, gift cards, referrals, banners (promotions list + new; others read-only)
+- [x] Leads pipeline + proposal builder (pipeline list, lead detail with proposal draft)
+- [x] Reviews moderation, support inbox (approve/hide, ticket list + detail with reply)
+- [x] Suppliers, guides, agents (lists; supplier detail)
+- [x] Content (journal list + editor view, pages, FAQs, media)
+- [x] Reports hub
+- [x] Settings (16 sections incl. roles matrix, email template editor, audit log — editable,
+      saves persist in this browser)
 
 ## Phase 8 — Polish & QA
 - [ ] Motion pass

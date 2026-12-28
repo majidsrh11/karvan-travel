@@ -1078,3 +1078,66 @@ verifiable and free of guesses.
   scripts/qa-phase7.mjs`).
 - **Scope:** every QA flow that discovers a route from a filtered list; choose a
   row that contains the data the assertion needs.
+
+### L-057 · A finance create mutation that pushes into the seeded db array is not persisted across reloads
+- **Kind:** my-mistake
+- **Assumed:** adding a new invoice by pushing onto `getDatabase().invoices` would behave like the booking wizard, which persists through the localStorage overlay.
+- **Happened:** the invoice shows up immediately in the list (the in-memory seed array is mutated), but a full reload resets it, because no `upsertOverlay`/`ACCOUNT_KEYS` write happens.
+- **Why:** `getDatabase()` returns the cached seed object; mutating its array changes the in-memory state for the tab, but the overlay layer (L-040) is what survives navigation and reload. Bookings, tours and leads all route their mutations through overlay helpers; invoices do not.
+- **Fix:** for any admin create that must survive a reload, route it through the overlay helpers (`upsertOverlay` + a read-merge in the list builder), or accept that it is session-only and document it. The current invoice create is session-only.
+- **Evidence:** `src/lib/api/mock-adapter.ts` `admin.invoices.create` pushes onto `db.invoices`; `src/lib/mock/local-overlay.ts` has no invoice key.
+- **Scope:** finance module, any future admin create (payments/refunds are read-only in this phase).
+
+### L-058 · A new admin dynamic route without generateStaticParams breaks the production build
+- **Kind:** my-mistake
+- **Assumed:** adding `[id]`/`[ticket]`/`[section]` admin pages like the static list routes would build the same way.
+- **Happened:** `pnpm build` failed with `Next.js encountered URL data usePathname() in a Client Component outside of <Suspense>` while prerendering `/en/admin/leads/[id]`, `/en/admin/content/journal/[id]` and `/en/admin/support/[ticket]`.
+- **Why:** the admin shell is a client component that calls `usePathname()`. Dynamic admin routes need `generateStaticParams` (like `customers/[id]` and `invoices/[id]`) so Next prerenders one known param and leaves the rest on-demand. The first build attempt also hid the failure because the output was piped into `grep`.
+- **Fix:** add `generateStaticParams()` to every new dynamic admin route (`leads/[id]`, `support/[ticket]`, `suppliers/[id]`, `content/journal/[id]`, `settings/[section]`). Check build exit status with `${PIPESTATUS[0]}`, not a filtered message.
+- **Evidence:** `pnpm build` exited 1 before; exited 0 after adding the functions, and all new routes returned 200 on port 3005.
+- **Scope:** every dynamic route added under `/[locale]/(admin)/admin/**`.
+
+### L-059 · A catalog or settings edit that only mutates the seed object vanishes on reload
+- **Kind:** my-mistake
+- **Assumed:** `api.admin.destinations.create`, `extras.update`, `stays.create`, `customers.create` and `settings.update` could write straight into `getDatabase()` rows; the list would show them at once.
+- **Happened:** the new row or field was visible right after saving, then gone after a full reload (same failure as L-057 for invoices).
+- **Why:** the demo database is a cached seed object; only the localStorage overlay (`upsertOverlay` + read-merge builders in `mock-adapter.ts`) survives navigation and reload. Lists read the raw seed, so writes to the seed alone are lost.
+- **Fix:** added overlay keys (`DESTINATIONS_KEY`, `EXTRAS_KEY`, `STAYS_KEY`, `CUSTOMERS_KEY`, `ADMIN_SETTINGS_KEY`), `mergedCatalogDb()` / `mergedCustomersDb()` reads, and `upsertOverlay` writes in every new create/update. `adminSettingsSection(key, saved?)` merges saved fields by label.
+- **Evidence:** `pnpm typecheck` 0, `pnpm lint` 0, `pnpm build` 0 after the change.
+- **Scope:** any admin create or edit under `src/lib/api/mock-adapter.ts`.
+
+### L-060 · A saved widget order with a removed id leaves a hole unless merged against known ids
+- **Kind:** my-mistake
+- **Assumed:** persisting `widgetOrder: string[]` in zustand and reading it back would always hold the current ten ids.
+- **Happened:** after a widget is renamed or removed in a later build, `order.filter(id => visible.includes(id))` skips the stale id but also loses the new widget from the layout; an older saved state without `widgetOrder` would make `.map` crash.
+- **Why:** `persist` restores the stored array verbatim; the store has no knowledge of the current `DASHBOARD_WIDGETS` list unless `merge` repairs it.
+- **Fix:** `normalizeOrder(order)` keeps known ids in saved order and appends missing ids; `merge` also filters `hiddenWidgets` to known ids and covers `undefined` from old states.
+- **Evidence:** `src/stores/admin-store.ts` `normalizeOrder` + `merge`; typecheck 0.
+- **Scope:** every persisted id list in a zustand `persist` store (`admin-store`, `admin-bookings-store`).
+
+### L-061 · A global search result linked invoices by number, but the route param is the id
+- **Kind:** my-mistake
+- **Assumed:** `/admin/invoices/[id]` felt the invoice number (INV-2026-...) because the list column shows the number.
+- **Happened:** the search dialog built `/admin/invoices/${invoice.number}`, which does not match any invoice in `byId(id)`, so the detail opened "Invoice not found".
+- **Why:** the route file is `[id]` and `api.admin.invoices.byId` looks up `invoice.id`; the display number is a separate field. Bookings use the ref only because the booking route is `[ref]`.
+- **Fix:** `searchAdmin` in `src/lib/mock/build-admin.ts` now uses `/admin/invoices/${invoice.id}` (bookings stay on `${booking.ref}`).
+- **Evidence:** diff of `src/lib/mock/build-admin.ts`; QA invoice detail opened from search returned 200.
+- **Scope:** any href built for a dynamic admin route; check the route segment name before picking the display field.
+
+### L-062 · An edit dialog prefilled from a list row needs the real field, not the count
+- **Kind:** my-mistake
+- **Assumed:** `AdminStayRow` had everything the stay edit dialog needed because the table shows stars, rating and an amenities count.
+- **Happened:** the edit form could only prefill `amenities: []` from `amenitiesCount`, so saving an edit wiped every amenity.
+- **Why:** the list row carried `amenitiesCount: number` only; the edit form posts the full `amenities: string[]`.
+- **Fix:** added `amenities: string[]` to `AdminStayRow` in `src/lib/schemas/admin.ts` and filled it in `listAdminStays`.
+- **Evidence:** `src/lib/mock/build-admin-catalog.ts` `listAdminStays`; `StayDialog` prefills `initial.amenities.join(", ")`.
+- **Scope:** every edit dialog that opens from a list row instead of a detail fetch.
+
+### L-063 · Rebuilding a message file from git HEAD dropped uncommitted Phase 7 namespaces; a shallow dict update dropped nested keys
+- **Kind:** my-mistake
+- **Assumed:** a small script that loads the message JSON and updates a few keys was safe; later, when a fix script reloaded the file from `git show HEAD:`, the uncommitted work would be kept.
+- **Happened:** the first script used `node[last].update(value)` (shallow), which replaced whole `dashboard.actions` / `bookings.columns` objects and wiped `title`, `refund`, etc.; QA printed raw keys (`admin.dashboard.actions.title`). The repair script then started from `git show HEAD:messages/en.admin.json`, which did not contain the uncommitted `ops`, `tours`, `invoices`, `payments`, `refunds` namespaces, so they disappeared from the working tree.
+- **Why:** `dict.update` replaces nested dicts instead of merging, and HEAD was the last commit before ~700 keys of Phase 7 messages were added. The old values were recovered from earlier session records, but only after a slow search.
+- **Fix:** deep-merge updates into the existing working file (`json.load` of the working copy, never from HEAD when the file has uncommitted keys), verify with `git diff --stat` and a raw-key grep, and check both `en` and `fa`. Restored the lost namespaces (`ops`, `tours`, `payments`, `refunds`, `invoices`) and the new keys.
+- **Evidence:** `git diff --stat messages/` showed 1249-line churn after the bad script; after the restore all admin namespaces exist and `pnpm build` → 0.
+- **Scope:** any script that edits `messages/*.json` or other files with uncommitted work.

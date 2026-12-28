@@ -17,14 +17,25 @@ export interface SavedBookingView {
 
 interface AdminBookingsUiState {
   savedViews: SavedBookingView[];
+  hiddenColumns: string[];
   addSavedView: (name: string, filters: AdminBookingFilters) => SavedBookingView;
   removeSavedView: (id: string) => void;
+  toggleColumn: (key: string) => void;
+  resetColumns: () => void;
 }
 
 export const useAdminBookingsUi = create<AdminBookingsUiState>()(
   persist(
     (set) => ({
       savedViews: [],
+      hiddenColumns: [],
+      toggleColumn: (key) =>
+        set((state) => ({
+          hiddenColumns: state.hiddenColumns.includes(key)
+            ? state.hiddenColumns.filter((item) => item !== key)
+            : [...state.hiddenColumns, key],
+        })),
+      resetColumns: () => set({ hiddenColumns: [] }),
       addSavedView: (name, filters) => {
         const view: SavedBookingView = {
           id: `view-${Date.now().toString(36)}`,

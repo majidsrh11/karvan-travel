@@ -39,6 +39,52 @@ import type {
   AdminRange,
   AdminSearchResult,
   AdminSearchScope,
+  AdminTourCreateInput,
+  AdminTourDetail,
+  AdminTourFilters,
+  AdminTourList,
+  AdminTourPatch,
+  AdminDestinationList,
+  AdminDestinationDetail,
+  AdminDestinationInput,
+  AdminExtraList,
+  AdminExtraInput,
+  AdminStayList,
+  AdminStayInput,
+  AdminCustomerCreateInput,
+  AdminSettingsField,
+  AdminCustomerList,
+  AdminCustomerDetail,
+  AdminCustomerSegments,
+  AdminPaymentList,
+  AdminRefundList,
+  AdminInvoiceList,
+  AdminInvoiceDetail,
+  AdminInvoiceCreateInput,
+  AdminLeadList,
+  AdminLeadDetail,
+  AdminReviewList,
+  AdminReviewStatus,
+  AdminSupportList,
+  AdminSupportDetail,
+  AdminSupplierList,
+  AdminSupplierDetail,
+  AdminGuideList,
+  AdminAgentList,
+  AdminPromotionList,
+  AdminPromotionCreateInput,
+  AdminGiftCardList,
+  AdminReferralList,
+  AdminBannerList,
+  AdminPayoutList,
+  AdminFinanceReport,
+  AdminJournalList,
+  AdminJournalDetail,
+  AdminContentList,
+  AdminFaqRow,
+  AdminMediaRow,
+  AdminReportsHub,
+  AdminSettingsSection,
 } from "@/lib/schemas/admin";
 import type {
   AccountDocument,
@@ -240,6 +286,103 @@ export interface KarvanApi {
       byId(id: string): Promise<AdminDepartureDetail | null>;
       calendar(): Promise<AdminDepartureCalendar>;
       options(): Promise<AdminDepartureOptions>;
+    };
+    tours: {
+      list(filters?: AdminTourFilters): Promise<AdminTourList>;
+      byId(id: string): Promise<AdminTourDetail | null>;
+      create(input: AdminTourCreateInput): Promise<Tour>;
+      update(id: string, patch: AdminTourPatch): Promise<Tour>;
+      duplicate(id: string): Promise<Tour>;
+      archive(id: string): Promise<void>;
+    };
+    destinations: {
+      list(): Promise<AdminDestinationList>;
+      byId(id: string): Promise<AdminDestinationDetail | null>;
+      create(input: AdminDestinationInput): Promise<Destination>;
+      update(id: string, input: AdminDestinationInput): Promise<Destination>;
+    };
+    extras: {
+      list(): Promise<AdminExtraList>;
+      create(input: AdminExtraInput): Promise<Extra>;
+      update(id: string, input: AdminExtraInput): Promise<Extra>;
+    };
+    stays: {
+      list(): Promise<AdminStayList>;
+      create(input: AdminStayInput): Promise<Stay>;
+      update(id: string, input: AdminStayInput): Promise<Stay>;
+    };
+    customers: {
+      list(): Promise<AdminCustomerList>;
+      byId(id: string): Promise<AdminCustomerDetail | null>;
+      segments(): Promise<AdminCustomerSegments>;
+      create(input: AdminCustomerCreateInput): Promise<Customer>;
+    };
+    payments: {
+      list(): Promise<AdminPaymentList>;
+    };
+    refunds: {
+      list(): Promise<AdminRefundList>;
+    };
+    invoices: {
+      list(): Promise<AdminInvoiceList>;
+      byId(id: string): Promise<AdminInvoiceDetail | null>;
+      create(input: AdminInvoiceCreateInput): Promise<Invoice>;
+    };
+    leads: {
+      list(): Promise<AdminLeadList>;
+      byId(id: string): Promise<AdminLeadDetail | null>;
+    };
+    reviews: {
+      list(): Promise<AdminReviewList>;
+      moderate(id: string, status: AdminReviewStatus): Promise<boolean>;
+    };
+    support: {
+      list(): Promise<AdminSupportList>;
+      byId(id: string): Promise<AdminSupportDetail | null>;
+      reply(id: string, body: string): Promise<boolean>;
+    };
+    suppliers: {
+      list(): Promise<AdminSupplierList>;
+      byId(id: string): Promise<AdminSupplierDetail | null>;
+    };
+    guides: {
+      list(): Promise<AdminGuideList>;
+    };
+    agents: {
+      list(): Promise<AdminAgentList>;
+    };
+    promotions: {
+      list(): Promise<AdminPromotionList>;
+      create(input: AdminPromotionCreateInput): Promise<void>;
+    };
+    giftCards: {
+      list(): Promise<AdminGiftCardList>;
+    };
+    referrals: {
+      list(): Promise<AdminReferralList>;
+    };
+    banners: {
+      list(): Promise<AdminBannerList>;
+    };
+    payouts: {
+      list(): Promise<AdminPayoutList>;
+    };
+    financeReports: {
+      report(): Promise<AdminFinanceReport>;
+    };
+    content: {
+      journal(): Promise<AdminJournalList>;
+      journalPost(id: string): Promise<AdminJournalDetail | null>;
+      pages(): Promise<AdminContentList>;
+      faqs(): Promise<{ rows: AdminFaqRow[]; filteredTotal: number }>;
+      media(): Promise<{ rows: AdminMediaRow[]; filteredTotal: number }>;
+    };
+    reports: {
+      hub(): Promise<AdminReportsHub>;
+    };
+    settings: {
+      section(key: string): Promise<AdminSettingsSection | null>;
+      update(key: string, fields: AdminSettingsField[]): Promise<AdminSettingsSection | null>;
     };
   };
   /** Demo-only: wipes localStorage mutations and returns to the seed. */

@@ -3,21 +3,28 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
+  ArrowDown,
+  ArrowUp,
   ArrowUpRight,
   BellRing,
   CalendarClock,
   CircleDollarSign,
   Download,
+  EyeOff,
+  GripVertical,
   MailQuestion,
+  MoreHorizontal,
   Plane,
   RefreshCw,
+  RotateCcw,
   ShieldAlert,
   Star,
   Users,
 } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { api } from "@/lib/api/client";
 import { useSession } from "@/lib/auth/session";
-import { useAdminUi } from "@/stores/admin-store";
+import { DASHBOARD_WIDGETS, useAdminUi, type DashboardWidgetId } from "@/stores/admin-store";
 import { formatDate, formatNumber, formatPrice, formatRelative } from "@/lib/format";
 import { KarvanImage } from "@/components/media/karvan-image";
 import type { AdminDashboard, AdminKpi, AdminRange } from "@/lib/schemas/admin";
@@ -65,6 +72,13 @@ export function DashboardView() {
   const setRange = useAdminUi((state) => state.setRange);
   const compare = useAdminUi((state) => state.compare);
   const setCompare = useAdminUi((state) => state.setCompare);
+  const widgetOrder = useAdminUi((state) => state.widgetOrder);
+  const hiddenWidgets = useAdminUi((state) => state.hiddenWidgets);
+  const moveWidget = useAdminUi((state) => state.moveWidget);
+  const dropWidget = useAdminUi((state) => state.dropWidget);
+  const toggleWidgetHidden = useAdminUi((state) => state.toggleWidgetHidden);
+  const resetWidgets = useAdminUi((state) => state.resetWidgets);
+  const [dragId, setDragId] = React.useState<DashboardWidgetId | null>(null);
 
   const query = useAdminQuery<AdminDashboard | null>(
     async () => {
@@ -124,13 +138,29 @@ export function DashboardView() {
     stepPercent: step.stepPercent,
   }));
 
+  const widgetMeta: Record<DashboardWidgetId, { title: string; subtitle: string; wide: boolean }> = {
+    departures: {
+      title: td("departures.title"),
+      subtitle: data.departuresFallback ? td("departures.fallback") : td("departures.subtitle"),
+      wide: false,
+    },
+    pipeline: { title: td("pipeline.title"), subtitle: td("pipeline.subtitle"), wide: false },
+    funnel: { title: td("funnel.title"), subtitle: td("funnel.subtitle"), wide: false },
+    channels: { title: td("channels.title"), subtitle: td("channels.subtitle"), wide: false },
+    destinations: { title: td("destinations.title"), subtitle: td("destinations.subtitle"), wide: true },
+    tours: { title: td("tours.title"), subtitle: td("tours.subtitle"), wide: true },
+    heatmap: { title: td("heatmap.title"), subtitle: td("heatmap.subtitle"), wide: true },
+    actions: { title: td("actions.title"), subtitle: td("actions.subtitle"), wide: false },
+    activity: { title: td("activity.title"), subtitle: td("activity.subtitle"), wide: false },
+    team: { title: td("team.title"), subtitle: td("team.subtitle"), wide: false },
+  };
+
+  const hasCustomLayout =
+    hiddenWidgets.length > 0 || widgetOrder.join(",") !== DASHBOARD_WIDGETS.join(",");
+
   const headerActions = (
     <>
-      <div
-        role="group"
-        aria-label={t("range.label")}
-        className="inline-flex rounded-full bg-muted p-1"
-      >
+      <div role="group" aria-label={t("range.label")} className="inline-flex rounded-full bg-muted p-1">
         {RANGES.map((value) => (
           <button
             key={value}
@@ -156,6 +186,16 @@ export function DashboardView() {
         />
         {t("range.compare")}
       </label>
+      {hasCustomLayout ? (
+        <button
+          type="button"
+          onClick={resetWidgets}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-3 font-sans text-xs font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+        >
+          <RotateCcw className="size-3.5" aria-hidden="true" />
+          {td("widgets.reset")}
+        </button>
+      ) : null}
       <button
         type="button"
         onClick={exportCsv}
@@ -175,150 +215,132 @@ export function DashboardView() {
     </>
   );
 
-  return (
-    <div className="min-w-0">
-      <PageHeader
-        title={td("greeting", { name: session?.name ?? "" })}
-        lede={td("lede")}
-        action={headerActions}
-      >
-        <p className="-mt-2 font-sans text-xs text-muted-foreground">
-          {formatDate(data.periodStart, locale)} — {formatDate(data.periodEnd, locale)} ·{" "}
-          {td("updated", { time: updatedTime })}
-        </p>
-      </PageHeader>
-
-      {/* KPI row */}
-      <section aria-label={td("kpi.gross")} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {data.kpis.map((kpi) => {
-          const tone = kpi.deltaPercent >= 0 ? "text-success" : "text-destructive";
-          return (
-            <Panel key={kpi.key} className="p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="font-sans text-xs font-medium text-muted-foreground">
-                    {td(`kpi.${kpi.key}` as never)}
-                  </p>
-                  <p
-                    className="mt-1 font-display text-2xl leading-tight tabular"
-                    title={kpiValue(kpi, locale)}
-                  >
-                    {kpiValue(kpi, locale)}
-                  </p>
-                  <div className="mt-1.5 flex items-center gap-1.5">
-                    <span title={td("kpiHint", { days: range === "7d" ? 7 : range === "30d" ? 30 : 90 })}>
-                      <DeltaChip value={kpi.deltaPercent} />
-                    </span>
-                    <span className="font-sans text-[11px] text-muted-foreground">
-                      {t("range.previous")}
-                    </span>
-                  </div>
-                </div>
-                <Sparkline points={kpi.series} className={tone} />
-              </div>
-            </Panel>
-          );
-        })}
-      </section>
-
-      {/* Chart */}
-      <Panel title={td("chart.title")} subtitle={td("chart.subtitle")} className="mt-4">
-        {data.series.length === 0 ? (
-          <EmptyState title={td("chart.empty")} />
-        ) : (
-          <ComboChart
-            points={data.series}
-            locale={locale}
-            showPrevious={compare}
-            labels={labels}
-            label={td("chart.title")}
-          />
-        )}
-      </Panel>
-
-      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
-        {/* Departures this week */}
-        <Panel
-          title={td("departures.title")}
-          subtitle={data.departuresFallback ? td("departures.fallback") : td("departures.subtitle")}
+  function widgetControls(id: DashboardWidgetId) {
+    const index = widgetOrder.indexOf(id);
+    return (
+      <div className="flex items-center gap-0.5">
+        <span
+          draggable
+          onDragStart={(event) => {
+            setDragId(id);
+            event.dataTransfer.effectAllowed = "move";
+          }}
+          onDragEnd={() => setDragId(null)}
+          role="img"
+          aria-label={`${td("widgets.drag")} ${widgetMeta[id].title}`}
+          title={td("widgets.drag")}
+          className="inline-flex size-7 cursor-grab items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground active:cursor-grabbing"
         >
-          {data.departures.length === 0 ? (
-            <EmptyState title={td("departures.none")} />
-          ) : (
-            <ul className="flex flex-col divide-y divide-border">
-              {data.departures.map((departure) => {
-                const fill = departure.capacity
-                  ? Math.round((departure.sold / departure.capacity) * 100)
-                  : 0;
-                return (
-                  <li key={departure.id} className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
-                    <div className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-border bg-muted">
-                      {departure.image ? (
-                        <KarvanImage
-                          id={departure.image}
-                          locale={locale}
-                          fill
-                          sizes="48px"
-                          className="absolute inset-0 h-full w-full"
-                        />
-                      ) : null}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <p className="truncate font-sans text-sm font-semibold">
-                          {locale === "fa" ? departure.tourTitle.fa : departure.tourTitle.en}
-                        </p>
-                                        <StatusPill
-                          kind="departure"
-                          status={departure.status}
-                          className="hidden sm:inline-flex"
-                        />
-                      </div>
-                      <p className="mt-0.5 flex flex-wrap items-center gap-2 font-sans text-[11px] text-muted-foreground">
-                        <span className="inline-flex items-center gap-1">
-                          <Plane className="size-3" aria-hidden="true" />
-                          {formatDate(departure.startDate, locale)}
-                        </span>
-                        <span>·</span>
-                        <span>{departure.guideName ?? td("departures.noGuide")}</span>
-                      </p>
-                      <div className="mt-1.5 flex items-center gap-2">
-                        <div className="h-1.5 w-28 overflow-hidden rounded-full bg-muted">
-                          <div
-                            className="h-full rounded-full bg-primary"
-                            style={{ width: `${Math.min(100, fill)}%` }}
-                          />
-                        </div>
-                        <span className="font-sans text-[11px] text-muted-foreground tabular">
-                          {td("departures.seats", {
-                            sold: formatNumber(departure.sold, locale),
-                            capacity: formatNumber(departure.capacity, locale),
-                          })}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex shrink-0 flex-col items-end gap-1.5">
-                      <span className="font-sans text-[11px] font-semibold text-muted-foreground tabular">
-                        {td("departures.paid", { percent: formatNumber(departure.paidPercent, locale) })}
-                      </span>
-                      <button
-                        type="button"
-                        disabled
-                        title={t("common.soon")}
-                        className="inline-flex min-h-8 items-center gap-1 rounded-full border border-border px-2.5 font-sans text-[11px] font-semibold text-muted-foreground opacity-70"
-                      >
-                        {td("departures.open")}
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </Panel>
+          <GripVertical className="size-4" aria-hidden="true" />
+        </span>
+        <details className="relative">
+          <summary
+            aria-label={`${td("widgets.menu")} ${widgetMeta[id].title}`}
+            className="inline-flex size-7 cursor-pointer list-none items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground [&::-webkit-details-marker]:hidden"
+          >
+            <MoreHorizontal className="size-4" aria-hidden="true" />
+          </summary>
+          <div className="absolute end-0 top-8 z-30 flex w-44 flex-col gap-0.5 rounded-[var(--radius-card)] border border-border bg-card p-1 shadow-lg">
+            <button
+              type="button"
+              onClick={() => moveWidget(id, -1)}
+              disabled={index <= 0}
+              className="inline-flex min-h-8 items-center gap-2 rounded px-2 text-start font-sans text-xs hover:bg-muted disabled:opacity-40"
+            >
+              <ArrowUp className="size-3.5" aria-hidden="true" />
+              {td("widgets.moveUp")}
+            </button>
+            <button
+              type="button"
+              onClick={() => moveWidget(id, 1)}
+              disabled={index < 0 || index >= widgetOrder.length - 1}
+              className="inline-flex min-h-8 items-center gap-2 rounded px-2 text-start font-sans text-xs hover:bg-muted disabled:opacity-40"
+            >
+              <ArrowDown className="size-3.5" aria-hidden="true" />
+              {td("widgets.moveDown")}
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleWidgetHidden(id)}
+              className="inline-flex min-h-8 items-center gap-2 rounded px-2 text-start font-sans text-xs hover:bg-muted"
+            >
+              <EyeOff className="size-3.5" aria-hidden="true" />
+              {td("widgets.hide")}
+            </button>
+          </div>
+        </details>
+      </div>
+    );
+  }
 
-        {/* Pipeline donut */}
-        <Panel title={td("pipeline.title")} subtitle={td("pipeline.subtitle")}>
+  function widgetBody(id: DashboardWidgetId): React.ReactNode {
+    switch (id) {
+      case "departures":
+        return data.departures.length === 0 ? (
+          <EmptyState title={td("departures.none")} />
+        ) : (
+          <ul className="flex flex-col divide-y divide-border">
+            {data.departures.map((departure) => {
+              const fill = departure.capacity ? Math.round((departure.sold / departure.capacity) * 100) : 0;
+              return (
+                <li key={departure.id} className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
+                  <div className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-border bg-muted">
+                    {departure.image ? (
+                      <KarvanImage
+                        id={departure.image}
+                        locale={locale}
+                        fill
+                        sizes="48px"
+                        className="absolute inset-0 h-full w-full"
+                      />
+                    ) : null}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <p className="truncate font-sans text-sm font-semibold">
+                        {locale === "fa" ? departure.tourTitle.fa : departure.tourTitle.en}
+                      </p>
+                      <StatusPill kind="departure" status={departure.status} className="hidden sm:inline-flex" />
+                    </div>
+                    <p className="mt-0.5 flex flex-wrap items-center gap-2 font-sans text-[11px] text-muted-foreground">
+                      <span className="inline-flex items-center gap-1">
+                        <Plane className="size-3" aria-hidden="true" />
+                        {formatDate(departure.startDate, locale)}
+                      </span>
+                      <span>·</span>
+                      <span>{departure.guideName ?? td("departures.noGuide")}</span>
+                    </p>
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <div className="h-1.5 w-28 overflow-hidden rounded-full bg-muted">
+                        <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, fill)}%` }} />
+                      </div>
+                      <span className="font-sans text-[11px] text-muted-foreground tabular">
+                        {td("departures.seats", {
+                          sold: formatNumber(departure.sold, locale),
+                          capacity: formatNumber(departure.capacity, locale),
+                        })}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 flex-col items-end gap-1.5">
+                    <span className="font-sans text-[11px] font-semibold text-muted-foreground tabular">
+                      {td("departures.paid", { percent: formatNumber(departure.paidPercent, locale) })}
+                    </span>
+                    <Link
+                      href={`/admin/departures/${departure.id}`}
+                      className="inline-flex min-h-8 items-center gap-1 rounded-full border border-border px-2.5 font-sans text-[11px] font-semibold hover:bg-muted"
+                    >
+                      {td("departures.open")}
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        );
+
+      case "pipeline":
+        return (
           <div className="flex flex-col items-center gap-4">
             <Donut
               slices={data.pipeline.map((slice) => ({
@@ -340,58 +362,52 @@ export function DashboardView() {
               ))}
             </ul>
           </div>
-        </Panel>
-      </div>
+        );
 
-      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {/* Funnel */}
-        <Panel title={td("funnel.title")} subtitle={td("funnel.subtitle")}>
-          <FunnelChart
-            steps={funnelSteps}
-            formatValue={(value) => formatNumber(value, locale)}
-            stepLabel={(percent) => td("funnel.step", { percent: formatNumber(percent, locale) })}
-          />
-          <p className="mt-4 font-sans text-[11px] leading-relaxed text-muted-foreground">
-            {td("funnel.note")}
-          </p>
-        </Panel>
+      case "funnel":
+        return (
+          <>
+            <FunnelChart
+              steps={funnelSteps}
+              formatValue={(value) => formatNumber(value, locale)}
+              stepLabel={(percent) => td("funnel.step", { percent: formatNumber(percent, locale) })}
+            />
+            <p className="mt-4 font-sans text-[11px] leading-relaxed text-muted-foreground">{td("funnel.note")}</p>
+          </>
+        );
 
-        {/* Channels */}
-        <Panel title={td("channels.title")} subtitle={td("channels.subtitle")}>
-          {data.channels.every((row) => row.bookings === 0) ? (
-            <EmptyState title={td("channels.empty")} />
-          ) : (
-            <ul className="flex flex-col gap-3">
-              {data.channels.map((row) => (
-                <li key={row.channel}>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-sans text-sm font-medium">
-                      {t(`status.channel.${row.channel}` as never)}
-                    </span>
-                    <span className="font-sans text-xs text-muted-foreground tabular">
-                      {formatPrice(row.revenueCents, { locale, currency: "USD" })} ·{" "}
-                      {td("channels.share", { percent: formatNumber(row.sharePercent, locale) })}
-                    </span>
-                  </div>
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-muted">
-                    <div
-                      className="h-full rounded-full bg-[var(--accent)]"
-                      style={{ width: `${Math.max(2, Math.round((row.revenueCents / maxChannelRevenue) * 100))}%` }}
-                    />
-                  </div>
-                  <p className="mt-1 font-sans text-[11px] text-muted-foreground">
-                    {td("channels.bookings", { count: formatNumber(row.bookings, locale) })}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
-      </div>
+      case "channels":
+        return data.channels.every((row) => row.bookings === 0) ? (
+          <EmptyState title={td("channels.empty")} />
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {data.channels.map((row) => (
+              <li key={row.channel}>
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-sans text-sm font-medium">
+                    {t(`status.channel.${row.channel}` as never)}
+                  </span>
+                  <span className="font-sans text-xs text-muted-foreground tabular">
+                    {formatPrice(row.revenueCents, { locale, currency: "USD" })} ·{" "}
+                    {td("channels.share", { percent: formatNumber(row.sharePercent, locale) })}
+                  </span>
+                </div>
+                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-muted">
+                  <div
+                    className="h-full rounded-full bg-[var(--accent)]"
+                    style={{ width: `${Math.max(2, Math.round((row.revenueCents / maxChannelRevenue) * 100))}%` }}
+                  />
+                </div>
+                <p className="mt-1 font-sans text-[11px] text-muted-foreground">
+                  {td("channels.bookings", { count: formatNumber(row.bookings, locale) })}
+                </p>
+              </li>
+            ))}
+          </ul>
+        );
 
-      {/* Destinations */}
-      <Panel title={td("destinations.title")} subtitle={td("destinations.subtitle")} className="mt-4">
-        {data.destinations.length === 0 ? (
+      case "destinations":
+        return data.destinations.length === 0 ? (
           <EmptyState title={td("destinations.empty")} />
         ) : (
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
@@ -439,9 +455,7 @@ export function DashboardView() {
                     <span className="block truncate font-sans text-sm font-medium">
                       {locale === "fa" ? row.name.fa : row.name.en}
                     </span>
-                    <span className="font-sans text-[11px] text-muted-foreground">
-                      {row.countryCode}
-                    </span>
+                    <span className="font-sans text-[11px] text-muted-foreground">{row.countryCode}</span>
                   </span>
                   <span className="shrink-0 text-end">
                     <span className="block font-sans text-sm tabular">
@@ -461,54 +475,56 @@ export function DashboardView() {
               ))}
             </ul>
           </div>
-        )}
-      </Panel>
+        );
 
-      <div className="mt-4 grid grid-cols-1 gap-4">
-        {/* Top tours */}
-        <Panel title={td("tours.title")} subtitle={td("tours.subtitle")} className="overflow-hidden">
-          {data.tours.length === 0 ? (
-            <EmptyState title={td("tours.empty")} />
-          ) : (
-            <div className="relative overflow-x-auto">
-              <table className="w-full min-w-[620px] font-sans text-sm">
-                <thead>
-                  <tr className="border-b border-border text-start font-sans text-xs text-muted-foreground">
-                    <th scope="col" className="pb-2 text-start font-medium">{td("tours.tour")}</th>
-                    <th scope="col" className="pb-2 text-end font-medium">{td("tours.bookings")}</th>
-                    <th scope="col" className="pb-2 text-end font-medium">{td("tours.revenue")}</th>
-                    <th scope="col" className="pb-2 text-end font-medium">{td("tours.rating")}</th>
-                    <th scope="col" className="pb-2 text-end font-medium">{td("tours.occupancy")}</th>
+      case "tours":
+        return data.tours.length === 0 ? (
+          <EmptyState title={td("tours.empty")} />
+        ) : (
+          <div className="relative overflow-x-auto">
+            <table className="w-full min-w-[620px] font-sans text-sm">
+              <thead>
+                <tr className="border-b border-border text-start font-sans text-xs text-muted-foreground">
+                  <th scope="col" className="pb-2 text-start font-medium">
+                    {td("tours.tour")}
+                  </th>
+                  <th scope="col" className="pb-2 text-end font-medium">
+                    {td("tours.bookings")}
+                  </th>
+                  <th scope="col" className="pb-2 text-end font-medium">
+                    {td("tours.revenue")}
+                  </th>
+                  <th scope="col" className="pb-2 text-end font-medium">
+                    {td("tours.rating")}
+                  </th>
+                  <th scope="col" className="pb-2 text-end font-medium">
+                    {td("tours.occupancy")}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {data.tours.map((row) => (
+                  <tr key={row.id}>
+                    <td className="max-w-[260px] truncate py-2.5 pe-3">{locale === "fa" ? row.title.fa : row.title.en}</td>
+                    <td className="py-2.5 text-end tabular">{formatNumber(row.bookings, locale)}</td>
+                    <td className="py-2.5 text-end tabular">
+                      {formatPrice(row.revenueCents, { locale, currency: "USD" })}
+                    </td>
+                    <td className="py-2.5 text-end tabular">
+                      {formatNumber(row.rating, locale, { maximumFractionDigits: 1 })}
+                    </td>
+                    <td className="py-2.5 text-end tabular">
+                      {formatNumber(row.occupancyPercent, locale, { maximumFractionDigits: 1 })}%
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {data.tours.map((row) => (
-                    <tr key={row.id}>
-                      <td className="max-w-[260px] truncate py-2.5 pe-3">
-                        {locale === "fa" ? row.title.fa : row.title.en}
-                      </td>
-                      <td className="py-2.5 text-end tabular">{formatNumber(row.bookings, locale)}</td>
-                      <td className="py-2.5 text-end tabular">
-                        {formatPrice(row.revenueCents, { locale, currency: "USD" })}
-                      </td>
-                      <td className="py-2.5 text-end tabular">
-                        {formatNumber(row.rating, locale, { maximumFractionDigits: 1 })}
-                      </td>
-                      <td className="py-2.5 text-end tabular">
-                        {formatNumber(row.occupancyPercent, locale, { maximumFractionDigits: 1 })}%
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </Panel>
-      </div>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
 
-      {/* Occupancy heatmap */}
-      <Panel title={td("heatmap.title")} subtitle={td("heatmap.subtitle")} className="mt-4 overflow-hidden">
-        {data.heatmap.length === 0 ? (
+      case "heatmap":
+        return data.heatmap.length === 0 ? (
           <EmptyState title={td("heatmap.empty")} />
         ) : (
           <Heatmap
@@ -527,86 +543,193 @@ export function DashboardView() {
               cells: row.weeks,
             }))}
           />
-        )}
-      </Panel>
+        );
 
-      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        {/* Action center */}
-        <Panel title={td("actions.title")} subtitle={td("actions.subtitle")}>
+      case "actions":
+        return (
           <ul className="flex flex-col divide-y divide-border">
             {data.actions.map((action) => {
               const Icon = ACTION_ICONS[action.key];
               return (
-                <li key={action.key} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
-                    <Icon className="size-4" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-sans text-sm font-medium">
-                      {td(`actions.${action.key}` as never)}
-                    </p>
-                    <p className="font-sans text-[11px] text-muted-foreground">
-                      {td("actions.count", { count: formatNumber(action.count, locale) })}
-                      {action.amountCents !== null
-                        ? ` · ${td("actions.amount", {
-                            amount: formatPrice(action.amountCents, { locale, currency: "USD" }),
-                          })}`
-                        : ""}
-                    </p>
-                  </div>
-                  <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 font-sans text-[10px] font-semibold text-muted-foreground">
-                    {td("actions.soon")}
-                  </span>
+                <li key={action.key} className="first:pt-0 last:pb-0">
+                  <Link
+                    href={action.href}
+                    className="flex items-center gap-3 rounded-lg py-3 transition-colors hover:bg-muted/40"
+                  >
+                    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                      <Icon className="size-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-sans text-sm font-medium">{td(`actions.${action.key}` as never)}</p>
+                      <p className="font-sans text-[11px] text-muted-foreground">
+                        {td("actions.count", { count: formatNumber(action.count, locale) })}
+                        {action.amountCents !== null
+                          ? ` · ${td("actions.amount", {
+                              amount: formatPrice(action.amountCents, { locale, currency: "USD" }),
+                            })}`
+                          : ""}
+                      </p>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1 font-sans text-[11px] font-semibold text-primary">
+                      {td("actions.open")}
+                      <ArrowUpRight className="size-3" aria-hidden="true" />
+                    </span>
+                  </Link>
                 </li>
               );
             })}
           </ul>
-        </Panel>
+        );
 
-        <div className="flex flex-col gap-4">
-          <Panel title={td("activity.title")} subtitle={td("activity.subtitle")}>
-            <ul className="flex flex-col divide-y divide-border">
-              {data.activity.map((row) => (
-                <li key={row.id} className="flex items-start gap-2.5 py-2.5 first:pt-0 last:pb-0">
-                  <BellRing className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-sans text-xs">
-                      <span className="font-semibold">{row.actorName}</span>{" "}
-                      {row.action.replace(/[._]/g, " ")}
-                    </p>
-                    <p className="font-sans text-[11px] text-muted-foreground">
-                      {row.entity} · {formatRelative(row.createdAt, locale)}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Panel>
+      case "activity":
+        return (
+          <ul className="flex flex-col divide-y divide-border">
+            {data.activity.map((row) => (
+              <li key={row.id} className="flex items-start gap-2.5 py-2.5 first:pt-0 last:pb-0">
+                <BellRing className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <div className="min-w-0 flex-1">
+                  <p className="font-sans text-xs">
+                    <span className="font-semibold">{row.actorName}</span> {row.action.replace(/[._]/g, " ")}
+                  </p>
+                  <p className="font-sans text-[11px] text-muted-foreground">
+                    {row.entity} · {formatRelative(row.createdAt, locale)}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        );
 
-          <Panel title={td("team.title")} subtitle={td("team.subtitle")}>
-            <ul className="flex flex-col gap-3">
-              {data.team.map((member) => (
-                <li key={member.id} className="flex items-center gap-2.5">
-                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft font-sans text-[11px] font-semibold text-primary">
-                    {member.name
-                      .split(" ")
-                      .map((part) => part[0])
-                      .slice(0, 2)
-                      .join("")
-                      .toUpperCase()}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-sans text-sm font-medium">{member.name}</p>
-                    <p className="font-sans text-[11px] text-muted-foreground">
-                      {td("team.lastActive", { time: formatRelative(member.lastActiveAt, locale) })}
-                    </p>
+      case "team":
+        return (
+          <ul className="flex flex-col gap-3">
+            {data.team.map((member) => (
+              <li key={member.id} className="flex items-center gap-2.5">
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft font-sans text-[11px] font-semibold text-primary">
+                  {member.name
+                    .split(" ")
+                    .map((part) => part[0])
+                    .slice(0, 2)
+                    .join("")
+                    .toUpperCase()}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-sans text-sm font-medium">{member.name}</p>
+                  <p className="font-sans text-[11px] text-muted-foreground">
+                    {td("team.lastActive", { time: formatRelative(member.lastActiveAt, locale) })}
+                  </p>
+                </div>
+                <StatusPill kind="role" status={member.role} />
+              </li>
+            ))}
+          </ul>
+        );
+    }
+  }
+
+  const visibleWidgets = widgetOrder.filter((id) => !hiddenWidgets.includes(id));
+
+  return (
+    <div className="min-w-0">
+      <PageHeader
+        title={td("greeting", { name: session?.name ?? "" })}
+        lede={td("lede")}
+        action={headerActions}
+      >
+        <p className="-mt-2 font-sans text-xs text-muted-foreground">
+          {formatDate(data.periodStart, locale)} — {formatDate(data.periodEnd, locale)} ·{" "}
+          {td("updated", { time: updatedTime })}
+        </p>
+      </PageHeader>
+
+      {/* KPI row */}
+      <section aria-label={td("kpi.gross")} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {data.kpis.map((kpi) => {
+          const tone = kpi.deltaPercent >= 0 ? "text-success" : "text-destructive";
+          return (
+            <Panel key={kpi.key} className="p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="font-sans text-xs font-medium text-muted-foreground">
+                    {td(`kpi.${kpi.key}` as never)}
+                  </p>
+                  <p className="mt-1 font-display text-2xl leading-tight tabular" title={kpiValue(kpi, locale)}>
+                    {kpiValue(kpi, locale)}
+                  </p>
+                  <div className="mt-1.5 flex items-center gap-1.5">
+                    <span title={td("kpiHint", { days: range === "7d" ? 7 : range === "30d" ? 30 : 90 })}>
+                      <DeltaChip value={kpi.deltaPercent} />
+                    </span>
+                    <span className="font-sans text-[11px] text-muted-foreground">{t("range.previous")}</span>
                   </div>
-                  <StatusPill kind="role" status={member.role} />
-                </li>
-              ))}
-            </ul>
-          </Panel>
+                </div>
+                <Sparkline points={kpi.series} className={tone} />
+              </div>
+            </Panel>
+          );
+        })}
+      </section>
+
+      {/* Chart */}
+      <Panel title={td("chart.title")} subtitle={td("chart.subtitle")} className="mt-4">
+        {data.series.length === 0 ? (
+          <EmptyState title={td("chart.empty")} />
+        ) : (
+          <ComboChart
+            points={data.series}
+            locale={locale}
+            showPrevious={compare}
+            labels={labels}
+            label={td("chart.title")}
+          />
+        )}
+      </Panel>
+
+      {/* Widgets — reorder, hide and reset from the widget menu or drag handle */}
+      {hiddenWidgets.length > 0 ? (
+        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-[var(--radius-card)] border border-dashed border-border px-3 py-2">
+          <span className="font-sans text-xs font-medium text-muted-foreground">{td("widgets.hidden")}:</span>
+          {hiddenWidgets.map((id) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => toggleWidgetHidden(id)}
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-border px-2.5 font-sans text-[11px] font-semibold hover:bg-muted"
+            >
+              {widgetMeta[id].title}
+              <span className="text-primary">{td("widgets.show")}</span>
+            </button>
+          ))}
         </div>
+      ) : null}
+
+      <div className="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+        {visibleWidgets.map((id) => (
+          <div
+            key={id}
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) => {
+              event.preventDefault();
+              if (dragId && dragId !== id) dropWidget(dragId, id);
+              setDragId(null);
+            }}
+            className={cn(
+              "min-w-0 rounded-[var(--radius-card)] transition-shadow",
+              widgetMeta[id].wide && "lg:col-span-2",
+              dragId && dragId !== id && "ring-2 ring-primary/25",
+              dragId === id && "opacity-60",
+            )}
+          >
+            <Panel
+              title={widgetMeta[id].title}
+              subtitle={widgetMeta[id].subtitle}
+              action={widgetControls(id)}
+              bodyClassName={id === "tours" || id === "heatmap" ? "min-w-0 overflow-hidden" : "min-w-0"}
+            >
+              {widgetBody(id)}
+            </Panel>
+          </div>
+        ))}
       </div>
 
       <p className="mt-6 flex items-center justify-center gap-1.5 font-sans text-[11px] text-muted-foreground">

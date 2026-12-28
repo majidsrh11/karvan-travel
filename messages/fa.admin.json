@@ -1,7 +1,125 @@
 {
   "admin": {
     "title": "کاروان آپس",
-    "dashboard": "داشبورد",
+    "dashboard": {
+      "greeting": "خوش آمدید، {name}",
+      "lede": "نمای زنده عملیات از داده‌های نمونه.",
+      "refresh": "تازه‌سازی",
+      "export": "خروجی CSV",
+      "updated": "به‌روزرسانی {time}",
+      "kpiHint": "تغییر نسبت به {days} روز قبل",
+      "kpi": {
+        "gross": "ارزش کل رزروها",
+        "net": "درآمد خالص",
+        "bookings": "رزروها",
+        "travelers": "مسافران",
+        "aov": "میانگین هر سفارش",
+        "conversion": "نرخ تبدیل"
+      },
+      "chart": {
+        "title": "درآمد و رزرو",
+        "subtitle": "درآمد خالص (ناحیه) و رزروها (ستون) در هر روز.",
+        "revenue": "درآمد",
+        "bookings": "رزرو",
+        "previous": "دوره قبل",
+        "empty": "در این بازه فعالیتی نیست."
+      },
+      "departures": {
+        "title": "حرکت‌های این هفته",
+        "subtitle": "پرشدگی صندلی و کامل بودن پرداخت.",
+        "fallback": "در هفت روز آینده حرکتی نیست؛ حرکت‌های بعدی نمایش داده می‌شود.",
+        "seats": "{sold} از {capacity} صندلی",
+        "paid": "{percent}٪ پرداخت‌شده",
+        "guide": "راهنما",
+        "noGuide": "راهنما تعیین نشده",
+        "open": "لیست مسافران",
+        "none": "در هفت روز آینده حرکتی نیست."
+      },
+      "pipeline": {
+        "title": "قیف رزرو",
+        "subtitle": "همه رزروهای نمونه بر اساس وضعیت.",
+        "total": "رزرو"
+      },
+      "funnel": {
+        "title": "قیف تبدیل",
+        "subtitle": "بازدید → مشاهده تور → شروع پرداخت → پرداخت → تأیید.",
+        "note": "تعداد بازدید و مشاهده تور از سرنخ‌ها و رزروها مدل‌سازی شده؛ مراحل بعدی شمرده شده‌اند.",
+        "sessions": "بازدید",
+        "views": "مشاهده تور",
+        "checkout": "شروع پرداخت",
+        "payment": "پرداخت",
+        "confirmed": "تأیید",
+        "step": "{percent}٪ از مرحله قبل",
+        "drop": "{percent}٪ ریزش"
+      },
+      "destinations": {
+        "title": "مقصدهای برتر",
+        "subtitle": "درآمد در بازه انتخاب‌شده.",
+        "ranked": "فهرست رتبه‌بندی",
+        "revenue": "درآمد",
+        "growth": "رشد",
+        "empty": "در این بازه درآمدی برای مقصدها نیست."
+      },
+      "tours": {
+        "title": "تورهای برتر",
+        "subtitle": "بر اساس درآمد در بازه انتخاب‌شده.",
+        "tour": "تور",
+        "bookings": "رزرو",
+        "revenue": "درآمد",
+        "rating": "امتیاز",
+        "occupancy": "پرشدگی",
+        "empty": "در این بازه درآمدی برای تورها نیست."
+      },
+      "heatmap": {
+        "title": "نقشه حرارتی پرشدگی",
+        "subtitle": "صندلی فروخته‌شده در هر هفته، ۱۲ هفته آینده.",
+        "tooltip": "{sold} از {capacity} صندلی",
+        "empty": "حرکتی برای نمایش نیست."
+      },
+      "actions": {
+        "title": "مرکز کارها",
+        "subtitle": "کارهای در انتظار تیم.",
+        "refunds": "درخواست بازپرداخت برای تأیید",
+        "unpaid": "مانده پرداخت سررسید تا ۷ روز",
+        "reviews": "نظرهای در انتظار بررسی",
+        "leads": "سرنخ‌های بی‌پاسخ بیش از ۲۴ ساعت",
+        "passports": "گذرنامه‌های منقضی تا ۶ ماه",
+        "count": "{count} مورد",
+        "amount": "{amount} درگیر",
+        "soon": "مرحله بعد",
+        "open": "باز کردن"
+      },
+      "channels": {
+        "title": "عملکرد کانال‌ها",
+        "subtitle": "ارزش رزروها به تفکیک کانال.",
+        "bookings": "{count} رزرو",
+        "share": "{percent}٪ از درآمد",
+        "empty": "در این بازه داده کانال نیست."
+      },
+      "activity": {
+        "title": "فعالیت اخیر",
+        "subtitle": "از گزارش رویدادهای نمونه."
+      },
+      "team": {
+        "title": "تیم در شیفت",
+        "subtitle": "اپراتورهای فعال.",
+        "lastActive": "آخرین فعالیت {time}"
+      },
+      "errorTitle": "داشبورد بارگذاری نشد",
+      "errorLede": "شبکه نمونه می‌تواند عمداً خطا بدهد. دوباره تلاش کنید.",
+      "retry": "تلاش دوباره",
+      "noData": "برای این بازه داده‌ای نیست.",
+      "widgets": {
+        "menu": "منوی ویجت",
+        "moveUp": "انتقال به بالا",
+        "moveDown": "انتقال به پایین",
+        "hide": "پنهان کردن ویجت",
+        "show": "نمایش",
+        "reset": "بازنشانی چیدمان",
+        "hidden": "ویجت‌های پنهان",
+        "drag": "برای جابه‌جایی بکشید"
+      }
+    },
     "gate": {
       "title": "کنسول عملیات",
       "lede": "برای ورود به کنسول با حساب ادمین وارد شوید.",
@@ -123,114 +241,6 @@
       "invoice": "فاکتورها",
       "moduleSoon": "ماژول در مرحله بعد"
     },
-    "dashboard": {
-      "greeting": "خوش آمدید، {name}",
-      "lede": "نمای زنده عملیات از داده‌های نمونه.",
-      "refresh": "تازه‌سازی",
-      "export": "خروجی CSV",
-      "updated": "به‌روزرسانی {time}",
-      "kpiHint": "تغییر نسبت به {days} روز قبل",
-      "kpi": {
-        "gross": "ارزش کل رزروها",
-        "net": "درآمد خالص",
-        "bookings": "رزروها",
-        "travelers": "مسافران",
-        "aov": "میانگین هر سفارش",
-        "conversion": "نرخ تبدیل"
-      },
-      "chart": {
-        "title": "درآمد و رزرو",
-        "subtitle": "درآمد خالص (ناحیه) و رزروها (ستون) در هر روز.",
-        "revenue": "درآمد",
-        "bookings": "رزرو",
-        "previous": "دوره قبل",
-        "empty": "در این بازه فعالیتی نیست."
-      },
-      "departures": {
-        "title": "حرکت‌های این هفته",
-        "subtitle": "پرشدگی صندلی و کامل بودن پرداخت.",
-        "fallback": "در هفت روز آینده حرکتی نیست؛ حرکت‌های بعدی نمایش داده می‌شود.",
-        "seats": "{sold} از {capacity} صندلی",
-        "paid": "{percent}٪ پرداخت‌شده",
-        "guide": "راهنما",
-        "noGuide": "راهنما تعیین نشده",
-        "open": "لیست مسافران",
-        "none": "در هفت روز آینده حرکتی نیست."
-      },
-      "pipeline": {
-        "title": "قیف رزرو",
-        "subtitle": "همه رزروهای نمونه بر اساس وضعیت.",
-        "total": "رزرو"
-      },
-      "funnel": {
-        "title": "قیف تبدیل",
-        "subtitle": "بازدید → مشاهده تور → شروع پرداخت → پرداخت → تأیید.",
-        "note": "تعداد بازدید و مشاهده تور از سرنخ‌ها و رزروها مدل‌سازی شده؛ مراحل بعدی شمرده شده‌اند.",
-        "sessions": "بازدید",
-        "views": "مشاهده تور",
-        "checkout": "شروع پرداخت",
-        "payment": "پرداخت",
-        "confirmed": "تأیید",
-        "step": "{percent}٪ از مرحله قبل",
-        "drop": "{percent}٪ ریزش"
-      },
-      "destinations": {
-        "title": "مقصدهای برتر",
-        "subtitle": "درآمد در بازه انتخاب‌شده.",
-        "ranked": "فهرست رتبه‌بندی",
-        "revenue": "درآمد",
-        "growth": "رشد",
-        "empty": "در این بازه درآمدی برای مقصدها نیست."
-      },
-      "tours": {
-        "title": "تورهای برتر",
-        "subtitle": "بر اساس درآمد در بازه انتخاب‌شده.",
-        "tour": "تور",
-        "bookings": "رزرو",
-        "revenue": "درآمد",
-        "rating": "امتیاز",
-        "occupancy": "پرشدگی",
-        "empty": "در این بازه درآمدی برای تورها نیست."
-      },
-      "heatmap": {
-        "title": "نقشه حرارتی پرشدگی",
-        "subtitle": "صندلی فروخته‌شده در هر هفته، ۱۲ هفته آینده.",
-        "tooltip": "{sold} از {capacity} صندلی",
-        "empty": "حرکتی برای نمایش نیست."
-      },
-      "actions": {
-        "title": "مرکز کارها",
-        "subtitle": "کارهای در انتظار تیم.",
-        "refunds": "درخواست بازپرداخت برای تأیید",
-        "unpaid": "مانده پرداخت سررسید تا ۷ روز",
-        "reviews": "نظرهای در انتظار بررسی",
-        "leads": "سرنخ‌های بی‌پاسخ بیش از ۲۴ ساعت",
-        "passports": "گذرنامه‌های منقضی تا ۶ ماه",
-        "count": "{count} مورد",
-        "amount": "{amount} درگیر",
-        "soon": "مرحله بعد"
-      },
-      "channels": {
-        "title": "عملکرد کانال‌ها",
-        "subtitle": "ارزش رزروها به تفکیک کانال.",
-        "bookings": "{count} رزرو",
-        "share": "{percent}٪ از درآمد",
-        "empty": "در این بازه داده کانال نیست."
-      },
-      "activity": {
-        "title": "فعالیت اخیر",
-        "subtitle": "از گزارش رویدادهای نمونه."
-      },
-      "team": {
-        "title": "تیم در شیفت",
-        "subtitle": "اپراتورهای فعال.",
-        "lastActive": "آخرین فعالیت {time}"
-      },
-      "errorTitle": "داشبورد بارگذاری نشد",
-      "errorLede": "شبکه نمونه می‌تواند عمداً خطا بدهد. دوباره تلاش کنید.",
-      "retry": "تلاش دوباره",
-      "noData": "برای این بازه داده‌ای نیست."
-    },
     "bookings": {
       "title": "رزروها",
       "lede": "همه رزروهای داده نمونه، همراه با مشتری و تور.",
@@ -296,7 +306,11 @@
         "status": "وضعیت",
         "channel": "کانال",
         "created": "ایجاد",
-        "open": "باز کردن رزرو"
+        "open": "باز کردن رزرو",
+        "chooser": "ستون‌ها",
+        "reset": "نمایش همه ستون‌ها",
+        "selectAll": "انتخاب همه ردیف‌های این صفحه",
+        "selectRow": "انتخاب ردیف"
       },
       "table": {
         "title": "همه رزروها",
@@ -523,6 +537,17 @@
         "fully-paid": "پرداخت کامل",
         "completed": "انجام‌شده",
         "cancelled": "لغوشده"
+      },
+      "bulk": {
+        "selected": "{count} انتخاب شده",
+        "statusLabel": "تغییر وضعیت",
+        "apply": "اعمال",
+        "reminder": "ارسال یادآوری",
+        "export": "خروجی انتخاب‌شده‌ها",
+        "clear": "پاک کردن",
+        "updated": "{count} رزرو به‌روزرسانی شد",
+        "reminded": "یادآوری برای {count} رزرو در صف قرار گرفت",
+        "failed": "به‌روزرسانی رزروها ناموفق بود"
       }
     },
     "departures": {
@@ -704,6 +729,878 @@
       "days": "روز",
       "open": "باز کردن",
       "soon": "بعداً"
+    },
+    "destinations": {
+      "actions": {
+        "new": "مقصد جدید",
+        "edit": "ویرایش مقصد"
+      },
+      "form": {
+        "titleNew": "مقصد جدید",
+        "titleEdit": "ویرایش مقصد",
+        "nameEn": "نام (انگلیسی)",
+        "nameFa": "نام (فارسی)",
+        "countryEn": "کشور (انگلیسی)",
+        "countryFa": "کشور (فارسی)",
+        "countryCode": "کد کشور",
+        "region": "منطقه",
+        "lat": "عرض جغرافیایی",
+        "lng": "طول جغرافیایی",
+        "currency": "واحد پول",
+        "timezone": "منطقه زمانی",
+        "bestMonths": "بهترین ماه‌ها (۱ تا ۱۲، با ویرگول)",
+        "summaryEn": "خلاصه (انگلیسی)",
+        "summaryFa": "خلاصه (فارسی)",
+        "visaEn": "توضیح ویزا (انگلیسی)",
+        "visaFa": "توضیح ویزا (فارسی)",
+        "save": "ذخیره",
+        "saving": "در حال ذخیره...",
+        "cancel": "انصراف"
+      }
+    },
+    "extras": {
+      "actions": {
+        "new": "خدمت جانبی جدید",
+        "edit": "ویرایش خدمت جانبی"
+      },
+      "form": {
+        "titleNew": "خدمت جانبی جدید",
+        "titleEdit": "ویرایش خدمت جانبی",
+        "nameEn": "نام (انگلیسی)",
+        "nameFa": "نام (فارسی)",
+        "category": "دسته",
+        "price": "قیمت (دلار)",
+        "descriptionEn": "توضیح (انگلیسی)",
+        "descriptionFa": "توضیح (فارسی)",
+        "save": "ذخیره",
+        "saving": "در حال ذخیره...",
+        "cancel": "انصراف"
+      }
+    },
+    "stays": {
+      "actions": {
+        "new": "اقامتگاه جدید",
+        "edit": "ویرایش اقامتگاه"
+      },
+      "form": {
+        "titleNew": "اقامتگاه جدید",
+        "titleEdit": "ویرایش اقامتگاه",
+        "nameEn": "نام (انگلیسی)",
+        "nameFa": "نام (فارسی)",
+        "destination": "مقصد",
+        "stars": "ستاره (۱ تا ۵)",
+        "roomTypeEn": "نوع اتاق (انگلیسی)",
+        "roomTypeFa": "نوع اتاق (فارسی)",
+        "rating": "امتیاز (۰ تا ۵)",
+        "amenities": "امکانات (با ویرگول)",
+        "save": "ذخیره",
+        "saving": "در حال ذخیره...",
+        "cancel": "انصراف"
+      }
+    },
+    "customers": {
+      "actions": {
+        "new": "مشتری جدید"
+      },
+      "form": {
+        "title": "مشتری جدید",
+        "lede": "یک مشتری اضافه کنید. سفرها را بعد از ذخیره می‌توانید اضافه کنید.",
+        "back": "بازگشت به مشتریان",
+        "firstName": "نام",
+        "lastName": "نام خانوادگی",
+        "email": "ایمیل",
+        "country": "کد کشور",
+        "phone": "تلفن",
+        "tier": "سطح",
+        "language": "زبان",
+        "marketingOptIn": "دریافت خبرنامه",
+        "save": "ساخت مشتری",
+        "saving": "در حال ساخت..."
+      }
+    },
+    "ops": {
+      "leads": {
+        "title": "سرنخ‌ها",
+        "lede": "قیف درخواست‌های سفر سفارشی.",
+        "columns": {
+          "name": "نام",
+          "destination": "مقصد",
+          "stage": "مرحله",
+          "travelers": "مسافران",
+          "value": "ارزش",
+          "owner": "مسئول"
+        },
+        "kpis": {
+          "total": "کل",
+          "open": "باز",
+          "won": "برنده",
+          "pipeline": "ارزش قیف"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "نام، ایمیل، مقصد یا مرحله..."
+        },
+        "table": {
+          "title": "سرنخ‌ها",
+          "summary": "{count} سرنخ",
+          "emptyTitle": "سرنخی نیست",
+          "emptyLede": "سرنخی یافت نشد."
+        },
+        "detail": {
+          "notFound": "سرنخ یافت نشد",
+          "lede": "{count} مسافر",
+          "back": "بازگشت به سرنخ‌ها",
+          "pipeline": "قیف",
+          "request": "خلاصه درخواست",
+          "destination": "مقصد",
+          "email": "ایمیل",
+          "travelers": "مسافران",
+          "budget": "بودجه",
+          "owner": "مسئول",
+          "proposal": "سازنده پیشنهاد",
+          "day": "روز {n}",
+          "total": "جمع پیشنهادی",
+          "proposalNote": "پیش‌نویس پیشنهاد از بلوک‌های برنامه ساخته شده است."
+        }
+      },
+      "reviews": {
+        "title": "نظرات",
+        "lede": "بررسی و مدیریت نظرات مشتریان.",
+        "columns": {
+          "review": "نظر",
+          "rating": "امتیاز",
+          "status": "وضعیت",
+          "actions": "عملیات"
+        },
+        "actions": {
+          "approve": "تأیید",
+          "hide": "پنهان"
+        },
+        "kpis": {
+          "total": "کل",
+          "pending": "در انتظار",
+          "published": "منتشرشده",
+          "average": "میانگین"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "عنوان، مشتری، تور یا وضعیت..."
+        },
+        "table": {
+          "title": "نظرات",
+          "summary": "{count} نظر",
+          "emptyTitle": "نظری نیست",
+          "emptyLede": "نظری یافت نشد."
+        }
+      },
+      "support": {
+        "title": "صندوق پشتیبانی",
+        "lede": "تیکت‌های پشتیبانی مشتریان.",
+        "columns": {
+          "ticket": "تیکت",
+          "subject": "موضوع",
+          "customer": "مشتری",
+          "priority": "اولویت",
+          "status": "وضعیت",
+          "assignee": "مسئول"
+        },
+        "kpis": {
+          "total": "کل",
+          "open": "باز",
+          "pending": "در انتظار",
+          "urgent": "فوری"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "شماره، موضوع، مشتری یا وضعیت..."
+        },
+        "table": {
+          "title": "پشتیبانی",
+          "summary": "{count} تیکت",
+          "emptyTitle": "تیکتی نیست",
+          "emptyLede": "تیکتی یافت نشد."
+        },
+        "detail": {
+          "notFound": "تیکت یافت نشد",
+          "back": "بازگشت به صندوق",
+          "conversation": "گفت‌وگو",
+          "agent": "پشتیبان",
+          "reply": "پاسخ",
+          "replyPlaceholder": "پاسخ را بنویسید...",
+          "send": "ارسال پاسخ",
+          "sending": "در حال ارسال..."
+        }
+      },
+      "suppliers": {
+        "title": "تأمین‌کنندگان",
+        "lede": "هتل‌ها، حمل‌ونقل، فعالیت‌ها و رستوران‌ها.",
+        "columns": {
+          "name": "نام",
+          "type": "نوع",
+          "destination": "مقصد",
+          "rating": "امتیاز",
+          "terms": "شرایط پرداخت",
+          "contract": "پایان قرارداد"
+        },
+        "kpis": {
+          "total": "کل",
+          "active": "فعال",
+          "hotel": "هتل‌ها",
+          "expiring": "در آستانه پایان"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "نام، نوع یا مقصد..."
+        },
+        "table": {
+          "title": "تأمین‌کنندگان",
+          "summary": "{count} تأمین‌کننده",
+          "emptyTitle": "تأمین‌کننده‌ای نیست",
+          "emptyLede": "تأمین‌کننده‌ای یافت نشد."
+        },
+        "detail": {
+          "notFound": "تأمین‌کننده یافت نشد",
+          "back": "بازگشت به تأمین‌کنندگان",
+          "contact": "تماس",
+          "rating": "امتیاز",
+          "terms": "شرایط پرداخت",
+          "contract": "پایان قرارداد",
+          "status": "وضعیت",
+          "active": "فعال",
+          "inactive": "غیرفعال",
+          "payouts": "پرداخت‌های امسال"
+        }
+      },
+      "guides": {
+        "title": "راهنمایان",
+        "lede": "فهرست راهنمایان و کارکنان.",
+        "columns": {
+          "name": "نام",
+          "destination": "مقصد",
+          "languages": "زبان‌ها",
+          "rating": "امتیاز",
+          "trips": "تورهای اجراشده",
+          "upcoming": "تورهای پیش‌رو"
+        },
+        "kpis": {
+          "total": "کل",
+          "active": "فعال",
+          "avgRating": "میانگین امتیاز"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "نام، مقصد یا زبان..."
+        },
+        "table": {
+          "title": "راهنمایان",
+          "summary": "{count} راهنما",
+          "emptyTitle": "راهنمایی نیست",
+          "emptyLede": "راهنمایی یافت نشد."
+        }
+      },
+      "agents": {
+        "title": "نمایندگان",
+        "lede": "نمایندگان، همکاران و کمیسیون‌ها.",
+        "columns": {
+          "name": "نام",
+          "company": "شرکت",
+          "commission": "کمیسیون",
+          "bookings": "رزروها",
+          "pending": "پرداخت در انتظار"
+        },
+        "kpis": {
+          "total": "کل",
+          "active": "فعال",
+          "pending": "پرداخت‌های در انتظار"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "نام یا شرکت..."
+        },
+        "table": {
+          "title": "نمایندگان",
+          "summary": "{count} نماینده",
+          "emptyTitle": "نماینده‌ای نیست",
+          "emptyLede": "نماینده‌ای یافت نشد."
+        }
+      },
+      "promotions": {
+        "title": "تخفیف‌ها",
+        "lede": "کدهای تخفیف و کمپین‌ها.",
+        "actions": {
+          "new": "تخفیف جدید"
+        },
+        "columns": {
+          "code": "کد",
+          "description": "توضیح",
+          "value": "مقدار",
+          "redemptions": "استفاده‌شده",
+          "featured": "ویژه",
+          "ends": "پایان"
+        },
+        "yes": "بله",
+        "no": "خیر",
+        "kpis": {
+          "total": "کل",
+          "active": "فعال",
+          "featured": "ویژه"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "کد، توضیح یا نوع..."
+        },
+        "table": {
+          "title": "تخفیف‌ها",
+          "summary": "{count} تخفیف",
+          "emptyTitle": "تخفیفی نیست",
+          "emptyLede": "تخفیفی یافت نشد."
+        },
+        "detail": {
+          "back": "بازگشت به تخفیف‌ها"
+        },
+        "new": {
+          "title": "تخفیف جدید",
+          "lede": "ساخت کد تخفیف.",
+          "code": "کد",
+          "kind": "نوع",
+          "kindPercent": "درصد تخفیف",
+          "kindFixed": "مبلغ ثابت (دلار)",
+          "kindExtra": "هدیه رایگان",
+          "value": "مقدار",
+          "minSpend": "حداقل خرید (دلار)",
+          "maxRedemptions": "حداکثر استفاده",
+          "description": "توضیح",
+          "create": "ایجاد تخفیف",
+          "creating": "در حال ایجاد..."
+        }
+      },
+      "giftCards": {
+        "title": "کارت هدیه",
+        "lede": "کارت‌های هدیه صادرشده و موجودی.",
+        "columns": {
+          "code": "کد",
+          "recipient": "گیرنده",
+          "initial": "مبلغ اولیه",
+          "balance": "موجودی",
+          "status": "وضعیت"
+        },
+        "kpis": {
+          "total": "کل",
+          "active": "فعال",
+          "outstanding": "موجودی کل"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "کد، گیرنده یا وضعیت..."
+        },
+        "table": {
+          "title": "کارت هدیه",
+          "summary": "{count} کارت",
+          "emptyTitle": "کارتی نیست",
+          "emptyLede": "کارتی یافت نشد."
+        }
+      },
+      "referrals": {
+        "title": "معرفی دوستان",
+        "lede": "برنامه معرفی مشتریان.",
+        "columns": {
+          "referrer": "معرف",
+          "code": "کد",
+          "invited": "دعوت‌شده",
+          "booked": "رزروکرده",
+          "points": "امتیاز"
+        },
+        "kpis": {
+          "total": "معرف‌ها",
+          "booked": "رزروها",
+          "points": "امتیاز اعطاشده"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "نام یا کد..."
+        },
+        "table": {
+          "title": "معرفی دوستان",
+          "summary": "{count} معرف",
+          "emptyTitle": "موردی نیست",
+          "emptyLede": "موردی یافت نشد."
+        }
+      },
+      "banners": {
+        "title": "بنرها",
+        "lede": "نوار اطلاعیه و کاشی‌های پیشنهاد صفحه اصلی.",
+        "columns": {
+          "title": "عنوان",
+          "placement": "جایگاه",
+          "status": "وضعیت",
+          "ends": "پایان"
+        },
+        "active": "فعال",
+        "inactive": "غیرفعال",
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "عنوان یا جایگاه..."
+        },
+        "table": {
+          "title": "بنرها",
+          "summary": "{count} بنر",
+          "emptyTitle": "بنری نیست",
+          "emptyLede": "بنری یافت نشد."
+        }
+      },
+      "payouts": {
+        "title": "پرداخت‌ها به تأمین‌کنندگان",
+        "lede": "دفتر پرداخت به تأمین‌کنندگان.",
+        "columns": {
+          "supplier": "تأمین‌کننده",
+          "period": "دوره",
+          "amount": "مبلغ",
+          "status": "وضعیت",
+          "due": "سررسید"
+        },
+        "kpis": {
+          "total": "کل",
+          "scheduled": "زمان‌بندی‌شده",
+          "paid": "پرداخت‌شده"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "تأمین‌کننده، دوره یا وضعیت..."
+        },
+        "table": {
+          "title": "پرداخت‌ها",
+          "summary": "{count} پرداخت",
+          "emptyTitle": "پرداختی نیست",
+          "emptyLede": "پرداختی یافت نشد."
+        }
+      },
+      "financeReport": {
+        "title": "گزارش مالی",
+        "lede": "سود و زیان بر اساس تور و ماه.",
+        "kpis": {
+          "revenue": "درآمد",
+          "cost": "هزینه",
+          "margin": "حاشیه",
+          "marginPercent": "درصد حاشیه"
+        },
+        "byTour": "بر اساس تور",
+        "byMonth": "بر اساس ماه",
+        "columns": {
+          "tour": "تور",
+          "revenue": "درآمد",
+          "cost": "هزینه",
+          "margin": "حاشیه"
+        }
+      },
+      "journal": {
+        "title": "مجله",
+        "lede": "داستان‌ها و راهنماهای سایت عمومی.",
+        "columns": {
+          "title": "عنوان",
+          "category": "دسته",
+          "author": "نویسنده",
+          "read": "زمان مطالعه",
+          "featured": "ویژه",
+          "published": "انتشار"
+        },
+        "yes": "بله",
+        "no": "خیر",
+        "kpis": {
+          "total": "کل",
+          "featured": "ویژه",
+          "categories": "دسته‌ها"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "عنوان، دسته یا نامک..."
+        },
+        "table": {
+          "title": "مجله",
+          "summary": "{count} نوشته",
+          "emptyTitle": "نوشته‌ای نیست",
+          "emptyLede": "نوشته‌ای یافت نشد."
+        },
+        "editor": {
+          "notFound": "نوشته یافت نشد",
+          "back": "بازگشت به مجله",
+          "note": "ویرایشگر در این نسخه فقط خواندنی است؛ تغییرات ذخیره نمی‌شوند."
+        }
+      },
+      "pages": {
+        "title": "صفحات",
+        "lede": "صفحات ثابت سایت عمومی.",
+        "columns": {
+          "title": "عنوان",
+          "slug": "نامک",
+          "updated": "به‌روزرسانی"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "عنوان یا نامک..."
+        },
+        "table": {
+          "title": "صفحات",
+          "summary": "{count} صفحه",
+          "emptyTitle": "صفحه‌ای نیست",
+          "emptyLede": "صفحه‌ای یافت نشد."
+        }
+      },
+      "media": {
+        "title": "رسانه",
+        "lede": "کتابخانه رسانه محتوا.",
+        "columns": {
+          "key": "کلید",
+          "usedBy": "استفاده‌شده در"
+        },
+        "filters": {
+          "search": "جستجو",
+          "searchPlaceholder": "کلید یا کاربرد..."
+        },
+        "table": {
+          "title": "رسانه",
+          "summary": "{count} فایل",
+          "emptyTitle": "رسانه‌ای نیست",
+          "emptyLede": "رسانه‌ای یافت نشد."
+        }
+      },
+      "reports": {
+        "title": "مرکز گزارش‌ها",
+        "lede": "تحلیل رزروها، درآمد و کانال‌ها.",
+        "kpis": {
+          "revenue": "درآمد",
+          "bookings": "رزروها",
+          "travelers": "مسافران",
+          "conversion": "نرخ تبدیل"
+        },
+        "byChannel": "بر اساس کانال",
+        "byMonth": "بر اساس ماه",
+        "topTours": "تورهای برتر",
+        "columns": {
+          "tour": "تور",
+          "bookings": "رزروها",
+          "revenue": "درآمد",
+          "rating": "امتیاز"
+        }
+      },
+      "settings": {
+        "notFound": "بخش تنظیمات یافت نشد",
+        "nav": "بخش‌های تنظیمات",
+        "note": "تغییرات در این مرورگر برای نمایش ذخیره می‌شود.",
+        "edit": "ویرایش",
+        "save": "ذخیره",
+        "saving": "در حال ذخیره...",
+        "cancel": "انصراف",
+        "saved": "تنظیمات ذخیره شد."
+      },
+      "content": {
+        "search": "جستجو",
+        "summary": "{count} مورد"
+      }
+    },
+    "tours": {
+      "title": "تورها",
+      "lede": "کاتالوگ تورها: هر تور را منتشر، قیمت‌گذاری و ویرایش کنید.",
+      "notFound": "تور پیدا نشد",
+      "notFoundLede": "این تور در داده‌های نمایشی نیست. شناسه را بررسی کنید یا به فهرست برگردید.",
+      "actions": {
+        "refresh": "تازه‌سازی",
+        "back": "بازگشت به تورها",
+        "backToList": "بازگشت به تورها",
+        "new": "تور جدید",
+        "view": "مشاهده",
+        "edit": "ویرایش",
+        "viewOnSite": "مشاهده در سایت",
+        "publish": "انتشار",
+        "unpublish": "لغو انتشار",
+        "duplicate": "کپی",
+        "archive": "بایگانی",
+        "save": "ذخیره",
+        "create": "ساخت تور",
+        "creating": "در حال ساخت…"
+      },
+      "filters": {
+        "search": "جستجو",
+        "searchPlaceholder": "عنوان، نامک یا سبک…",
+        "status": "وضعیت",
+        "all": "همه",
+        "published": "منتشرشده",
+        "draft": "پیش‌نویس",
+        "style": "سبک",
+        "any": "هر کدام",
+        "clear": "پاک کردن فیلترها"
+      },
+      "kpis": {
+        "total": "کل تورها",
+        "published": "منتشرشده",
+        "draft": "پیش‌نویس‌ها",
+        "premium": "ویژه"
+      },
+      "bulk": {
+        "selected": "{count} انتخاب‌شده",
+        "publish": "انتشار انتخاب‌شده‌ها",
+        "unpublish": "لغو انتشار انتخاب‌شده‌ها",
+        "clear": "پاک کردن انتخاب"
+      },
+      "table": {
+        "title": "همه تورها",
+        "summary": "{count} تور · {published} منتشرشده",
+        "emptyTitle": "تورى با این فیلترها نیست",
+        "emptyLede": "یک فیلتر را پاک کنید یا تور جدید بسازید.",
+        "range": "نمایش {from}–{to} از {total}",
+        "page": "صفحه {page} از {pages}",
+        "prev": "قبلی",
+        "next": "بعدی"
+      },
+      "columns": {
+        "title": "تور",
+        "destination": "مقصد",
+        "style": "سبک",
+        "duration": "مدت",
+        "days": "روز",
+        "price": "قیمت پایه",
+        "rating": "امتیاز",
+        "bookings": "رزروها",
+        "revenue": "درآمد",
+        "status": "وضعیت"
+      },
+      "status": {
+        "published": "منتشرشده",
+        "draft": "پیش‌نویس"
+      },
+      "wizard": {
+        "title": "تور جدید",
+        "editTitle": "ویرایش تور",
+        "lede": "تور را گام‌به‌گام بسازید. پیش‌نویس خودکار ذخیره می‌شود.",
+        "editLede": "تور را ویرایش و ذخیره کنید.",
+        "stepsLabel": "گام‌های ساخت تور",
+        "stepOf": "گام {current} از {total}",
+        "steps": {
+          "basics": "اطلاعات پایه",
+          "media": "رسانه",
+          "itinerary": "برنامه سفر",
+          "pricing": "قیمت‌گذاری",
+          "departures": "حرکت‌ها",
+          "inclusions": "شامل‌ها",
+          "seo": "سئو",
+          "review": "بازبینی"
+        },
+        "back": "قبلی",
+        "next": "ادامه",
+        "create": "ساخت تور",
+        "creating": "در حال ساخت…",
+        "failed": "ذخیره تور ناموفق بود. دوباره تلاش کنید.",
+        "errors": {
+          "title": "عنوان را وارد کنید.",
+          "destination": "یک مقصد انتخاب کنید.",
+          "duration": "مدت باید حداقل ۱ روز باشد.",
+          "itineraryEmpty": "حداقل یک روز اضافه کنید.",
+          "itineraryTitle": "عنوان روز اول را وارد کنید.",
+          "price": "قیمت پایه بزرگ‌تر از صفر وارد کنید."
+        },
+        "titleEn": "عنوان (انگلیسی)",
+        "titleFa": "عنوان (فارسی)",
+        "summaryEn": "خلاصه (انگلیسی)",
+        "summaryFa": "خلاصه (فارسی)",
+        "destination": "مقصد",
+        "anyDestination": "یک مقصد انتخاب کنید…",
+        "style": "سبک",
+        "groupType": "نوع گروه",
+        "activityLevel": "سطح فعالیت",
+        "durationDays": "مدت (روز)",
+        "maxTravelers": "حداکثر مسافر در هر رزرو",
+        "signature": "تور ویژه",
+        "mediaHint": "جایگاه‌های گالری را اضافه کنید. با فلش‌ها ترتیب را تغییر دهید.",
+        "altEn": "متن جایگزین (انگلیسی)",
+        "altFa": "متن جایگزین (فارسی)",
+        "videoUrl": "نشانی ویدیو",
+        "itineraryHint": "برنامه روزبه‌روز را بسازید.",
+        "addDay": "افزودن روز",
+        "day": "روز {n}",
+        "dayTitleEn": "عنوان روز (انگلیسی)",
+        "dayTitleFa": "عنوان روز (فارسی)",
+        "dayDescEn": "شرح روز (انگلیسی)",
+        "dayDescFa": "شرح روز (فارسی)",
+        "duplicateDay": "کپی روز",
+        "basePrice": "قیمت پایه (دلار)",
+        "childPercent": "درصد قیمت کودک",
+        "infantPercent": "درصد قیمت نوزاد",
+        "singleSupplement": "افزودنی اتاق یک‌نفره (دلار)",
+        "discountPercent": "درصد تخفیف",
+        "depositPercent": "درصد بیعانه",
+        "pricePreview": "قیمت بزرگسال: {amount}",
+        "departuresHint": "حرکت‌های برنامه‌ریزی‌شده (اختیاری).",
+        "addDeparture": "افزودن حرکت",
+        "capacity": "ظرفیت",
+        "threshold": "حد تضمین",
+        "inclusions": "شامل‌ها (هر خط یکی)",
+        "exclusions": "موارد غیرشامل (هر خط یکی)",
+        "onePerLine": "هر مورد در یک خط",
+        "seoTitle": "عنوان متا",
+        "seoDescription": "توضیح متا",
+        "ogPreview": "پیش‌نمایش Open Graph",
+        "checklist": "چک‌لیست انتشار",
+        "allGood": "همه موارد لازم کامل است.",
+        "missingTitle": "یک عنوان اضافه کنید.",
+        "missingDestination": "یک مقصد انتخاب کنید.",
+        "missingItinerary": "حداقل یک روز به برنامه سفر اضافه کنید.",
+        "missingPrice": "قیمت پایه بزرگ‌تر از صفر تعیین کنید.",
+        "missingImages": "حداقل یک تصویر گالری اضافه کنید.",
+        "publishNow": "انتشار فوری",
+        "reviewHint": "تور را بازبینی کنید و سپس بسازید. حرکت‌ها بعداً اضافه می‌شوند.",
+        "preview": "پیش‌نمایش زنده",
+        "previewHint": "خلاصه‌ای سریع از تور.",
+        "untitled": "تور بدون عنوان"
+      },
+      "overview": {
+        "kpi": {
+          "views": "بازدیدها",
+          "conversion": "نرخ تبدیل",
+          "revenue": "درآمد",
+          "occupancy": "پرشدگی",
+          "rating": "امتیاز",
+          "reviews": "نظرات"
+        },
+        "departures": "حرکت‌های پیش رو",
+        "departuresLede": "حرکت‌های برنامه‌ریزی‌شده این تور.",
+        "noDepartures": "حرکت پیش‌رویی نیست",
+        "departureColumns": {
+          "dates": "شروع",
+          "seats": "صندلی‌ها",
+          "status": "وضعیت",
+          "revenue": "درآمد"
+        },
+        "bookings": "رزروهای جدید",
+        "bookingsLede": "آخرین رزروهای این تور.",
+        "noBookings": "هنوز رزروی نیست",
+        "bookingColumns": {
+          "ref": "کد",
+          "customer": "مشتری",
+          "total": "جمع",
+          "status": "وضعیت"
+        },
+        "reviews": "نظرات",
+        "reviewsLede": "نظرات مسافران درباره این تور.",
+        "noReviews": "هنوز نظری نیست"
+      }
+    },
+    "payments": {
+      "title": "پرداخت‌ها",
+      "lede": "پرداخت‌های ثبت‌شده برای رزروها.",
+      "actions": {
+        "refresh": "به‌روزرسانی"
+      },
+      "filters": {
+        "search": "جستجو",
+        "searchPlaceholder": "رزرو، مشتری، روش یا وضعیت..."
+      },
+      "kpis": {
+        "total": "کل",
+        "succeeded": "موفق",
+        "failed": "ناموفق",
+        "refunded": "مسترد"
+      },
+      "table": {
+        "title": "پرداخت‌ها",
+        "emptyTitle": "پرداختی نیست",
+        "emptyLede": "پرداختی یافت نشد.",
+        "summary": "{count} پرداخت"
+      },
+      "columns": {
+        "booking": "رزرو",
+        "customer": "مشتری",
+        "amount": "مبلغ",
+        "method": "روش",
+        "status": "وضعیت",
+        "date": "تاریخ"
+      }
+    },
+    "refunds": {
+      "title": "بازپرداخت‌ها",
+      "lede": "درخواست‌های بازپرداخت و وضعیت آنها.",
+      "actions": {
+        "refresh": "به‌روزرسانی"
+      },
+      "filters": {
+        "search": "جستجو",
+        "searchPlaceholder": "رزرو، مشتری، دلیل یا وضعیت..."
+      },
+      "kpis": {
+        "total": "کل",
+        "requested": "درخواست‌شده",
+        "approved": "تاییدشده",
+        "paid": "پرداخت‌شده"
+      },
+      "table": {
+        "title": "بازپرداخت‌ها",
+        "emptyTitle": "بازپرداختی نیست",
+        "emptyLede": "بازپرداختی یافت نشد.",
+        "summary": "{count} بازپرداخت"
+      },
+      "columns": {
+        "booking": "رزرو",
+        "customer": "مشتری",
+        "amount": "مبلغ",
+        "reason": "دلیل",
+        "status": "وضعیت",
+        "date": "تاریخ"
+      }
+    },
+    "invoices": {
+      "title": "فاکتورها",
+      "lede": "فاکتورهای صادرشده برای مشتریان.",
+      "actions": {
+        "refresh": "به‌روزرسانی",
+        "new": "فاکتور جدید",
+        "back": "بازگشت به فاکتورها"
+      },
+      "filters": {
+        "search": "جستجو",
+        "searchPlaceholder": "شماره، مشتری یا وضعیت..."
+      },
+      "kpis": {
+        "total": "کل",
+        "paid": "پرداخت‌شده",
+        "overdue": "سررسیدگذشته",
+        "draft": "پیش‌نویس"
+      },
+      "table": {
+        "title": "فاکتورها",
+        "emptyTitle": "فاکتوری نیست",
+        "emptyLede": "فاکتوری یافت نشد.",
+        "summary": "{count} فاکتور"
+      },
+      "columns": {
+        "number": "شماره",
+        "customer": "مشتری",
+        "amount": "مبلغ",
+        "status": "وضعیت",
+        "due": "سررسید",
+        "issued": "صادرشده"
+      },
+      "detail": {
+        "notFound": "فاکتور یافت نشد",
+        "invoice": "جزئیات فاکتور",
+        "number": "شماره",
+        "amount": "مبلغ",
+        "status": "وضعیت",
+        "due": "تاریخ سررسید",
+        "issued": "صادرشده",
+        "customer": "مشتری",
+        "noCustomer": "مشتری‌ای نیست",
+        "booking": "رزرو",
+        "noBooking": "رزروی نیست"
+      },
+      "new": {
+        "title": "فاکتور جدید",
+        "lede": "صدور فاکتور جدید.",
+        "customer": "مشتری",
+        "selectCustomer": "انتخاب مشتری",
+        "amount": "مبلغ (دلار)",
+        "dueDate": "تاریخ سررسید",
+        "status": "وضعیت",
+        "create": "ایجاد فاکتور",
+        "creating": "در حال ایجاد..."
+      }
     }
   }
 }

@@ -620,7 +620,7 @@ export function searchAdmin(
         id: invoice.id,
         label: invoice.number,
         sublabel: invoice.status,
-        href: `/admin/invoices/${invoice.number}`,
+        href: `/admin/invoices/${invoice.id}`,
       });
     }
   }

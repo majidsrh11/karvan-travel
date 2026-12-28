@@ -4,9 +4,12 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import {
+  Check,
+  Columns3,
   Download,
   Eye,
   FilterX,
+  Mail,
   Plus,
   RefreshCw,
   Save,
@@ -76,6 +79,9 @@ export function BookingsListView() {
   const savedViews = useAdminBookingsUi((state) => state.savedViews);
   const addSavedView = useAdminBookingsUi((state) => state.addSavedView);
   const removeSavedView = useAdminBookingsUi((state) => state.removeSavedView);
+  const hiddenColumns = useAdminBookingsUi((state) => state.hiddenColumns);
+  const toggleColumn = useAdminBookingsUi((state) => state.toggleColumn);
+  const resetColumns = useAdminBookingsUi((state) => state.resetColumns);
 
   const [filters, setFilters] = React.useState<AdminBookingFilters>({});
   const [activeView, setActiveView] = React.useState("all");
@@ -83,6 +89,10 @@ export function BookingsListView() {
   const [viewName, setViewName] = React.useState("");
   const [peekRef, setPeekRef] = React.useState<string | null>(null);
   const [page, setPage] = React.useState(1);
+  const [selected, setSelected] = React.useState<string[]>([]);
+  const [bulkStatus, setBulkStatus] = React.useState<Status>("confirmed");
+  const [bulkBusy, setBulkBusy] = React.useState(false);
+  const [notice, setNotice] = React.useState<string | null>(null);
 
   const filterKey = JSON.stringify(filters);
   const query = useAdminQuery<{ list: AdminBookingList; options: AdminBookingOptions } | null>(
@@ -121,6 +131,8 @@ export function BookingsListView() {
     setActiveView(view.id);
     setSearchInput(view.filters.search ?? "");
     setPage(1);
+    setSelected([]);
+    setNotice(null);
   }
 
   function applySavedView(id: string) {
@@ -130,12 +142,16 @@ export function BookingsListView() {
     setActiveView(view.id);
     setSearchInput(view.filters.search ?? "");
     setPage(1);
+    setSelected([]);
+    setNotice(null);
   }
 
   function patchFilters(patch: Partial<AdminBookingFilters>) {
     setFilters((current) => ({ ...current, ...patch }));
     setActiveView("custom");
     setPage(1);
+    setSelected([]);
+    setNotice(null);
   }
 
   function toggleStatus(status: Status) {
@@ -151,20 +167,14 @@ export function BookingsListView() {
     setSearchInput("");
     setActiveView("all");
     setPage(1);
+    setSelected([]);
+    setNotice(null);
   }
 
-  function saveView(event: React.FormEvent) {
-    event.preventDefault();
-    if (!viewName.trim()) return;
-    const view = addSavedView(viewName, filters);
-    setActiveView(view.id);
-    setViewName("");
-  }
-
-  function exportCsv() {
+  function downloadCsv(rows: AdminBookingRow[], filename: string) {
     const lines = [
       "ref,customer,email,tour,departure,pax,total,paid,balance,status,channel,created",
-      ...list.rows.map((row) =>
+      ...rows.map((row) =>
         [
           row.ref,
           row.customerName,
@@ -185,9 +195,65 @@ export function BookingsListView() {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "karvan-bookings.csv";
+    anchor.download = filename;
     anchor.click();
     URL.revokeObjectURL(url);
+  }
+
+  function saveView(event: React.FormEvent) {
+    event.preventDefault();
+    if (!viewName.trim()) return;
+    const view = addSavedView(viewName, filters);
+    setActiveView(view.id);
+    setViewName("");
+  }
+
+  function exportCsv() {
+    downloadCsv(list.rows, "karvan-bookings.csv");
+  }
+
+  const selectedRows = list.rows.filter((row) => selected.includes(row.id));
+  // Only ids on the current page count, so a stale selection cannot act on hidden rows.
+  const pageSelectedIds = selected.filter((id) => pageRows.some((row) => row.id === id));
+
+  async function applyBulkStatus() {
+    if (selectedRows.length === 0 || bulkBusy) return;
+    setBulkBusy(true);
+    try {
+      await Promise.all(
+        selectedRows.map((row) => api.admin.bookings.update(row.ref, { status: bulkStatus })),
+      );
+      setNotice(t("bulk.updated", { count: selectedRows.length }));
+      setSelected([]);
+      query.reload();
+    } catch {
+      setNotice(t("bulk.failed"));
+    } finally {
+      setBulkBusy(false);
+    }
+  }
+
+  function sendReminder() {
+    if (selectedRows.length === 0) return;
+    setNotice(t("bulk.reminded", { count: selectedRows.length }));
+  }
+
+  function toggleRow(id: string) {
+    setSelected((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
+    setNotice(null);
+  }
+
+  function togglePage() {
+    const pageKeys = pageRows.map((row) => row.id);
+    const allSelected = pageKeys.every((key) => selected.includes(key));
+    setSelected((current) =>
+      allSelected
+        ? current.filter((key) => !pageKeys.includes(key))
+        : Array.from(new Set([...current, ...pageKeys])),
+    );
+    setNotice(null);
   }
 
   const pageCount = Math.max(1, Math.ceil(list.rows.length / PAGE_SIZE));
@@ -317,27 +383,41 @@ export function BookingsListView() {
   ];
 
   const card = (row: AdminBookingRow) => (
-    <button
-      type="button"
-      onClick={() => setPeekRef(row.ref)}
-      className="flex w-full flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-card p-3.5 text-start shadow-sm"
-    >
-      <span className="flex items-center justify-between gap-2">
-        <span className="font-mono text-xs font-semibold">{row.ref}</span>
-        <StatusPill kind="booking" status={row.status} />
-      </span>
-      <span className="block truncate font-sans text-sm font-medium">
-        {row.customerName} · {row.tourTitle[locale === "fa" ? "fa" : "en"]}
-      </span>
-      <span className="flex flex-wrap gap-x-3 gap-y-1 font-sans text-xs text-muted-foreground">
-        <span>{row.pax} {t("columns.pax").toLowerCase()}</span>
-        <span>{money(row.totalCents, locale)}</span>
-        {row.departureStart ? (
-          <span>{formatDate(row.departureStart, locale, { style: "short" })}</span>
-        ) : null}
-      </span>
-    </button>
+    <div className="flex items-start gap-2 rounded-[var(--radius-card)] border border-border bg-card p-3.5 shadow-sm">
+      <input
+        type="checkbox"
+        checked={selected.includes(row.id)}
+        onChange={() => toggleRow(row.id)}
+        aria-label={`${t("columns.selectRow")} ${row.ref}`}
+        className="mt-1 size-3.5 shrink-0 accent-[var(--primary)]"
+      />
+      <button
+        type="button"
+        onClick={() => setPeekRef(row.ref)}
+        className="flex min-w-0 flex-1 flex-col gap-2 text-start"
+      >
+        <span className="flex items-center justify-between gap-2">
+          <span className="font-mono text-xs font-semibold">{row.ref}</span>
+          <StatusPill kind="booking" status={row.status} />
+        </span>
+        <span className="block truncate font-sans text-sm font-medium">
+          {row.customerName} · {row.tourTitle[locale === "fa" ? "fa" : "en"]}
+        </span>
+        <span className="flex flex-wrap gap-x-3 gap-y-1 font-sans text-xs text-muted-foreground">
+          <span>{row.pax} {t("columns.pax").toLowerCase()}</span>
+          <span>{money(row.totalCents, locale)}</span>
+          {row.departureStart ? (
+            <span>{formatDate(row.departureStart, locale, { style: "short" })}</span>
+          ) : null}
+        </span>
+      </button>
+    </div>
   );
+
+  const visibleColumns = columns.filter(
+    (column) => column.key === "actions" || !hiddenColumns.includes(column.key),
+  );
+  const choosableColumns = columns.filter((column) => column.key !== "actions");
 
   const filtersActive = hasFilters(filters);
   const activeCounts = list.counts;
@@ -589,13 +669,111 @@ export function BookingsListView() {
           />
         ) : (
           <>
+            <div className="flex flex-wrap items-center gap-2 rounded-[var(--radius-control)] border border-border bg-muted/30 px-2.5 py-2">
+              <span className="font-sans text-xs font-medium" role="status" aria-live="polite">
+                {notice ?? t("bulk.selected", { count: selectedRows.length })}
+              </span>
+              {selectedRows.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <label className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-border bg-card px-2 font-sans text-[11px]">
+                    <span className="sr-only">{t("bulk.statusLabel")}</span>
+                    <select
+                      value={bulkStatus}
+                      onChange={(event) => setBulkStatus(event.target.value as Status)}
+                      aria-label={t("bulk.statusLabel")}
+                      className="min-h-8 bg-transparent py-0 font-sans text-[11px] focus-visible:outline-none"
+                    >
+                      {BOOKING_STATUS_ORDER.map((status) => (
+                        <option key={status} value={status}>
+                          {t(`status.${status}`)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={applyBulkStatus}
+                    disabled={bulkBusy}
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-primary px-2.5 font-sans text-[11px] font-semibold text-primary-foreground hover:brightness-110 disabled:opacity-50"
+                  >
+                    <Check className="size-3.5" aria-hidden="true" />
+                    {t("bulk.apply")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={sendReminder}
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 font-sans text-[11px] font-semibold hover:bg-muted"
+                  >
+                    <Mail className="size-3.5" aria-hidden="true" />
+                    {t("bulk.reminder")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => downloadCsv(selectedRows, "karvan-bookings-selected.csv")}
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 font-sans text-[11px] font-semibold hover:bg-muted"
+                  >
+                    <Download className="size-3.5" aria-hidden="true" />
+                    {t("bulk.export")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelected([]);
+                      setNotice(null);
+                    }}
+                    className="min-h-8 rounded-full px-2 font-sans text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                  >
+                    {t("bulk.clear")}
+                  </button>
+                </div>
+              ) : null}
+              <details className="relative ms-auto">
+                <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1.5 rounded-full border border-border bg-card px-2.5 font-sans text-[11px] font-semibold hover:bg-muted [&::-webkit-details-marker]:hidden">
+                  <Columns3 className="size-3.5" aria-hidden="true" />
+                  {t("columns.chooser")}
+                </summary>
+                <div className="absolute end-0 top-9 z-30 w-48 rounded-[var(--radius-card)] border border-border bg-card p-2 shadow-lg">
+                  <ul className="flex flex-col gap-1">
+                    {choosableColumns.map((column) => (
+                      <li key={column.key}>
+                        <label className="flex min-h-7 cursor-pointer items-center gap-2 rounded px-1.5 font-sans text-xs hover:bg-muted">
+                          <input
+                            type="checkbox"
+                            checked={!hiddenColumns.includes(column.key)}
+                            onChange={() => toggleColumn(column.key)}
+                            className="size-3.5 accent-[var(--primary)]"
+                          />
+                          {column.header}
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                  {hiddenColumns.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={resetColumns}
+                      className="mt-1.5 min-h-7 w-full rounded-full border border-border px-2 font-sans text-[11px] font-semibold hover:bg-muted"
+                    >
+                      {t("columns.reset")}
+                    </button>
+                  ) : null}
+                </div>
+              </details>
+            </div>
             <DataTable
               label={t("table.title")}
               rows={pageRows}
-              columns={columns}
+              columns={visibleColumns}
               getRowKey={(row) => row.id}
               onRowClick={(row) => setPeekRef(row.ref)}
               renderCard={card}
+              selection={{
+                selectedKeys: pageSelectedIds,
+                pageKeys: pageRows.map((row) => row.id),
+                onToggleRow: toggleRow,
+                onTogglePage: togglePage,
+                labels: { selectAll: t("columns.selectAll"), selectRow: t("columns.selectRow") },
+              }}
             />
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
               <p className="font-sans text-[11px] text-muted-foreground tabular">
@@ -608,7 +786,10 @@ export function BookingsListView() {
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setPage(Math.max(1, currentPage - 1))}
+                  onClick={() => {
+                    setPage(Math.max(1, currentPage - 1));
+                    setSelected([]);
+                  }}
                   disabled={currentPage === 1}
                   className="min-h-8 rounded-full border border-border px-2.5 font-sans text-[11px] font-semibold hover:bg-muted disabled:opacity-45"
                 >
@@ -619,7 +800,10 @@ export function BookingsListView() {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setPage(Math.min(pageCount, currentPage + 1))}
+                  onClick={() => {
+                    setPage(Math.min(pageCount, currentPage + 1));
+                    setSelected([]);
+                  }}
                   disabled={currentPage === pageCount}
                   className="min-h-8 rounded-full border border-border px-2.5 font-sans text-[11px] font-semibold hover:bg-muted disabled:opacity-45"
                 >

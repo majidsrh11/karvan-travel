@@ -15,7 +15,7 @@
  * saved cards, notification reads and preferences, message threads, saved
  * travelers, documents, reviews and settings (L-040).
  */
-import type { Booking, Lead, Notification, Refund, Review, Traveler } from "@/lib/schemas";
+import type { Booking, Lead, Notification, Refund, Review, Tour, Traveler } from "@/lib/schemas";
 import type {
   AccountDocument,
   AccountPreferences,
@@ -31,6 +31,13 @@ import type {
 
 export const BOOKINGS_KEY = "karvan:bookings-overlay";
 export const LEADS_KEY = "karvan:leads-overlay";
+export const TOURS_KEY = "karvan:tours-overlay";
+export const ARCHIVED_TOURS_KEY = "karvan:archived-tours";
+export const DESTINATIONS_KEY = "karvan:admin-destinations";
+export const EXTRAS_KEY = "karvan:admin-extras";
+export const STAYS_KEY = "karvan:admin-stays";
+export const CUSTOMERS_KEY = "karvan:admin-customers";
+export const ADMIN_SETTINGS_KEY = "karvan:admin-settings";
 
 /** One key per mutable account collection. */
 export const ACCOUNT_KEYS = {
@@ -167,6 +174,23 @@ export function addLeadOverlay(lead: Lead): void {
   writeArray(LEADS_KEY, [lead, ...readLeadsOverlay()]);
 }
 
+export function readToursOverlay(): Tour[] {
+  return readArray<Tour>(TOURS_KEY);
+}
+
+export function upsertTourOverlay(tour: Tour): void {
+  upsertOverlay(TOURS_KEY, tour);
+}
+
+export function readArchivedTourIds(): string[] {
+  return readArray<string>(ARCHIVED_TOURS_KEY);
+}
+
+export function addArchivedTourId(id: string): void {
+  const current = readArchivedTourIds();
+  if (!current.includes(id)) writeArray(ARCHIVED_TOURS_KEY, [...current, id]);
+}
+
 /* ------------------------------------------------------ typed account readers */
 
 export const readWishlistCollections = () => readOverlay<WishlistCollection>(ACCOUNT_KEYS.wishlistCollections);
@@ -192,5 +216,12 @@ export function clearOverlays(): void {
   if (!store) return;
   store.removeItem(BOOKINGS_KEY);
   store.removeItem(LEADS_KEY);
+  store.removeItem(TOURS_KEY);
+  store.removeItem(ARCHIVED_TOURS_KEY);
+  store.removeItem(DESTINATIONS_KEY);
+  store.removeItem(EXTRAS_KEY);
+  store.removeItem(STAYS_KEY);
+  store.removeItem(CUSTOMERS_KEY);
+  store.removeItem(ADMIN_SETTINGS_KEY);
   for (const key of Object.values(ACCOUNT_KEYS)) store.removeItem(key);
 }

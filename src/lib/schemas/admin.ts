@@ -7,6 +7,7 @@
  * summarises (brief §11: KPIs computed, never typed by hand).
  */
 import type {
+  Booking,
   BookingStatus,
   DepartureStatus,
   Invoice,
@@ -16,6 +17,12 @@ import type {
   Refund,
   Tier,
   Traveler,
+  Tour,
+  Review,
+  Destination,
+  Stay,
+  Extra,
+  Customer,
 } from "./index";
 
 export type AdminRange = "7d" | "30d" | "90d";
@@ -449,4 +456,611 @@ export interface AdminDashboard {
   channels: AdminChannelRow[];
   activity: AdminActivityRow[];
   team: AdminTeamMember[];
+}
+
+/* ------------------------------------------------------------- tours module */
+
+export interface AdminTourFilters {
+  search?: string;
+  published?: boolean;
+  style?: string;
+  destinationId?: string;
+}
+
+export interface AdminTourCount {
+  status: "all" | "published" | "draft";
+  count: number;
+}
+
+export interface AdminTourListRow extends AdminTourRow {
+  slug: string;
+  published: boolean;
+  signature: boolean;
+  style: string;
+  durationDays: number;
+  basePriceCents: number;
+  destinationId: string;
+  destinationName: Localized;
+}
+
+export interface AdminTourList {
+  rows: AdminTourListRow[];
+  counts: AdminTourCount[];
+  filteredTotal: number;
+  kpis: { total: number; published: number; draft: number; premium: number };
+}
+
+export interface AdminTourDetail {
+  tour: Tour;
+  destination: { id: string; name: Localized; countryCode: string } | null;
+  upcomingDepartures: AdminDepartureRow[];
+  recentBookings: AdminBookingRow[];
+  reviews: Review[];
+  performance: {
+    views: number;
+    conversionPercent: number;
+    revenueCents: number;
+    occupancyPercent: number;
+    ratingAvg: number;
+    ratingCount: number;
+  };
+}
+
+export interface AdminTourCreateInput {
+  titleEn: string;
+  titleFa: string;
+  summaryEn: string;
+  summaryFa: string;
+  destinationId: string;
+  style: Tour["style"];
+  groupType: Tour["groupType"];
+  activityLevel: number;
+  durationDays: number;
+  basePriceCents: number;
+  childPercent: number;
+  infantPercent: number;
+  singleSupplementCents: number;
+  discountPercent: number;
+  depositPercent: number;
+  maxTravelersPerBooking: number;
+  signature: boolean;
+  published: boolean;
+  highlights: string[];
+  inclusions: string[];
+  exclusions: string[];
+  itinerary: { titleEn: string; titleFa: string; descriptionEn: string; descriptionFa: string }[];
+}
+
+export interface AdminTourPatch {
+  title?: Localized;
+  summary?: Localized;
+  basePriceCents?: number;
+  published?: boolean;
+  signature?: boolean;
+  discountPercent?: number;
+}
+
+/* ----------------------------------------------------------- catalog module */
+
+export interface AdminDestinationListRow {
+  id: string;
+  slug: string;
+  name: Localized;
+  country: Localized;
+  countryCode: string;
+  region: string;
+  tourCount: number;
+  stayCount: number;
+  revenueCents: number;
+  bookingsCount: number;
+  lat: number;
+  lng: number;
+}
+
+export interface AdminDestinationList {
+  rows: AdminDestinationListRow[];
+  filteredTotal: number;
+  kpis: { total: number; withTours: number; withStays: number };
+}
+
+export interface AdminDestinationDetail {
+  destination: Destination;
+  tours: AdminTourListRow[];
+  stays: Stay[];
+  revenueCents: number;
+  bookingsCount: number;
+}
+
+export interface AdminExtraRow {
+  id: string;
+  name: Localized;
+  category: Extra["category"];
+  priceCents: number;
+  description: Localized;
+}
+
+export interface AdminExtraList {
+  rows: AdminExtraRow[];
+  filteredTotal: number;
+}
+
+/** Create/edit payload for a destination (catalog module). */
+export interface AdminDestinationInput {
+  nameEn: string;
+  nameFa: string;
+  countryEn: string;
+  countryFa: string;
+  countryCode: string;
+  region: string;
+  lat: number;
+  lng: number;
+  currency: string;
+  timezone: string;
+  bestMonths: number[];
+  summaryEn: string;
+  summaryFa: string;
+  visaEn: string;
+  visaFa: string;
+}
+
+export interface AdminExtraInput {
+  nameEn: string;
+  nameFa: string;
+  category: Extra["category"];
+  priceCents: number;
+  descriptionEn: string;
+  descriptionFa: string;
+}
+
+export interface AdminStayInput {
+  nameEn: string;
+  nameFa: string;
+  destinationId: string;
+  stars: number;
+  roomTypeEn: string;
+  roomTypeFa: string;
+  rating: number;
+  amenities: string[];
+}
+
+export interface AdminStayRow {
+  id: string;
+  name: Localized;
+  destinationId: string;
+  destinationName: Localized;
+  stars: number;
+  roomType: Localized;
+  rating: number;
+  amenities: string[];
+  amenitiesCount: number;
+}
+
+export interface AdminStayList {
+  rows: AdminStayRow[];
+  filteredTotal: number;
+}
+
+/* ----------------------------------------------------------- customers module */
+
+export interface AdminCustomerListRow {
+  id: string;
+  name: string;
+  email: string;
+  country: string;
+  tier: Tier;
+  ltvCents: number;
+  bookingsCount: number;
+  revenueCents: number;
+  lastBookingAt: string | null;
+  tags: string[];
+  marketingOptIn: boolean;
+  createdAt: string;
+}
+
+export interface AdminCustomerList {
+  rows: AdminCustomerListRow[];
+  filteredTotal: number;
+  kpis: { total: number; voyager: number; elite: number; optedIn: number };
+}
+
+export interface AdminCustomerDetail {
+  customer: Customer;
+  travelers: Traveler[];
+  bookings: AdminBookingRow[];
+  reviews: Review[];
+  payments: Payment[];
+  totalBookings: number;
+  totalRevenueCents: number;
+  lastBookingAt: string | null;
+}
+
+export interface AdminCustomerSegment {
+  key: string;
+  label: string;
+  count: number;
+  revenueCents: number;
+  avgLtvCents: number;
+}
+
+export interface AdminCustomerSegments {
+  byTier: AdminCustomerSegment[];
+  byTag: AdminCustomerSegment[];
+  byCountry: AdminCustomerSegment[];
+}
+
+export interface AdminCustomerCreateInput {
+  firstName: string;
+  lastName: string;
+  email: string;
+  country: string;
+  phone: string;
+  tier: Tier;
+  language: "en" | "fa";
+  marketingOptIn: boolean;
+}
+
+/* ----------------------------------------------------------- finance module */
+
+export type AdminPaymentStatus = "pending" | "succeeded" | "failed" | "refunded";
+
+export interface AdminPaymentRow {
+  id: string;
+  bookingId: string;
+  bookingRef: string;
+  customerName: string;
+  amountCents: number;
+  currency: string;
+  method: PaymentMethod;
+  status: AdminPaymentStatus;
+  createdAt: string;
+}
+
+export interface AdminPaymentList {
+  rows: AdminPaymentRow[];
+  filteredTotal: number;
+  kpis: { total: number; succeeded: number; failed: number; refunded: number };
+}
+
+export type AdminRefundStatus = "requested" | "approved" | "rejected" | "paid";
+
+export interface AdminRefundRow {
+  id: string;
+  bookingId: string;
+  bookingRef: string;
+  customerName: string;
+  amountCents: number;
+  reason: string;
+  status: AdminRefundStatus;
+  createdAt: string;
+}
+
+export interface AdminRefundList {
+  rows: AdminRefundRow[];
+  filteredTotal: number;
+  kpis: { total: number; requested: number; approved: number; paid: number };
+}
+
+export type AdminInvoiceStatus = "draft" | "sent" | "paid" | "overdue" | "void";
+
+export interface AdminInvoiceRow {
+  id: string;
+  number: string;
+  customerId: string;
+  customerName: string;
+  bookingId: string | null;
+  amountCents: number;
+  status: AdminInvoiceStatus;
+  dueDate: string;
+  issuedAt: string;
+}
+
+export interface AdminInvoiceList {
+  rows: AdminInvoiceRow[];
+  filteredTotal: number;
+  kpis: { total: number; paid: number; overdue: number; draft: number };
+}
+
+export interface AdminInvoiceDetail {
+  invoice: Invoice;
+  customer: Customer | null;
+  booking: Booking | null;
+}
+
+export interface AdminInvoiceCreateInput {
+  customerId: string;
+  bookingId: string | null;
+  amountCents: number;
+  dueDate: string;
+  status: AdminInvoiceStatus;
+}
+
+/* ------------------------------------------------------ ops console: rest */
+
+export interface AdminLeadRow {
+  id: string;
+  name: string;
+  email: string;
+  destination: string;
+  travelers: number;
+  budgetCents: number;
+  valueCents: number;
+  stage: "new" | "contacted" | "proposal-sent" | "negotiation" | "won" | "lost";
+  ownerId: string;
+  ownerName: string;
+  createdAt: string;
+  updatedAt: string;
+}
+export interface AdminLeadList {
+  rows: AdminLeadRow[];
+  filteredTotal: number;
+  stages: { stage: AdminLeadRow["stage"]; count: number; valueCents: number }[];
+  kpis: { total: number; open: number; won: number; pipelineCents: number };
+}
+export interface AdminLeadDetail {
+  lead: AdminLeadRow;
+  proposedDays: { day: number; title: string; detail: string }[];
+  proposedTotalCents: number;
+}
+
+export type AdminReviewStatus = "pending" | "published" | "hidden";
+export interface AdminReviewRow {
+  id: string;
+  tourId: string;
+  tourTitle: string;
+  customerName: string;
+  rating: number;
+  title: string;
+  body: string;
+  status: AdminReviewStatus;
+  createdAt: string;
+}
+export interface AdminReviewList {
+  rows: AdminReviewRow[];
+  filteredTotal: number;
+  kpis: { total: number; pending: number; published: number; average: number };
+}
+
+export interface AdminSupportRow {
+  id: string;
+  ref: string;
+  subject: string;
+  customerName: string;
+  status: "open" | "pending" | "resolved";
+  priority: "low" | "normal" | "high" | "urgent";
+  assigneeName: string | null;
+  messagesCount: number;
+  updatedAt: string;
+}
+export interface AdminSupportList {
+  rows: AdminSupportRow[];
+  filteredTotal: number;
+  kpis: { total: number; open: number; pending: number; urgent: number };
+}
+export interface AdminSupportDetail {
+  thread: {
+    id: string;
+    ref: string;
+    subject: string;
+    customerId: string;
+    customerName: string;
+    bookingId: string | null;
+    status: "open" | "pending" | "resolved";
+    priority: "low" | "normal" | "high" | "urgent";
+    assigneeId: string | null;
+    messages: { id: string; author: "customer" | "agent"; body: string; createdAt: string }[];
+    createdAt: string;
+  };
+}
+
+export interface AdminSupplierRow {
+  id: string;
+  name: string;
+  type: "hotel" | "transport" | "activity" | "restaurant";
+  destinationName: string;
+  rating: number;
+  paymentTerms: string;
+  contractEnds: string;
+  active: boolean;
+}
+export interface AdminSupplierList {
+  rows: AdminSupplierRow[];
+  filteredTotal: number;
+  kpis: { total: number; active: number; hotel: number; expiring: number };
+}
+export interface AdminSupplierDetail {
+  supplier: AdminSupplierRow & { contactEmail: string; destinationId: string };
+  payoutsCents: number;
+}
+
+export interface AdminGuideRow {
+  id: string;
+  name: string;
+  languages: string[];
+  destinationName: string;
+  rating: number;
+  tripsLed: number;
+  active: boolean;
+  upcomingTrips: { departureId: string; tourTitle: string; startDate: string }[];
+}
+export interface AdminGuideList {
+  rows: AdminGuideRow[];
+  filteredTotal: number;
+  kpis: { total: number; active: number; avgRating: number };
+}
+
+export interface AdminAgentRow {
+  id: string;
+  name: string;
+  company: string;
+  commissionPercent: number;
+  bookingsCount: number;
+  payoutPendingCents: number;
+  active: boolean;
+}
+export interface AdminAgentList {
+  rows: AdminAgentRow[];
+  filteredTotal: number;
+  kpis: { total: number; active: number; payoutPendingCents: number };
+}
+
+export interface AdminPromotionRow {
+  id: string;
+  code: string;
+  kind: "percent" | "fixed" | "free-extra";
+  value: number;
+  minSpendCents: number;
+  redemptions: number;
+  maxRedemptions: number | null;
+  featured: boolean;
+  active: boolean;
+  endsAt: string;
+  description: string;
+}
+export interface AdminPromotionList {
+  rows: AdminPromotionRow[];
+  filteredTotal: number;
+  kpis: { total: number; active: number; featured: number };
+}
+export interface AdminPromotionCreateInput {
+  code: string;
+  kind: "percent" | "fixed" | "free-extra";
+  value: number;
+  minSpendCents: number;
+  maxRedemptions: number | null;
+  description: string;
+}
+
+export interface AdminGiftCardRow {
+  id: string;
+  code: string;
+  recipientName: string;
+  initialCents: number;
+  balanceCents: number;
+  design: string;
+  status: "active" | "redeemed" | "expired";
+  createdAt: string;
+}
+export interface AdminGiftCardList {
+  rows: AdminGiftCardRow[];
+  filteredTotal: number;
+  kpis: { total: number; active: number; outstandingCents: number };
+}
+
+export interface AdminReferralRow {
+  id: string;
+  referrerName: string;
+  code: string;
+  friendsInvited: number;
+  friendsBooked: number;
+  rewardPoints: number;
+}
+export interface AdminReferralList {
+  rows: AdminReferralRow[];
+  filteredTotal: number;
+  kpis: { total: number; booked: number; points: number };
+}
+
+export interface AdminBannerRow {
+  id: string;
+  placement: "announcement" | "home-hero" | "deal-tile";
+  title: string;
+  active: boolean;
+  startsAt: string;
+  endsAt: string;
+}
+export interface AdminBannerList {
+  rows: AdminBannerRow[];
+  filteredTotal: number;
+}
+
+export interface AdminPayoutRow {
+  id: string;
+  supplierName: string;
+  period: string;
+  amountCents: number;
+  status: "scheduled" | "sent" | "paid";
+  dueDate: string;
+}
+export interface AdminPayoutList {
+  rows: AdminPayoutRow[];
+  filteredTotal: number;
+  kpis: { total: number; scheduled: number; paidCents: number };
+}
+
+export interface AdminFinanceReport {
+  byTour: { tourId: string; title: string; revenueCents: number; costCents: number; marginCents: number }[];
+  byMonth: { month: string; revenueCents: number; costCents: number }[];
+  totals: { revenueCents: number; costCents: number; marginCents: number };
+}
+
+export interface AdminJournalRow {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  authorName: string;
+  readMinutes: number;
+  featured: boolean;
+  publishedAt: string;
+}
+export interface AdminJournalList {
+  rows: AdminJournalRow[];
+  filteredTotal: number;
+  kpis: { total: number; featured: number; categories: number };
+}
+export interface AdminJournalDetail {
+  post: {
+    id: string;
+    slug: string;
+    title: string;
+    excerpt: string;
+    category: string;
+    authorId: string;
+    readMinutes: number;
+    featured: boolean;
+    publishedAt: string;
+  };
+}
+
+export interface AdminPageRow {
+  id: string;
+  title: string;
+  slug: string;
+  updatedAt: string;
+}
+export interface AdminFaqRow {
+  id: string;
+  category: string;
+  question: string;
+  answer: string;
+  order: number;
+}
+export interface AdminMediaRow {
+  id: string;
+  key: string;
+  kind: "image";
+  usedBy: string;
+}
+export interface AdminContentList {
+  rows: AdminPageRow[];
+  filteredTotal: number;
+}
+
+export interface AdminReportsHub {
+  kpis: { revenueCents: number; bookings: number; travelers: number; conversionPercent: number };
+  byChannel: { channel: string; bookings: number; revenueCents: number }[];
+  byMonth: { month: string; bookings: number; revenueCents: number }[];
+  topTours: AdminTourRow[];
+}
+
+export interface AdminSettingsField {
+  label: string;
+  value: string;
+}
+
+export interface AdminSettingsSection {
+  key: string;
+  title: string;
+  description: string;
+  fields: AdminSettingsField[];
 }

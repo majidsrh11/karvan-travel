@@ -1,7 +1,125 @@
 {
   "admin": {
     "title": "Karvan Ops",
-    "dashboard": "Dashboard",
+    "dashboard": {
+      "greeting": "Good to see you, {name}",
+      "lede": "Live operations overview from the seeded demo data.",
+      "refresh": "Refresh",
+      "export": "Export CSV",
+      "updated": "Updated {time}",
+      "kpiHint": "Change against the previous {days} days",
+      "kpi": {
+        "gross": "Gross bookings value",
+        "net": "Net revenue",
+        "bookings": "Bookings",
+        "travelers": "Travelers",
+        "aov": "Avg. order value",
+        "conversion": "Conversion rate"
+      },
+      "chart": {
+        "title": "Revenue & bookings",
+        "subtitle": "Net revenue (area) and bookings (bars) per day.",
+        "revenue": "Revenue",
+        "bookings": "Bookings",
+        "previous": "Previous period",
+        "empty": "No activity in this range yet."
+      },
+      "departures": {
+        "title": "Departures this week",
+        "subtitle": "Seat fill and payment completeness.",
+        "fallback": "No departures in the next seven days — showing the next ones.",
+        "seats": "{sold} of {capacity} seats",
+        "paid": "{percent}% paid",
+        "guide": "Guide",
+        "noGuide": "Guide not assigned",
+        "open": "Open manifest",
+        "none": "No departures in the next seven days."
+      },
+      "pipeline": {
+        "title": "Booking pipeline",
+        "subtitle": "All seeded bookings by status.",
+        "total": "bookings"
+      },
+      "funnel": {
+        "title": "Conversion funnel",
+        "subtitle": "Sessions → Tour views → Checkout → Payment → Confirmed.",
+        "note": "Session and view counts are modelled from seeded leads and bookings; later steps are counted.",
+        "sessions": "Sessions",
+        "views": "Tour views",
+        "checkout": "Checkout started",
+        "payment": "Payment",
+        "confirmed": "Confirmed",
+        "step": "{percent}% of previous",
+        "drop": "{percent}% drop-off"
+      },
+      "destinations": {
+        "title": "Top destinations",
+        "subtitle": "Revenue in the selected range.",
+        "ranked": "Ranked list",
+        "revenue": "Revenue",
+        "growth": "Growth",
+        "empty": "No destination revenue in this range."
+      },
+      "tours": {
+        "title": "Top tours",
+        "subtitle": "By revenue in the selected range.",
+        "tour": "Tour",
+        "bookings": "Bookings",
+        "revenue": "Revenue",
+        "rating": "Rating",
+        "occupancy": "Occupancy",
+        "empty": "No tour revenue in this range."
+      },
+      "heatmap": {
+        "title": "Occupancy heatmap",
+        "subtitle": "Sold seats per departure week, next 12 weeks.",
+        "tooltip": "{sold} of {capacity} seats",
+        "empty": "No scheduled departures to plot."
+      },
+      "actions": {
+        "title": "Action center",
+        "subtitle": "Work waiting for the team.",
+        "refunds": "Refund requests to approve",
+        "unpaid": "Unpaid balances due in 7 days",
+        "reviews": "Reviews awaiting moderation",
+        "leads": "Leads with no reply for 24h",
+        "passports": "Passports expiring within 6 months",
+        "count": "{count} open",
+        "amount": "{amount} involved",
+        "soon": "Next step",
+        "open": "Open"
+      },
+      "channels": {
+        "title": "Channel performance",
+        "subtitle": "Bookings value by acquisition channel.",
+        "bookings": "{count} bookings",
+        "share": "{percent}% of revenue",
+        "empty": "No channel data in this range."
+      },
+      "activity": {
+        "title": "Recent activity",
+        "subtitle": "From the seeded audit log."
+      },
+      "team": {
+        "title": "Team on duty",
+        "subtitle": "Active operators.",
+        "lastActive": "Last active {time}"
+      },
+      "errorTitle": "The dashboard did not load",
+      "errorLede": "The mock network can fail on purpose. Try again.",
+      "retry": "Try again",
+      "noData": "No data for this range.",
+      "widgets": {
+        "menu": "Widget menu",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "hide": "Hide widget",
+        "show": "Show",
+        "reset": "Reset layout",
+        "hidden": "Hidden widgets",
+        "drag": "Drag to rearrange"
+      }
+    },
     "gate": {
       "title": "Ops console",
       "lede": "Sign in with an admin account to open the console.",
@@ -123,114 +241,6 @@
       "invoice": "Invoices",
       "moduleSoon": "Module in the next step"
     },
-    "dashboard": {
-      "greeting": "Good to see you, {name}",
-      "lede": "Live operations overview from the seeded demo data.",
-      "refresh": "Refresh",
-      "export": "Export CSV",
-      "updated": "Updated {time}",
-      "kpiHint": "Change against the previous {days} days",
-      "kpi": {
-        "gross": "Gross bookings value",
-        "net": "Net revenue",
-        "bookings": "Bookings",
-        "travelers": "Travelers",
-        "aov": "Avg. order value",
-        "conversion": "Conversion rate"
-      },
-      "chart": {
-        "title": "Revenue & bookings",
-        "subtitle": "Net revenue (area) and bookings (bars) per day.",
-        "revenue": "Revenue",
-        "bookings": "Bookings",
-        "previous": "Previous period",
-        "empty": "No activity in this range yet."
-      },
-      "departures": {
-        "title": "Departures this week",
-        "subtitle": "Seat fill and payment completeness.",
-        "fallback": "No departures in the next seven days — showing the next ones.",
-        "seats": "{sold} of {capacity} seats",
-        "paid": "{percent}% paid",
-        "guide": "Guide",
-        "noGuide": "Guide not assigned",
-        "open": "Open manifest",
-        "none": "No departures in the next seven days."
-      },
-      "pipeline": {
-        "title": "Booking pipeline",
-        "subtitle": "All seeded bookings by status.",
-        "total": "bookings"
-      },
-      "funnel": {
-        "title": "Conversion funnel",
-        "subtitle": "Sessions → Tour views → Checkout → Payment → Confirmed.",
-        "note": "Session and view counts are modelled from seeded leads and bookings; later steps are counted.",
-        "sessions": "Sessions",
-        "views": "Tour views",
-        "checkout": "Checkout started",
-        "payment": "Payment",
-        "confirmed": "Confirmed",
-        "step": "{percent}% of previous",
-        "drop": "{percent}% drop-off"
-      },
-      "destinations": {
-        "title": "Top destinations",
-        "subtitle": "Revenue in the selected range.",
-        "ranked": "Ranked list",
-        "revenue": "Revenue",
-        "growth": "Growth",
-        "empty": "No destination revenue in this range."
-      },
-      "tours": {
-        "title": "Top tours",
-        "subtitle": "By revenue in the selected range.",
-        "tour": "Tour",
-        "bookings": "Bookings",
-        "revenue": "Revenue",
-        "rating": "Rating",
-        "occupancy": "Occupancy",
-        "empty": "No tour revenue in this range."
-      },
-      "heatmap": {
-        "title": "Occupancy heatmap",
-        "subtitle": "Sold seats per departure week, next 12 weeks.",
-        "tooltip": "{sold} of {capacity} seats",
-        "empty": "No scheduled departures to plot."
-      },
-      "actions": {
-        "title": "Action center",
-        "subtitle": "Work waiting for the team.",
-        "refunds": "Refund requests to approve",
-        "unpaid": "Unpaid balances due in 7 days",
-        "reviews": "Reviews awaiting moderation",
-        "leads": "Leads with no reply for 24h",
-        "passports": "Passports expiring within 6 months",
-        "count": "{count} open",
-        "amount": "{amount} involved",
-        "soon": "Next step"
-      },
-      "channels": {
-        "title": "Channel performance",
-        "subtitle": "Bookings value by acquisition channel.",
-        "bookings": "{count} bookings",
-        "share": "{percent}% of revenue",
-        "empty": "No channel data in this range."
-      },
-      "activity": {
-        "title": "Recent activity",
-        "subtitle": "From the seeded audit log."
-      },
-      "team": {
-        "title": "Team on duty",
-        "subtitle": "Active operators.",
-        "lastActive": "Last active {time}"
-      },
-      "errorTitle": "The dashboard did not load",
-      "errorLede": "The mock network can fail on purpose. Try again.",
-      "retry": "Try again",
-      "noData": "No data for this range."
-    },
     "bookings": {
       "title": "Bookings",
       "lede": "Every booking from the seeded demo data, joined with its customer and tour.",
@@ -296,7 +306,11 @@
         "status": "Status",
         "channel": "Channel",
         "created": "Created",
-        "open": "Open booking"
+        "open": "Open booking",
+        "chooser": "Columns",
+        "reset": "Show all columns",
+        "selectAll": "Select all rows on this page",
+        "selectRow": "Select row"
       },
       "table": {
         "title": "All bookings",
@@ -523,6 +537,17 @@
         "fully-paid": "Fully paid",
         "completed": "Completed",
         "cancelled": "Cancelled"
+      },
+      "bulk": {
+        "selected": "{count} selected",
+        "statusLabel": "Change status",
+        "apply": "Apply",
+        "reminder": "Send reminder",
+        "export": "Export selected",
+        "clear": "Clear",
+        "updated": "{count} bookings updated",
+        "reminded": "Reminder queued for {count} bookings",
+        "failed": "Could not update bookings"
       }
     },
     "departures": {
@@ -704,6 +729,878 @@
       "days": "days",
       "open": "Open",
       "soon": "Soon"
+    },
+    "destinations": {
+      "actions": {
+        "new": "New destination",
+        "edit": "Edit destination"
+      },
+      "form": {
+        "titleNew": "New destination",
+        "titleEdit": "Edit destination",
+        "nameEn": "Name (English)",
+        "nameFa": "Name (Persian)",
+        "countryEn": "Country (English)",
+        "countryFa": "Country (Persian)",
+        "countryCode": "Country code",
+        "region": "Region",
+        "lat": "Latitude",
+        "lng": "Longitude",
+        "currency": "Currency",
+        "timezone": "Timezone",
+        "bestMonths": "Best months (1-12, comma separated)",
+        "summaryEn": "Summary (English)",
+        "summaryFa": "Summary (Persian)",
+        "visaEn": "Visa note (English)",
+        "visaFa": "Visa note (Persian)",
+        "save": "Save",
+        "saving": "Saving...",
+        "cancel": "Cancel"
+      }
+    },
+    "extras": {
+      "actions": {
+        "new": "New extra",
+        "edit": "Edit extra"
+      },
+      "form": {
+        "titleNew": "New extra",
+        "titleEdit": "Edit extra",
+        "nameEn": "Name (English)",
+        "nameFa": "Name (Persian)",
+        "category": "Category",
+        "price": "Price (USD)",
+        "descriptionEn": "Description (English)",
+        "descriptionFa": "Description (Persian)",
+        "save": "Save",
+        "saving": "Saving...",
+        "cancel": "Cancel"
+      }
+    },
+    "stays": {
+      "actions": {
+        "new": "New stay",
+        "edit": "Edit stay"
+      },
+      "form": {
+        "titleNew": "New stay",
+        "titleEdit": "Edit stay",
+        "nameEn": "Name (English)",
+        "nameFa": "Name (Persian)",
+        "destination": "Destination",
+        "stars": "Stars (1-5)",
+        "roomTypeEn": "Room type (English)",
+        "roomTypeFa": "Room type (Persian)",
+        "rating": "Rating (0-5)",
+        "amenities": "Amenities (comma separated)",
+        "save": "Save",
+        "saving": "Saving...",
+        "cancel": "Cancel"
+      }
+    },
+    "customers": {
+      "actions": {
+        "new": "New customer"
+      },
+      "form": {
+        "title": "New customer",
+        "lede": "Add a customer record. You can add trips after saving.",
+        "back": "Back to customers",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "email": "Email",
+        "country": "Country code",
+        "phone": "Phone",
+        "tier": "Tier",
+        "language": "Language",
+        "marketingOptIn": "Marketing opt-in",
+        "save": "Create customer",
+        "saving": "Creating..."
+      }
+    },
+    "ops": {
+      "leads": {
+        "title": "Leads",
+        "lede": "Custom-trip requests pipeline.",
+        "columns": {
+          "name": "Name",
+          "destination": "Destination",
+          "stage": "Stage",
+          "travelers": "Travelers",
+          "value": "Value",
+          "owner": "Owner"
+        },
+        "kpis": {
+          "total": "Total",
+          "open": "Open",
+          "won": "Won",
+          "pipeline": "Pipeline value"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Name, email, destination or stage..."
+        },
+        "table": {
+          "title": "Leads",
+          "summary": "{count} leads",
+          "emptyTitle": "No leads",
+          "emptyLede": "No leads found."
+        },
+        "detail": {
+          "notFound": "Lead not found",
+          "lede": "{count} travelers",
+          "back": "Back to leads",
+          "pipeline": "Pipeline",
+          "request": "Request summary",
+          "destination": "Destination",
+          "email": "Email",
+          "travelers": "Travelers",
+          "budget": "Budget",
+          "owner": "Owner",
+          "proposal": "Proposal builder",
+          "day": "Day {n}",
+          "total": "Proposed total",
+          "proposalNote": "Draft proposal assembled from itinerary blocks."
+        }
+      },
+      "reviews": {
+        "title": "Reviews",
+        "lede": "Moderate customer reviews.",
+        "columns": {
+          "review": "Review",
+          "rating": "Rating",
+          "status": "Status",
+          "actions": "Actions"
+        },
+        "actions": {
+          "approve": "Approve",
+          "hide": "Hide"
+        },
+        "kpis": {
+          "total": "Total",
+          "pending": "Pending",
+          "published": "Published",
+          "average": "Average"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Title, customer, tour or status..."
+        },
+        "table": {
+          "title": "Reviews",
+          "summary": "{count} reviews",
+          "emptyTitle": "No reviews",
+          "emptyLede": "No reviews found."
+        }
+      },
+      "support": {
+        "title": "Support inbox",
+        "lede": "Customer support tickets.",
+        "columns": {
+          "ticket": "Ticket",
+          "subject": "Subject",
+          "customer": "Customer",
+          "priority": "Priority",
+          "status": "Status",
+          "assignee": "Assignee"
+        },
+        "kpis": {
+          "total": "Total",
+          "open": "Open",
+          "pending": "Pending",
+          "urgent": "Urgent"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Ref, subject, customer or status..."
+        },
+        "table": {
+          "title": "Support",
+          "summary": "{count} tickets",
+          "emptyTitle": "No tickets",
+          "emptyLede": "No tickets found."
+        },
+        "detail": {
+          "notFound": "Ticket not found",
+          "back": "Back to inbox",
+          "conversation": "Conversation",
+          "agent": "Agent",
+          "reply": "Reply",
+          "replyPlaceholder": "Write a reply...",
+          "send": "Send reply",
+          "sending": "Sending..."
+        }
+      },
+      "suppliers": {
+        "title": "Suppliers",
+        "lede": "Hotels, transport, activity and restaurant partners.",
+        "columns": {
+          "name": "Name",
+          "type": "Type",
+          "destination": "Destination",
+          "rating": "Rating",
+          "terms": "Payment terms",
+          "contract": "Contract ends"
+        },
+        "kpis": {
+          "total": "Total",
+          "active": "Active",
+          "hotel": "Hotels",
+          "expiring": "Expiring soon"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Name, type or destination..."
+        },
+        "table": {
+          "title": "Suppliers",
+          "summary": "{count} suppliers",
+          "emptyTitle": "No suppliers",
+          "emptyLede": "No suppliers found."
+        },
+        "detail": {
+          "notFound": "Supplier not found",
+          "back": "Back to suppliers",
+          "contact": "Contact",
+          "rating": "Rating",
+          "terms": "Payment terms",
+          "contract": "Contract ends",
+          "status": "Status",
+          "active": "Active",
+          "inactive": "Inactive",
+          "payouts": "Payouts YTD"
+        }
+      },
+      "guides": {
+        "title": "Guides",
+        "lede": "Guides and staff roster.",
+        "columns": {
+          "name": "Name",
+          "destination": "Destination",
+          "languages": "Languages",
+          "rating": "Rating",
+          "trips": "Trips led",
+          "upcoming": "Upcoming trips"
+        },
+        "kpis": {
+          "total": "Total",
+          "active": "Active",
+          "avgRating": "Avg rating"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Name, destination or language..."
+        },
+        "table": {
+          "title": "Guides",
+          "summary": "{count} guides",
+          "emptyTitle": "No guides",
+          "emptyLede": "No guides found."
+        }
+      },
+      "agents": {
+        "title": "Agents",
+        "lede": "Affiliates, agents and commissions.",
+        "columns": {
+          "name": "Name",
+          "company": "Company",
+          "commission": "Commission",
+          "bookings": "Bookings",
+          "pending": "Payout pending"
+        },
+        "kpis": {
+          "total": "Total",
+          "active": "Active",
+          "pending": "Pending payouts"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Name or company..."
+        },
+        "table": {
+          "title": "Agents",
+          "summary": "{count} agents",
+          "emptyTitle": "No agents",
+          "emptyLede": "No agents found."
+        }
+      },
+      "promotions": {
+        "title": "Promotions",
+        "lede": "Coupons and campaigns.",
+        "actions": {
+          "new": "New promotion"
+        },
+        "columns": {
+          "code": "Code",
+          "description": "Description",
+          "value": "Value",
+          "redemptions": "Redemptions",
+          "featured": "Featured",
+          "ends": "Ends"
+        },
+        "yes": "Yes",
+        "no": "No",
+        "kpis": {
+          "total": "Total",
+          "active": "Active",
+          "featured": "Featured"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Code, description or type..."
+        },
+        "table": {
+          "title": "Promotions",
+          "summary": "{count} promotions",
+          "emptyTitle": "No promotions",
+          "emptyLede": "No promotions found."
+        },
+        "detail": {
+          "back": "Back to promotions"
+        },
+        "new": {
+          "title": "New promotion",
+          "lede": "Create a coupon code.",
+          "code": "Code",
+          "kind": "Kind",
+          "kindPercent": "Percent off",
+          "kindFixed": "Fixed amount (USD)",
+          "kindExtra": "Free extra",
+          "value": "Value",
+          "minSpend": "Minimum spend (USD)",
+          "maxRedemptions": "Max redemptions",
+          "description": "Description",
+          "create": "Create promotion",
+          "creating": "Creating..."
+        }
+      },
+      "giftCards": {
+        "title": "Gift cards",
+        "lede": "Issued gift cards and balances.",
+        "columns": {
+          "code": "Code",
+          "recipient": "Recipient",
+          "initial": "Initial",
+          "balance": "Balance",
+          "status": "Status"
+        },
+        "kpis": {
+          "total": "Total",
+          "active": "Active",
+          "outstanding": "Outstanding balance"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Code, recipient or status..."
+        },
+        "table": {
+          "title": "Gift cards",
+          "summary": "{count} gift cards",
+          "emptyTitle": "No gift cards",
+          "emptyLede": "No gift cards found."
+        }
+      },
+      "referrals": {
+        "title": "Referrals",
+        "lede": "Customer referral program.",
+        "columns": {
+          "referrer": "Referrer",
+          "code": "Code",
+          "invited": "Invited",
+          "booked": "Booked",
+          "points": "Points"
+        },
+        "kpis": {
+          "total": "Referrers",
+          "booked": "Bookings",
+          "points": "Points awarded"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Name or code..."
+        },
+        "table": {
+          "title": "Referrals",
+          "summary": "{count} referrers",
+          "emptyTitle": "No referrals",
+          "emptyLede": "No referrals found."
+        }
+      },
+      "banners": {
+        "title": "Banners",
+        "lede": "Announcement bar and home deal tiles.",
+        "columns": {
+          "title": "Title",
+          "placement": "Placement",
+          "status": "Status",
+          "ends": "Ends"
+        },
+        "active": "Active",
+        "inactive": "Inactive",
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Title or placement..."
+        },
+        "table": {
+          "title": "Banners",
+          "summary": "{count} banners",
+          "emptyTitle": "No banners",
+          "emptyLede": "No banners found."
+        }
+      },
+      "payouts": {
+        "title": "Payouts",
+        "lede": "Supplier payouts ledger.",
+        "columns": {
+          "supplier": "Supplier",
+          "period": "Period",
+          "amount": "Amount",
+          "status": "Status",
+          "due": "Due"
+        },
+        "kpis": {
+          "total": "Total",
+          "scheduled": "Scheduled",
+          "paid": "Paid"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Supplier, period or status..."
+        },
+        "table": {
+          "title": "Payouts",
+          "summary": "{count} payouts",
+          "emptyTitle": "No payouts",
+          "emptyLede": "No payouts found."
+        }
+      },
+      "financeReport": {
+        "title": "Finance report",
+        "lede": "P&L by tour and month.",
+        "kpis": {
+          "revenue": "Revenue",
+          "cost": "Cost",
+          "margin": "Margin",
+          "marginPercent": "Margin %"
+        },
+        "byTour": "By tour",
+        "byMonth": "By month",
+        "columns": {
+          "tour": "Tour",
+          "revenue": "Revenue",
+          "cost": "Cost",
+          "margin": "Margin"
+        }
+      },
+      "journal": {
+        "title": "Journal",
+        "lede": "Stories and guides on the public site.",
+        "columns": {
+          "title": "Title",
+          "category": "Category",
+          "author": "Author",
+          "read": "Read",
+          "featured": "Featured",
+          "published": "Published"
+        },
+        "yes": "Yes",
+        "no": "No",
+        "kpis": {
+          "total": "Total",
+          "featured": "Featured",
+          "categories": "Categories"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Title, category or slug..."
+        },
+        "table": {
+          "title": "Journal",
+          "summary": "{count} posts",
+          "emptyTitle": "No posts",
+          "emptyLede": "No posts found."
+        },
+        "editor": {
+          "notFound": "Post not found",
+          "back": "Back to journal",
+          "note": "The editor is read-only in this build; changes are not saved."
+        }
+      },
+      "pages": {
+        "title": "Pages",
+        "lede": "Static pages on the public site.",
+        "columns": {
+          "title": "Title",
+          "slug": "Slug",
+          "updated": "Updated"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Title or slug..."
+        },
+        "table": {
+          "title": "Pages",
+          "summary": "{count} pages",
+          "emptyTitle": "No pages",
+          "emptyLede": "No pages found."
+        }
+      },
+      "media": {
+        "title": "Media",
+        "lede": "Media library used by the content.",
+        "columns": {
+          "key": "Key",
+          "usedBy": "Used by"
+        },
+        "filters": {
+          "search": "Search",
+          "searchPlaceholder": "Key or usage..."
+        },
+        "table": {
+          "title": "Media",
+          "summary": "{count} assets",
+          "emptyTitle": "No media",
+          "emptyLede": "No media found."
+        }
+      },
+      "reports": {
+        "title": "Reports hub",
+        "lede": "Analytics across bookings, revenue and channels.",
+        "kpis": {
+          "revenue": "Revenue",
+          "bookings": "Bookings",
+          "travelers": "Travelers",
+          "conversion": "Conversion"
+        },
+        "byChannel": "By channel",
+        "byMonth": "By month",
+        "topTours": "Top tours",
+        "columns": {
+          "tour": "Tour",
+          "bookings": "Bookings",
+          "revenue": "Revenue",
+          "rating": "Rating"
+        }
+      },
+      "settings": {
+        "notFound": "Settings section not found",
+        "nav": "Settings sections",
+        "note": "Changes are saved in this browser for the demo.",
+        "edit": "Edit",
+        "save": "Save",
+        "saving": "Saving...",
+        "cancel": "Cancel",
+        "saved": "Settings saved."
+      },
+      "content": {
+        "search": "Search",
+        "summary": "{count} items"
+      }
+    },
+    "tours": {
+      "title": "Tours",
+      "lede": "The catalog of tours: publish, price and shape each one.",
+      "notFound": "Tour not found",
+      "notFoundLede": "This tour is not in the demo data. Check the id or go back to the list.",
+      "actions": {
+        "refresh": "Refresh",
+        "back": "Back to tours",
+        "backToList": "Back to tours",
+        "new": "New tour",
+        "view": "View",
+        "edit": "Edit",
+        "viewOnSite": "View on site",
+        "publish": "Publish",
+        "unpublish": "Unpublish",
+        "duplicate": "Duplicate",
+        "archive": "Archive",
+        "save": "Save",
+        "create": "Create tour",
+        "creating": "Creating…"
+      },
+      "filters": {
+        "search": "Search",
+        "searchPlaceholder": "Title, slug or style…",
+        "status": "Status",
+        "all": "All",
+        "published": "Published",
+        "draft": "Draft",
+        "style": "Style",
+        "any": "Any",
+        "clear": "Clear filters"
+      },
+      "kpis": {
+        "total": "Total tours",
+        "published": "Published",
+        "draft": "Drafts",
+        "premium": "Premium"
+      },
+      "bulk": {
+        "selected": "{count} selected",
+        "publish": "Publish selected",
+        "unpublish": "Unpublish selected",
+        "clear": "Clear selection"
+      },
+      "table": {
+        "title": "All tours",
+        "summary": "{count} tours · {published} published",
+        "emptyTitle": "No tours match these filters",
+        "emptyLede": "Clear a filter or create a new tour.",
+        "range": "Showing {from}–{to} of {total}",
+        "page": "Page {page} of {pages}",
+        "prev": "Previous",
+        "next": "Next"
+      },
+      "columns": {
+        "title": "Tour",
+        "destination": "Destination",
+        "style": "Style",
+        "duration": "Duration",
+        "days": "days",
+        "price": "Base price",
+        "rating": "Rating",
+        "bookings": "Bookings",
+        "revenue": "Revenue",
+        "status": "Status"
+      },
+      "status": {
+        "published": "Published",
+        "draft": "Draft"
+      },
+      "wizard": {
+        "title": "New tour",
+        "editTitle": "Edit tour",
+        "lede": "Build a tour step by step. Drafts save as you go.",
+        "editLede": "Update the tour and save.",
+        "stepsLabel": "Tour builder steps",
+        "stepOf": "Step {current} of {total}",
+        "steps": {
+          "basics": "Basics",
+          "media": "Media",
+          "itinerary": "Itinerary",
+          "pricing": "Pricing",
+          "departures": "Departures",
+          "inclusions": "Inclusions",
+          "seo": "SEO",
+          "review": "Review"
+        },
+        "back": "Back",
+        "next": "Continue",
+        "create": "Create tour",
+        "creating": "Creating…",
+        "failed": "Could not save the tour. Try again.",
+        "errors": {
+          "title": "Enter a title.",
+          "destination": "Choose a destination.",
+          "duration": "Duration must be at least 1 day.",
+          "itineraryEmpty": "Add at least one day.",
+          "itineraryTitle": "Enter a title for the first day.",
+          "price": "Enter a base price greater than zero."
+        },
+        "titleEn": "Title (English)",
+        "titleFa": "Title (Persian)",
+        "summaryEn": "Summary (English)",
+        "summaryFa": "Summary (Persian)",
+        "destination": "Destination",
+        "anyDestination": "Choose a destination…",
+        "style": "Style",
+        "groupType": "Group type",
+        "activityLevel": "Activity level",
+        "durationDays": "Duration (days)",
+        "maxTravelers": "Max travelers per booking",
+        "signature": "Signature tour",
+        "mediaHint": "Add gallery slots for the tour. Reorder with the arrows.",
+        "altEn": "Alt text (English)",
+        "altFa": "Alt text (Persian)",
+        "videoUrl": "Video URL",
+        "itineraryHint": "Build the day-by-day plan.",
+        "addDay": "Add day",
+        "day": "Day {n}",
+        "dayTitleEn": "Day title (English)",
+        "dayTitleFa": "Day title (Persian)",
+        "dayDescEn": "Day description (English)",
+        "dayDescFa": "Day description (Persian)",
+        "duplicateDay": "Duplicate day",
+        "basePrice": "Base price (USD)",
+        "childPercent": "Child price %",
+        "infantPercent": "Infant price %",
+        "singleSupplement": "Single supplement (USD)",
+        "discountPercent": "Discount %",
+        "depositPercent": "Deposit %",
+        "pricePreview": "Adult price: {amount}",
+        "departuresHint": "Planned departures (optional).",
+        "addDeparture": "Add departure",
+        "capacity": "Capacity",
+        "threshold": "Guaranteed threshold",
+        "inclusions": "Inclusions (one per line)",
+        "exclusions": "Exclusions (one per line)",
+        "onePerLine": "One item per line",
+        "seoTitle": "Meta title",
+        "seoDescription": "Meta description",
+        "ogPreview": "Open Graph preview",
+        "checklist": "Publishing checklist",
+        "allGood": "All required items are in place.",
+        "missingTitle": "Add a title.",
+        "missingDestination": "Choose a destination.",
+        "missingItinerary": "Add at least one itinerary day.",
+        "missingPrice": "Set a base price greater than zero.",
+        "missingImages": "Add at least one gallery image.",
+        "publishNow": "Publish immediately",
+        "reviewHint": "Review the tour, then create it. Departures can be added later.",
+        "preview": "Live preview",
+        "previewHint": "A quick summary of the tour.",
+        "untitled": "Untitled tour"
+      },
+      "overview": {
+        "kpi": {
+          "views": "Views",
+          "conversion": "Conversion",
+          "revenue": "Revenue",
+          "occupancy": "Occupancy",
+          "rating": "Rating",
+          "reviews": "Reviews"
+        },
+        "departures": "Upcoming departures",
+        "departuresLede": "Scheduled departures for this tour.",
+        "noDepartures": "No upcoming departures",
+        "departureColumns": {
+          "dates": "Start",
+          "seats": "Seats",
+          "status": "Status",
+          "revenue": "Revenue"
+        },
+        "bookings": "Recent bookings",
+        "bookingsLede": "Latest bookings on this tour.",
+        "noBookings": "No bookings yet",
+        "bookingColumns": {
+          "ref": "Reference",
+          "customer": "Customer",
+          "total": "Total",
+          "status": "Status"
+        },
+        "reviews": "Reviews",
+        "reviewsLede": "Traveler reviews for this tour.",
+        "noReviews": "No reviews yet"
+      }
+    },
+    "payments": {
+      "title": "Payments",
+      "lede": "Payments recorded against bookings.",
+      "actions": {
+        "refresh": "Refresh"
+      },
+      "filters": {
+        "search": "Search",
+        "searchPlaceholder": "Booking, customer, method or status..."
+      },
+      "kpis": {
+        "total": "Total",
+        "succeeded": "Succeeded",
+        "failed": "Failed",
+        "refunded": "Refunded"
+      },
+      "table": {
+        "title": "Payments",
+        "emptyTitle": "No payments",
+        "emptyLede": "No payments found.",
+        "summary": "{count} payments"
+      },
+      "columns": {
+        "booking": "Booking",
+        "customer": "Customer",
+        "amount": "Amount",
+        "method": "Method",
+        "status": "Status",
+        "date": "Date"
+      }
+    },
+    "refunds": {
+      "title": "Refunds",
+      "lede": "Refund requests and their status.",
+      "actions": {
+        "refresh": "Refresh"
+      },
+      "filters": {
+        "search": "Search",
+        "searchPlaceholder": "Booking, customer, reason or status..."
+      },
+      "kpis": {
+        "total": "Total",
+        "requested": "Requested",
+        "approved": "Approved",
+        "paid": "Paid"
+      },
+      "table": {
+        "title": "Refunds",
+        "emptyTitle": "No refunds",
+        "emptyLede": "No refunds found.",
+        "summary": "{count} refunds"
+      },
+      "columns": {
+        "booking": "Booking",
+        "customer": "Customer",
+        "amount": "Amount",
+        "reason": "Reason",
+        "status": "Status",
+        "date": "Date"
+      }
+    },
+    "invoices": {
+      "title": "Invoices",
+      "lede": "Invoices issued to customers.",
+      "actions": {
+        "refresh": "Refresh",
+        "new": "New invoice",
+        "back": "Back to invoices"
+      },
+      "filters": {
+        "search": "Search",
+        "searchPlaceholder": "Number, customer or status..."
+      },
+      "kpis": {
+        "total": "Total",
+        "paid": "Paid",
+        "overdue": "Overdue",
+        "draft": "Draft"
+      },
+      "table": {
+        "title": "Invoices",
+        "emptyTitle": "No invoices",
+        "emptyLede": "No invoices found.",
+        "summary": "{count} invoices"
+      },
+      "columns": {
+        "number": "Number",
+        "customer": "Customer",
+        "amount": "Amount",
+        "status": "Status",
+        "due": "Due",
+        "issued": "Issued"
+      },
+      "detail": {
+        "notFound": "Invoice not found",
+        "invoice": "Invoice details",
+        "number": "Number",
+        "amount": "Amount",
+        "status": "Status",
+        "due": "Due date",
+        "issued": "Issued",
+        "customer": "Customer",
+        "noCustomer": "No customer",
+        "booking": "Booking",
+        "noBooking": "No booking"
+      },
+      "new": {
+        "title": "New invoice",
+        "lede": "Issue a new invoice.",
+        "customer": "Customer",
+        "selectCustomer": "Select a customer",
+        "amount": "Amount (USD)",
+        "dueDate": "Due date",
+        "status": "Status",
+        "create": "Create invoice",
+        "creating": "Creating..."
+      }
     }
   }
 }

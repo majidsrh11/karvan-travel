@@ -66,6 +66,35 @@ const READY_PATHS = new Set([
   "/admin/bookings/new",
   "/admin/departures",
   "/admin/departures/calendar",
+  "/admin/tours",
+  "/admin/tours/new",
+  "/admin/destinations",
+  "/admin/extras",
+  "/admin/stays",
+  "/admin/customers",
+  "/admin/customers/new",
+  "/admin/customers/segments",
+  "/admin/payments",
+  "/admin/refunds",
+  "/admin/invoices",
+  "/admin/leads",
+  "/admin/reviews",
+  "/admin/support",
+  "/admin/suppliers",
+  "/admin/guides",
+  "/admin/agents",
+  "/admin/promotions",
+  "/admin/promotions/new",
+  "/admin/gift-cards",
+  "/admin/referrals",
+  "/admin/banners",
+  "/admin/payouts",
+  "/admin/finance/reports",
+  "/admin/content/journal",
+  "/admin/content/pages",
+  "/admin/content/faqs",
+  "/admin/content/media",
+  "/admin/reports",
 ]);
 
 /** Booking and departure detail pages are real routes too, matched by prefix. */
@@ -73,7 +102,16 @@ function isReadyHref(href: string): boolean {
   return (
     READY_PATHS.has(href) ||
     href.startsWith("/admin/bookings/") ||
-    href.startsWith("/admin/departures/")
+    href.startsWith("/admin/departures/") ||
+    href.startsWith("/admin/tours/") ||
+    href.startsWith("/admin/destinations/") ||
+    href.startsWith("/admin/customers/") ||
+    href.startsWith("/admin/invoices/") ||
+    href.startsWith("/admin/leads/") ||
+    href.startsWith("/admin/support/") ||
+    href.startsWith("/admin/suppliers/") ||
+    href.startsWith("/admin/content/journal/") ||
+    href.startsWith("/admin/settings/")
   );
 }
 
@@ -193,12 +231,12 @@ const SEARCH_SCOPES: { id: AdminSearchScope; key: string }[] = [
   { id: "invoice", key: "invoice" },
 ];
 
-const QUICK_CREATE: { key: string; icon: LucideIcon; href?: string }[] = [
+const QUICK_CREATE: { key: string; icon: LucideIcon; href: string }[] = [
   { key: "booking", icon: ClipboardList, href: "/admin/bookings/new" },
-  { key: "tour", icon: Plane },
-  { key: "customer", icon: Users },
-  { key: "coupon", icon: Tag },
-  { key: "invoice", icon: FileText },
+  { key: "tour", icon: Plane, href: "/admin/tours/new" },
+  { key: "customer", icon: Users, href: "/admin/customers/new" },
+  { key: "coupon", icon: Tag, href: "/admin/promotions/new" },
+  { key: "invoice", icon: FileText, href: "/admin/invoices/new" },
 ];
 
 function isActive(pathname: string, href: string): boolean {

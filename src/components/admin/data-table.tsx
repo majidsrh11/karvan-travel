@@ -19,6 +19,14 @@ type SortState = { key: string; dir: "asc" | "desc" } | null;
  * The console's shared table (brief §12): sortable headers, a sticky header row
  * and a card list on small screens, so no route needs its own scroll trick.
  */
+export interface DataTableSelection {
+  selectedKeys: string[];
+  pageKeys: string[];
+  onToggleRow: (key: string) => void;
+  onTogglePage: () => void;
+  labels: { selectAll: string; selectRow: string };
+}
+
 export function DataTable<T>({
   label,
   rows,
@@ -27,6 +35,7 @@ export function DataTable<T>({
   onRowClick,
   renderCard,
   footer,
+  selection,
 }: {
   label: string;
   rows: T[];
@@ -35,8 +44,13 @@ export function DataTable<T>({
   onRowClick?: (row: T) => void;
   renderCard?: (row: T) => React.ReactNode;
   footer?: React.ReactNode;
+  selection?: DataTableSelection;
 }) {
   const [sort, setSort] = React.useState<SortState>(null);
+  const allOnPageSelected =
+    Boolean(selection) &&
+    selection!.pageKeys.length > 0 &&
+    selection!.pageKeys.every((key) => selection!.selectedKeys.includes(key));
 
   const sorted = React.useMemo(() => {
     if (!sort) return rows;
@@ -70,6 +84,17 @@ export function DataTable<T>({
           <caption className="sr-only">{label}</caption>
           <thead>
             <tr className="border-b border-border text-start">
+              {selection ? (
+                <th scope="col" className="w-10 px-3 py-2.5 text-start">
+                  <input
+                    type="checkbox"
+                    checked={allOnPageSelected}
+                    onChange={() => selection.onTogglePage()}
+                    aria-label={selection.labels.selectAll}
+                    className="size-3.5 accent-[var(--primary)]"
+                  />
+                </th>
+              ) : null}
               {columns.map((column) => {
                 const active = sort?.key === column.key;
                 const sortable = Boolean(column.sortValue);
@@ -135,6 +160,18 @@ export function DataTable<T>({
                     "cursor-pointer transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-2 focus-visible:outline-[var(--ring)]",
                 )}
               >
+                {selection ? (
+                  <td className="px-3 py-3 align-middle">
+                    <input
+                      type="checkbox"
+                      checked={selection.selectedKeys.includes(getRowKey(row))}
+                      onChange={() => selection.onToggleRow(getRowKey(row))}
+                      onClick={(event) => event.stopPropagation()}
+                      aria-label={`${selection.labels.selectRow} ${getRowKey(row)}`}
+                      className="size-3.5 accent-[var(--primary)]"
+                    />
+                  </td>
+                ) : null}
                 {columns.map((column) => (
                   <td
                     key={column.key}

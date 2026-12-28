@@ -14,8 +14,10 @@ import type {
   WishlistCollection,
   WishlistItem,
 } from "@/lib/schemas/account";
-import type { Booking, Lead, Notification, Refund, Review, Tour, Traveler } from "@/lib/schemas";
+import type { Booking, Coupon, Customer, Destination, Extra, Invoice, Lead, Notification, Refund, Review, Stay, Tour, Traveler } from "@/lib/schemas";
+import type { AdminSettingsField } from "@/lib/schemas/admin";
 import { getDatabase } from "@/lib/mock/db";
+import type { MockDatabase } from "@/lib/mock/db";
 import { buildAdminDashboard, searchAdmin } from "@/lib/mock/build-admin";
 import {
   adminBookingCalendar,
@@ -30,9 +32,66 @@ import {
   adminDepartureOptions,
   listAdminDepartures,
 } from "@/lib/mock/build-departures";
+import {
+  listAdminTours,
+  adminTourDetail,
+  tourFromCreateInput,
+  applyTourPatch,
+} from "@/lib/mock/build-tours";
+import {
+  adminDestinationDetail,
+  destinationFromInput,
+  extraFromInput,
+  listAdminDestinations,
+  listAdminExtras,
+  listAdminStays,
+  stayFromInput,
+} from "@/lib/mock/build-admin-catalog";
+import {
+  adminCustomerDetail,
+  listAdminCustomers,
+  listAdminSegments,
+} from "@/lib/mock/build-admin-customers";
+import {
+  adminInvoiceDetail,
+  listAdminInvoices,
+  listAdminPayments,
+  listAdminRefunds,
+} from "@/lib/mock/build-admin-finance";
+import {
+  adminFinanceReport,
+  adminJournalDetail,
+  adminLeadDetail,
+  adminReportsHub,
+  adminSettingsSection,
+  adminSupplierDetail,
+  adminSupportDetail,
+  listAdminAgents,
+  listAdminBanners,
+  listAdminFaqs,
+  listAdminGiftCards,
+  listAdminGuides,
+  listAdminJournal,
+  listAdminLeads,
+  listAdminMedia,
+  listAdminPages,
+  listAdminPayouts,
+  listAdminPromotions,
+  listAdminReferrals,
+  listAdminReviews,
+  listAdminSuppliers,
+  listAdminSupport,
+  moderateAdminReview,
+  replyAdminSupport,
+} from "@/lib/mock/build-admin-ops";
 import { calculateRefund, fareAdjustment, slugify } from "@/lib/account/logic";
 import {
   ACCOUNT_KEYS,
+  ADMIN_SETTINGS_KEY,
+  CUSTOMERS_KEY,
+  DESTINATIONS_KEY,
+  EXTRAS_KEY,
+  STAYS_KEY,
   addDeletedId,
   addLeadOverlay,
   clearOverlays,
@@ -42,6 +101,8 @@ import {
   readLeadsOverlay,
   readNotificationOverlay,
   readNotificationPrefs,
+  readObject,
+  readOverlay,
   readPreferencesOverlay,
   readProfileOverlay,
   readRefundOverlay,
@@ -50,11 +111,15 @@ import {
   readSavedCards,
   readSecurityOverlay,
   readThreadOverlay,
+  readToursOverlay,
   readTravelerOverlay,
   readWishlistCollections,
   readWishlistItems,
+  addArchivedTourId,
+  readArchivedTourIds,
   upsertBookingOverlay,
   upsertOverlay,
+  upsertTourOverlay,
   writeObject,
 } from "@/lib/mock/local-overlay";
 import { makeBookingRef } from "@/lib/checkout/pricing";
@@ -70,6 +135,39 @@ function mergeRows<T extends { id: string }>(
   for (const row of seed) if (!deleted.includes(row.id)) map.set(row.id, row);
   for (const row of overlay) if (!deleted.includes(row.id)) map.set(row.id, row);
   return Array.from(map.values());
+}
+
+/** Seed customers + demo-created customers. */
+function mergedCustomersDb(): MockDatabase {
+  const db = getDatabase();
+  return { ...db, customers: mergeRows(db.customers, readOverlay<Customer>(CUSTOMERS_KEY)) };
+}
+
+/** Seed catalog rows overwritten by demo edits/creates. */
+function mergedCatalogDb(): MockDatabase {
+  const db = getDatabase();
+  return {
+    ...db,
+    destinations: mergeRows(db.destinations, readOverlay<Destination>(DESTINATIONS_KEY)),
+    extras: mergeRows(db.extras, readOverlay<Extra>(EXTRAS_KEY)),
+    stays: mergeRows(db.stays, readOverlay<Stay>(STAYS_KEY)),
+  };
+}
+
+/** Seed + persisted tours, minus archived ones (L-040). */
+function mergedToursDb(): MockDatabase {
+  loadOverlays();
+  const db = getDatabase();
+  const archived = new Set(readArchivedTourIds());
+  const tours = [
+    ...db.tours
+      .filter((tour) => !archived.has(tour.id))
+      .map((tour) => toursOverlay.get(tour.id) ?? tour),
+    ...Array.from(toursOverlay.values()).filter(
+      (tour) => !db.tours.some((row) => row.id === tour.id) && !archived.has(tour.id),
+    ),
+  ];
+  return { ...db, tours };
 }
 
 function accountTransactionSeed(): AccountTransaction[] {
@@ -99,6 +197,7 @@ function mergedBookings(customerId?: string): Booking[] {
  */
 const bookingsOverlay = new Map<string, Booking>();
 const leadsOverlay: Lead[] = [];
+const toursOverlay = new Map<string, Tour>();
 let overlaysLoaded = false;
 
 function loadOverlays(): void {
@@ -106,6 +205,7 @@ function loadOverlays(): void {
   overlaysLoaded = true;
   for (const booking of readBookingsOverlay()) bookingsOverlay.set(booking.id, booking);
   leadsOverlay.push(...readLeadsOverlay());
+  for (const tour of readToursOverlay()) toursOverlay.set(tour.id, tour);
 }
 
 function clone<T>(value: T): T {
@@ -922,7 +1022,7 @@ export const mockAdapter: KarvanApi = {
       return clone(buildAdminDashboard(db, range, mergedBookings()));
     },
     async search(query, scope = "all", limit = 8) {
-      return clone(searchAdmin(getDatabase(), query, scope, limit));
+      return clone(searchAdmin(mergedCustomersDb(), query, scope, limit));
     },
     bookings: {
       async list(filters = {}) {
@@ -1011,11 +1111,309 @@ export const mockAdapter: KarvanApi = {
         return clone(adminDepartureOptions(getDatabase()));
       },
     },
+    tours: {
+      async list(filters = {}) {
+        return clone(listAdminTours(mergedToursDb(), mergedBookings(), filters));
+      },
+      async byId(id) {
+        return clone(adminTourDetail(mergedToursDb(), mergedBookings(), id));
+      },
+      async create(input) {
+        loadOverlays();
+        const db = mergedToursDb();
+        if (!db.destinations.some((row) => row.id === input.destinationId)) {
+          throw new Error(`Unknown destination ${input.destinationId}`);
+        }
+        const tour = tourFromCreateInput(db, input);
+        toursOverlay.set(tour.id, tour);
+        upsertTourOverlay(tour);
+        return clone(tour);
+      },
+      async update(id, patch) {
+        loadOverlays();
+        const db = mergedToursDb();
+        const existing = db.tours.find((tour) => tour.id === id);
+        if (!existing) throw new Error(`Unknown tour ${id}`);
+        const updated = applyTourPatch(existing, patch);
+        toursOverlay.set(updated.id, updated);
+        upsertTourOverlay(updated);
+        return clone(updated);
+      },
+      async duplicate(id) {
+        loadOverlays();
+        const db = mergedToursDb();
+        const existing = db.tours.find((tour) => tour.id === id);
+        if (!existing) throw new Error(`Unknown tour ${id}`);
+        const copy: Tour = {
+          ...existing,
+          id: `tour-local-${Date.now().toString(36)}`,
+          slug: `${existing.slug}-copy-${Date.now().toString(36).slice(-4)}`,
+          title: { en: `${existing.title.en} (copy)`, fa: `${existing.title.fa} (کپی)` },
+          published: false,
+          createdAt: new Date().toISOString(),
+        };
+        toursOverlay.set(copy.id, copy);
+        upsertTourOverlay(copy);
+        return clone(copy);
+      },
+      async archive(id) {
+        loadOverlays();
+        addArchivedTourId(id);
+      },
+    },
+    destinations: {
+      async list() {
+        return clone(listAdminDestinations(mergedCatalogDb(), mergedBookings()));
+      },
+      async byId(id) {
+        return clone(adminDestinationDetail(mergedCatalogDb(), mergedBookings(), id));
+      },
+      async create(input) {
+        const destination = destinationFromInput(input);
+        upsertOverlay(DESTINATIONS_KEY, destination);
+        return clone(destination);
+      },
+      async update(id, input) {
+        const existing = mergedCatalogDb().destinations.find((row) => row.id === id);
+        if (!existing) throw new Error(`Unknown destination ${id}`);
+        const updated = destinationFromInput(input, existing);
+        upsertOverlay(DESTINATIONS_KEY, updated);
+        return clone(updated);
+      },
+    },
+    extras: {
+      async list() {
+        return clone(listAdminExtras(mergedCatalogDb()));
+      },
+      async create(input) {
+        const extra = extraFromInput(input);
+        upsertOverlay(EXTRAS_KEY, extra);
+        return clone(extra);
+      },
+      async update(id, input) {
+        const existing = mergedCatalogDb().extras.find((row) => row.id === id);
+        if (!existing) throw new Error(`Unknown extra ${id}`);
+        const updated = extraFromInput(input, existing);
+        upsertOverlay(EXTRAS_KEY, updated);
+        return clone(updated);
+      },
+    },
+    stays: {
+      async list() {
+        return clone(listAdminStays(mergedCatalogDb()));
+      },
+      async create(input) {
+        const stay = stayFromInput(input);
+        upsertOverlay(STAYS_KEY, stay);
+        return clone(stay);
+      },
+      async update(id, input) {
+        const existing = mergedCatalogDb().stays.find((row) => row.id === id);
+        if (!existing) throw new Error(`Unknown stay ${id}`);
+        const updated = stayFromInput(input, existing);
+        upsertOverlay(STAYS_KEY, updated);
+        return clone(updated);
+      },
+    },
+    customers: {
+      async list() {
+        return clone(listAdminCustomers(mergedCustomersDb(), mergedBookings()));
+      },
+      async byId(id) {
+        return clone(adminCustomerDetail(mergedCustomersDb(), mergedBookings(), id));
+      },
+      async segments() {
+        return clone(listAdminSegments(mergedCustomersDb(), mergedBookings()));
+      },
+      async create(input) {
+        const customer: Customer = {
+          id: `cus-local-${Date.now().toString(36)}`,
+          firstName: input.firstName.trim(),
+          lastName: input.lastName.trim(),
+          email: input.email.trim(),
+          country: input.country.trim().toUpperCase().slice(0, 2),
+          phone: input.phone.trim(),
+          tier: input.tier,
+          ltvCents: 0,
+          tags: [],
+          language: input.language,
+          createdAt: new Date().toISOString(),
+          marketingOptIn: input.marketingOptIn,
+        };
+        upsertOverlay(CUSTOMERS_KEY, customer);
+        return clone(customer);
+      },
+    },
+    payments: {
+      async list() {
+        return clone(listAdminPayments(getDatabase(), mergedBookings()));
+      },
+    },
+    refunds: {
+      async list() {
+        return clone(listAdminRefunds(getDatabase(), mergedBookings(), mergedRefunds()));
+      },
+    },
+    invoices: {
+      async list() {
+        return clone(listAdminInvoices(getDatabase()));
+      },
+      async byId(id) {
+        return clone(adminInvoiceDetail(getDatabase(), id));
+      },
+      async create(input) {
+        const db = getDatabase();
+        const now = new Date().toISOString();
+        const invoice: Invoice = {
+          id: `inv-local-${Date.now().toString(36)}`,
+          number: `INV-${21000 + db.invoices.length}`,
+          bookingId: input.bookingId,
+          customerId: input.customerId,
+          amountCents: Math.max(0, Math.round(input.amountCents)),
+          status: input.status,
+          dueDate: input.dueDate,
+          issuedAt: now,
+        };
+        db.invoices.push(invoice);
+        return clone(invoice);
+      },
+    },
+    leads: {
+      async list() {
+        return clone(listAdminLeads(getDatabase()));
+      },
+      async byId(id) {
+        return clone(adminLeadDetail(getDatabase(), id));
+      },
+    },
+    reviews: {
+      async list() {
+        return clone(listAdminReviews(getDatabase()));
+      },
+      async moderate(id, status) {
+        return moderateAdminReview(getDatabase(), id, status);
+      },
+    },
+    support: {
+      async list() {
+        return clone(listAdminSupport(getDatabase()));
+      },
+      async byId(id) {
+        return clone(adminSupportDetail(getDatabase(), id));
+      },
+      async reply(id, body) {
+        return replyAdminSupport(getDatabase(), id, body);
+      },
+    },
+    suppliers: {
+      async list() {
+        return clone(listAdminSuppliers(getDatabase()));
+      },
+      async byId(id) {
+        return clone(adminSupplierDetail(getDatabase(), id));
+      },
+    },
+    guides: {
+      async list() {
+        return clone(listAdminGuides(getDatabase()));
+      },
+    },
+    agents: {
+      async list() {
+        return clone(listAdminAgents(getDatabase()));
+      },
+    },
+    promotions: {
+      async list() {
+        return clone(listAdminPromotions(getDatabase()));
+      },
+      async create(input) {
+        const db = getDatabase();
+        const now = new Date().toISOString();
+        const coupon: Coupon = {
+          id: `cpn-local-${Date.now().toString(36)}`,
+          code: input.code.trim().toUpperCase(),
+          kind: input.kind,
+          value: Math.max(0, Math.round(input.value)),
+          minSpendCents: Math.max(0, Math.round(input.minSpendCents)),
+          maxRedemptions: input.maxRedemptions,
+          redemptions: 0,
+          startsAt: now,
+          endsAt: new Date(Date.now() + 90 * 86_400_000).toISOString(),
+          firstBookingOnly: false,
+          featured: false,
+          active: true,
+          description: { en: input.description, fa: input.description },
+        };
+        db.coupons.push(coupon);
+      },
+    },
+    giftCards: {
+      async list() {
+        return clone(listAdminGiftCards(getDatabase()));
+      },
+    },
+    referrals: {
+      async list() {
+        return clone(listAdminReferrals(getDatabase()));
+      },
+    },
+    banners: {
+      async list() {
+        return clone(listAdminBanners(getDatabase()));
+      },
+    },
+    payouts: {
+      async list() {
+        return clone(listAdminPayouts(getDatabase()));
+      },
+    },
+    financeReports: {
+      async report() {
+        return clone(adminFinanceReport(getDatabase()));
+      },
+    },
+    content: {
+      async journal() {
+        return clone(listAdminJournal(getDatabase()));
+      },
+      async journalPost(id) {
+        return clone(adminJournalDetail(getDatabase(), id));
+      },
+      async pages() {
+        return clone(listAdminPages(getDatabase()));
+      },
+      async faqs() {
+        return clone(listAdminFaqs(getDatabase()));
+      },
+      async media() {
+        return clone(listAdminMedia(getDatabase()));
+      },
+    },
+    reports: {
+      async hub() {
+        return clone(adminReportsHub(getDatabase()));
+      },
+    },
+    settings: {
+      async section(key) {
+        const saved = readObject<Record<string, AdminSettingsField[]>>(ADMIN_SETTINGS_KEY);
+        return clone(adminSettingsSection(key, saved?.[key]));
+      },
+      async update(key, fields) {
+        if (!adminSettingsSection(key)) return null;
+        const saved = readObject<Record<string, AdminSettingsField[]>>(ADMIN_SETTINGS_KEY) ?? {};
+        saved[key] = fields;
+        writeObject(ADMIN_SETTINGS_KEY, saved);
+        return clone(adminSettingsSection(key, fields));
+      },
+    },
   },
 
   async resetDemoData() {
     bookingsOverlay.clear();
     leadsOverlay.length = 0;
+    toursOverlay.clear();
     overlaysLoaded = false;
     clearOverlays();
   },
