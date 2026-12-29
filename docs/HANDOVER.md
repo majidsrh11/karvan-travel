@@ -44,26 +44,39 @@ Update this file at the end of every phase.
 | `c880c4f` | Phase 7 step 2: bookings module — six routes, data layer, QA, lessons L-052..L-054 |
 | `df83987` | Phase 7 step 3: departures module — list, calendar, manifest, QA, lessons L-055..L-056 |
 
-`5f0bace` is pushed; the only uncommitted file after the lesson-draft backlog
-edit is this handover, until the user approves a docs commit.
+Everything through `8dafd74` (Phase 7 closed) is pushed to `origin/main`; the
+working tree is clean.
 
-## Session state — lesson drafts + Phase 7 start
+## Session state — end of Phase 7 / start of Phase 8 (2026-12-29)
+
+- **Phase 7 is complete:** commit `8dafd74` pushed to `origin/main`; no `[~]`
+  gaps remain for Phase 7 in `PLAN.md`. Checks: typecheck 0, lint 0,
+  `KARVAN_MOCK_INSTANT=1 pnpm test:run` 132 pass, build 0, Phase 7 QA
+  `203/203 checks clean` (`QA_BASE=http://localhost:3005 node scripts/qa-phase7.mjs`).
+- **Next step:** Phase 8 (Polish & QA). See the "Phase 8 — start here" section at
+  the end of this file.
 
 ### Lesson drafts (UpFork)
-- Total lessons in `docs/LESSONS.md`: 63 (L-001..L-063).
-- **Waiting drafts: 10**, filed 2026-12-28: L-050, L-051, L-052, L-053, L-054,
-  L-055, L-056, L-059, L-060, L-061 (`my_lesson_drafts` → `waiting: 10`,
-  `today: 0`, `dailyCap: 10`). Publishing stays with the user at
-  https://upfork.dev/developer/lessons.
-- **Next action (first thing next session):** draft **L-062, L-063** and the
-  backlog in `docs/lessons/DRAFT-QUEUE.md` (10 per day; no product, `kind: tools`,
-  `learned_by: ai`, `model` = the session's own name). Run `search_lessons` for
-  each topic first, then `draft_lesson`, then show `my_lesson_drafts` (waiting)
-  in the report.
-- New lessons this session: L-059 (overlay-backed admin create/update), L-060
-  (normalize persisted widget order in `merge`), L-061 (search invoice href uses
-  `invoice.id`), L-062 (`AdminStayRow.amenities` for edit prefill), L-063 (do not
-  rebuild a message file from git HEAD or shallow-merge nested keys).
+- Total lessons in `docs/LESSONS.md`: **64** (L-001..L-064).
+- **Waiting drafts: 0.** The 10 drafts filed 2026-12-28 (L-050..L-056, L-059..L-061)
+  were published by the user; 7 older lessons are published too. Publishing stays
+  with the user at https://upfork.dev/developer/lessons.
+- **Next action (first thing next session):** send **Batch 2** from
+  `docs/lessons/DRAFT-QUEUE.md`: L-062, L-063, L-002, L-003, L-005, L-007, L-009,
+  L-010, L-011, L-012, **L-064** (11 items; 10 per day, so L-064 can go in the
+  next batch if the cap refuses the 11th). On 2026-12-29 10:30 UTC UpFork refused
+  every draft with "10 lesson drafts without a product in a day is the most for
+  one account … Try again tomorrow" although `my_lesson_drafts` showed
+  `today: 0`; the earlier drafts were created 2026-12-28 16:31 UTC, so retry
+  after that 24h window. `search_lessons` already ran for each topic (no exact
+  match). Rules: no product, `kind: tools`, `learned_by: ai`, `model` = session
+  name; run `search_lessons` again if in doubt, then `draft_lesson`, then show
+  `my_lesson_drafts`.
+- New lessons from the 2026-12-29 session: L-064 (App Router restores cached
+  route state after `router.push`). Full text for every field (assumed, happened,
+  why, fix, evidence, snippet) is in `docs/LESSONS.md`; for the remaining queue
+  use the title, rule, `applies_to` and `topic` from the table below (L-002..L-012
+  are older lessons — read their full text from `docs/LESSONS.md`).
 - Full text for every field (assumed, happened, why, fix, evidence, snippet) is
   in `docs/LESSONS.md`; use these titles, rules and package values as-is:
 
@@ -490,3 +503,51 @@ All remaining `[~]` gaps in `PLAN.md` were closed in one session:
   Try again tomorrow" although `my_lesson_drafts` showed `today: 0, waiting: 0`
   (earlier drafts were created 2026-12-28 16:31 UTC). Retry after that 24h window
   and include L-064; see `docs/lessons/DRAFT-QUEUE.md`.
+
+## Phase 8 — start here (2026-12-29)
+
+Phase 8 has **not started**: every `PLAN.md` Phase 8 item is still `[ ]`.
+
+**Done (Phase 7, verified and pushed as `8dafd74`):**
+- Full ops console `/admin` (shell, dashboard with widget configure/reorder/hide/
+  reset, bookings, departures with create/edit/saved views/CSV, tours, catalog,
+  customers, finance incl. payouts actions + report CSV, promotions/gift cards/
+  referrals/banners create+actions, leads, reviews/support, partners, content,
+  reports, settings 16 sections). All admin writes persist in localStorage
+  overlays (`src/lib/mock/local-overlay.ts` keys).
+- QA: `scripts/qa-phase7.mjs` → 203/203; earlier `qa-phase1..6.mjs` exist and were
+  green at their phase close (re-run them in Phase 8 if needed).
+- Lessons: 64 in `docs/LESSONS.md` + `docs/lessons/LESSONS.md`; queue in
+  `docs/lessons/DRAFT-QUEUE.md` (Batch 2 pending — see session state above).
+- Docs: `STACK.md`, `DECISIONS.md`, `IMAGES.md`, `CREDITS.md`, `README.md` exist;
+  `CUSTOMIZATION.md` and the Phase 8 additions are still to write (see `PLAN.md`).
+
+**Remaining to do in Phase 8 (from `PLAN.md` + `docs/BRIEF.md`):**
+1. UpFork Batch 2 drafts first (11 lessons, see above).
+2. Scripts required by `BRIEF.md`: `pnpm qa:screens` (every route in the registry;
+   key pages 390/768/1440 × light/dark × en/fa; others 1440-light-en and
+   390-dark-fa; saves to `.cache/qa/` with labeled contact sheets — open the
+   sheets and fix overflow, clipping, RTL, contrast, broken images, spacing),
+   `pnpm qa:a11y` (axe on every route, zero serious/critical — `@axe-core/playwright`
+   is listed in `docs/STACK.md`), `pnpm qa:links` (no 404s, no `href="#"`, no
+   console errors; separate real 404s from `?_rsc=` prefetch misses per L-030).
+   Use the installed Chrome (`chromium.launch({ channel: "chrome" })`, L-009).
+3. Passes: motion, empty/loading/error states everywhere, RTL, dark mode,
+   accessibility, performance (LCP/CLS/INP budgets).
+4. Open known gaps (tracked in the table above): 236 of 267 image slots unfilled
+   (`docs/IMAGES.md` + `CREDITS.md` + contact sheets), MapLibre basemap, branded
+   PDFs (`@react-pdf/renderer`) for itinerary/voucher/invoice, announcement bar,
+   wishlist/compare header popovers, help articles in the palette, real app store
+   badges.
+5. Docs complete: `STACK`, `DECISIONS`, `CUSTOMIZATION`, `IMAGES`, `CREDITS`,
+   `README`.
+6. `marketing/screenshots/` 16 shots.
+7. Record new lessons in `docs/LESSONS.md` + `docs/lessons/LESSONS.md` (and draft
+   to UpFork within the daily cap — 10 per day), update `PLAN.md` + this handover
+   at the end, commit and push (`feat(phase-8): …`).
+
+**Environment notes for the next session:**
+- QA needs `PORT=3005 pnpm start` after `pnpm build`; check the port is free first
+  (`netstat -ano | grep ":3005.*LISTENING"` then `taskkill //F //PID <pid>`).
+- Mock latency is on by default in the browser; `KARVAN_MOCK_INSTANT=1` for tests.
+- Windows Git Bash; pnpm only; no sudo.
