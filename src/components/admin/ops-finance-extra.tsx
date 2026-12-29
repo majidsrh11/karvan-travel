@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { api } from "@/lib/api/client";
+import { Download } from "lucide-react";
 import { formatNumber, formatPrice } from "@/lib/format";
 import type { AdminFinanceReport, AdminPayoutList, AdminPayoutRow } from "@/lib/schemas/admin";
 import { ErrorPanel, LoadingPanel, PageHeader, Panel, useAdminQuery } from "./ui";
@@ -14,12 +15,29 @@ export function PayoutsListView() {
   const locale = useLocale();
   const hydrated = useHydrated();
   const [search, setSearch] = React.useState("");
+  const [busyId, setBusyId] = React.useState<string | null>(null);
+  const [failed, setFailed] = React.useState(false);
   const debounced = useDebounced(search);
   const query = useAdminQuery<AdminPayoutList | null>(async () => {
     if (!hydrated) return null;
     return api.admin.payouts.list();
   }, [hydrated]);
   const data = query.data;
+
+  async function advance(row: AdminPayoutRow) {
+    const next = row.status === "scheduled" ? "sent" : row.status === "sent" ? "paid" : null;
+    if (!next || busyId) return;
+    setBusyId(row.id);
+    setFailed(false);
+    try {
+      await api.admin.payouts.update(row.id, { status: next });
+      query.reload();
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusyId(null);
+    }
+  }
   const needle = debounced.trim().toLowerCase();
   const rows = data
     ? data.rows.filter((r) =>
@@ -30,13 +48,30 @@ export function PayoutsListView() {
     { key: "supplier", header: t("columns.supplier"), sortValue: (r) => r.supplierName, render: (r) => <span className="font-medium">{r.supplierName}</span> },
     { key: "period", header: t("columns.period"), sortValue: (r) => r.period, render: (r) => <span className="text-xs">{r.period}</span> },
     { key: "amount", header: t("columns.amount"), align: "end", sortValue: (r) => r.amountCents, render: (r) => formatPrice(r.amountCents, { locale, currency: "USD" }) },
-    { key: "status", header: t("columns.status"), sortValue: (r) => r.status, render: (r) => <span className="text-xs capitalize">{r.status}</span> },
+    { key: "status", header: t("columns.status"), sortValue: (r) => r.status, render: (r) => <span className="text-xs">{t(`statuses.${r.status}`)}</span> },
     { key: "due", header: t("columns.due"), sortValue: (r) => r.dueDate, render: (r) => <span className="text-xs">{r.dueDate}</span> },
+    {
+      key: "actions",
+      header: t("columns.actions"),
+      render: (r) =>
+        r.status === "paid" ? (
+          <span className="text-xs text-muted-foreground">—</span>
+        ) : (
+          <button
+            type="button"
+            onClick={() => void advance(r)}
+            disabled={busyId === r.id}
+            className="min-h-8 whitespace-nowrap rounded-full border border-border px-2.5 font-sans text-[11px] font-semibold hover:bg-muted disabled:opacity-45"
+          >
+            {r.status === "scheduled" ? t("actions.markSent") : t("actions.markPaid")}
+          </button>
+        ),
+    },
   ];
   return (
     <AdminListPage
       title={t("title")}
-      lede={t("lede")}
+      lede={failed ? t("actions.failed") : t("lede")}
       loading={!hydrated || query.loading}
       error={query.error}
       reload={query.reload}
@@ -88,9 +123,40 @@ export function FinanceReportView() {
     { key: "margin", header: t("columns.margin"), align: "end", sortValue: (r) => r.marginCents, render: (r) => formatPrice(r.marginCents, { locale, currency: "USD" }) },
   ];
 
+  function exportCsv() {
+    const lines: string[] = ["section,tour,period,revenueCents,costCents,marginCents"];
+    for (const row of report.byTour) {
+      lines.push(`tour,${row.title.replace(/,/g, " ")},,${row.revenueCents},${row.costCents},${row.marginCents}`);
+    }
+    for (const row of report.byMonth) {
+      lines.push(`month,,${row.month},${row.revenueCents},${row.costCents},${row.revenueCents - row.costCents}`);
+    }
+    lines.push(`total,,,${report.totals.revenueCents},${report.totals.costCents},${report.totals.marginCents}`);
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "karvan-finance-report.csv";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <>
-      <PageHeader title={t("title")} lede={t("lede")} />
+      <PageHeader
+        title={t("title")}
+        lede={t("lede")}
+        action={
+          <button
+            type="button"
+            onClick={exportCsv}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-3 font-sans text-xs font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+          >
+            <Download className="size-3.5" aria-hidden="true" />
+            {t("export")}
+          </button>
+        }
+      />
       <KpiStrip
         items={[
           { label: t("kpis.revenue"), value: formatPrice(report.totals.revenueCents, { locale, currency: "USD" }) },

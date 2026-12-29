@@ -1141,3 +1141,12 @@ verifiable and free of guesses.
 - **Fix:** deep-merge updates into the existing working file (`json.load` of the working copy, never from HEAD when the file has uncommitted keys), verify with `git diff --stat` and a raw-key grep, and check both `en` and `fa`. Restored the lost namespaces (`ops`, `tours`, `payments`, `refunds`, `invoices`) and the new keys.
 - **Evidence:** `git diff --stat messages/` showed 1249-line churn after the bad script; after the restore all admin namespaces exist and `pnpm build` → 0.
 - **Scope:** any script that edits `messages/*.json` or other files with uncommitted work.
+
+### L-064 · The App Router restores a cached route's component state after router.push, so the detail page returned on its old tab
+- **Kind:** not-in-docs
+- **Assumed:** saving the edit form with `router.push("/admin/bookings/[ref]")` mounts a fresh detail page on the default Overview tab.
+- **Happened:** after QA visited the Payments and Activity tabs, clicked Edit booking, saved and landed on `/admin/bookings/KRN-8H4T2Q`, the page still showed the Activity tab. The Overview-only "Edit customer" button was missing and Playwright waited 30s: `waiting for getByRole('button', { name: 'Edit customer', exact: true })`. A fresh load of the same URL showed the button.
+- **Why:** the Next.js App Router keeps the visited segment in the client router cache and restores its component state on back/forward-style navigation, so `useState("overview")` was not re-initialised.
+- **Fix:** in QA, click the Overview tab before asserting overview panels (or reset tab state when the record id changes). The app keeps the user's last tab; the test was wrong.
+- **Evidence:** debug run visiting Payments → Activity → Edit → Save printed BUTTONS without "Edit customer" and main text starting `Activity | Booking updated`; clicking Overview restored the button; typecheck 0.
+- **Scope:** every tabbed detail route reached again through `router.push` or back/forward; QA scripts for tabbed views.

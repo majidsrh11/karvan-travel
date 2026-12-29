@@ -10,6 +10,7 @@ import {
   Eye,
   FilterX,
   Mail,
+  Pin,
   Plus,
   RefreshCw,
   Save,
@@ -79,6 +80,7 @@ export function BookingsListView() {
   const savedViews = useAdminBookingsUi((state) => state.savedViews);
   const addSavedView = useAdminBookingsUi((state) => state.addSavedView);
   const removeSavedView = useAdminBookingsUi((state) => state.removeSavedView);
+  const togglePinnedView = useAdminBookingsUi((state) => state.togglePinnedView);
   const hiddenColumns = useAdminBookingsUi((state) => state.hiddenColumns);
   const toggleColumn = useAdminBookingsUi((state) => state.toggleColumn);
   const resetColumns = useAdminBookingsUi((state) => state.resetColumns);
@@ -478,20 +480,36 @@ export function BookingsListView() {
               {t(view.labelKey)}
             </button>
           ))}
-          {savedViews.map((view) => (
+          {savedViews
+            .slice()
+            .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)))
+            .map((view) => (
             <span key={view.id} className="inline-flex items-center">
               <button
                 type="button"
                 onClick={() => applySavedView(view.id)}
                 aria-pressed={activeView === view.id}
                 className={cn(
-                  "min-h-7 rounded-s-full px-2.5 font-sans text-[11px] font-medium",
+                  "inline-flex min-h-7 items-center gap-1 rounded-s-full px-2.5 font-sans text-[11px] font-medium",
                   activeView === view.id
                     ? "bg-primary-soft text-primary"
                     : "bg-muted text-muted-foreground hover:text-foreground",
                 )}
               >
+                {view.pinned ? <Pin className="size-3" aria-hidden="true" /> : null}
                 {view.name}
+              </button>
+              <button
+                type="button"
+                onClick={() => togglePinnedView(view.id)}
+                aria-label={`${t(view.pinned ? "savedViews.unpin" : "savedViews.pin")} ${view.name}`}
+                aria-pressed={Boolean(view.pinned)}
+                className={cn(
+                  "inline-flex min-h-7 items-center bg-muted px-1.5 hover:text-primary",
+                  view.pinned ? "text-primary" : "text-muted-foreground",
+                )}
+              >
+                <Pin className="size-3" aria-hidden="true" />
               </button>
               <button
                 type="button"

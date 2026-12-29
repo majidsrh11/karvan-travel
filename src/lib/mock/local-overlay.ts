@@ -15,7 +15,7 @@
  * saved cards, notification reads and preferences, message threads, saved
  * travelers, documents, reviews and settings (L-040).
  */
-import type { Booking, Lead, Notification, Refund, Review, Tour, Traveler } from "@/lib/schemas";
+import type { Booking, Departure, GiftCard, Invoice, Lead, Notification, Refund, Review, Tour, Traveler } from "@/lib/schemas";
 import type {
   AccountDocument,
   AccountPreferences,
@@ -38,6 +38,12 @@ export const EXTRAS_KEY = "karvan:admin-extras";
 export const STAYS_KEY = "karvan:admin-stays";
 export const CUSTOMERS_KEY = "karvan:admin-customers";
 export const ADMIN_SETTINGS_KEY = "karvan:admin-settings";
+export const DEPARTURES_KEY = "karvan:admin-departures";
+export const INVOICES_KEY = "karvan:admin-invoices";
+export const GIFTCARDS_KEY = "karvan:admin-giftcards";
+export const PAYOUTS_KEY = "karvan:admin-payouts";
+export const BANNERS_KEY = "karvan:admin-banners";
+export const REFERRALS_KEY = "karvan:admin-referrals";
 
 /** One key per mutable account collection. */
 export const ACCOUNT_KEYS = {
@@ -174,6 +180,10 @@ export function addLeadOverlay(lead: Lead): void {
   writeArray(LEADS_KEY, [lead, ...readLeadsOverlay()]);
 }
 
+export const readDeparturesOverlay = () => readOverlay<Departure>(DEPARTURES_KEY);
+export const readInvoicesOverlay = () => readOverlay<Invoice>(INVOICES_KEY);
+export const readGiftCardsOverlay = () => readOverlay<GiftCard>(GIFTCARDS_KEY);
+
 export function readToursOverlay(): Tour[] {
   return readArray<Tour>(TOURS_KEY);
 }
@@ -223,5 +233,11 @@ export function clearOverlays(): void {
   store.removeItem(STAYS_KEY);
   store.removeItem(CUSTOMERS_KEY);
   store.removeItem(ADMIN_SETTINGS_KEY);
+  store.removeItem(DEPARTURES_KEY);
+  store.removeItem(INVOICES_KEY);
+  store.removeItem(GIFTCARDS_KEY);
+  store.removeItem(PAYOUTS_KEY);
+  store.removeItem(BANNERS_KEY);
+  store.removeItem(REFERRALS_KEY);
   for (const key of Object.values(ACCOUNT_KEYS)) store.removeItem(key);
 }

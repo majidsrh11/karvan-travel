@@ -13,6 +13,8 @@ export interface SavedBookingView {
   id: string;
   name: string;
   filters: AdminBookingFilters;
+  /** Pinned views sort first and stay marked in the views rail. */
+  pinned?: boolean;
 }
 
 interface AdminBookingsUiState {
@@ -20,6 +22,7 @@ interface AdminBookingsUiState {
   hiddenColumns: string[];
   addSavedView: (name: string, filters: AdminBookingFilters) => SavedBookingView;
   removeSavedView: (id: string) => void;
+  togglePinnedView: (id: string) => void;
   toggleColumn: (key: string) => void;
   resetColumns: () => void;
 }
@@ -41,10 +44,17 @@ export const useAdminBookingsUi = create<AdminBookingsUiState>()(
           id: `view-${Date.now().toString(36)}`,
           name: name.trim(),
           filters,
+          pinned: false,
         };
         set((state) => ({ savedViews: [...state.savedViews, view] }));
         return view;
       },
+      togglePinnedView: (id) =>
+        set((state) => ({
+          savedViews: state.savedViews.map((view) =>
+            view.id === id ? { ...view, pinned: !view.pinned } : view,
+          ),
+        })),
       removeSavedView: (id) =>
         set((state) => ({ savedViews: state.savedViews.filter((view) => view.id !== id) })),
     }),

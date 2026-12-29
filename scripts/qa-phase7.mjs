@@ -299,6 +299,17 @@ async function main() {
     await page.getByRole("button", { name: "Save current view" }).click();
     const saved = await page.getByRole("button", { name: "QA view", exact: true }).count();
     check("bookings: saved view appears", saved === 1, String(saved));
+    await page.getByRole("button", { name: "Pin view QA view" }).click();
+    await page.waitForTimeout(200);
+    const pinned = await page.evaluate(() => {
+      const raw = localStorage.getItem("karvan-admin-bookings");
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      const views = parsed.state?.savedViews ?? parsed.savedViews ?? [];
+      const view = views.find((item) => item.name === "QA view");
+      return Boolean(view && view.pinned);
+    });
+    check("bookings: saved view can be pinned", pinned, String(pinned));
 
     await page.getByRole("button", { name: /^Open booking/ }).first().click();
     const peek = page.getByRole("dialog", { name: "Booking preview" });
@@ -437,13 +448,221 @@ async function main() {
     const adultsInput = page.getByLabel("Adults", { exact: true });
     const adults = Number(await adultsInput.inputValue());
     await adultsInput.fill(String(adults + 1));
+    await page.locator("textarea[name='booking-notes']").fill("QA internal note");
+    await page.locator("input[name='booking-attachment']").fill("passport-scan.pdf");
+    await page.getByRole("button", { name: "Add attachment", exact: true }).click();
     await page.waitForTimeout(200);
+    check(
+      "edit: notes and attachments appear in the change summary",
+      (await page.getByText("QA internal note").count()) > 0 &&
+        (await page.getByText("passport-scan.pdf").count()) > 0,
+    );
     const summary = await page.getByText("Summary of changes", { exact: true }).count();
     check("edit: change summary appears", summary > 0, String(summary));
     await page.screenshot({ path: `${OUT}/booking-edit.png`, fullPage: true });
     await page.getByRole("button", { name: "Save changes", exact: true }).click();
     await page.waitForURL(/\/admin\/bookings\/KRN-[^/]+$/, { timeout: 8000 }).catch(() => {});
     check("edit: saves and returns to the booking", /\/admin\/bookings\/KRN-[^/]+$/.test(page.url()), page.url());
+    await page.waitForTimeout(800);
+    /* The App Router restores the detail page's previous tab after router.push,
+       so switch back to Overview before checking the overview panels (L-064). */
+    await page.getByRole("tab", { name: "Overview", exact: true }).click();
+    await page.waitForTimeout(300);
+    check(
+      "detail: saved notes and attachments are shown",
+      (await page.getByText("QA internal note").count()) > 0 &&
+        (await page.getByText("passport-scan.pdf").count()) > 0,
+    );
+    await page.getByRole("button", { name: "Edit customer", exact: true }).click();
+    const customerDialog = page.getByRole("dialog", { name: "Edit customer" });
+    check("detail: customer edit dialog opens from the booking", await customerDialog.isVisible().catch(() => false));
+    await page.locator("input[name='customer-phone']").fill("+1 555 0100");
+    await page.getByRole("button", { name: "Save changes", exact: true }).click();
+    await page.waitForTimeout(800);
+    check(
+      "detail: customer edit saves from the booking",
+      (await page.getByText("+1 555 0100").count()) > 0 &&
+        !(await customerDialog.isVisible().catch(() => false)),
+    );
+    await context.close();
+  }
+
+  /* Booking calendar: drag a departure chip to another day. */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/admin/bookings/calendar`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(800);
+    const moved = await page.evaluate(() => {
+      const chip = document.querySelector("[data-departure-id]");
+      if (!chip) return null;
+      const id = chip.getAttribute("data-departure-id");
+      const cells = Array.from(document.querySelectorAll("[data-day]"));
+      const from = chip.closest("[data-day]")?.getAttribute("data-day") ?? null;
+      const target = cells.find((cell) => cell.getAttribute("data-day") !== from);
+      if (!target) return null;
+      const to = target.getAttribute("data-day");
+      const dt = new DataTransfer();
+      chip.dispatchEvent(new DragEvent("dragstart", { bubbles: true, cancelable: true, dataTransfer: dt }));
+      target.dispatchEvent(new DragEvent("dragover", { bubbles: true, cancelable: true, dataTransfer: dt }));
+      target.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: dt }));
+      return { id, to };
+    });
+    check("calendar: departure chip is draggable", Boolean(moved), JSON.stringify(moved));
+    await page.waitForTimeout(1500);
+    const stored = moved
+      ? await page.evaluate((id) => {
+          const raw = localStorage.getItem("karvan:admin-departures");
+          const rows = raw ? JSON.parse(raw) : [];
+          const row = rows.find((item) => item.id === id);
+          return row ? row.startDate : null;
+        }, moved.id)
+      : null;
+    check(
+      "calendar: dropping the chip moves the departure to that day",
+      Boolean(moved && stored === moved.to),
+      `${moved?.id ?? "none"} -> ${stored ?? "none"} (wanted ${moved?.to ?? "none"})`,
+    );
+    check(
+      "calendar: move notice is shown",
+      (await page.getByRole("status").count()) > 0,
+    );
+    await page.screenshot({ path: `${OUT}/bookings-calendar-drag.png`, fullPage: true });
+    await context.close();
+  }
+
+  /* Dashboard widget configure dialog. */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/admin`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    await page.getByLabel("Widget menu Departures").click();
+    await page.getByRole("button", { name: "Configure widget", exact: true }).click();
+    const dialog = page.getByRole("dialog", { name: /Configure widget/ });
+    check("widgets: configure dialog opens", await dialog.isVisible().catch(() => false));
+    await page.locator("input[name='widget-title']").fill("QA Departures");
+    await page.locator("input[name='widget-limit']").fill("3");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await page.waitForTimeout(400);
+    check(
+      "widgets: configured title replaces the default title",
+      (await page.getByText("QA Departures", { exact: true }).count()) > 0,
+    );
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    check(
+      "widgets: configured title persists after reload",
+      (await page.getByText("QA Departures", { exact: true }).count()) > 0,
+    );
+    await page.screenshot({ path: `${OUT}/dashboard-widget-config.png`, fullPage: true });
+    await page.getByLabel("Widget menu QA Departures").click();
+    await page.getByRole("button", { name: "Configure widget", exact: true }).click();
+    await page.locator("input[name='widget-title']").fill("");
+    await page.locator("input[name='widget-limit']").fill("");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await page.waitForTimeout(300);
+    await context.close();
+  }
+
+  /* Departures: create, edit, saved view. */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/admin/departures`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    await page.locator("input[name='departure-view-name']").fill("QA dep view");
+    await page.getByRole("button", { name: "Save current view", exact: true }).click();
+    await page.waitForTimeout(200);
+    check(
+      "departures: saved view appears",
+      (await page.getByRole("button", { name: "QA dep view", exact: true }).count()) === 1,
+    );
+    check(
+      "departures: CSV export button is present",
+      (await page.getByRole("button", { name: "Export CSV", exact: true }).count()) === 1,
+    );
+
+    await page.goto(`${BASE}/admin/departures/new`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    await page.locator("input[name='departure-start-date']").fill("2027-06-15");
+    await page.locator("input[name='departure-capacity']").fill("10");
+    await page.getByRole("button", { name: "Create departure", exact: true }).click();
+    await page.waitForURL(/\/admin\/departures\/dep-local-/, { timeout: 8000 }).catch(() => {});
+    check("departures: create opens the new departure", /\/admin\/departures\/dep-local-/.test(page.url()), page.url());
+    await page.waitForTimeout(700);
+    const createdInfo = await inspect(page);
+    check("departures: created departure has no raw i18n keys", createdInfo.rawKeys.length === 0, createdInfo.rawKeys.join(", "));
+
+    await page.getByRole("button", { name: "Edit departure", exact: true }).click();
+    const editDialog = page.getByRole("dialog", { name: "Edit departure" });
+    check("departures: edit dialog opens", await editDialog.isVisible().catch(() => false));
+    await editDialog.locator("input[name='departure-capacity']").fill("16");
+    await editDialog.locator("select[name='departure-guide']").selectOption({ index: 1 });
+    await editDialog.getByRole("button", { name: "Save changes", exact: true }).click();
+    await page.waitForTimeout(900);
+    check("departures: edit dialog closes after save", !(await editDialog.isVisible().catch(() => false)));
+    check("departures: edited capacity is shown", (await page.getByText("16", { exact: false }).count()) > 0);
+    await page.screenshot({ path: `${OUT}/departure-edit.png`, fullPage: true });
+    await context.close();
+  }
+
+  /* Finance: payout actions and report export. */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/admin/payouts`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    const actionButton = page.getByRole("button", { name: /Mark (sent|paid)/ }).first();
+    check("payouts: action button is present", (await actionButton.count()) > 0);
+    if ((await actionButton.count()) > 0) {
+      await actionButton.click();
+      await page.waitForTimeout(900);
+    }
+    const payoutStored = await page.evaluate(() => {
+      const raw = localStorage.getItem("karvan:admin-payouts");
+      return raw ? JSON.parse(raw).length : 0;
+    });
+    check("payouts: status change persists in the overlay", payoutStored > 0, String(payoutStored));
+
+    await page.goto(`${BASE}/admin/finance/reports`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    check(
+      "finance report: export button is present",
+      (await page.getByRole("button", { name: "Export CSV", exact: true }).count()) === 1,
+    );
+    await context.close();
+  }
+
+  /* Marketing: gift card, referral and banner creation. */
+  {
+    const context = await signedContext(browser);
+    const page = await context.newPage();
+    await page.goto(`${BASE}/admin/gift-cards`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    await page.getByRole("button", { name: "New gift card", exact: true }).click();
+    await page.locator("input[name='gc-recipient']").fill("QA Recipient");
+    await page.locator("input[name='gc-amount']").fill("75");
+    await page.getByRole("button", { name: "Create gift card", exact: true }).click();
+    await page.waitForTimeout(1000);
+    check("gift cards: new card appears in the list", (await page.getByText("QA Recipient").count()) > 0);
+
+    await page.goto(`${BASE}/admin/referrals`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    await page.getByRole("button", { name: "Add referral", exact: true }).click();
+    await page.locator("input[name='referral-name']").fill("QA Referrer");
+    await page.locator("input[name='referral-code']").fill("QA-REF-1");
+    await page.getByRole("button", { name: "Add referral", exact: true }).last().click();
+    await page.waitForTimeout(1000);
+    check("referrals: new referral appears in the list", (await page.getByText("QA Referrer").count()) > 0);
+
+    await page.goto(`${BASE}/admin/banners`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    await page.getByRole("button", { name: "New banner", exact: true }).click();
+    await page.locator("input[name='banner-title']").fill("QA Banner");
+    await page.getByRole("button", { name: "Create banner", exact: true }).click();
+    await page.waitForTimeout(1000);
+    check("banners: new banner appears in the list", (await page.getByText("QA Banner").count()) > 0);
     await context.close();
   }
 

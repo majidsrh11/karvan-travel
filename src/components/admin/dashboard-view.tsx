@@ -17,6 +17,7 @@ import {
   Plane,
   RefreshCw,
   RotateCcw,
+  Settings,
   ShieldAlert,
   Star,
   Users,
@@ -78,7 +79,10 @@ export function DashboardView() {
   const dropWidget = useAdminUi((state) => state.dropWidget);
   const toggleWidgetHidden = useAdminUi((state) => state.toggleWidgetHidden);
   const resetWidgets = useAdminUi((state) => state.resetWidgets);
+  const widgetConfigs = useAdminUi((state) => state.widgetConfigs);
+  const setWidgetConfig = useAdminUi((state) => state.setWidgetConfig);
   const [dragId, setDragId] = React.useState<DashboardWidgetId | null>(null);
+  const [configId, setConfigId] = React.useState<DashboardWidgetId | null>(null);
 
   const query = useAdminQuery<AdminDashboard | null>(
     async () => {
@@ -155,8 +159,20 @@ export function DashboardView() {
     team: { title: td("team.title"), subtitle: td("team.subtitle"), wide: false },
   };
 
+  function widgetTitle(id: DashboardWidgetId): string {
+    return widgetConfigs[id]?.title?.trim() || widgetMeta[id].title;
+  }
+
+  /** Apply the saved list length for widgets that render repeated rows. */
+  function limitRows<T>(id: DashboardWidgetId, rows: T[]): T[] {
+    const limit = widgetConfigs[id]?.limit;
+    return limit && limit > 0 ? rows.slice(0, limit) : rows;
+  }
+
   const hasCustomLayout =
-    hiddenWidgets.length > 0 || widgetOrder.join(",") !== DASHBOARD_WIDGETS.join(",");
+    hiddenWidgets.length > 0 ||
+    widgetOrder.join(",") !== DASHBOARD_WIDGETS.join(",") ||
+    Object.keys(widgetConfigs).length > 0;
 
   const headerActions = (
     <>
@@ -235,12 +251,20 @@ export function DashboardView() {
         </span>
         <details className="relative">
           <summary
-            aria-label={`${td("widgets.menu")} ${widgetMeta[id].title}`}
-            className="inline-flex size-7 cursor-pointer list-none items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground [&::-webkit-details-marker]:hidden"
-          >
-            <MoreHorizontal className="size-4" aria-hidden="true" />
+            aria-label={`${td("widgets.menu")} ${widgetTitle(id)}`}
+          className="inline-flex size-7 cursor-pointer list-none items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground [&::-webkit-details-marker]:hidden"
+        >
+          <MoreHorizontal className="size-4" aria-hidden="true" />
           </summary>
           <div className="absolute end-0 top-8 z-30 flex w-44 flex-col gap-0.5 rounded-[var(--radius-card)] border border-border bg-card p-1 shadow-lg">
+            <button
+              type="button"
+              onClick={() => setConfigId(id)}
+              className="inline-flex min-h-8 items-center gap-2 rounded px-2 text-start font-sans text-xs hover:bg-muted"
+            >
+              <Settings className="size-3.5" aria-hidden="true" />
+              {td("widgets.configure")}
+            </button>
             <button
               type="button"
               onClick={() => moveWidget(id, -1)}
@@ -280,7 +304,7 @@ export function DashboardView() {
           <EmptyState title={td("departures.none")} />
         ) : (
           <ul className="flex flex-col divide-y divide-border">
-            {data.departures.map((departure) => {
+            {limitRows(id, data.departures).map((departure) => {
               const fill = departure.capacity ? Math.round((departure.sold / departure.capacity) * 100) : 0;
               return (
                 <li key={departure.id} className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
@@ -381,7 +405,7 @@ export function DashboardView() {
           <EmptyState title={td("channels.empty")} />
         ) : (
           <ul className="flex flex-col gap-3">
-            {data.channels.map((row) => (
+            {limitRows(id, data.channels).map((row) => (
               <li key={row.channel}>
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-sans text-sm font-medium">
@@ -446,7 +470,7 @@ export function DashboardView() {
               </span>
             </div>
             <ul className="flex flex-col divide-y divide-border">
-              {data.destinations.map((row, index) => (
+              {limitRows(id, data.destinations).map((row, index) => (
                 <li key={row.id} className="flex items-center gap-3 py-2 first:pt-0 last:pb-0">
                   <span className="w-4 shrink-0 font-sans text-xs text-muted-foreground tabular">
                     {formatNumber(index + 1, locale)}
@@ -503,7 +527,7 @@ export function DashboardView() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {data.tours.map((row) => (
+                {limitRows(id, data.tours).map((row) => (
                   <tr key={row.id}>
                     <td className="max-w-[260px] truncate py-2.5 pe-3">{locale === "fa" ? row.title.fa : row.title.en}</td>
                     <td className="py-2.5 text-end tabular">{formatNumber(row.bookings, locale)}</td>
@@ -548,7 +572,7 @@ export function DashboardView() {
       case "actions":
         return (
           <ul className="flex flex-col divide-y divide-border">
-            {data.actions.map((action) => {
+            {limitRows(id, data.actions).map((action) => {
               const Icon = ACTION_ICONS[action.key];
               return (
                 <li key={action.key} className="first:pt-0 last:pb-0">
@@ -584,7 +608,7 @@ export function DashboardView() {
       case "activity":
         return (
           <ul className="flex flex-col divide-y divide-border">
-            {data.activity.map((row) => (
+            {limitRows(id, data.activity).map((row) => (
               <li key={row.id} className="flex items-start gap-2.5 py-2.5 first:pt-0 last:pb-0">
                 <BellRing className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <div className="min-w-0 flex-1">
@@ -603,7 +627,7 @@ export function DashboardView() {
       case "team":
         return (
           <ul className="flex flex-col gap-3">
-            {data.team.map((member) => (
+            {limitRows(id, data.team).map((member) => (
               <li key={member.id} className="flex items-center gap-2.5">
                 <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft font-sans text-[11px] font-semibold text-primary">
                   {member.name
@@ -721,7 +745,7 @@ export function DashboardView() {
             )}
           >
             <Panel
-              title={widgetMeta[id].title}
+              title={widgetTitle(id)}
               subtitle={widgetMeta[id].subtitle}
               action={widgetControls(id)}
               bodyClassName={id === "tours" || id === "heatmap" ? "min-w-0 overflow-hidden" : "min-w-0"}
@@ -737,6 +761,117 @@ export function DashboardView() {
         {t("workspace.name")} — {t("workspace.office")}
         <ArrowUpRight className="size-3" aria-hidden="true" />
       </p>
+
+      {configId ? (
+        <WidgetConfigDialog
+          key={configId}
+          title={widgetTitle(configId)}
+          config={widgetConfigs[configId] ?? {}}
+          onClose={() => setConfigId(null)}
+          onSave={(config) => {
+            setWidgetConfig(configId, config);
+            setConfigId(null);
+          }}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function WidgetConfigDialog({
+  title,
+  config,
+  onClose,
+  onSave,
+}: {
+  title: string;
+  config: { title?: string; limit?: number };
+  onClose: () => void;
+  onSave: (config: { title?: string; limit?: number }) => void;
+}) {
+  const td = useTranslations("admin.dashboard");
+  const [customTitle, setCustomTitle] = React.useState(config.title ?? "");
+  const [limitInput, setLimitInput] = React.useState(config.limit ? String(config.limit) : "");
+
+  React.useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+      <button
+        type="button"
+        aria-label={td("widgets.config.cancel")}
+        onClick={onClose}
+        className="absolute inset-0 bg-black/40"
+      />
+      <form
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${td("widgets.config.title")} — ${title}`}
+        onSubmit={(event) => {
+          event.preventDefault();
+          const limit = Number.parseInt(limitInput, 10);
+          onSave({
+            title: customTitle.trim() || undefined,
+            limit: Number.isFinite(limit) && limit > 0 ? limit : undefined,
+          });
+        }}
+        className="relative flex w-full max-w-sm flex-col gap-3 rounded-[var(--radius-card)] border border-border bg-card p-4 shadow-2xl"
+      >
+        <h2 className="font-display text-lg leading-tight">
+          {td("widgets.config.title")} · {title}
+        </h2>
+        <label className="flex flex-col gap-1">
+          <span className="font-sans text-[11px] font-semibold text-muted-foreground">
+            {td("widgets.config.titleLabel")}
+          </span>
+          <input
+            name="widget-title"
+            value={customTitle}
+            onChange={(event) => setCustomTitle(event.target.value)}
+            placeholder={td("widgets.config.titlePlaceholder")}
+            className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+          />
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="font-sans text-[11px] font-semibold text-muted-foreground">
+            {td("widgets.config.limitLabel")}
+          </span>
+          <input
+            name="widget-limit"
+            type="number"
+            min={1}
+            max={50}
+            value={limitInput}
+            onChange={(event) => setLimitInput(event.target.value)}
+            placeholder={td("widgets.config.limitPlaceholder")}
+            className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm tabular focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+          />
+          <span className="font-sans text-[11px] text-muted-foreground">
+            {td("widgets.config.limitHint")}
+          </span>
+        </label>
+        <div className="flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-9 rounded-full border border-border px-3 font-sans text-xs font-semibold hover:bg-muted"
+          >
+            {td("widgets.config.cancel")}
+          </button>
+          <button
+            type="submit"
+            className="min-h-9 rounded-full bg-primary px-3.5 font-sans text-xs font-semibold text-primary-foreground hover:brightness-110"
+          >
+            {td("widgets.config.save")}
+          </button>
+        </div>
+      </form>
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Pencil } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { formatNumber, formatPrice } from "@/lib/format";
 import type { AdminCustomerDetail } from "@/lib/schemas/admin";
@@ -15,6 +15,7 @@ import {
   Panel,
   useAdminQuery,
 } from "../ui";
+import { CustomerEditDialog } from "./customer-edit-dialog";
 
 const subscribeNoop = () => () => {};
 const getClientSnapshot = () => true;
@@ -25,6 +26,7 @@ export function CustomerDetailView({ id }: { id: string }) {
   const locale = useLocale();
   const hydrated = React.useSyncExternalStore(subscribeNoop, getClientSnapshot, getServerSnapshot);
 
+  const [editing, setEditing] = React.useState(false);
   const query = useAdminQuery<AdminCustomerDetail | null>(async () => {
     if (!hydrated) return null;
     return api.admin.customers.byId(id);
@@ -74,7 +76,21 @@ export function CustomerDetailView({ id }: { id: string }) {
         ))}
       </div>
 
-      <Panel className="mb-4" title={t("detail.profile")} bodyClassName="flex flex-col gap-2">
+      <Panel
+        className="mb-4"
+        title={t("detail.profile")}
+        bodyClassName="flex flex-col gap-2"
+        action={
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-border px-2.5 font-sans text-[11px] font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+          >
+            <Pencil className="size-3" aria-hidden="true" />
+            {t("edit.action")}
+          </button>
+        }
+      >
         <p className="font-sans text-xs text-muted-foreground">
           {t("detail.tier")}: {c.tier}
         </p>
@@ -144,6 +160,14 @@ export function CustomerDetailView({ id }: { id: string }) {
           </ul>
         )}
       </Panel>
+
+      {editing ? (
+        <CustomerEditDialog
+          customer={c}
+          onClose={() => setEditing(false)}
+          onSaved={() => query.reload()}
+        />
+      ) : null}
     </>
   );
 }

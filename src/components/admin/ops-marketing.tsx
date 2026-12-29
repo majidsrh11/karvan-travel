@@ -180,12 +180,47 @@ export function GiftCardsListView() {
   const locale = useLocale();
   const hydrated = useHydrated();
   const [search, setSearch] = React.useState("");
+  const [showNew, setShowNew] = React.useState(false);
+  const [recipient, setRecipient] = React.useState("");
+  const [amount, setAmount] = React.useState("100");
+  const [design, setDesign] = React.useState("classic");
+  const [busy, setBusy] = React.useState(false);
+  const [failed, setFailed] = React.useState(false);
   const debounced = useDebounced(search);
   const query = useAdminQuery<AdminGiftCardList | null>(async () => {
     if (!hydrated) return null;
     return api.admin.giftCards.list();
   }, [hydrated]);
   const data = query.data;
+
+  async function create(event: React.FormEvent) {
+    event.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      await api.admin.giftCards.create({
+        recipientName: recipient,
+        initialCents: Math.round((Number(amount) || 0) * 100),
+        design,
+      });
+      setShowNew(false);
+      setRecipient("");
+      setAmount("100");
+      query.reload();
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function toggle(row: AdminGiftCardRow) {
+    await api.admin.giftCards.update(row.id, {
+      status: row.status === "active" ? "redeemed" : "active",
+    });
+    query.reload();
+  }
   const needle = debounced.trim().toLowerCase();
   const rows = data
     ? data.rows.filter((r) =>
@@ -198,11 +233,34 @@ export function GiftCardsListView() {
     { key: "initial", header: t("columns.initial"), align: "end", sortValue: (r) => r.initialCents, render: (r) => formatPrice(r.initialCents, { locale, currency: "USD" }) },
     { key: "balance", header: t("columns.balance"), align: "end", sortValue: (r) => r.balanceCents, render: (r) => formatPrice(r.balanceCents, { locale, currency: "USD" }) },
     { key: "status", header: t("columns.status"), sortValue: (r) => r.status, render: (r) => <span className="text-xs capitalize">{r.status}</span> },
+    {
+      key: "actions",
+      header: t("columns.actions"),
+      render: (r) => (
+        <button
+          type="button"
+          onClick={() => void toggle(r)}
+          className="min-h-8 whitespace-nowrap rounded-full border border-border px-2.5 font-sans text-[11px] font-semibold hover:bg-muted"
+        >
+          {r.status === "active" ? t("actions.deactivate") : t("actions.activate")}
+        </button>
+      ),
+    },
   ];
   return (
+    <>
     <AdminListPage
       title={t("title")}
       lede={t("lede")}
+      actions={
+        <button
+          type="button"
+          onClick={() => setShowNew(true)}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-primary px-3 font-sans text-xs font-semibold text-primary-foreground hover:brightness-110"
+        >
+          <Plus className="size-3.5" aria-hidden="true" /> {t("actions.new")}
+        </button>
+      }
       loading={!hydrated || query.loading}
       error={query.error}
       reload={query.reload}
@@ -227,6 +285,25 @@ export function GiftCardsListView() {
       emptyTitle={t("table.emptyTitle")}
       emptyLede={t("table.emptyLede")}
     />
+      {showNew ? (
+        <AdminFormDialog label={t("actions.new")} onClose={() => setShowNew(false)} onSubmit={create}>
+          <label className="flex flex-col gap-1">
+            <span className="font-sans text-[11px] font-semibold text-muted-foreground">{t("actions.recipient")}</span>
+            <input name="gc-recipient" value={recipient} onChange={(e) => setRecipient(e.target.value)} required className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm" />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="font-sans text-[11px] font-semibold text-muted-foreground">{t("actions.amount")}</span>
+            <input name="gc-amount" type="number" min={1} value={amount} onChange={(e) => setAmount(e.target.value)} required className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm tabular" />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="font-sans text-[11px] font-semibold text-muted-foreground">{t("actions.design")}</span>
+            <input name="gc-design" value={design} onChange={(e) => setDesign(e.target.value)} className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm" />
+          </label>
+          {failed ? <p role="alert" className="font-sans text-xs text-destructive">{t("actions.failed")}</p> : null}
+          <DialogButtons busy={busy} busyLabel={t("actions.creating")} submitLabel={t("actions.create")} cancelLabel={t("actions.cancel")} onCancel={() => setShowNew(false)} />
+        </AdminFormDialog>
+      ) : null}
+    </>
   );
 }
 
@@ -235,12 +312,44 @@ export function ReferralsListView() {
   const locale = useLocale();
   const hydrated = useHydrated();
   const [search, setSearch] = React.useState("");
+  const [showNew, setShowNew] = React.useState(false);
+  const [referrer, setReferrer] = React.useState("");
+  const [code, setCode] = React.useState("");
+  const [invited, setInvited] = React.useState("3");
+  const [bookedCount, setBookedCount] = React.useState("1");
+  const [points, setPoints] = React.useState("500");
+  const [busy, setBusy] = React.useState(false);
+  const [failed, setFailed] = React.useState(false);
   const debounced = useDebounced(search);
   const query = useAdminQuery<AdminReferralList | null>(async () => {
     if (!hydrated) return null;
     return api.admin.referrals.list();
   }, [hydrated]);
   const data = query.data;
+
+  async function create(event: React.FormEvent) {
+    event.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      await api.admin.referrals.create({
+        referrerName: referrer,
+        code,
+        friendsInvited: Number(invited) || 0,
+        friendsBooked: Number(bookedCount) || 0,
+        rewardPoints: Number(points) || 0,
+      });
+      setShowNew(false);
+      setReferrer("");
+      setCode("");
+      query.reload();
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  }
   const needle = debounced.trim().toLowerCase();
   const rows = data
     ? data.rows.filter((r) =>
@@ -255,9 +364,19 @@ export function ReferralsListView() {
     { key: "points", header: t("columns.points"), align: "end", sortValue: (r) => r.rewardPoints, render: (r) => formatNumber(r.rewardPoints, locale) },
   ];
   return (
+    <>
     <AdminListPage
       title={t("title")}
       lede={t("lede")}
+      actions={
+        <button
+          type="button"
+          onClick={() => setShowNew(true)}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-primary px-3 font-sans text-xs font-semibold text-primary-foreground hover:brightness-110"
+        >
+          <Plus className="size-3.5" aria-hidden="true" /> {t("actions.new")}
+        </button>
+      }
       loading={!hydrated || query.loading}
       error={query.error}
       reload={query.reload}
@@ -282,6 +401,35 @@ export function ReferralsListView() {
       emptyTitle={t("table.emptyTitle")}
       emptyLede={t("table.emptyLede")}
     />
+      {showNew ? (
+        <AdminFormDialog label={t("actions.new")} onClose={() => setShowNew(false)} onSubmit={create}>
+          <label className="flex flex-col gap-1">
+            <span className="font-sans text-[11px] font-semibold text-muted-foreground">{t("actions.referrer")}</span>
+            <input name="referral-name" value={referrer} onChange={(e) => setReferrer(e.target.value)} required className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm" />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="font-sans text-[11px] font-semibold text-muted-foreground">{t("actions.code")}</span>
+            <input name="referral-code" value={code} onChange={(e) => setCode(e.target.value)} required className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm" />
+          </label>
+          <div className="grid grid-cols-3 gap-2">
+            <label className="flex flex-col gap-1">
+              <span className="font-sans text-[11px] font-semibold text-muted-foreground">{t("actions.invited")}</span>
+              <input name="referral-invited" type="number" min={0} value={invited} onChange={(e) => setInvited(e.target.value)} className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm tabular" />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="font-sans text-[11px] font-semibold text-muted-foreground">{t("actions.booked")}</span>
+              <input name="referral-booked" type="number" min={0} value={bookedCount} onChange={(e) => setBookedCount(e.target.value)} className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm tabular" />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="font-sans text-[11px] font-semibold text-muted-foreground">{t("actions.points")}</span>
+              <input name="referral-points" type="number" min={0} value={points} onChange={(e) => setPoints(e.target.value)} className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm tabular" />
+            </label>
+          </div>
+          {failed ? <p role="alert" className="font-sans text-xs text-destructive">{t("actions.failed")}</p> : null}
+          <DialogButtons busy={busy} busyLabel={t("actions.create")} submitLabel={t("actions.create")} cancelLabel={t("actions.cancel")} onCancel={() => setShowNew(false)} />
+        </AdminFormDialog>
+      ) : null}
+    </>
   );
 }
 
@@ -289,12 +437,50 @@ export function BannersListView() {
   const t = useTranslations("admin.ops.banners");
   const hydrated = useHydrated();
   const [search, setSearch] = React.useState("");
+  const [showNew, setShowNew] = React.useState(false);
+  const [title, setTitle] = React.useState("");
+  const [placement, setPlacement] = React.useState<AdminBannerRow["placement"]>("announcement");
+  const [endsAt, setEndsAt] = React.useState("");
+  const [busy, setBusy] = React.useState(false);
+  const [failed, setFailed] = React.useState(false);
   const debounced = useDebounced(search);
   const query = useAdminQuery<AdminBannerList | null>(async () => {
     if (!hydrated) return null;
     return api.admin.banners.list();
   }, [hydrated]);
   const data = query.data;
+
+  function nextDate(): string {
+    const date = new Date();
+    date.setUTCDate(date.getUTCDate() + 30);
+    return date.toISOString().slice(0, 10);
+  }
+
+  async function create(event: React.FormEvent) {
+    event.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      await api.admin.banners.create({
+        title,
+        placement,
+        endsAt: new Date(`${endsAt || nextDate()}T00:00:00Z`).toISOString(),
+      });
+      setShowNew(false);
+      setTitle("");
+      query.reload();
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function toggle(row: AdminBannerRow) {
+    await api.admin.banners.update(row.id, { active: !row.active });
+    query.reload();
+  }
   const needle = debounced.trim().toLowerCase();
   const rows = data
     ? data.rows.filter((r) =>
@@ -306,11 +492,34 @@ export function BannersListView() {
     { key: "placement", header: t("columns.placement"), sortValue: (r) => r.placement, render: (r) => <span className="text-xs capitalize">{r.placement}</span> },
     { key: "status", header: t("columns.status"), render: (r) => <span className="text-xs">{r.active ? t("active") : t("inactive")}</span> },
     { key: "ends", header: t("columns.ends"), sortValue: (r) => r.endsAt, render: (r) => <span className="text-xs">{r.endsAt.slice(0, 10)}</span> },
+    {
+      key: "actions",
+      header: t("columns.actions"),
+      render: (r) => (
+        <button
+          type="button"
+          onClick={() => void toggle(r)}
+          className="min-h-8 whitespace-nowrap rounded-full border border-border px-2.5 font-sans text-[11px] font-semibold hover:bg-muted"
+        >
+          {r.active ? t("actions.deactivate") : t("actions.activate")}
+        </button>
+      ),
+    },
   ];
   return (
+    <>
     <AdminListPage
       title={t("title")}
       lede={t("lede")}
+      actions={
+        <button
+          type="button"
+          onClick={() => setShowNew(true)}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-primary px-3 font-sans text-xs font-semibold text-primary-foreground hover:brightness-110"
+        >
+          <Plus className="size-3.5" aria-hidden="true" /> {t("actions.new")}
+        </button>
+      }
       loading={!hydrated || query.loading}
       error={query.error}
       reload={query.reload}
@@ -326,5 +535,101 @@ export function BannersListView() {
       emptyTitle={t("table.emptyTitle")}
       emptyLede={t("table.emptyLede")}
     />
+      {showNew ? (
+        <AdminFormDialog label={t("actions.new")} onClose={() => setShowNew(false)} onSubmit={create}>
+          <label className="flex flex-col gap-1">
+            <span className="font-sans text-[11px] font-semibold text-muted-foreground">{t("actions.title")}</span>
+            <input name="banner-title" value={title} onChange={(e) => setTitle(e.target.value)} required className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm" />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="font-sans text-[11px] font-semibold text-muted-foreground">{t("actions.placement")}</span>
+            <select name="banner-placement" value={placement} onChange={(e) => setPlacement(e.target.value as AdminBannerRow["placement"])} className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2 font-sans text-sm">
+              <option value="announcement">announcement</option>
+              <option value="home-hero">home-hero</option>
+              <option value="deal-tile">deal-tile</option>
+            </select>
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="font-sans text-[11px] font-semibold text-muted-foreground">{t("actions.ends")}</span>
+            <input name="banner-ends" type="date" value={endsAt || nextDate()} onChange={(e) => setEndsAt(e.target.value)} className="min-h-9 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm" />
+          </label>
+          {failed ? <p role="alert" className="font-sans text-xs text-destructive">{t("actions.failed")}</p> : null}
+          <DialogButtons busy={busy} busyLabel={t("actions.create")} submitLabel={t("actions.create")} cancelLabel={t("actions.cancel")} onCancel={() => setShowNew(false)} />
+        </AdminFormDialog>
+      ) : null}
+    </>
+  );
+}
+
+function AdminFormDialog({
+  label,
+  onClose,
+  onSubmit,
+  children,
+}: {
+  label: string;
+  onClose: () => void;
+  onSubmit: (event: React.FormEvent) => void;
+  children: React.ReactNode;
+}) {
+  React.useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+      <button
+        type="button"
+        aria-label={label}
+        onClick={onClose}
+        className="absolute inset-0 bg-black/40"
+      />
+      <form
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
+        onSubmit={onSubmit}
+        className="relative flex w-full max-w-sm flex-col gap-3 rounded-[var(--radius-card)] border border-border bg-card p-4 shadow-2xl"
+      >
+        <h2 className="font-display text-lg leading-tight">{label}</h2>
+        {children}
+      </form>
+    </div>
+  );
+}
+
+function DialogButtons({
+  busy,
+  busyLabel,
+  submitLabel,
+  cancelLabel,
+  onCancel,
+}: {
+  busy: boolean;
+  busyLabel: string;
+  submitLabel: string;
+  cancelLabel: string;
+  onCancel: () => void;
+}) {
+  return (
+    <div className="flex justify-end gap-2">
+      <button
+        type="button"
+        onClick={onCancel}
+        className="min-h-9 rounded-full border border-border px-3 font-sans text-xs font-semibold hover:bg-muted"
+      >
+        {cancelLabel}
+      </button>
+      <button
+        type="submit"
+        disabled={busy}
+        className="min-h-9 rounded-full bg-primary px-3.5 font-sans text-xs font-semibold text-primary-foreground hover:brightness-110 disabled:opacity-45"
+      >
+        {busy ? busyLabel : submitLabel}
+      </button>
+    </div>
   );
 }

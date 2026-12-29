@@ -10,6 +10,7 @@ import { formatDate } from "@/lib/format";
 import { BOOKING_STATUS_ORDER } from "@/lib/mock/booking-status";
 import type { BookingStatus } from "@/lib/schemas";
 import type {
+  AdminBookingAttachment,
   AdminBookingDetail,
   AdminBookingOptions,
   AdminBookingPatch,
@@ -91,6 +92,9 @@ function EditForm({
   const [children, setChildren] = React.useState(row.children);
   const [infants, setInfants] = React.useState(row.infants);
   const [totalInput, setTotalInput] = React.useState(String(row.totalCents / 100));
+  const [notes, setNotes] = React.useState(row.notes);
+  const [attachments, setAttachments] = React.useState<AdminBookingAttachment[]>(row.attachments);
+  const [attachmentName, setAttachmentName] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
   const [saving, setSaving] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
@@ -129,6 +133,30 @@ function EditForm({
       after: money(totalCents, locale),
     });
   }
+  if (notes !== row.notes) {
+    changes.push({ key: "notes", before: row.notes || "—", after: notes || "—" });
+  }
+  if (JSON.stringify(attachments) !== JSON.stringify(row.attachments)) {
+    changes.push({
+      key: "attachments",
+      before: String(row.attachments.length),
+      after: String(attachments.length),
+    });
+  }
+
+  function addAttachment() {
+    const name = attachmentName.trim();
+    if (!name) return;
+    setAttachments((current) => [
+      ...current,
+      {
+        id: `att-local-${Date.now().toString(36)}`,
+        name,
+        sizeKb: Math.max(1, Math.round(name.length * 4)),
+      },
+    ]);
+    setAttachmentName("");
+  }
 
   async function save() {
     if (saving || changes.length === 0) return;
@@ -148,6 +176,10 @@ function EditForm({
     if (children !== row.children) patch.children = children;
     if (infants !== row.infants) patch.infants = infants;
     if (totalCents !== row.totalCents) patch.totalCents = totalCents;
+    if (notes !== row.notes) patch.notes = notes;
+    if (JSON.stringify(attachments) !== JSON.stringify(row.attachments)) {
+      patch.attachments = attachments;
+    }
 
     setSaving(true);
     setFailed(false);
@@ -256,6 +288,71 @@ function EditForm({
           <p className="font-sans text-[11px] text-muted-foreground">
             {t("edit.paidNote", { amount: money(row.paidCents, locale) })}
           </p>
+
+          <div className="flex flex-col gap-3 border-t border-border pt-3">
+            <label className="flex flex-col gap-1">
+              <span className="font-sans text-xs font-medium text-muted-foreground">
+                {t("edit.field.notes")}
+              </span>
+              <textarea
+                name="booking-notes"
+                value={notes}
+                onChange={(event) => setNotes(event.target.value)}
+                rows={3}
+                placeholder={t("edit.notesPlaceholder")}
+                className="rounded-[var(--radius-control)] border border-border bg-background px-2.5 py-2 font-sans text-sm focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+              />
+            </label>
+            <div className="flex flex-col gap-2">
+              <span className="font-sans text-xs font-medium text-muted-foreground">
+                {t("edit.field.attachments")}
+              </span>
+              {attachments.length > 0 ? (
+                <ul className="flex flex-col gap-1">
+                  {attachments.map((attachment) => (
+                    <li
+                      key={attachment.id}
+                      className="flex items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border px-2.5 py-1.5 font-sans text-xs"
+                    >
+                      <span className="min-w-0 truncate">{attachment.name}</span>
+                      <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
+                        <span className="tabular">{attachment.sizeKb} KB</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setAttachments((current) =>
+                              current.filter((item) => item.id !== attachment.id),
+                            )
+                          }
+                          aria-label={`${t("edit.attachmentRemove")} ${attachment.name}`}
+                          className="rounded-full px-1.5 text-muted-foreground hover:text-destructive"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  name="booking-attachment"
+                  value={attachmentName}
+                  onChange={(event) => setAttachmentName(event.target.value)}
+                  placeholder={t("edit.attachmentName")}
+                  className="min-h-9 flex-1 rounded-[var(--radius-control)] border border-border bg-background px-2.5 font-sans text-sm focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                />
+                <button
+                  type="button"
+                  onClick={addAttachment}
+                  disabled={!attachmentName.trim()}
+                  className="min-h-9 rounded-full border border-border px-3 font-sans text-xs font-semibold hover:bg-muted disabled:opacity-45"
+                >
+                  {t("edit.attachmentAdd")}
+                </button>
+              </div>
+            </div>
+          </div>
 
           {error ? (
             <p role="alert" className="rounded-[var(--radius-control)] bg-destructive/10 px-3 py-2 font-sans text-xs text-destructive">

@@ -158,12 +158,18 @@ export function adminDepartureCalendar(
 }
 
 export function adminDepartureOptions(db: MockDatabase): AdminDepartureOptions {
-  const tourIds = new Set(db.departures.map((departure) => departure.tourId));
   return {
     tours: db.tours
-      .filter((tour) => tourIds.has(tour.id))
-      .map((tour) => ({ id: tour.id, title: tour.title }))
+      .map((tour) => ({
+        id: tour.id,
+        title: tour.title,
+        durationDays: tour.durationDays,
+        basePriceCents: tour.basePriceCents,
+      }))
       .sort((a, b) => a.title.en.localeCompare(b.title.en)),
+    guides: db.guides
+      .map((guide) => ({ id: guide.id, name: guide.name }))
+      .sort((a, b) => a.name.localeCompare(b.name)),
     today: isoDate(today()),
   };
 }

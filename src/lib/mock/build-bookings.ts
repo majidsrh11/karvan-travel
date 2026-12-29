@@ -55,6 +55,8 @@ export function toBookingRow(db: MockDatabase, booking: Booking): AdminBookingRo
     channel: booking.channel,
     couponCode: booking.couponCode,
     paymentMethod: booking.paymentMethod ?? null,
+    notes: booking.notes ?? "",
+    attachments: booking.attachments ?? [],
     createdAt: booking.createdAt,
     updatedAt: booking.updatedAt,
   };

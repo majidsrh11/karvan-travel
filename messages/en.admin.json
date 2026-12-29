@@ -117,7 +117,18 @@
         "show": "Show",
         "reset": "Reset layout",
         "hidden": "Hidden widgets",
-        "drag": "Drag to rearrange"
+        "drag": "Drag to rearrange",
+        "configure": "Configure widget",
+        "config": {
+          "title": "Configure widget",
+          "titleLabel": "Custom title",
+          "titlePlaceholder": "Leave blank for the default title",
+          "limitLabel": "Rows shown",
+          "limitPlaceholder": "All",
+          "limitHint": "Applies to list widgets. Leave blank to show every row.",
+          "save": "Save",
+          "cancel": "Cancel"
+        }
       }
     },
     "gate": {
@@ -277,7 +288,9 @@
           "unpaid": "Unpaid balance",
           "deposit": "Deposit paid",
           "cancelled": "Cancelled"
-        }
+        },
+        "pin": "Pin view",
+        "unpin": "Unpin view"
       },
       "filters": {
         "search": "Search",
@@ -350,7 +363,11 @@
         "free": "No departure",
         "empty": "No departures in this window",
         "emptyLede": "Move to another month or week.",
-        "unscheduled": "{count} bookings have no departure and cannot sit on the calendar."
+        "unscheduled": "{count} bookings have no departure and cannot sit on the calendar.",
+        "moveHint": "Drag a departure chip to another day to move it.",
+        "moved": "Departure moved to {date}",
+        "moveFailed": "Could not move the departure.",
+        "dragging": "Moving a departure — use the arrows to change month."
       },
       "board": {
         "lede": "Move a booking between statuses with drag and drop or the selector on its card.",
@@ -471,7 +488,12 @@
           "payment": "Payment received",
           "refund": "Refund recorded",
           "invoice": "Invoice issued"
-        }
+        },
+        "notes": "Internal notes",
+        "attachments": "Attachments",
+        "noNotes": "No internal notes yet.",
+        "noAttachments": "No attachments.",
+        "editCustomer": "Edit customer"
       },
       "edit": {
         "title": "Edit {ref}",
@@ -484,7 +506,9 @@
           "children": "Children",
           "infants": "Infants",
           "total": "Total (USD)",
-          "pax": "Party"
+          "pax": "Party",
+          "notes": "Internal notes",
+          "attachments": "Attachments"
         },
         "paidNote": "Already paid: {amount}. The new total cannot be lower than this.",
         "errors": {
@@ -496,7 +520,11 @@
         "noChanges": "Nothing has changed yet.",
         "save": "Save changes",
         "saving": "Saving…",
-        "hint": "Changes are saved in this browser, like the other demo edits."
+        "hint": "Changes are saved in this browser, like the other demo edits.",
+        "notesPlaceholder": "Notes for the team…",
+        "attachmentName": "File name",
+        "attachmentAdd": "Add attachment",
+        "attachmentRemove": "Remove attachment"
       },
       "paymentMethod": {
         "card": "Card",
@@ -562,7 +590,10 @@
       },
       "actions": {
         "refresh": "Refresh",
-        "back": "Back to departures"
+        "back": "Back to departures",
+        "new": "New departure",
+        "edit": "Edit departure",
+        "export": "Export CSV"
       },
       "filters": {
         "search": "Search",
@@ -690,6 +721,37 @@
         "pax": "{count} pax",
         "empty": "No bookings on this departure",
         "emptyLede": "The departure is still open for sale."
+      },
+      "savedViews": {
+        "title": "Views",
+        "save": "Save current view",
+        "namePlaceholder": "Name this view…",
+        "remove": "Remove view",
+        "hint": "Views are saved in this browser."
+      },
+      "edit": {
+        "title": "Edit departure",
+        "lede": "Change the date, capacity, status, guide or price override.",
+        "startDate": "Start date",
+        "capacity": "Capacity",
+        "status": "Status",
+        "guide": "Guide",
+        "noGuide": "No guide",
+        "price": "Price override (USD)",
+        "priceHint": "Leave blank to use the tour base price.",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "cancel": "Cancel",
+        "failed": "Could not save the departure."
+      },
+      "create": {
+        "title": "New departure",
+        "lede": "Schedule a new departure for a tour.",
+        "tour": "Tour",
+        "submit": "Create departure",
+        "submitting": "Creating…",
+        "failed": "Could not create the departure.",
+        "cancel": "Cancel"
       }
     },
     "status": {
@@ -816,6 +878,23 @@
         "marketingOptIn": "Marketing opt-in",
         "save": "Create customer",
         "saving": "Creating..."
+      },
+      "edit": {
+        "action": "Edit customer",
+        "title": "Edit customer",
+        "lede": "Update contact details and tier.",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "email": "Email",
+        "phone": "Phone",
+        "country": "Country (2 letters)",
+        "tier": "Tier",
+        "marketingOptIn": "Marketing opt-in",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "cancel": "Cancel",
+        "failed": "Could not save the customer.",
+        "saved": "Customer saved"
       }
     },
     "ops": {
@@ -1082,7 +1161,8 @@
           "recipient": "Recipient",
           "initial": "Initial",
           "balance": "Balance",
-          "status": "Status"
+          "status": "Status",
+          "actions": "Action"
         },
         "kpis": {
           "total": "Total",
@@ -1098,6 +1178,18 @@
           "summary": "{count} gift cards",
           "emptyTitle": "No gift cards",
           "emptyLede": "No gift cards found."
+        },
+        "actions": {
+          "new": "New gift card",
+          "create": "Create gift card",
+          "creating": "Creating…",
+          "cancel": "Cancel",
+          "recipient": "Recipient",
+          "amount": "Amount (USD)",
+          "design": "Design",
+          "activate": "Activate",
+          "deactivate": "Deactivate",
+          "failed": "Could not save the gift card."
         }
       },
       "referrals": {
@@ -1124,6 +1216,17 @@
           "summary": "{count} referrers",
           "emptyTitle": "No referrals",
           "emptyLede": "No referrals found."
+        },
+        "actions": {
+          "new": "Add referral",
+          "create": "Add referral",
+          "cancel": "Cancel",
+          "referrer": "Referrer name",
+          "code": "Code",
+          "invited": "Invited",
+          "booked": "Booked",
+          "points": "Reward points",
+          "failed": "Could not save the referral."
         }
       },
       "banners": {
@@ -1133,7 +1236,8 @@
           "title": "Title",
           "placement": "Placement",
           "status": "Status",
-          "ends": "Ends"
+          "ends": "Ends",
+          "actions": "Action"
         },
         "active": "Active",
         "inactive": "Inactive",
@@ -1146,6 +1250,17 @@
           "summary": "{count} banners",
           "emptyTitle": "No banners",
           "emptyLede": "No banners found."
+        },
+        "actions": {
+          "new": "New banner",
+          "create": "Create banner",
+          "cancel": "Cancel",
+          "title": "Title",
+          "placement": "Placement",
+          "ends": "Ends",
+          "activate": "Activate",
+          "deactivate": "Deactivate",
+          "failed": "Could not save the banner."
         }
       },
       "payouts": {
@@ -1156,7 +1271,8 @@
           "period": "Period",
           "amount": "Amount",
           "status": "Status",
-          "due": "Due"
+          "due": "Due",
+          "actions": "Action"
         },
         "kpis": {
           "total": "Total",
@@ -1172,6 +1288,16 @@
           "summary": "{count} payouts",
           "emptyTitle": "No payouts",
           "emptyLede": "No payouts found."
+        },
+        "statuses": {
+          "scheduled": "Scheduled",
+          "sent": "Sent",
+          "paid": "Paid"
+        },
+        "actions": {
+          "markSent": "Mark sent",
+          "markPaid": "Mark paid",
+          "failed": "Could not update the payout."
         }
       },
       "financeReport": {
@@ -1190,7 +1316,8 @@
           "revenue": "Revenue",
           "cost": "Cost",
           "margin": "Margin"
-        }
+        },
+        "export": "Export CSV"
       },
       "journal": {
         "title": "Journal",

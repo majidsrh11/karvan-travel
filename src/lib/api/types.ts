@@ -36,6 +36,8 @@ import type {
   AdminDepartureFilters,
   AdminDepartureList,
   AdminDepartureOptions,
+  AdminDeparturePatch,
+  AdminDepartureCreateInput,
   AdminRange,
   AdminSearchResult,
   AdminSearchScope,
@@ -52,6 +54,7 @@ import type {
   AdminStayList,
   AdminStayInput,
   AdminCustomerCreateInput,
+  AdminCustomerPatch,
   AdminSettingsField,
   AdminCustomerList,
   AdminCustomerDetail,
@@ -74,9 +77,18 @@ import type {
   AdminPromotionList,
   AdminPromotionCreateInput,
   AdminGiftCardList,
+  AdminGiftCardCreateInput,
+  AdminGiftCardPatch,
+  AdminGiftCardRow,
   AdminReferralList,
+  AdminReferralRow,
   AdminBannerList,
+  AdminBannerCreateInput,
+  AdminBannerPatch,
+  AdminBannerRow,
   AdminPayoutList,
+  AdminPayoutPatch,
+  AdminPayoutRow,
   AdminFinanceReport,
   AdminJournalList,
   AdminJournalDetail,
@@ -286,6 +298,8 @@ export interface KarvanApi {
       byId(id: string): Promise<AdminDepartureDetail | null>;
       calendar(): Promise<AdminDepartureCalendar>;
       options(): Promise<AdminDepartureOptions>;
+      create(input: AdminDepartureCreateInput): Promise<Departure>;
+      update(id: string, patch: AdminDeparturePatch): Promise<Departure>;
     };
     tours: {
       list(filters?: AdminTourFilters): Promise<AdminTourList>;
@@ -316,6 +330,7 @@ export interface KarvanApi {
       byId(id: string): Promise<AdminCustomerDetail | null>;
       segments(): Promise<AdminCustomerSegments>;
       create(input: AdminCustomerCreateInput): Promise<Customer>;
+      update(id: string, patch: AdminCustomerPatch): Promise<Customer>;
     };
     payments: {
       list(): Promise<AdminPaymentList>;
@@ -357,15 +372,27 @@ export interface KarvanApi {
     };
     giftCards: {
       list(): Promise<AdminGiftCardList>;
+      create(input: AdminGiftCardCreateInput): Promise<GiftCard>;
+      update(id: string, patch: AdminGiftCardPatch): Promise<AdminGiftCardRow>;
     };
     referrals: {
       list(): Promise<AdminReferralList>;
+      create(input: {
+        referrerName: string;
+        code: string;
+        friendsInvited: number;
+        friendsBooked: number;
+        rewardPoints: number;
+      }): Promise<AdminReferralRow>;
     };
     banners: {
       list(): Promise<AdminBannerList>;
+      create(input: AdminBannerCreateInput): Promise<AdminBannerRow>;
+      update(id: string, patch: AdminBannerPatch): Promise<AdminBannerRow>;
     };
     payouts: {
       list(): Promise<AdminPayoutList>;
+      update(id: string, patch: AdminPayoutPatch): Promise<AdminPayoutRow>;
     };
     financeReports: {
       report(): Promise<AdminFinanceReport>;

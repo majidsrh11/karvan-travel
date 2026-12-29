@@ -35,12 +35,20 @@ function normalizeOrder(order: string[] | undefined): DashboardWidgetId[] {
   return [...kept, ...missing];
 }
 
+/** Per-widget options saved by the configure dialog (title override, list length). */
+export interface DashboardWidgetConfig {
+  title?: string;
+  limit?: number;
+}
+
 interface AdminUiState {
   collapsed: boolean;
   range: AdminRange;
   compare: boolean;
   widgetOrder: DashboardWidgetId[];
   hiddenWidgets: DashboardWidgetId[];
+  widgetConfigs: Partial<Record<DashboardWidgetId, DashboardWidgetConfig>>;
+  setWidgetConfig: (id: DashboardWidgetId, config: DashboardWidgetConfig) => void;
   toggleCollapsed: () => void;
   setRange: (range: AdminRange) => void;
   setCompare: (compare: boolean) => void;
@@ -58,6 +66,19 @@ export const useAdminUi = create<AdminUiState>()(
       compare: true,
       widgetOrder: [...DASHBOARD_WIDGETS],
       hiddenWidgets: [],
+      widgetConfigs: {},
+      setWidgetConfig: (id, config) =>
+        set((state) => {
+          const next = { ...state.widgetConfigs };
+          const title = config.title?.trim();
+          const limit =
+            config.limit && Number.isFinite(config.limit) && config.limit > 0
+              ? Math.floor(config.limit)
+              : undefined;
+          if (!title && !limit) delete next[id];
+          else next[id] = { ...(title ? { title } : {}), ...(limit ? { limit } : {}) };
+          return { widgetConfigs: next };
+        }),
       toggleCollapsed: () => set((state) => ({ collapsed: !state.collapsed })),
       setRange: (range) => set({ range }),
       setCompare: (compare) => set({ compare }),
@@ -86,7 +107,8 @@ export const useAdminUi = create<AdminUiState>()(
             ? state.hiddenWidgets.filter((item) => item !== id)
             : [...state.hiddenWidgets, id],
         })),
-      resetWidgets: () => set({ widgetOrder: [...DASHBOARD_WIDGETS], hiddenWidgets: [] }),
+      resetWidgets: () =>
+        set({ widgetOrder: [...DASHBOARD_WIDGETS], hiddenWidgets: [], widgetConfigs: {} }),
     }),
     {
       name: "karvan-admin-ui",
@@ -98,6 +120,11 @@ export const useAdminUi = create<AdminUiState>()(
           widgetOrder: normalizeOrder(saved.widgetOrder),
           hiddenWidgets: (saved.hiddenWidgets ?? []).filter((id): id is DashboardWidgetId =>
             (DASHBOARD_WIDGETS as readonly string[]).includes(id),
+          ),
+          widgetConfigs: Object.fromEntries(
+            Object.entries(saved.widgetConfigs ?? {}).filter(([id]) =>
+              (DASHBOARD_WIDGETS as readonly string[]).includes(id),
+            ),
           ),
         };
       },

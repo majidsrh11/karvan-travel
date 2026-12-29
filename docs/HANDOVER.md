@@ -3,9 +3,9 @@
 Everything a fresh session needs to continue. Updated at the **close of Phase 7**:
 the ops-console shell, dashboard, bookings, departures, tours, catalog
 (destinations/extras/stays), customers, finance, leads, reviews/support, partners,
-marketing, content, reports and settings are built and verified (179/179 QA
-checks clean, 132 tests). Phase 7 remaining gaps are listed as `[~]` in `PLAN.md`;
-the next phase is Phase 8 (Polish & QA).
+marketing, content, reports and settings are built and verified (203/203 QA
+checks clean, 132 tests). Phase 7 has no remaining `[~]` gaps in `PLAN.md`; the
+next phase is Phase 8 (Polish & QA).
 Update this file at the end of every phase.
 
 - **Repo**: `https://github.com/majidsrh11/karvan-travel` (public, branch `main`)
@@ -449,3 +449,44 @@ committed as `feat(phase-5): …` and pushed.
 - Messages: `admin.destinations/extras/stays` in both locales.
 - Checks: typecheck 0, lint 0, tests 132 pass, build 0, QA baseline 179/179 still green.
 - Honest gaps: read-only (no edit/create); destination detail shows tours/stays/revenue but no climate editor; extras/stays have no detail routes.
+
+## Phase 7 closed — 2026-12-29
+
+All remaining `[~]` gaps in `PLAN.md` were closed in one session:
+
+- **Dashboard widgets:** each widget menu has a Configure dialog (custom title +
+  row limit for list widgets), saved in the `karvan-admin-ui` store; Reset layout
+  clears it. `src/stores/admin-store.ts`, `dashboard-view.tsx`.
+- **Bookings:** saved views can be pinned (sorted first, `admin-bookings-store`);
+  booking calendar chips drag to another day (move the departure through the
+  departures overlay; arrows change month while dragging); edit form has internal
+  notes + attachments (new optional `notes` / `attachments` on `Booking`); the
+  booking detail customer card has an Edit customer dialog shared with the
+  customer profile (`customers.update` through the customer overlay).
+- **Departures:** edit dialog on the detail page (start date, capacity, status,
+  guide, price override), `/admin/departures/new` create page, saved views + CSV
+  export on the list; all writes persist through the new `karvan:admin-departures`
+  overlay and are read by the bookings calendar/options too.
+- **Finance:** payouts list has status actions (scheduled → sent → paid, persisted
+  in `karvan:admin-payouts`); finance report has a CSV export; invoice create now
+  persists in `karvan:admin-invoices` (closes the L-057 gap).
+- **Marketing:** gift cards (create + activate/deactivate), referrals (create),
+  banners (create + activate/deactivate), each persisted in its own overlay key.
+- **Messages:** all new keys in `messages/{en,fa}.admin.json` (deep-merged, L-063).
+- **QA:** `scripts/qa-phase7.mjs` now runs 203 checks (widget configure, pin view,
+  notes/attachments, customer edit from booking, calendar drag move, departure
+  create/edit/saved view, payout action, report export, gift card/referral/banner
+  create) → `203/203 checks clean`, `QA_EXIT=0`.
+- **Checks:** typecheck 0, lint 0, `KARVAN_MOCK_INSTANT=1 pnpm test:run` 132 pass
+  (one build-departures test updated: options now list every tour + guide for the
+  forms), build 0.
+- **Lessons:** L-064 added (App Router restores cached route state after
+  `router.push`, so a tabbed detail returned on its old tab and QA had to click
+  Overview). Total: 64.
+- **UpFork drafts:** Batch 2 (L-062, L-063, L-002, L-003, L-005, L-007, L-009,
+  L-010, L-011, L-012) is still unsent. `search_lessons` ran for every topic (no
+  exact match), but every `draft_lesson` call on 2026-12-29 10:30 UTC returned
+  "10 lesson drafts without a product in a day is the most for one account …
+  Try again tomorrow" although `my_lesson_drafts` showed `today: 0, waiting: 0`
+  (earlier drafts were created 2026-12-28 16:31 UTC). Retry after that 24h window
+  and include L-064; see `docs/lessons/DRAFT-QUEUE.md`.

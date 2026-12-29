@@ -4,11 +4,10 @@ A bilingual (English / Persian) booking website, traveller account area and
 operations console for travel agencies and tour operators. Built with Next.js 16
 (App Router), React 19, TypeScript and Tailwind CSS v4.
 
-> **Status: work in progress.** Phases 0–6 of 8 are complete and Phase 7 (ops
-> console) has its shell, dashboard, bookings module and departures module. The
-> other ops modules (tours, finance, settings, …) are the next step. See
-> [`docs/HANDOVER.md`](docs/HANDOVER.md) for exactly what exists, what is
-> missing and what to do next, and [`PLAN.md`](PLAN.md) for the checklist.
+> **Status: work in progress.** Phases 0–7 of 8 are complete: the public site,
+> checkout, traveller area and the full ops console (`/admin`). The next phase is
+> Phase 8 (Polish & QA). See [`docs/HANDOVER.md`](docs/HANDOVER.md) for exactly
+> what exists and what to do next, and [`PLAN.md`](PLAN.md) for the checklist.
 
 ## Quick start
 

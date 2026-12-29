@@ -122,11 +122,11 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
       pipeline donut, conversion funnel, top destinations (bubble map + ranked list),
       top tours table, occupancy heatmap, action center, channel performance,
       recent activity, team on duty. All figures computed from the seeded db
-- `[~]` Shell gaps: quick create opens all five targets (booking, tour, customer, promotion,
+- [x] Shell gaps: quick create opens all five targets (booking, tour, customer, promotion,
       invoice); global search opens bookings, customers, tours and invoices; `/admin/reports`
-      is a live hub. Dashboard widgets reorder by drag or menu, hide, and reset (persisted in
-      this browser). Remaining gap: per-widget menus have no configure dialog yet.
-- [~] Bookings module (brief §10.2: list/calendar/board/new/[ref]/[ref]/edit)
+      is a live hub. Dashboard widgets reorder by drag or menu, hide, reset, and configure
+      (custom title + row limit) from their menu (persisted in this browser).
+- [x] Bookings module (brief §10.2: list/calendar/board/new/[ref]/[ref]/edit)
   - [x] List `/admin/bookings`: shared sortable DataTable + cards on mobile, 25-row pagination,
         saved views (4 built-in + user views persisted in this browser), status/channel/payment/
         tour filters, debounced search, CSV export, side-peek drawer
@@ -137,12 +137,13 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
   - [x] Create `/admin/bookings/new`: four-step wizard (tour + departure, customer, party + price
         with suggested total, review) writing through the booking overlay
   - [x] Detail `/admin/bookings/[ref]`: summary cards + tabs (overview, travelers, payments,
-        activity timeline), traveler passports, payments/refunds/invoices
-  - [x] Edit `/admin/bookings/[ref]/edit`: status, departure, party, total with a live summary of
-        changes and validation against the paid amount
-  - `[~]` Gaps: per-view pinning, drag across months and editing the
-        customer record are not built; booking notes/attachments have no field in the schema.
-        Bulk actions (status, reminder, CSV export) and the column chooser are done
+        activity timeline), traveler passports, payments/refunds/invoices, internal notes and
+        attachments, and an Edit customer dialog that writes the customer overlay
+  - [x] Edit `/admin/bookings/[ref]/edit`: status, departure, party, total, notes and
+        attachments with a live summary of changes and validation against the paid amount
+  - [x] Saved views can be pinned (sorted first); booking calendar chips drag to another day
+        (and month via the arrows) to move a departure; bulk actions (status, reminder, CSV
+        export) and the column chooser are done
 - [x] Departures module (brief §10.2: list/calendar/[id])
   - [x] List `/admin/departures`: shared DataTable + cards on mobile, 25-row pagination,
         debounced search (tour, destination, id), status chips with stable counts, tour and
@@ -150,14 +151,17 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
   - [x] Calendar `/admin/departures/calendar`: month / week / 8-week timeline, opens on the
         next departure, chips link to the detail, booked-value footnote
   - [x] Detail `/admin/departures/[id]`: stats, capacity panel (sold/held/remaining), trip
-        panel, passenger manifest with passport gaps flagged, bookings on the departure
-  - [~] Gaps: read-only (no edit or guide assignment); no departure create; no saved views
-        or CSV for this module
+        panel, passenger manifest with passport gaps flagged, bookings on the departure, and
+        an edit dialog (start date, capacity, status, guide, price override)
+  - [x] Create `/admin/departures/new`; saved views and CSV export on the list
 - [x] Tours (list, builder wizard, overview)
 - [x] Destinations, extras, stays (list + destination detail; create/edit dialogs persist through the overlay)
 - [x] Customers + segments (list, detail, segments; quick-create at `/admin/customers/new`)
-- [x] Finance (payments, refunds, invoices list/detail/new; payouts & reports pending)
-- [x] Promotions, gift cards, referrals, banners (promotions list + new; others read-only)
+- [x] Finance: payments, refunds, invoices list/detail/new (invoices persist in the overlay),
+      payouts with status actions (scheduled → sent → paid, persisted), finance report with CSV
+      export
+- [x] Promotions, gift cards, referrals, banners: promotion create, gift card create and
+      activate/deactivate, referral create, banner create and activate/deactivate
 - [x] Leads pipeline + proposal builder (pipeline list, lead detail with proposal draft)
 - [x] Reviews moderation, support inbox (approve/hide, ticket list + detail with reply)
 - [x] Suppliers, guides, agents (lists; supplier detail)

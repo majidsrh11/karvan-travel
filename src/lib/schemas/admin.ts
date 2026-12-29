@@ -153,6 +153,12 @@ export interface AdminTeamMember {
 
 /* ----------------------------------------------------------- bookings module */
 
+export interface AdminBookingAttachment {
+  id: string;
+  name: string;
+  sizeKb: number;
+}
+
 export type AdminBookingChannel = "direct" | "organic" | "paid" | "agent" | "referral";
 export type AdminBookingPaymentState = "paid" | "partial" | "unpaid";
 
@@ -181,6 +187,8 @@ export interface AdminBookingRow {
   channel: AdminBookingChannel;
   couponCode: string | null;
   paymentMethod: PaymentMethod | null;
+  notes: string;
+  attachments: AdminBookingAttachment[];
   createdAt: string;
   updatedAt: string;
 }
@@ -327,6 +335,8 @@ export interface AdminBookingPatch {
   children?: number;
   infants?: number;
   totalCents?: number;
+  notes?: string;
+  attachments?: AdminBookingAttachment[];
 }
 
 /* --------------------------------------------------------- departures module */
@@ -397,8 +407,27 @@ export interface AdminDepartureCalendar {
 }
 
 export interface AdminDepartureOptions {
-  tours: { id: string; title: Localized }[];
+  tours: { id: string; title: Localized; durationDays: number; basePriceCents: number }[];
+  guides: { id: string; name: string }[];
   today: string;
+}
+
+/** Fields the departure edit form can change; `priceCents: null` removes the override. */
+export interface AdminDeparturePatch {
+  startDate?: string;
+  capacity?: number;
+  status?: DepartureStatus;
+  guideId?: string | null;
+  priceCents?: number | null;
+}
+
+export interface AdminDepartureCreateInput {
+  tourId: string;
+  startDate: string;
+  capacity: number;
+  status?: DepartureStatus;
+  guideId?: string | null;
+  priceCents?: number | null;
 }
 
 export type AdminDeparturePassengerKind = "adult" | "child" | "infant";
@@ -699,6 +728,16 @@ export interface AdminCustomerCreateInput {
   marketingOptIn: boolean;
 }
 
+export interface AdminCustomerPatch {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  country?: string;
+  phone?: string;
+  tier?: Tier;
+  marketingOptIn?: boolean;
+}
+
 /* ----------------------------------------------------------- finance module */
 
 export type AdminPaymentStatus = "pending" | "succeeded" | "failed" | "refunded";
@@ -945,6 +984,14 @@ export interface AdminGiftCardList {
   filteredTotal: number;
   kpis: { total: number; active: number; outstandingCents: number };
 }
+export interface AdminGiftCardCreateInput {
+  recipientName: string;
+  initialCents: number;
+  design: string;
+}
+export interface AdminGiftCardPatch {
+  status?: AdminGiftCardRow["status"];
+}
 
 export interface AdminReferralRow {
   id: string;
@@ -972,6 +1019,14 @@ export interface AdminBannerList {
   rows: AdminBannerRow[];
   filteredTotal: number;
 }
+export interface AdminBannerCreateInput {
+  placement: AdminBannerRow["placement"];
+  title: string;
+  endsAt: string;
+}
+export interface AdminBannerPatch {
+  active?: boolean;
+}
 
 export interface AdminPayoutRow {
   id: string;
@@ -985,6 +1040,9 @@ export interface AdminPayoutList {
   rows: AdminPayoutRow[];
   filteredTotal: number;
   kpis: { total: number; scheduled: number; paidCents: number };
+}
+export interface AdminPayoutPatch {
+  status?: AdminPayoutRow["status"];
 }
 
 export interface AdminFinanceReport {

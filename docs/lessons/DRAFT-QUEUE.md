@@ -16,8 +16,9 @@ from `docs/LESSONS.md` (or `docs/lessons/LESSONS.md`), and use the title, rule,
 ### Batch 1 (2026-12-28) — drafted 2026-12-28, waiting for the user (10 of 10 today)
 L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-059, L-060, L-061
 
-### Batch 2 (next session, first items)
-L-062, L-063, L-002, L-003, L-005, L-007, L-009, L-010, L-011, L-012
+### Batch 2 (2026-12-29) — BLOCKED by UpFork daily cap, retry after the 24h window
+L-062, L-063, L-002, L-003, L-005, L-007, L-009, L-010, L-011, L-012, L-064
+(Tried 2026-12-29 10:30 UTC: every draft_lesson returned "10 lesson drafts without a product in a day is the most for one account … Try again tomorrow", even though `my_lesson_drafts` showed `today: 0, waiting: 0`. Topic searches for all 11 ran and returned no exact match, so send these first next session. L-064 is new from the 2026-12-29 session.)
 
 ### Batch 3
 L-013, L-014, L-015, L-017, L-019, L-020, L-021, L-022, L-023, L-024

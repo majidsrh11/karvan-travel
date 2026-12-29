@@ -14,8 +14,14 @@ import type {
   WishlistCollection,
   WishlistItem,
 } from "@/lib/schemas/account";
-import type { Booking, Coupon, Customer, Destination, Extra, Invoice, Lead, Notification, Refund, Review, Stay, Tour, Traveler } from "@/lib/schemas";
+import type { Booking, Coupon, Customer, Departure, Destination, Extra, GiftCard, Invoice, Lead, Notification, Refund, Review, Stay, Tour, Traveler } from "@/lib/schemas";
 import type { AdminSettingsField } from "@/lib/schemas/admin";
+import type {
+  AdminBannerRow,
+  AdminGiftCardRow,
+  AdminPayoutRow,
+  AdminReferralRow,
+} from "@/lib/schemas/admin";
 import { getDatabase } from "@/lib/mock/db";
 import type { MockDatabase } from "@/lib/mock/db";
 import { buildAdminDashboard, searchAdmin } from "@/lib/mock/build-admin";
@@ -88,9 +94,15 @@ import { calculateRefund, fareAdjustment, slugify } from "@/lib/account/logic";
 import {
   ACCOUNT_KEYS,
   ADMIN_SETTINGS_KEY,
+  BANNERS_KEY,
   CUSTOMERS_KEY,
+  DEPARTURES_KEY,
   DESTINATIONS_KEY,
   EXTRAS_KEY,
+  GIFTCARDS_KEY,
+  INVOICES_KEY,
+  PAYOUTS_KEY,
+  REFERRALS_KEY,
   STAYS_KEY,
   addDeletedId,
   addLeadOverlay,
@@ -152,6 +164,23 @@ function mergedCatalogDb(): MockDatabase {
     extras: mergeRows(db.extras, readOverlay<Extra>(EXTRAS_KEY)),
     stays: mergeRows(db.stays, readOverlay<Stay>(STAYS_KEY)),
   };
+}
+
+/** Seed departures overwritten by console edits and new departures. */
+function mergedDeparturesDb(): MockDatabase {
+  const db = getDatabase();
+  return {
+    ...db,
+    // Customer edits from a booking card must show on the booking detail too.
+    customers: mergeRows(db.customers, readOverlay<Customer>(CUSTOMERS_KEY)),
+    departures: mergeRows(db.departures, readOverlay<Departure>(DEPARTURES_KEY)),
+  };
+}
+
+/** Seed invoices plus the ones created in the console (L-057). */
+function mergedInvoicesDb(): MockDatabase {
+  const db = getDatabase();
+  return { ...db, invoices: mergeRows(db.invoices, readOverlay<Invoice>(INVOICES_KEY)) };
 }
 
 /** Seed + persisted tours, minus archived ones (L-040). */
@@ -1028,22 +1057,22 @@ export const mockAdapter: KarvanApi = {
       async list(filters = {}) {
         // Overlay bookings made in `/checkout` or in the ops wizard show up here
         // too (L-040).
-        return clone(listAdminBookings(getDatabase(), mergedBookings(), filters));
+        return clone(listAdminBookings(mergedDeparturesDb(), mergedBookings(), filters));
       },
       async byRef(ref) {
         return clone(
-          adminBookingDetail(getDatabase(), mergedBookings(), mergedRefunds(), ref),
+          adminBookingDetail(mergedDeparturesDb(), mergedBookings(), mergedRefunds(), ref),
         );
       },
       async options() {
-        return clone(adminBookingOptions(getDatabase()));
+        return clone(adminBookingOptions(mergedDeparturesDb()));
       },
       async calendar() {
-        return clone(adminBookingCalendar(getDatabase(), mergedBookings()));
+        return clone(adminBookingCalendar(mergedDeparturesDb(), mergedBookings()));
       },
       async create(input) {
         loadOverlays();
-        const db = getDatabase();
+        const db = mergedDeparturesDb();
         if (!db.tours.some((tour) => tour.id === input.tourId)) {
           throw new Error(`Unknown tour ${input.tourId}`);
         }
@@ -1089,26 +1118,72 @@ export const mockAdapter: KarvanApi = {
           ...(patch.totalCents !== undefined
             ? { totalCents: Math.max(0, Math.round(patch.totalCents)) }
             : {}),
+          ...(patch.notes !== undefined ? { notes: patch.notes } : {}),
+          ...(patch.attachments !== undefined ? { attachments: patch.attachments } : {}),
           updatedAt: new Date().toISOString(),
         };
         bookingsOverlay.set(updated.id, updated);
         upsertBookingOverlay(updated);
-        return clone(toBookingRow(getDatabase(), updated));
+        return clone(toBookingRow(mergedDeparturesDb(), updated));
       },
     },
     departures: {
       async list(filters = {}) {
         // Bookings made in the wizard count toward a departure's booked value.
-        return clone(listAdminDepartures(getDatabase(), mergedBookings(), filters));
+        return clone(listAdminDepartures(mergedDeparturesDb(), mergedBookings(), filters));
       },
       async byId(id) {
-        return clone(adminDepartureDetail(getDatabase(), mergedBookings(), id));
+        return clone(adminDepartureDetail(mergedDeparturesDb(), mergedBookings(), id));
       },
       async calendar() {
-        return clone(adminDepartureCalendar(getDatabase(), mergedBookings()));
+        return clone(adminDepartureCalendar(mergedDeparturesDb(), mergedBookings()));
       },
       async options() {
-        return clone(adminDepartureOptions(getDatabase()));
+        return clone(adminDepartureOptions(mergedDeparturesDb()));
+      },
+      async create(input) {
+        const db = mergedDeparturesDb();
+        if (!db.tours.some((tour) => tour.id === input.tourId)) {
+          throw new Error(`Unknown tour ${input.tourId}`);
+        }
+        const departure: Departure = {
+          id: `dep-local-${Date.now().toString(36)}`,
+          tourId: input.tourId,
+          startDate: input.startDate,
+          capacity: Math.max(1, Math.round(input.capacity)),
+          sold: 0,
+          held: 0,
+          waitlist: 0,
+          priceCents:
+            input.priceCents === undefined || input.priceCents === null
+              ? null
+              : Math.max(0, Math.round(input.priceCents)),
+          status: input.status ?? "on-request",
+          guideId: input.guideId ?? null,
+        };
+        upsertOverlay(DEPARTURES_KEY, departure);
+        return clone(departure);
+      },
+      async update(id, patch) {
+        const existing = mergedDeparturesDb().departures.find((row) => row.id === id);
+        if (!existing) throw new Error(`Unknown departure ${id}`);
+        const updated: Departure = {
+          ...existing,
+          ...(patch.startDate !== undefined ? { startDate: patch.startDate } : {}),
+          ...(patch.capacity !== undefined
+            ? { capacity: Math.max(1, Math.round(patch.capacity)) }
+            : {}),
+          ...(patch.status !== undefined ? { status: patch.status } : {}),
+          ...(patch.guideId !== undefined ? { guideId: patch.guideId } : {}),
+          ...(patch.priceCents !== undefined
+            ? {
+                priceCents:
+                  patch.priceCents === null ? null : Math.max(0, Math.round(patch.priceCents)),
+              }
+            : {}),
+        };
+        upsertOverlay(DEPARTURES_KEY, updated);
+        return clone(updated);
       },
     },
     tours: {
@@ -1243,6 +1318,24 @@ export const mockAdapter: KarvanApi = {
         upsertOverlay(CUSTOMERS_KEY, customer);
         return clone(customer);
       },
+      async update(id, patch) {
+        const existing = mergedCustomersDb().customers.find((row) => row.id === id);
+        if (!existing) throw new Error(`Unknown customer ${id}`);
+        const updated: Customer = {
+          ...existing,
+          ...(patch.firstName !== undefined ? { firstName: patch.firstName.trim() } : {}),
+          ...(patch.lastName !== undefined ? { lastName: patch.lastName.trim() } : {}),
+          ...(patch.email !== undefined ? { email: patch.email.trim() } : {}),
+          ...(patch.country !== undefined
+            ? { country: patch.country.trim().toUpperCase().slice(0, 2) }
+            : {}),
+          ...(patch.phone !== undefined ? { phone: patch.phone.trim() } : {}),
+          ...(patch.tier !== undefined ? { tier: patch.tier } : {}),
+          ...(patch.marketingOptIn !== undefined ? { marketingOptIn: patch.marketingOptIn } : {}),
+        };
+        upsertOverlay(CUSTOMERS_KEY, updated);
+        return clone(updated);
+      },
     },
     payments: {
       async list() {
@@ -1256,13 +1349,13 @@ export const mockAdapter: KarvanApi = {
     },
     invoices: {
       async list() {
-        return clone(listAdminInvoices(getDatabase()));
+        return clone(listAdminInvoices(mergedInvoicesDb()));
       },
       async byId(id) {
-        return clone(adminInvoiceDetail(getDatabase(), id));
+        return clone(adminInvoiceDetail(mergedInvoicesDb(), id));
       },
       async create(input) {
-        const db = getDatabase();
+        const db = mergedInvoicesDb();
         const now = new Date().toISOString();
         const invoice: Invoice = {
           id: `inv-local-${Date.now().toString(36)}`,
@@ -1274,7 +1367,7 @@ export const mockAdapter: KarvanApi = {
           dueDate: input.dueDate,
           issuedAt: now,
         };
-        db.invoices.push(invoice);
+        upsertOverlay(INVOICES_KEY, invoice);
         return clone(invoice);
       },
     },
@@ -1350,27 +1443,139 @@ export const mockAdapter: KarvanApi = {
     },
     giftCards: {
       async list() {
-        return clone(listAdminGiftCards(getDatabase()));
+        const base = listAdminGiftCards(getDatabase());
+        const rows = mergeRows(base.rows, readOverlay<AdminGiftCardRow>(GIFTCARDS_KEY));
+        return clone({
+          rows,
+          filteredTotal: rows.length,
+          kpis: {
+            total: rows.length,
+            active: rows.filter((row) => row.status === "active").length,
+            outstandingCents: rows.reduce((sum, row) => sum + row.balanceCents, 0),
+          },
+        });
+      },
+      async create(input) {
+        const now = new Date().toISOString();
+        const card: GiftCard = {
+          id: `gc-local-${Date.now().toString(36)}`,
+          code: `KRN-GC-${Date.now().toString(36).slice(-5).toUpperCase()}`,
+          initialCents: Math.max(0, Math.round(input.initialCents)),
+          balanceCents: Math.max(0, Math.round(input.initialCents)),
+          design: input.design.trim() || "classic",
+          recipientName: input.recipientName.trim(),
+          senderName: "Karvan Ops",
+          status: "active",
+          createdAt: now,
+        };
+        upsertOverlay(GIFTCARDS_KEY, card);
+        return clone(card);
+      },
+      async update(id, patch) {
+        const base = listAdminGiftCards(getDatabase());
+        const rows = mergeRows(base.rows, readOverlay<AdminGiftCardRow>(GIFTCARDS_KEY));
+        const existing = rows.find((row) => row.id === id);
+        if (!existing) throw new Error(`Unknown gift card ${id}`);
+        const updated: AdminGiftCardRow = {
+          ...existing,
+          ...(patch.status !== undefined ? { status: patch.status } : {}),
+        };
+        upsertOverlay(GIFTCARDS_KEY, updated);
+        return clone(updated);
       },
     },
     referrals: {
       async list() {
-        return clone(listAdminReferrals(getDatabase()));
+        const base = listAdminReferrals(getDatabase());
+        const rows = mergeRows(base.rows, readOverlay<AdminReferralRow>(REFERRALS_KEY));
+        return clone({
+          rows,
+          filteredTotal: rows.length,
+          kpis: {
+            total: rows.length,
+            booked: rows.reduce((sum, row) => sum + row.friendsBooked, 0),
+            points: rows.reduce((sum, row) => sum + row.rewardPoints, 0),
+          },
+        });
+      },
+      async create(input) {
+        const row: AdminReferralRow = {
+          id: `ref-local-${Date.now().toString(36)}`,
+          referrerName: input.referrerName.trim(),
+          code: input.code.trim().toUpperCase(),
+          friendsInvited: Math.max(0, Math.round(input.friendsInvited)),
+          friendsBooked: Math.max(0, Math.round(input.friendsBooked)),
+          rewardPoints: Math.max(0, Math.round(input.rewardPoints)),
+        };
+        upsertOverlay(REFERRALS_KEY, row);
+        return clone(row);
       },
     },
     banners: {
       async list() {
-        return clone(listAdminBanners(getDatabase()));
+        const base = listAdminBanners(getDatabase());
+        const rows = mergeRows(base.rows, readOverlay<AdminBannerRow>(BANNERS_KEY));
+        return clone({ rows, filteredTotal: rows.length });
+      },
+      async create(input) {
+        const row: AdminBannerRow = {
+          id: `ban-local-${Date.now().toString(36)}`,
+          placement: input.placement,
+          title: input.title.trim(),
+          active: true,
+          startsAt: new Date().toISOString(),
+          endsAt: input.endsAt,
+        };
+        upsertOverlay(BANNERS_KEY, row);
+        return clone(row);
+      },
+      async update(id, patch) {
+        const base = listAdminBanners(getDatabase());
+        const rows = mergeRows(base.rows, readOverlay<AdminBannerRow>(BANNERS_KEY));
+        const existing = rows.find((row) => row.id === id);
+        if (!existing) throw new Error(`Unknown banner ${id}`);
+        const updated: AdminBannerRow = {
+          ...existing,
+          ...(patch.active !== undefined ? { active: patch.active } : {}),
+        };
+        upsertOverlay(BANNERS_KEY, updated);
+        return clone(updated);
       },
     },
     payouts: {
       async list() {
-        return clone(listAdminPayouts(getDatabase()));
+        const base = listAdminPayouts(getDatabase());
+        const rows = mergeRows(base.rows, readOverlay<AdminPayoutRow>(PAYOUTS_KEY));
+        return clone({
+          rows,
+          filteredTotal: rows.length,
+          kpis: {
+            total: rows.length,
+            scheduled: rows.filter((row) => row.status === "scheduled").length,
+            paidCents: rows
+              .filter((row) => row.status === "paid")
+              .reduce((sum, row) => sum + row.amountCents, 0),
+          },
+        });
+      },
+      async update(id, patch) {
+        const base = listAdminPayouts(getDatabase());
+        const rows = mergeRows(base.rows, readOverlay<AdminPayoutRow>(PAYOUTS_KEY));
+        const existing = rows.find((row) => row.id === id);
+        if (!existing) throw new Error(`Unknown payout ${id}`);
+        const updated: AdminPayoutRow = {
+          ...existing,
+          ...(patch.status !== undefined ? { status: patch.status } : {}),
+        };
+        upsertOverlay(PAYOUTS_KEY, updated);
+        return clone(updated);
       },
     },
     financeReports: {
       async report() {
-        return clone(adminFinanceReport(getDatabase()));
+        return clone(
+          adminFinanceReport({ ...getDatabase(), bookings: mergedBookings() }),
+        );
       },
     },
     content: {

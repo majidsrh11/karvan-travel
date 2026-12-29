@@ -281,6 +281,12 @@ export const bookingSchema = z.object({
   extraIds: z.array(z.string()).optional(),
   /** Set when the traveler cancels the booking from the account area. */
   cancellationReason: z.string().optional(),
+  /** Internal ops note added in the admin booking edit form. */
+  notes: z.string().optional(),
+  /** File references attached to the booking in the ops console (demo: name + size only). */
+  attachments: z
+    .array(z.object({ id: z.string(), name: z.string(), sizeKb: z.number().int().min(0) }))
+    .optional(),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
 });

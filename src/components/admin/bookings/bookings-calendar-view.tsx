@@ -41,6 +41,8 @@ export function BookingsCalendarView() {
 
   const [mode, setMode] = React.useState<CalendarMode>("month");
   const [anchor, setAnchor] = React.useState<string | null>(null);
+  const [dragId, setDragId] = React.useState<string | null>(null);
+  const [moveNotice, setMoveNotice] = React.useState<string | null>(null);
 
   const query = useAdminQuery<AdminBookingCalendar | null>(async () => {
     if (!hydrated) return null;
@@ -103,16 +105,50 @@ export function BookingsCalendarView() {
     else setAnchor(addDaysISO(today, direction * 28));
   }
 
+  async function moveDeparture(departureId: string, date: string) {
+    const departure = data.departures.find((row) => row.id === departureId);
+    if (!departure || departure.startDate === date) return;
+    try {
+      await api.admin.departures.update(departureId, { startDate: date });
+      setMoveNotice(t("calendar.moved", { date: formatDate(date, locale, { style: "short" }) }));
+      query.reload();
+    } catch {
+      setMoveNotice(t("calendar.moveFailed"));
+    }
+  }
+
+  function dayDropProps(cell: string) {
+    return {
+      onDragOver: (event: React.DragEvent) => {
+        if (dragId) event.preventDefault();
+      },
+      onDrop: (event: React.DragEvent) => {
+        event.preventDefault();
+        const id = dragId ?? event.dataTransfer.getData("text/plain");
+        setDragId(null);
+        if (id) void moveDeparture(id, cell);
+      },
+    };
+  }
+
   function departureChip(departure: AdminBookingCalendarDeparture) {
     return (
       <span
         key={departure.id}
+        draggable
+        onDragStart={(event) => {
+          setDragId(departure.id);
+          event.dataTransfer.effectAllowed = "move";
+          event.dataTransfer.setData("text/plain", departure.id);
+        }}
+        onDragEnd={() => setDragId(null)}
+        data-departure-id={departure.id}
         title={`${departure.tourTitle[locale === "fa" ? "fa" : "en"]} · ${t("calendar.seats", {
           sold: departure.sold,
           capacity: departure.capacity,
         })}`}
         className={cn(
-          "block truncate rounded-[4px] px-1 py-0.5 text-[10px] font-medium",
+          "block cursor-grab truncate rounded-[4px] px-1 py-0.5 text-[10px] font-medium active:cursor-grabbing",
           departure.status === "sold-out"
             ? "bg-destructive/10 text-destructive"
             : departure.status === "few-seats"
@@ -198,6 +234,19 @@ export function BookingsCalendarView() {
         <p className="font-display text-xl leading-tight">
           {mode === "month" ? monthLabel : mode === "week" ? weekLabel : t("calendar.window")}
         </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-sans text-[11px] text-muted-foreground">{t("calendar.moveHint")}</p>
+          {dragId ? (
+            <p role="status" className="font-sans text-[11px] font-semibold text-primary">
+              {t("calendar.dragging")}
+            </p>
+          ) : null}
+          {moveNotice ? (
+            <p role="status" className="font-sans text-[11px] font-semibold text-primary">
+              {moveNotice}
+            </p>
+          ) : null}
+        </div>
 
         {mode === "month" ? (
           <div className="relative overflow-x-auto">
@@ -219,10 +268,13 @@ export function BookingsCalendarView() {
                   return (
                     <div
                       key={cell}
+                      data-day={cell}
+                      {...dayDropProps(cell)}
                       className={cn(
                         "flex min-h-20 flex-col gap-0.5 rounded-[var(--radius-control)] border p-1",
                         inMonth ? "border-border bg-card" : "border-border/40 bg-muted/20",
                         cell === data.today && "border-primary",
+                        dragId && "border-dashed border-primary/50",
                       )}
                     >
                       <span
@@ -255,9 +307,12 @@ export function BookingsCalendarView() {
               return (
                 <div
                   key={day}
+                  data-day={day}
+                  {...dayDropProps(day)}
                   className={cn(
                     "flex min-w-0 flex-col gap-1.5 rounded-[var(--radius-card)] border border-border p-2",
                     day === data.today && "border-primary bg-primary-soft/20",
+                    dragId && "border-dashed border-primary/50",
                   )}
                 >
                   <p className="font-sans text-[11px] font-semibold">
@@ -270,7 +325,15 @@ export function BookingsCalendarView() {
                     departures.map((departure) => (
                       <div
                         key={departure.id}
-                        className="rounded-[4px] border border-border/60 bg-card p-1.5"
+                        draggable
+                        data-departure-id={departure.id}
+                        onDragStart={(event) => {
+                          setDragId(departure.id);
+                          event.dataTransfer.effectAllowed = "move";
+                          event.dataTransfer.setData("text/plain", departure.id);
+                        }}
+                        onDragEnd={() => setDragId(null)}
+                        className="cursor-grab rounded-[4px] border border-border/60 bg-card p-1.5 active:cursor-grabbing"
                       >
                         <p className="line-clamp-2 font-sans text-[11px] font-medium">
                           {departure.tourTitle[locale === "fa" ? "fa" : "en"]}

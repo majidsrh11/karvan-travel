@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Eye, FilterX, RefreshCw, Users, X } from "lucide-react";
+import { Download, Eye, FilterX, Plus, RefreshCw, Save, Trash2, Users, X } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { formatDate, formatNumber } from "@/lib/format";
 import type {
@@ -15,6 +15,7 @@ import type {
   AdminDepartureRow,
 } from "@/lib/schemas/admin";
 import type { DepartureStatus } from "@/lib/schemas";
+import { useAdminDeparturesUi } from "@/stores/admin-departures-store";
 import { cn } from "@/lib/cn";
 import {
   EmptyState,
@@ -62,6 +63,10 @@ export function DeparturesListView() {
   const [searchInput, setSearchInput] = React.useState("");
   const [peekId, setPeekId] = React.useState<string | null>(null);
   const [page, setPage] = React.useState(1);
+  const [viewName, setViewName] = React.useState("");
+  const savedViews = useAdminDeparturesUi((state) => state.savedViews);
+  const addSavedView = useAdminDeparturesUi((state) => state.addSavedView);
+  const removeSavedView = useAdminDeparturesUi((state) => state.removeSavedView);
 
   const filterKey = JSON.stringify(filters);
   const query = useAdminQuery<{ list: AdminDepartureList; options: AdminDepartureOptions } | null>(
@@ -111,6 +116,49 @@ export function DeparturesListView() {
     setFilters({});
     setSearchInput("");
     setPage(1);
+  }
+
+  function applySavedView(viewId: string) {
+    const view = savedViews.find((item) => item.id === viewId);
+    if (!view) return;
+    setFilters(view.filters);
+    setSearchInput(view.filters.search ?? "");
+    setPage(1);
+  }
+
+  function saveView(event: React.FormEvent) {
+    event.preventDefault();
+    if (!viewName.trim()) return;
+    addSavedView(viewName, filters);
+    setViewName("");
+  }
+
+  function exportCsv() {
+    const lines = [
+      "id,tour,destination,start,capacity,sold,remaining,status,guide,bookings,revenueCents",
+      ...list.rows.map((row) =>
+        [
+          row.id,
+          row.tourTitle.en.replace(/,/g, " "),
+          row.destinationName.en.replace(/,/g, " "),
+          row.startDate,
+          row.capacity,
+          row.sold,
+          row.remaining,
+          row.status,
+          row.guideName ?? "",
+          row.bookingCount,
+          row.revenueCents,
+        ].join(","),
+      ),
+    ];
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "karvan-departures.csv";
+    anchor.click();
+    URL.revokeObjectURL(url);
   }
 
   const pageCount = Math.max(1, Math.ceil(list.rows.length / PAGE_SIZE));
@@ -266,17 +314,92 @@ export function DeparturesListView() {
             <DeparturesNav />
             <button
               type="button"
+              onClick={exportCsv}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-3 font-sans text-xs font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+            >
+              <Download className="size-3.5" aria-hidden="true" />
+              {t("actions.export")}
+            </button>
+            <button
+              type="button"
               onClick={query.reload}
               aria-label={t("actions.refresh")}
               className="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
             >
               <RefreshCw className="size-4" aria-hidden="true" />
             </button>
+            <Link
+              href="/admin/departures/new"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-primary px-3.5 font-sans text-sm font-semibold text-primary-foreground hover:brightness-110 focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+            >
+              <Plus className="size-4" aria-hidden="true" />
+              {t("actions.new")}
+            </Link>
           </>
         }
       />
 
       <Panel className="mb-4" bodyClassName="flex flex-col gap-3">
+        <div className="flex flex-col gap-2 border-b border-border pb-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="me-1 font-sans text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+              {t("savedViews.title")}
+            </span>
+            <button
+              type="button"
+              onClick={clearFilters}
+              aria-pressed={!filtersActive}
+              className={cn(
+                "min-h-7 rounded-full px-2.5 font-sans text-[11px] font-medium",
+                !filtersActive
+                  ? "bg-primary-soft text-primary"
+                  : "bg-muted text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {t("filters.allStatuses")}
+            </button>
+            {savedViews.map((view) => (
+              <span key={view.id} className="inline-flex items-center">
+                <button
+                  type="button"
+                  onClick={() => applySavedView(view.id)}
+                  className="min-h-7 rounded-s-full bg-muted px-2.5 font-sans text-[11px] font-medium text-muted-foreground hover:text-foreground"
+                >
+                  {view.name}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => removeSavedView(view.id)}
+                  aria-label={`${t("savedViews.remove")} ${view.name}`}
+                  className="inline-flex min-h-7 items-center rounded-e-full bg-muted px-1.5 text-muted-foreground hover:text-destructive"
+                >
+                  <Trash2 className="size-3" aria-hidden="true" />
+                </button>
+              </span>
+            ))}
+          </div>
+          <form onSubmit={saveView} className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex min-h-8 flex-1 items-center gap-1.5 rounded-[var(--radius-control)] border border-dashed border-border px-2 sm:max-w-64">
+              <Save className="size-3.5 text-muted-foreground" aria-hidden="true" />
+              <span className="sr-only">{t("savedViews.save")}</span>
+              <input
+                name="departure-view-name"
+                value={viewName}
+                onChange={(event) => setViewName(event.target.value)}
+                placeholder={t("savedViews.namePlaceholder")}
+                className="min-h-8 w-full bg-transparent font-sans text-xs focus-visible:outline-none"
+              />
+            </label>
+            <button
+              type="submit"
+              disabled={!viewName.trim()}
+              className="min-h-8 rounded-full border border-border px-2.5 font-sans text-[11px] font-semibold hover:bg-muted disabled:opacity-45"
+            >
+              {t("savedViews.save")}
+            </button>
+            <span className="font-sans text-[11px] text-muted-foreground">{t("savedViews.hint")}</span>
+          </form>
+        </div>
         <div className="flex flex-wrap items-end gap-2">
           <label className="flex min-w-40 flex-1 flex-col gap-1">
             <span className="font-sans text-[11px] font-semibold text-muted-foreground">

@@ -10,6 +10,7 @@ import { formatDate, formatPrice, formatRelative } from "@/lib/format";
 import type { AdminBookingDetail } from "@/lib/schemas/admin";
 import { cn } from "@/lib/cn";
 import { EmptyState, ErrorPanel, LoadingPanel, PageHeader, Panel, StatusPill, useAdminQuery } from "../ui";
+import { CustomerEditDialog } from "../customers/customer-edit-dialog";
 import { money } from "./shared";
 
 const subscribeNoop = () => () => {};
@@ -26,6 +27,7 @@ export function BookingDetailView() {
   const ref = typeof params?.ref === "string" ? decodeURIComponent(params.ref) : "";
   const hydrated = React.useSyncExternalStore(subscribeNoop, getClientSnapshot, getServerSnapshot);
   const [tab, setTab] = React.useState<TabKey>("overview");
+  const [editCustomer, setEditCustomer] = React.useState(false);
 
   const query = useAdminQuery<AdminBookingDetail | null>(async () => {
     if (!hydrated || !ref) return null;
@@ -131,7 +133,19 @@ export function BookingDetailView() {
       <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
         {tab === "overview" ? (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <Panel title={t("detail.customer")}>
+            <Panel
+              title={t("detail.customer")}
+              action={
+                <button
+                  type="button"
+                  onClick={() => setEditCustomer(true)}
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-border px-2.5 font-sans text-[11px] font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+                >
+                  <Pencil className="size-3" aria-hidden="true" />
+                  {t("detail.editCustomer")}
+                </button>
+              }
+            >
               <dl className="flex flex-col gap-2 font-sans text-sm">
                 <div className="flex justify-between gap-3">
                   <dt className="text-muted-foreground">{t("detail.name")}</dt>
@@ -217,6 +231,34 @@ export function BookingDetailView() {
                   </div>
                 ) : null}
               </dl>
+            </Panel>
+
+            <Panel title={t("detail.notes")}>
+              {row.notes ? (
+                <p className="whitespace-pre-wrap font-sans text-sm">{row.notes}</p>
+              ) : (
+                <p className="font-sans text-sm text-muted-foreground">{t("detail.noNotes")}</p>
+              )}
+            </Panel>
+
+            <Panel title={t("detail.attachments")}>
+              {row.attachments.length === 0 ? (
+                <p className="font-sans text-sm text-muted-foreground">{t("detail.noAttachments")}</p>
+              ) : (
+                <ul className="flex flex-col gap-1.5 font-sans text-sm">
+                  {row.attachments.map((attachment) => (
+                    <li
+                      key={attachment.id}
+                      className="flex items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border px-2.5 py-1.5"
+                    >
+                      <span className="min-w-0 truncate">{attachment.name}</span>
+                      <span className="shrink-0 text-xs text-muted-foreground tabular">
+                        {attachment.sizeKb} KB
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </Panel>
 
             <Panel title={t("detail.extras")} className="lg:col-span-2">
@@ -386,6 +428,23 @@ export function BookingDetailView() {
           </Panel>
         ) : null}
       </div>
+
+      {editCustomer ? (
+        <CustomerEditDialog
+          customer={{
+            id: detail.customer.id,
+            firstName: detail.customer.name.split(" ")[0] ?? "",
+            lastName: detail.customer.name.split(" ").slice(1).join(" "),
+            email: detail.customer.email,
+            phone: detail.customer.phone,
+            country: detail.customer.country,
+            tier: detail.customer.tier,
+            marketingOptIn: false,
+          }}
+          onClose={() => setEditCustomer(false)}
+          onSaved={() => query.reload()}
+        />
+      ) : null}
     </>
   );
 }

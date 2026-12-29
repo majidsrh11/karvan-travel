@@ -4,10 +4,14 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useParams } from "next/navigation";
-import { ArrowLeft, CalendarDays, MapPin, UserCheck, Users } from "lucide-react";
+import { ArrowLeft, CalendarDays, MapPin, Pencil, UserCheck, Users } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { formatDate, formatNumber } from "@/lib/format";
-import type { AdminDepartureDetail, AdminDeparturePassenger } from "@/lib/schemas/admin";
+import type {
+  AdminDepartureDetail,
+  AdminDepartureOptions,
+  AdminDeparturePassenger,
+} from "@/lib/schemas/admin";
 import { cn } from "@/lib/cn";
 import {
   EmptyState,
@@ -19,6 +23,7 @@ import {
   useAdminQuery,
 } from "../ui";
 import { DataTable, type DataTableColumn } from "../data-table";
+import { DepartureEditDialog } from "./departure-edit-dialog";
 import {
   capacityTone,
   getClientSnapshot,
@@ -53,17 +58,27 @@ export function DepartureDetailView() {
   const id = typeof params?.id === "string" ? decodeURIComponent(params.id) : "";
   const hydrated = React.useSyncExternalStore(subscribeNoop, getClientSnapshot, getServerSnapshot);
 
-  const query = useAdminQuery<AdminDepartureDetail | null>(async () => {
-    if (!hydrated || !id) return null;
-    return api.admin.departures.byId(id);
-  }, [hydrated, id]);
+  const [editing, setEditing] = React.useState(false);
+  const query = useAdminQuery<{ detail: AdminDepartureDetail; options: AdminDepartureOptions } | null>(
+    async () => {
+      if (!hydrated || !id) return null;
+      const [detail, options] = await Promise.all([
+        api.admin.departures.byId(id),
+        api.admin.departures.options(),
+      ]);
+      if (!detail) return null;
+      return { detail, options };
+    },
+    [hydrated, id],
+  );
 
   if (!hydrated) return <LoadingPanel />;
   if (query.error) return <ErrorPanel onRetry={query.reload} />;
   if (query.loading) return <LoadingPanel />;
 
-  const detail = query.data;
-  if (!detail) {
+  const detail = query.data?.detail;
+  const options = query.data?.options;
+  if (!detail || !options) {
     return (
       <div className="mx-auto max-w-xl">
         <EmptyState title={t("notFound")} lede={t("notFoundLede")} />
@@ -187,6 +202,14 @@ export function DepartureDetailView() {
         action={
           <>
             <StatusPill kind="departure" status={row.status} />
+            <button
+              type="button"
+              onClick={() => setEditing(true)}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-primary px-3.5 font-sans text-sm font-semibold text-primary-foreground hover:brightness-110 focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+            >
+              <Pencil className="size-3.5" aria-hidden="true" />
+              {t("actions.edit")}
+            </button>
             <Link
               href="/admin/departures"
               className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-3 font-sans text-xs font-semibold hover:bg-muted"
@@ -381,6 +404,15 @@ export function DepartureDetailView() {
           </ul>
         )}
       </Panel>
+
+      {editing ? (
+        <DepartureEditDialog
+          detail={detail}
+          options={options}
+          onClose={() => setEditing(false)}
+          onSaved={() => query.reload()}
+        />
+      ) : null}
     </>
   );
 }

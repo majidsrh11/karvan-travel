@@ -77,11 +77,13 @@ describe("ops departures module", () => {
     expect(calendar.today.length).toBe(10);
   });
 
-  it("lists only tours that have departures", () => {
+  it("offers every tour and guide for the create and edit forms", () => {
     const options = adminDepartureOptions(db);
-    expect(options.tours.length).toBeGreaterThan(0);
+    expect(options.tours.length).toBe(db.tours.length);
+    expect(options.guides.length).toBe(db.guides.length);
     for (const tour of options.tours) {
-      expect(db.departures.some((departure) => departure.tourId === tour.id)).toBe(true);
+      expect(tour.durationDays).toBeGreaterThan(0);
+      expect(tour.basePriceCents).toBeGreaterThan(0);
     }
   });
 
