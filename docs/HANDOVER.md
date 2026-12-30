@@ -58,7 +58,7 @@ Update this file at the end of every phase.
 | `0d8e217` | Phase 8 close-out: MapLibre map + OSM tiles, branded PDF route, real QR, `dest-santorini-1`, L-072/L-073 |
 | `f3bded5` | Phase 8 follow-up: server data gateway, bundle split (226 KB JS), PDF overlap fix, QR a11y, QA timing, L-074..L-079, D-038 |
 | `830af3a` | Strict `qa:motion` normal pass, finite hold-timer pulse, L-080, D-035/D-038 notes |
-| `955e08c` | Docs: record the strict motion audit commit in the handover |
+| `b1a9d10` | Docs: record the strict motion audit commit in the handover |
 
 Everything through `830af3a` is pushed to `origin/main`; the working tree is
 clean.
