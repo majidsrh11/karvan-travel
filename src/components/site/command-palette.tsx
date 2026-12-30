@@ -12,6 +12,7 @@ import {
   MapPin,
   Compass,
   FileText,
+  CircleHelp,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useOverlayStore } from "@/stores/overlay-store";
@@ -19,6 +20,12 @@ import { useRecentlyViewedStore } from "@/stores/recently-viewed-store";
 import { useCurrencyStore } from "@/stores/currency-store";
 import { api } from "@/lib/api/client";
 import { cn } from "@/lib/cn";
+
+interface HelpItem {
+  slug: string;
+  category: string;
+  title: { en: string; fa: string };
+}
 
 interface PaletteItem {
   id: string;
@@ -64,6 +71,7 @@ export function CommandPalette() {
   const [query, setQuery] = React.useState("");
   const [destinations, setDestinations] = React.useState<PaletteItem[]>([]);
   const [tours, setTours] = React.useState<PaletteItem[]>([]);
+  const [helpArticles, setHelpArticles] = React.useState<HelpItem[]>([]);
 
   // Global hotkeys.
   React.useEffect(() => {
@@ -93,11 +101,19 @@ export function CommandPalette() {
     if (!open || destinations.length > 0) return;
     let cancelled = false;
     void (async () => {
-      const [destinationList, tourPage] = await Promise.all([
+      const [destinationList, tourPage, helpList] = await Promise.all([
         api.destinations.list(),
         api.tours.list({ pageSize: 40, sort: "recommended" }),
+        api.help.list(),
       ]);
       if (cancelled) return;
+      setHelpArticles(
+        helpList.map((article) => ({
+          slug: article.slug,
+          category: article.category,
+          title: { en: article.title.en, fa: article.title.fa },
+        })),
+      );
       setDestinations(
         destinationList.map((destination) => ({
           id: destination.id,
@@ -209,6 +225,30 @@ export function CommandPalette() {
                 </Command.Item>
               ))}
             </Command.Group>
+
+            {helpArticles.length > 0 ? (
+              <Command.Group heading={t("groups.help")} className="mb-2">
+                {helpArticles.map((article) => {
+                  const label = locale === "fa" ? article.title.fa : article.title.en;
+                  return (
+                    <Command.Item
+                      key={`${article.category}/${article.slug}`}
+                      value={`${article.title.en} ${article.title.fa} ${article.category}`}
+                      onSelect={() =>
+                        run(() => router.push(`/help/${article.category}/${article.slug}`))
+                      }
+                      className={rowClass}
+                    >
+                      <CircleHelp className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                      <span className="flex-1">{label}</span>
+                      <span className="text-xs text-muted-foreground capitalize">
+                        {article.category.replace("-", " ")}
+                      </span>
+                    </Command.Item>
+                  );
+                })}
+              </Command.Group>
+            ) : null}
 
             <Command.Group heading={t("groups.pages")} className="mb-2">
               {PAGES.map((page) => (

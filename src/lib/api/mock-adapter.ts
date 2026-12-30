@@ -459,6 +459,23 @@ export const mockAdapter: KarvanApi = {
     },
   },
 
+  help: {
+    async list() {
+      return clone(getDatabase().help);
+    },
+  },
+
+  announcement: {
+    async current() {
+      const rows = listAdminBanners(getDatabase()).rows.filter(
+        (row) => row.placement === "announcement" && row.active,
+      );
+      rows.sort((a, b) => new Date(b.endsAt).getTime() - new Date(a.endsAt).getTime());
+      const row = rows[0];
+      return row ? { endsAt: row.endsAt } : null;
+    },
+  },
+
   bookings: {
     async list(customerId) {
       loadOverlays();

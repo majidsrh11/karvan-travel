@@ -99,6 +99,7 @@ export async function contextFor(
     locale?: string;
     dark?: boolean;
     role?: SessionRole;
+    reducedMotion?: boolean;
   },
 ): Promise<BrowserContext> {
   const key = JSON.stringify(options);
@@ -113,6 +114,7 @@ export async function contextFor(
     viewport: { width: options.width, height: options.height ?? (options.width < 700 ? 844 : 900) },
     locale: options.locale ?? "en-US",
     colorScheme: options.dark ? "dark" : "light",
+    reducedMotion: options.reducedMotion ? "reduce" : "no-preference",
   });
   if (options.role === "traveler" || options.role === "admin") {
     const session = options.role === "admin" ? ADMIN_SESSION : TRAVELER_SESSION;

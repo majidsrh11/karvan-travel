@@ -11,6 +11,7 @@ import type {
   Extra,
   GiftCard,
   Guide,
+  HelpArticle,
   Invoice,
   JournalPost,
   Lead,
@@ -177,6 +178,12 @@ export interface KarvanApi {
   journal: {
     list(limit?: number): Promise<JournalPost[]>;
     bySlug(slug: string): Promise<JournalPost | null>;
+  };
+  help: {
+    list(): Promise<HelpArticle[]>;
+  };
+  announcement: {
+    current(): Promise<{ endsAt: string } | null>;
   };
   bookings: {
     list(customerId?: string): Promise<Booking[]>;

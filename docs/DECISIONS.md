@@ -272,3 +272,42 @@ performance were reviewed through the QA scripts and screenshot contact sheets,
 not by assumption. The three QA scripts, typecheck, lint, 132 tests and build
 must all exit 0; the final handover lists exactly which checks ran and which
 UI states could not be verified in this session.
+
+### D-034 · Performance budgets are measured and reported honestly: CLS passes, mobile LCP/INP/JS miss
+`pnpm qa:perf` measures LCP, CLS, INP and script transfer bytes on a 4G +
+4× CPU mobile profile (`docs/PERFORMANCE.md`). On 2026-12-30 CLS passed on
+every page (≤ 0.004), desktop reference numbers were inside budget, and mobile
+LCP (2.7–12s), INP (up to 2.6s) and first-load JS (~500 KB gz vs 180 KB) missed.
+The cause is the client bundle: client views import `api` → mock adapter →
+seeded database → faker. Fixing it is a data-layer change (precomputed seed or
+route handlers), not a Phase 8 polish edit, so the `[~]` stays with the numbers
+written down.
+
+### D-035 · Motion, states and performance each have an automatic QA script
+`qa:motion` checks every route with `prefers-reduced-motion: reduce` (all
+animation/transition durations ≤ 0.05s, no infinite animation, scroll-behavior
+auto) and key pages in normal motion (no transition over 1.0s).
+`qa:states` drives the demo error switch to 100% (`karvan-demo-error-rate`),
+checks the loading panel (`aria-busy`), the error panel (`role="alert"` +
+retry button, no leaked error text) and — where a search field exists — the
+empty state (`[data-empty-state]`) on every admin/account route.
+`qa:perf` is described in D-034. `ErrorPanel` gained `role="alert"` and
+`EmptyState` a `data-empty-state` hook so the audit checks real semantics.
+
+### D-036 · Announcement bar, header popovers, palette help and store badges finished without new dependencies
+- **Announcement bar** (`src/components/site/announcement-bar.tsx`): sits above
+  the header, rotates three translated messages every 6s (no rotation with
+  reduced motion), counts down to the end of the active `announcement` banner,
+  and stays dismissed per campaign (`karvan-announcement-dismissed`). The end
+  date is read on the client through a new `api.announcement.current()` method,
+  because calling `listAdminBanners()` (which reads `new Date()`) in the site
+  layout broke prerendering under Cache Components (L-020).
+- **Wishlist / compare popovers** (`header-utilities.tsx`): both icons are now
+  buttons with real contents from `api.wishlist.items` and `api.tours.list`,
+  remove/clear actions, a count badge, and links to `/account/wishlist` and
+  `/compare`.
+- **Palette help articles**: new `api.help.list()` namespace; the palette loads
+  them with destinations and tours and shows a Help articles group.
+- **Store badges** (`store-badges.tsx`): two-line badge artwork with an icon
+  replaces the text pills in the app band and footer. The QR in the app band is
+  still the labelled decorative pattern (a real QR needs `qrcode.react`).

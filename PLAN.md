@@ -56,18 +56,20 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] Mega menus (Destinations, Tours, Travel Styles) with hover intent + keyboard
 - [x] Mobile nav sheet + signed-in bottom tab bar
 - [x] Currency & language popover
-- [x] Command palette (⌘K, `/`), search across tours/destinations/pages
-  - `[~]` help articles are not in the palette yet — they ship with the help
-    content in Phase 4.
+- [x] Command palette (⌘K, `/`), search across tours/destinations/pages/help
+  - [x] help articles in the palette — `api.help.list()` feeds a Help articles
+    group (closed in the Phase 8 session).
 - [x] Karvan AI Concierge panel with `MockAIProvider`
 - [x] Rich footer (pre-footer CTA, newsletter, 5-col links, trust, app row, legal)
-  - `[~]` the App Store / Google Play badges are text pills, not real badge
-    artwork, and the QR code is not drawn yet (needs `qrcode.react`).
+  - `[~]` the App Store / Google Play badges are now badge artwork
+    (`StoreBadges`); the QR code is still a labelled decorative pattern (a real
+    QR needs `qrcode.react`).
 - [x] Demo Navigator (gated by `NEXT_PUBLIC_DEMO_MODE`)
 - [x] Cookie consent, toasts, back-to-top, route progress bar, skip link
-- [ ] Announcement bar above the header (countdown + rotating messages)
-- [ ] Wishlist / compare popovers with real contents (the counters work; the
-      preview panels need Phase 4's tour data on the client)
+- [x] Announcement bar above the header (countdown + rotating messages) —
+      `AnnouncementBar`, countdown to the active admin announcement banner
+- [x] Wishlist / compare popovers with real contents — header utilities open
+      panels with saved trips and the compare set, with remove/clear actions
 
 ## Phase 4 — Public site
 - [x] `/` home — all 15 sections of §8.1: hero + trip search console, quick
@@ -93,9 +95,11 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] `/gift-cards`, `/partners`, `/careers`
 - [x] `/legal/*`, `/credits`, `/sitemap`
 - `[~]` MapLibre tiles: the map, markers, clustering interaction and route
-      geometry are real, but the basemap is a styled panel until Phase 8.
+      geometry are real, but the basemap is a styled panel; adding `maplibre-gl`
+      needs the user's permission for a new dependency.
 - `[~]` A true branded PDF via `@react-pdf/renderer` at `/api/*`: the itinerary
-      currently opens a print-ready document the browser saves as PDF.
+      currently opens a print-ready document the browser saves as PDF; adding
+      the package needs the user's permission.
 - `[~]` Tour cards render the branded placeholder while their image slots are
       empty (Decision D-011); hero, destinations and styles are filled.
 
@@ -171,16 +175,16 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
       saves persist in this browser)
 
 ## Phase 8 — Polish & QA
-- `[~]` Motion pass — reduced-motion styles exist from earlier phases; no dedicated motion audit was run (D-033).
-- `[~]` Empty / loading / error states everywhere — states exist from earlier phases and were exercised by flows; Phase 8 did not audit every state on every route.
+- [x] Motion pass — `pnpm qa:motion`: 121/121 routes clean with reduced motion (durations ≤ 0.05s, no infinite animation, scroll-behavior auto); 9/9 key pages in normal motion under 1.0s, no infinite animations (D-035).
+- [x] Empty / loading / error states everywhere — `pnpm qa:states`: 81/81 admin/account routes clean (loading 78, error 78, empty 26/26 searchable; 3 routes have no client data). Found and fixed the one-level network wrapper that left admin calls instant and deaf to the error switch (L-070, D-035).
 - [x] RTL pass — every `fa` route renders `dir="rtl"` and passes `qa:screens`, `qa:a11y` and `qa:links`.
 - [x] Dark-mode pass — dark variants pass the screen matrix and axe.
 - [x] Accessibility pass (axe, zero serious/critical) — `qa:a11y` 130/130 clean.
-- `[~]` Performance pass (LCP/CLS/INP budgets) — not measured; no Lighthouse run in this environment.
+- `[~]` Performance pass — `pnpm qa:perf` measures it (`docs/PERFORMANCE.md`, D-034). CLS passes (≤ 0.004); mobile 4G + 4× CPU misses: LCP 2.7–12s (budget 2.0s), INP up to 2.6s (200ms), first-load JS ~500 KB gz (180 KB). Cause: the seeded db + faker in the client bundle; fixing it is a data-layer change (D-034).
 - [x] `qa:screens`, `qa:a11y`, `qa:links` all green — links 121/121 pages, a11y 130/130, screens 0 failures (see `docs/HANDOVER.md`).
 - [x] Docs complete: STACK, DECISIONS, CUSTOMIZATION, IMAGES, CREDITS, README
 - [x] `marketing/screenshots/` 16 shots
-- `[~]` Known gaps kept honest: 236 of 267 image slots still use the branded placeholder (D-032); MapLibre basemap, branded PDFs (`@react-pdf/renderer`), announcement bar, wishlist/compare popovers, help articles in the palette and real store badges stay open as `[ ]` / `[~]` above.
+- `[~]` Known gaps kept honest: 236 of 267 image slots still use the branded placeholder (D-032); the announcement bar, wishlist/compare popovers, help articles in the palette and badge artwork are closed (D-036). Still open and needing new dependencies/session: MapLibre basemap, branded PDFs (`@react-pdf/renderer`), a real QR (`qrcode.react`), and the performance work in D-034.
 
 ---
 

@@ -7,6 +7,7 @@ import {
   randomLatency,
   setErrorRate,
   throughMockNetwork,
+  wrapAdapterWithNetwork,
 } from "./mock-network";
 
 describe("randomLatency", () => {
@@ -67,5 +68,24 @@ describe("error rate setting", () => {
   it("is off by default", () => {
     setErrorRate(null);
     expect(getErrorRate()).toBe(0);
+  });
+});
+
+describe("wrapAdapterWithNetwork", () => {
+  it("wraps nested namespaces more than one level deep", async () => {
+    const previous = process.env.KARVAN_MOCK_INSTANT;
+    delete process.env.KARVAN_MOCK_INSTANT;
+    setErrorRate(1);
+    try {
+      const wrapped = wrapAdapterWithNetwork({
+        admin: { payments: { list: async () => ["ok"] } },
+        flat: { list: async () => ["ok"] },
+      });
+      await expect(wrapped.admin.payments.list()).rejects.toBeInstanceOf(MockNetworkError);
+      await expect(wrapped.flat.list()).rejects.toBeInstanceOf(MockNetworkError);
+    } finally {
+      setErrorRate(null);
+      if (previous !== undefined) process.env.KARVAN_MOCK_INSTANT = previous;
+    }
   });
 });

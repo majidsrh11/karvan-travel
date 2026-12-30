@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { SiteHeader } from "@/components/site/site-header";
+import { AnnouncementBar } from "@/components/site/announcement-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { MobileMenu, MobileTabBar } from "@/components/site/mobile-menu";
 import { CommandPalette } from "@/components/site/command-palette";
@@ -32,6 +33,7 @@ export function SiteShell({
   return (
     <>
       <RouteProgress />
+      <AnnouncementBar />
       <SiteHeader overlay={overlay} />
       <main id="main" className="flex-1">
         {children}

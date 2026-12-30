@@ -1195,3 +1195,21 @@ verifiable and free of guesses.
 - **Fix:** added `relative` to the rail card `article` in `src/components/site/tour-rail.tsx` so the `sr-only` span is contained by the card's own `overflow-hidden`.
 - **Evidence:** `qa:screens` went from 320/332 to 332/332 clean; `qa:a11y` stayed 130/130 clean; `pnpm build` passed.
 - **Scope:** any `overflow-x-auto` / `overflow-hidden` rail whose cards contain `sr-only` or other absolutely positioned children; give the card `relative` (L-049).
+
+### L-070 · One-level network wrapping left the admin console instant and deaf to the error switch
+- **Kind:** my-mistake
+- **Assumed:** `wrapAdapterWithNetwork` covered every adapter call, because it walks each namespace and wraps its methods (L-019).
+- **Happened:** with the demo error rate at 100% (`karvan-demo-error-rate` = 1), `/admin/payments` still loaded 300 rows in under a second and no error panel appeared. `qa:states` failed 33 routes with "loading panel seen, but no error panel at 100% error rate"; the only LoadingPanel those routes showed was the SSR hydration placeholder (`!hydrated`).
+- **Why:** the wrapper only walked one level into each namespace. `admin.payments.list` is an object inside `admin`, so `admin.payments` was copied through untouched; every admin call skipped the simulated latency and the error throw. Account namespaces (`messages.threads`) are one level deep, so they worked.
+- **Fix:** `wrapAdapterWithNetwork` now walks the whole adapter recursively (`wrapObject`), keeping `resetDemoData` instant at the root, and calls each method with its own object as `this`. Added a unit test with a nested `admin.payments.list`.
+- **Evidence:** `qa:states`: 81/81 routes clean (loading 78, error 78, empty 26/26); `wrapAdapterWithNetwork > wraps nested namespaces more than one level deep` passes; 133 tests.
+- **Scope:** any adapter with nested namespaces (admin modules), the mock network wrapper, `qa:states`.
+
+### L-071 · A named function passed to `page.evaluate` from a tsx script threw `__name is not defined`
+- **Kind:** tools
+- **Assumed:** `page.evaluate(inspectDurations)` in `scripts/qa/motion.ts` would run the same way the inline callbacks in `shared.ts` do.
+- **Happened:** `pnpm qa:motion` crashed with `page.evaluate: ReferenceError: __name is not defined at inspectDurations`. The top-level function was serialised together with an esbuild `__name(...)` helper call, which does not exist in the page.
+- **Why:** tsx runs esbuild with `keepNames`, which injects `__name` into named function declarations; arrow functions inside inline callbacks are left alone, which is why the other QA scripts worked.
+- **Fix:** before `goto`, call `page.addInitScript({ content: "window.__name = window.__name || function (fn) { return fn; };" })` so the helper exists in the page. The alternative is to define the inspected function inside the evaluate callback.
+- **Evidence:** `pnpm qa:motion` → `motion reduced: 121/121 clean`, key pages 9/9 under 1.0s, exit 0.
+- **Scope:** every Playwright script run through `tsx` that passes a named function to `page.evaluate`.

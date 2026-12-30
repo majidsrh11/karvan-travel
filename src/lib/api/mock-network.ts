@@ -75,40 +75,39 @@ export class MockNetworkError extends Error {
  * and guarantees no method is accidentally left instant.
  */
 export function wrapAdapterWithNetwork<T extends object>(adapter: T): T {
-  const wrapped: Record<string, unknown> = {};
-
-  for (const [key, value] of Object.entries(adapter)) {
-    if (typeof value === "function") {
-      // `resetDemoData` is a demo control, not a request: keep it instant.
-      if (key === "resetDemoData") {
-        wrapped[key] = value;
-        continue;
-      }
-      wrapped[key] = (...args: unknown[]) =>
-        throughMockNetwork(key, () => (value as (...inner: unknown[]) => unknown)(...args));
-      continue;
-    }
-
-    if (value && typeof value === "object") {
-      const nested: Record<string, unknown> = {};
-      for (const [innerKey, innerValue] of Object.entries(value as Record<string, unknown>)) {
-        if (typeof innerValue !== "function") {
-          nested[innerKey] = innerValue;
+  // Namespaces nest (admin.payments.list is three levels deep), so walk the
+  // whole object. One level was not enough: the admin console's calls stayed
+  // instant and ignored the error switch (caught by qa:states).
+  function wrapObject(
+    source: Record<string, unknown>,
+    prefix: string,
+    isRoot: boolean,
+  ): Record<string, unknown> {
+    const wrapped: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(source)) {
+      const path = prefix ? `${prefix}.${key}` : key;
+      if (typeof value === "function") {
+        // `resetDemoData` is a demo control, not a request: keep it instant.
+        if (isRoot && key === "resetDemoData") {
+          wrapped[key] = value;
           continue;
         }
-        nested[innerKey] = (...args: unknown[]) =>
-          throughMockNetwork(`${key}.${innerKey}`, () =>
-            (innerValue as (...inner: unknown[]) => unknown).call(value, ...args),
+        wrapped[key] = (...args: unknown[]) =>
+          throughMockNetwork(path, () =>
+            (value as (...inner: unknown[]) => unknown).apply(source, args),
           );
+        continue;
       }
-      wrapped[key] = nested;
-      continue;
+      if (value && typeof value === "object" && !Array.isArray(value)) {
+        wrapped[key] = wrapObject(value as Record<string, unknown>, path, false);
+        continue;
+      }
+      wrapped[key] = value;
     }
-
-    wrapped[key] = value;
+    return wrapped;
   }
 
-  return wrapped as T;
+  return wrapObject(adapter as Record<string, unknown>, "", true) as T;
 }
 
 /**

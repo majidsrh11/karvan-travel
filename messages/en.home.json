@@ -174,7 +174,11 @@
         "two": "Live departure updates",
         "three": "Message your coordinator"
       },
-      "scan": "Scan to install"
+      "scan": "Scan to install",
+      "badges": {
+        "download": "Download on the",
+        "get": "Get it on"
+      }
     },
     "press": {
       "label": "As featured in",

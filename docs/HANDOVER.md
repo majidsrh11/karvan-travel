@@ -1,12 +1,15 @@
 # Karvan — Handover
 
-Everything a fresh session needs to continue. Updated at the **close of Phase 8**:
-the template is complete — public site, checkout/auth, traveler area and ops
-console are built and verified, plus the three Phase 8 QA scripts
-(`qa:screens`, `qa:a11y`, `qa:links`), the docs set and the 16 marketing
-screenshots. All checks are green (typecheck 0, lint 0, 132 tests, build 0,
-links 121/121, a11y 130/130, screens 0 failures). Known gaps stay listed in
-`PLAN.md` as `[~]` / `[ ]`.
+Everything a fresh session needs to continue. Updated at the **close of Phase 8
+(2026-12-30 follow-up)**: the template is complete — public site, checkout/auth,
+traveler area and ops console are built and verified, plus six Phase 8 QA
+scripts (`qa:screens`, `qa:a11y`, `qa:links`, `qa:motion`, `qa:states`,
+`qa:perf`), the docs set and the 16 marketing screenshots. Checks on the final
+build: typecheck 0, lint 0, 133 tests, build 0 with 0 `MISSING_MESSAGE`,
+links 121/121, a11y 130/130, screens 332/332, motion 121/121 + key pages 9/9,
+states 81/81. `qa:perf` measures the performance budgets and the mobile
+profile misses them (D-034, `docs/PERFORMANCE.md`). Remaining gaps stay listed
+in `PLAN.md` as `[~]` / `[ ]`.
 Update this file at the end of every phase.
 
 - **Repo**: `https://github.com/majidsrh11/karvan-travel` (public, branch `main`)
@@ -18,10 +21,12 @@ Update this file at the end of every phase.
 ## Where to read first
 
 1. `PLAN.md` — the checklist; `[x]` done, `[~]` partly done with the gap stated.
-2. `docs/DECISIONS.md` — 33 decisions already made; do not re-litigate.
-3. `docs/LESSONS.md` — 69 lessons; read the ones for the area you touch.
+2. `docs/DECISIONS.md` — 36 decisions already made; do not re-litigate.
+3. `docs/LESSONS.md` — 71 lessons; read the ones for the area you touch.
 4. `docs/STACK.md` — pinned versions.
-5. This file — status and the next phase brief.
+5. `docs/PERFORMANCE.md` — measured LCP/CLS/INP/JS numbers and why the mobile
+   budgets miss (D-034).
+6. This file — status and the next phase brief.
 
 ## Commits so far
 
@@ -49,6 +54,52 @@ Update this file at the end of every phase.
 
 Everything through `8dafd74` (Phase 7 closed) is pushed to `origin/main`; the
 working tree is clean.
+
+## Phase 8 follow-up — 2026-12-30
+
+Closed the rest of the Phase 8 list and the small dependency-free gaps:
+
+- **New QA scripts** (`package.json`): `qa:motion`, `qa:states`, `qa:perf`
+  (D-035).
+  - `qa:motion`: 121/121 routes clean under reduced motion (durations ≤ 0.05s,
+    no infinite animation, `scroll-behavior: auto`); 9/9 key pages in normal
+    motion under 1.0s, no infinite animations.
+  - `qa:states`: 81/81 admin/account routes clean — loading 78, error 78
+    (`role="alert"` + retry, no leaked error text), empty 26/26 searchable;
+    3 routes have no client data (`/account/settings/privacy`,
+    `/admin/promotions/new`, `/admin/tours/new`). Found a real bug: the mock
+    network wrapper only went one level deep, so admin calls skipped the delay
+    and the error switch (L-070). Fixed with a recursive wrapper + unit test.
+  - `qa:perf`: measured LCP/CLS/INP/JS (`docs/PERFORMANCE.md`, D-034). CLS
+    passes (≤ 0.004); desktop reference is inside budget; mobile 4G + 4× CPU
+    misses — LCP 2.7–12s, INP up to 2.6s, first-load JS ~500 KB gz vs 180 KB.
+    Cause: seeded db + faker in the client bundle (data-layer change needed).
+- **Dependency-free UI gaps closed** (D-036): announcement bar above the
+  header (rotating translated messages, countdown to the active announcement
+  banner, dismiss per campaign, no rotation with reduced motion); wishlist and
+  compare popovers with real lists, remove/clear and counts; help articles in
+  the command palette (`api.help.list()`); `StoreBadges` badge artwork in the
+  app band and footer. New API namespaces: `help`, `announcement`.
+- **A11y fixes from the new UI**: `ErrorPanel` has `role="alert"`, `EmptyState`
+  has `data-empty-state`; countdown contrast and button accessible names fixed
+  (axe strips parentheticals — a label like `Wishlist (5)` fails
+  `label-content-name-mismatch`).
+- **Lessons**: L-070 (nested mock adapter not wrapped), L-071 (`__name` in
+  `page.evaluate` from tsx); 71 total; Batch 5 of the UpFork queue gained
+  L-070 and L-071.
+- **Images**: tried to fill the 236 missing slots with 4 parallel requests;
+  Openverse/Wikimedia throttled the parallel calls (0 of 56 slots filled, all
+  MISS), so the fill stays open (D-032) and the sequential pipeline is
+  unchanged. 31/267 slots filled.
+- **Still open** (`[~]` in `PLAN.md`): performance budgets (D-034), 236 image
+  slots, MapLibre basemap (`maplibre-gl`), branded PDFs
+  (`@react-pdf/renderer`), real QR (`qrcode.react`) — the last three need new
+  dependencies and the user's permission.
+
+**Final checks on the 2026-12-30 build:** typecheck 0, lint 0, tests 133/133,
+build 0 (0 `MISSING_MESSAGE`), `qa:links` 121/121, `qa:a11y` 130/130,
+`qa:screens` 332/332, `qa:motion` exit 0, `qa:states` exit 0, `qa:perf` exit 1
+(budgets missed, numbers recorded).
 
 ## Phase 8 closed — 2026-12-29
 
@@ -78,7 +129,8 @@ working tree is clean.
   settings tabs use the locale-aware `Link`.
 - **Docs**: `docs/STACK.md`, `docs/DECISIONS.md` (D-029..D-033), new
   `docs/CUSTOMIZATION.md`, `docs/IMAGES.md`, `docs/CREDITS.md`, `README.md`,
-  `docs/LESSONS.md` + `docs/lessons/LESSONS.md` (69 lessons, L-065..L-069 new).
+  `docs/LESSONS.md` + `docs/lessons/LESSONS.md` (69 lessons at that point; L-070
+  and L-071 were added in the 2026-12-30 follow-up — 71 total).
 - **Checks (final build)**: `pnpm typecheck` 0, `pnpm lint` 0 (0 warnings),
   `KARVAN_MOCK_INSTANT=1 pnpm test:run` 132/132, `pnpm build` 0 (0
   `MISSING_MESSAGE`, 7 `metadataBase` warnings remain), `qa:links` 0,
@@ -111,7 +163,8 @@ working tree is clean.
   the end of this file.
 
 ### Lesson drafts (UpFork)
-- Total lessons in `docs/LESSONS.md`: **69** (L-001..L-069).
+- Total lessons in `docs/LESSONS.md`: **71** (L-001..L-071; L-070 and L-071
+  were added in the 2026-12-30 follow-up and queued in Batch 5).
 - **Waiting drafts: 0.** Batch 2 (L-062, L-063, L-002, L-003, L-005, L-007, L-009,
   L-010, L-011, L-012) was accepted and published by UpFork on 2026-12-30 as
   L-HADK, L-78X2, L-XRMH, L-GB1Y, L-QPRC, L-5V9S, L-XQVM, L-R1M4, L-6FTP, L-YYSH.

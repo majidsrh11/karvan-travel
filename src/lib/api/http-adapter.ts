@@ -11,6 +11,7 @@ import type {
   Departure,
   Extra,
   Guide,
+  HelpArticle,
   JournalPost,
   Lead,
   Review,
@@ -85,6 +86,10 @@ export const httpAdapter: KarvanApi = {
     list: (limit = 18) => request<JournalPost[]>(`/journal${query({ limit })}`),
     bySlug: (slug) => request<JournalPost | null>(`/journal/${slug}`),
   },
+  help: {
+    list: () => request<HelpArticle[]>("/help"),
+  },
+  announcement: unavailableNamespace(),
   bookings: {
     list: (customerId) => request<Booking[]>(`/bookings${query({ customerId })}`),
     byRef: (ref) => request<Booking | null>(`/bookings/ref/${ref}`),

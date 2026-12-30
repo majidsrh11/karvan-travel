@@ -83,7 +83,29 @@
     "language": "Language",
     "currency": "Currency",
     "close": "Close",
-    "app": "Get the app"
+    "app": "Get the app",
+    "popover": {
+      "wishlistTitle": "Saved trips",
+      "wishlistEmpty": "Nothing saved yet. Tap the heart on any tour.",
+      "wishlistViewAll": "All saved trips",
+      "compareTitle": "Compare trips",
+      "compareEmpty": "No tours to compare yet. Add up to three from any tour card.",
+      "compareViewAll": "Open compare table",
+      "compareClear": "Clear",
+      "remove": "Remove {name}",
+      "loading": "Loading…"
+    }
+  },
+  "announcement": {
+    "label": "Announcement",
+    "messages": [
+      "Spring departures are open — early-bird savings up to 20%",
+      "Free cancellation on new bookings within 24 hours",
+      "New: night trains and off-grid stays in the Samarkand journey"
+    ],
+    "endsIn": "Ends in {time}",
+    "endsSoon": "Ends today",
+    "dismiss": "Dismiss announcement"
   },
   "commandPalette": {
     "title": "Search Karvan",
@@ -93,6 +115,7 @@
       "destinations": "Destinations",
       "tours": "Tours",
       "pages": "Pages",
+      "help": "Help articles",
       "actions": "Actions"
     },
     "actions": {
@@ -179,7 +202,9 @@
     "app": {
       "title": "Karvan in your pocket",
       "body": "Offline itineraries, e-tickets and live updates.",
-      "scan": "Scan to install"
+      "scan": "Scan to install",
+      "download": "Download on the",
+      "get": "Get it on"
     },
     "legal": {
       "rights": "© {year} Karvan Journeys Ltd.",

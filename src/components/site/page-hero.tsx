@@ -128,7 +128,7 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-[var(--radius-card)] border border-dashed border-border bg-card px-6 py-14 text-center">
+    <div data-empty-state="" className="rounded-[var(--radius-card)] border border-dashed border-border bg-card px-6 py-14 text-center">
       <p className="font-display text-2xl">{title}</p>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">{body}</p>
       {action ? <div className="mt-5 flex justify-center">{action}</div> : null}

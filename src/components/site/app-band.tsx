@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
+import { StoreBadges } from "./store-badges";
 
 /**
  * App band (brief §8.1 section 14 / §12 row 15): night-coloured, with a device
@@ -12,13 +13,13 @@ export function AppBand({
   body,
   bullets,
   scanLabel,
-  storeBadges,
+  badgeLabels,
 }: {
   title: string;
   body: string;
   bullets: string[];
   scanLabel: string;
-  storeBadges: [string, string];
+  badgeLabels: { download: string; get: string };
 }) {
   return (
     <section className="relative overflow-hidden bg-night text-night-foreground">
@@ -38,15 +39,8 @@ export function AppBand({
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-2">
-            {storeBadges.map((badge) => (
-              <span
-                key={badge}
-                className="rounded-lg border border-white/25 px-3 py-2 font-sans text-xs font-semibold"
-              >
-                {badge}
-              </span>
-            ))}
-            <span className="inline-flex items-center gap-2 rounded-lg bg-white/5 px-3 py-2">
+            <StoreBadges downloadLabel={badgeLabels.download} getLabel={badgeLabels.get} />
+            <span className="inline-flex items-center gap-2 rounded-xl bg-white/5 px-3 py-1.5">
               <QrPattern />
               <span className="font-sans text-[11px] text-night-foreground/60">{scanLabel}</span>
             </span>

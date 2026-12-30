@@ -128,7 +128,7 @@ export async function AppAndPressSection({ locale }: { locale: string }) {
         body={t("app.body")}
         bullets={[t("app.bullets.one"), t("app.bullets.two"), t("app.bullets.three")]}
         scanLabel={t("app.scan")}
-        storeBadges={["App Store", "Google Play"]}
+        badgeLabels={{ download: t("app.badges.download"), get: t("app.badges.get") }}
       />
 
       <section className="bg-night pb-16 text-night-foreground">

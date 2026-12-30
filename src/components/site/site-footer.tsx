@@ -10,6 +10,7 @@ import { SOCIAL_ICONS } from "@/components/icons/social";
 import { CopyrightYear } from "./copyright-year";
 import { NewsletterForm } from "./footer-newsletter";
 import { FooterCurrencySwitcher } from "./footer-currency";
+import { StoreBadges } from "./store-badges";
 
 const DESTINATION_LINKS = [
   { label: "Kyoto", href: "/destinations/kyoto" },
@@ -184,14 +185,7 @@ export function SiteFooter() {
           <p className="font-display text-2xl">{t("trust.rating")}</p>
           <p className="text-sm text-night-foreground/70">{t("app.title")}</p>
           <p className="text-xs text-night-foreground/55">{t("app.body")}</p>
-          <div className="flex gap-2">
-            <span className="rounded-md border border-white/20 px-2.5 py-1.5 text-xs">
-              App Store
-            </span>
-            <span className="rounded-md border border-white/20 px-2.5 py-1.5 text-xs">
-              Google Play
-            </span>
-          </div>
+          <StoreBadges size="sm" downloadLabel={t("app.download")} getLabel={t("app.get")} />
           <p className="text-[11px] text-night-foreground/70">{t("app.scan")}</p>
         </div>
       </div>

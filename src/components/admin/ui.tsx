@@ -176,7 +176,7 @@ export function EmptyState({
   lede?: string;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-border bg-muted/30 px-6 py-10 text-center">
+    <div data-empty-state="" className="flex flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-border bg-muted/30 px-6 py-10 text-center">
       {icon ? (
         <span className="mb-3 inline-flex size-11 items-center justify-center rounded-full bg-primary-soft text-primary">
           {icon}
@@ -207,7 +207,7 @@ export function LoadingPanel({ rows = 3 }: { rows?: number }) {
 export function ErrorPanel({ onRetry }: { onRetry: () => void }) {
   const t = useTranslations("admin.dashboard");
   return (
-    <div className="flex flex-col items-center gap-3 rounded-[var(--radius-card)] border border-destructive/30 bg-destructive/5 px-6 py-10 text-center">
+    <div role="alert" data-error-panel="" className="flex flex-col items-center gap-3 rounded-[var(--radius-card)] border border-destructive/30 bg-destructive/5 px-6 py-10 text-center">
       <AlertTriangle className="size-6 text-destructive" aria-hidden="true" />
       <div>
         <p className="font-display text-xl">{t("errorTitle")}</p>

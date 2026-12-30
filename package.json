@@ -18,7 +18,10 @@
     "images:all": "pnpm images:fetch && pnpm images:build && pnpm images:sheets",
     "qa:screens": "tsx scripts/qa/screens.ts",
     "qa:a11y": "tsx scripts/qa/a11y.ts",
-    "qa:links": "tsx scripts/qa/links.ts"
+    "qa:links": "tsx scripts/qa/links.ts",
+    "qa:motion": "tsx scripts/qa/motion.ts",
+    "qa:states": "tsx scripts/qa/states.ts",
+    "qa:perf": "tsx scripts/qa/perf.ts"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
