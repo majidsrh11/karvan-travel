@@ -83,10 +83,13 @@ export function HoldTimer({
       )}
       role="status"
     >
+      {/* `key` restarts the finite 0.9s pulse on every tick, so the dot beats
+          with the countdown without an infinite animation (L-080). */}
       <span
+        key={expired ? "expired" : secondsLeft}
         className={cn(
           "inline-block size-1.5 rounded-full",
-          expired ? "bg-destructive" : "animate-pulse bg-primary motion-reduce:animate-none",
+          expired ? "bg-destructive" : "animate-hold-pulse bg-primary motion-reduce:animate-none",
         )}
         aria-hidden="true"
       />

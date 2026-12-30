@@ -286,7 +286,8 @@ written down.
 ### D-035 · Motion, states and performance each have an automatic QA script
 `qa:motion` checks every route with `prefers-reduced-motion: reduce` (all
 animation/transition durations ≤ 0.05s, no infinite animation, scroll-behavior
-auto) and key pages in normal motion (no transition over 1.0s).
+auto) and key pages in normal motion (no animation or transition over 1.0s and
+no infinite animation; restored after the L-079 weakening, see L-080).
 `qa:states` drives the demo error switch to 100% (`karvan-demo-error-rate`),
 checks the loading panel (`aria-busy`), the error panel (`role="alert"` +
 retry button, no leaked error text) and — where a search field exists — the
@@ -373,5 +374,10 @@ Implemented 2026-12-30 to work on the mobile performance budgets (D-034):
   search, and `qa:motion` waits for `networkidle` before measuring normal-motion
   transitions on key pages (the loading skeleton has a transient 2s pulse). The
   assertions and thresholds are unchanged.
+- **L-080 (later the same day)**: the normal-motion pass in `qa:motion` is strict
+  again — it measures `maxDuration` (animation + transition) and fails on any
+  animation over 1.0s **or** any infinite animation. The `/checkout` hold-timer
+  dot was fixed instead of the test: `animate-pulse` (2s infinite) became the
+  finite 0.9s `animate-hold-pulse` that restarts per tick (`key={secondsLeft}`).
 - **QR a11y**: the `QRCodeSVG` in `AppBand` now gets `title` and `aria-label` (the
   scan label), clearing the `svg-img-alt` axe violation on the home page.

@@ -55,6 +55,21 @@
       stroke-dashoffset: -24;
     }
   }
+
+  /* one finite pulse per timer tick (the hold-timer dot), never infinite */
+  --animate-hold-pulse: hold-pulse 0.9s var(--ease-karvan) 1;
+
+  @keyframes hold-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.4;
+      transform: scale(0.8);
+    }
+  }
 }
 
 /* ---------------------------------------------------------------

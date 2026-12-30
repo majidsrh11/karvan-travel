@@ -61,6 +61,20 @@ Update this file at the end of every phase.
 Everything through `f3bded5` is pushed to `origin/main`; the working tree is
 clean.
 
+## Phase 8 follow-up — strict motion audit (uncommitted, 2026-12-30)
+
+- `qa:motion` normal pass is strict again: measures `maxDuration` (animation +
+  transition) and fails on > 1.0s **or** any infinite animation. It keeps the
+  `networkidle` wait so loading skeletons' transient pulse is not counted.
+- Fixed `/checkout` instead of the test: the hold-timer dot's `animate-pulse`
+  (2s infinite) is now `animate-hold-pulse` (`hold-pulse 0.9s … 1` in
+  `src/styles/globals.css`) with `key={secondsLeft}`, so it beats once per tick
+  with no infinite animation (L-080).
+- Re-run: typecheck 0, lint 0 errors, build 0 (0 `MISSING_MESSAGE`),
+  `qa:motion` exit 0 — reduced 121/121 clean, normal 9/9 under 1.0s with no
+  infinite animation (`/checkout longest=0.90s infinite=0`, top sites 0.70s).
+- Docs: L-080 in both lesson files, D-035/D-038 notes, Batch 5 queue adds L-080.
+
 ## Phase 8 follow-up — 2026-12-30
 
 Closed the rest of the Phase 8 list and the small dependency-free gaps:

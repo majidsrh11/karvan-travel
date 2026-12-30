@@ -5,9 +5,10 @@
  * and pseudo-element must have animation and transition durations of 0.05s or
  * less, no infinite animation, and scroll-behavior must be `auto`.
  *
- * Pass 2 (key pages, en): normal motion. Reports the longest transition and
- * any infinite animations, and fails when a single transition runs longer than
- * 1.0s (sluggish, not a deliberate reveal).
+ * Pass 2 (key pages, en): normal motion. Measures animation and transition
+ * durations and infinite animations in the steady state; fails when a single
+ * animation or transition runs longer than 1.0s or when any infinite animation
+ * is present (L-080).
  *
  *   PORT=3005 pnpm start
  *   QA_BASE="http://localhost:3005" pnpm qa:motion
@@ -25,7 +26,7 @@ interface ReduceResult {
 
 interface NormalResult {
   href: string;
-  maxTransition: number;
+  maxDuration: number;
   longElements: string[];
   infinite: string[];
 }
@@ -153,16 +154,15 @@ async function main() {
       });
       // Data now arrives through the server data gateway (D-038), so wait for
       // the page to finish loading its data before reading its steady-state
-      // transitions (the loading skeleton pulse is a transient 2s animation).
+      // animations and transitions (the loading skeleton pulse is transient).
       await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => undefined);
       await page.waitForTimeout(900);
       const info = await page.evaluate(inspectDurations);
       normalResults.push({
         href: route.href,
-        // The normal pass checks transitions (the header says "longest
-        // transition"); infinite indicator animations are reported as info and
-        // are only a failure under reduced motion.
-        maxTransition: info.maxTransition,
+        // Strict: animation and transition durations plus infinite animations
+        // all count in the normal-motion pass (L-080).
+        maxDuration: info.maxDuration,
         longElements: info.longElements,
         infinite: info.infinite,
       });
@@ -178,9 +178,9 @@ async function main() {
       result.infinite.length > 0,
   );
   const normalFails = normalResults.filter(
-    (result) => result.maxTransition > MAX_NORMAL_TRANSITION_SECONDS,
+    (result) =>
+      result.maxDuration > MAX_NORMAL_TRANSITION_SECONDS || result.infinite.length > 0,
   );
-  const infiniteInNormal = normalResults.filter((result) => result.infinite.length > 0);
 
   console.log(`motion reduced: ${reduceResults.length - reducedFails.length}/${reduceResults.length} clean`);
   for (const fail of reducedFails) {
@@ -188,17 +188,16 @@ async function main() {
       `  FAIL reduced ${fail.href} max=${fail.maxDuration.toFixed(3)}s scroll=${fail.scrollBehavior} infinite=${fail.infinite.join("|")} ${fail.longElements.join("|")}`,
     );
   }
-  console.log(`motion normal (key pages): ${normalResults.length - normalFails.length}/${normalResults.length} under 1.0s`);
+  console.log(`motion normal (key pages): ${normalResults.length - normalFails.length}/${normalResults.length} under 1.0s with no infinite animation`);
   for (const result of normalResults) {
     console.log(
-      `  ${result.href} longest=${result.maxTransition.toFixed(2)}s infinite=${result.infinite.length}`,
+      `  ${result.href} longest=${result.maxDuration.toFixed(2)}s infinite=${result.infinite.length}`,
     );
   }
   for (const fail of normalFails) {
-    console.log(`  FAIL normal ${fail.href} longest=${fail.maxTransition.toFixed(2)}s ${fail.longElements.join("|")}`);
-  }
-  if (infiniteInNormal.length > 0) {
-    console.log(`  info: ${infiniteInNormal.length} key pages contain infinite animations (disabled under reduced motion)`);
+    console.log(
+      `  FAIL normal ${fail.href} longest=${fail.maxDuration.toFixed(2)}s infinite=${fail.infinite.join("|")} ${fail.longElements.join("|")}`,
+    );
   }
 
   await writeFile(
