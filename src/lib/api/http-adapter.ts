@@ -89,6 +89,9 @@ export const httpAdapter: KarvanApi = {
   help: {
     list: () => request<HelpArticle[]>("/help"),
   },
+  search: {
+    index: () => request("/search/index"),
+  },
   announcement: unavailableNamespace(),
   bookings: {
     list: (customerId) => request<Booking[]>(`/bookings${query({ customerId })}`),

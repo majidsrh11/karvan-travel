@@ -51,7 +51,9 @@ export function TourMapPanel({
   const markersRef = React.useRef(new Map<string, { marker: MapLibreMarker; element: HTMLButtonElement }>());
   const fitRef = React.useRef<() => void>(() => undefined);
   const handlersRef = React.useRef({ onHover, onQuickView });
-  handlersRef.current = { onHover, onQuickView };
+  React.useEffect(() => {
+    handlersRef.current = { onHover, onQuickView };
+  }, [onHover, onQuickView]);
 
   const points = React.useMemo<MapPoint[]>(() => {
     const byId = new Map(destinations.map((destination) => [destination.id, destination]));
@@ -154,11 +156,13 @@ export function TourMapPanel({
     fit();
   }, [ready, points, locale, fa]);
 
-  // Highlight the active marker.
+  // Highlight the active marker (MapLibre owns these DOM nodes, not React).
   React.useEffect(() => {
-    for (const [id, entry] of markersRef.current) {
-      const active = id === activeId;
-      entry.element.className = active ? `${MARKER_BASE} ${MARKER_ACTIVE}` : MARKER_BASE;
+    const root = mapContainer.current;
+    if (!root) return;
+    for (const element of root.querySelectorAll<HTMLButtonElement>("button[data-tour-id]")) {
+      const active = element.dataset.tourId === activeId;
+      element.className = active ? `${MARKER_BASE} ${MARKER_ACTIVE}` : MARKER_BASE;
     }
   }, [activeId, ready, points]);
 

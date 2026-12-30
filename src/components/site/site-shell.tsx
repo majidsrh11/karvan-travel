@@ -4,15 +4,26 @@ import * as React from "react";
 import { SiteHeader } from "@/components/site/site-header";
 import { AnnouncementBar } from "@/components/site/announcement-bar";
 import { SiteFooter } from "@/components/site/site-footer";
-import { MobileMenu, MobileTabBar } from "@/components/site/mobile-menu";
-import { CommandPalette } from "@/components/site/command-palette";
+import dynamic from "next/dynamic";
+import { MobileTabBar } from "@/components/site/mobile-tab-bar";
 import { Concierge } from "@/components/site/concierge";
 import { CookieConsent } from "@/components/site/cookie-consent";
 import { BackToTop } from "@/components/site/back-to-top";
 import { RouteProgress, OfflineBanner } from "@/components/site/route-progress";
-import { ToastProvider } from "@/components/site/toast-provider";
 import { DemoNavigator } from "@/components/site/demo-navigator";
+import { PaletteHotkey } from "@/components/site/palette-hotkey";
 import { useDemoStore } from "@/stores/demo-store";
+import { useOverlayStore } from "@/stores/overlay-store";
+
+// Overlays that only matter after a click load on first open (D-038).
+const CommandPalette = dynamic(
+  () => import("@/components/site/command-palette").then((module) => module.CommandPalette),
+  { ssr: false },
+);
+const MobileMenu = dynamic(
+  () => import("@/components/site/mobile-menu").then((module) => module.MobileMenu),
+  { ssr: false },
+);
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
 
@@ -29,6 +40,8 @@ export function SiteShell({
   overlay?: boolean;
 }) {
   const role = useDemoStore((state) => state.role);
+  const paletteOpen = useOverlayStore((state) => state.paletteOpen);
+  const mobileMenuOpen = useOverlayStore((state) => state.mobileMenuOpen);
 
   return (
     <>
@@ -40,14 +53,14 @@ export function SiteShell({
       </main>
       <SiteFooter />
 
-      <MobileMenu />
+      <PaletteHotkey />
+      {mobileMenuOpen ? <MobileMenu /> : null}
       <MobileTabBar signedIn={role !== "guest"} />
-      <CommandPalette />
+      {paletteOpen ? <CommandPalette /> : null}
       <Concierge />
       <BackToTop />
       <CookieConsent />
       <OfflineBanner />
-      <ToastProvider />
       {DEMO_MODE ? <DemoNavigator /> : null}
     </>
   );

@@ -705,3 +705,41 @@ Phase 8 has **not started**: every `PLAN.md` Phase 8 item is still `[ ]`.
   (`netstat -ano | grep ":3005.*LISTENING"` then `taskkill //F //PID <pid>`).
 - Mock latency is on by default in the browser; `KARVAN_MOCK_INSTANT=1` for tests.
 - Windows Git Bash; pnpm only; no sudo.
+
+## Phase 8 follow-up — client bundle split and PDF check (2026-12-30, later)
+
+Follow-up on the Phase 8 performance gap (D-034, D-038):
+
+- **Server data gateway** (`src/app/api/data/[...path]/route.ts`): the browser
+  `api` proxy now sends `POST /api/data/<namespace>/<method>` through
+  `throughMockNetwork` (latency + error toggle kept) and the route handler runs
+  `mockAdapter` on the server; SSR imports the adapter directly. The seeded db
+  and faker are out of the client bundle (L-075). `local-overlay.ts` uses a
+  memory storage fallback in Node (L-076).
+- **Bundle cuts**: motion primitives rewritten without `motion/react`
+  (IntersectionObserver + CSS); `CommandPalette` + `cmdk`, `ConciergePanel`,
+  `DemoNavigatorPanel` and `MobileMenu` are `next/dynamic` and mount on open
+  (`PaletteHotkey` owns the hotkeys, `MobileTabBar` is its own module);
+  `ToastProvider` is no longer mounted (sonner out of first-load); announcement
+  countdown only at >= sm, header catalog only on popover open; palette uses
+  slim `api.search.index()`; Geist Mono and Vazirmatn are not preloaded
+  (L-078); hero at `quality={55}` with `images.qualities: [55, 75]`.
+- **Result**: first-load JS 540 KB -> 226 KB gz; `qa:perf` still exit 1 — JS
+  226-242 KB (budget 180 KB), mobile LCP 1.6-4.1 s, INP passed in the second
+  run (88-176 ms), CLS passes. The budget stays `[~]` (D-034) with the numbers
+  in `docs/PERFORMANCE.md`. Budgets were not weakened.
+- **PDF**: the title/summary overlap in `@react-pdf/renderer` was fixed with
+  explicit `lineHeight` (L-077) and both locale PDFs were rendered in PDF.js
+  and viewed (one A4 page, no overlap).
+- **QA fixes after the gateway**: `qa:states` waits for `[data-empty-state]`,
+  `qa:motion` waits for `networkidle` and measures transitions separately from
+  animations in the normal pass (L-079); the `AppBand` QR got `title` and
+  `aria-label` for `svg-img-alt`.
+- **Lessons**: L-074..L-079; 79 total; copied to `docs/lessons/LESSONS.md` and
+  added to Batch 5 in `docs/lessons/DRAFT-QUEUE.md`. UpFork still refused drafts
+  on 2026-12-30 (10/day cap used by Batch 2); retry the next day.
+
+**Final checks on this build:** typecheck 0, lint 0 errors (1072 warnings),
+tests 133/133, build 0 (0 `MISSING_MESSAGE`), `qa:links` 121/121, `qa:a11y`
+130/130, `qa:screens` 332/332, `qa:states` 81/81, `qa:motion` exit 0 (reduced
+121/121, normal 9/9), `qa:perf` exit 1 (as above).

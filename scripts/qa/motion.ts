@@ -39,6 +39,7 @@ const EVAL_HELPER = "window.__name = window.__name || function (fn) { return fn;
 function inspectDurations(): {
   scrollBehavior: string;
   maxDuration: number;
+  maxTransition: number;
   longElements: string[];
   infinite: string[];
 } {
@@ -56,6 +57,7 @@ function inspectDurations(): {
   };
 
   let maxDuration = 0;
+  let maxTransition = 0;
   const longElements: string[] = [];
   const infinite: string[] = [];
   const describe = (el: Element, pseudo: string) => {
@@ -75,6 +77,7 @@ function inspectDurations(): {
         if (infinite.length < 5) infinite.push(describe(el, pseudo));
       }
       if (duration > maxDuration) maxDuration = duration;
+      if (transition > maxTransition) maxTransition = transition;
       if (duration > 0.05 && longElements.length < 8) {
         longElements.push(`${describe(el, pseudo)} ${duration.toFixed(2)}s`);
       }
@@ -83,6 +86,7 @@ function inspectDurations(): {
   return {
     scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
     maxDuration,
+    maxTransition,
     longElements,
     infinite,
   };
@@ -147,11 +151,18 @@ async function main() {
         waitUntil: "domcontentloaded",
         timeout: 30000,
       });
+      // Data now arrives through the server data gateway (D-038), so wait for
+      // the page to finish loading its data before reading its steady-state
+      // transitions (the loading skeleton pulse is a transient 2s animation).
+      await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => undefined);
       await page.waitForTimeout(900);
       const info = await page.evaluate(inspectDurations);
       normalResults.push({
         href: route.href,
-        maxTransition: info.maxDuration,
+        // The normal pass checks transitions (the header says "longest
+        // transition"); infinite indicator animations are reported as info and
+        // are only a failure under reduced motion.
+        maxTransition: info.maxTransition,
         longElements: info.longElements,
         infinite: info.infinite,
       });

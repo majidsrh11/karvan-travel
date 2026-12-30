@@ -465,6 +465,28 @@ export const mockAdapter: KarvanApi = {
     },
   },
 
+  search: {
+    async index() {
+      const db = getDatabase();
+      const tours = sortTours(mergedToursDb().tours, "recommended").slice(0, 24);
+      return clone({
+        destinations: db.destinations.map(({ id, slug, name, country }) => ({
+          id,
+          slug,
+          name,
+          country,
+        })),
+        tours: tours.map(({ id, slug, title, durationDays }) => ({
+          id,
+          slug,
+          title,
+          durationDays,
+        })),
+        help: db.help.map(({ slug, category, title }) => ({ slug, category, title })),
+      });
+    },
+  },
+
   announcement: {
     async current() {
       const rows = listAdminBanners(getDatabase()).rows.filter(

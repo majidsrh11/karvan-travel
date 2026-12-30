@@ -65,9 +65,31 @@ export const ACCOUNT_KEYS = {
   profileDeleted: "karvan:account-deleted",
 } as const;
 
+/**
+ * Server-side memory store. The client `api` now calls the mock adapter through
+ * `/api/data` on the server, so demo mutations (bookings, wishlist, admin
+ * edits) must survive between requests for the lifetime of the server process.
+ * During prerender nothing writes, so pages stay deterministic.
+ */
+const memoryStore = new Map<string, string>();
+const memoryStorage: Storage = {
+  get length() {
+    return memoryStore.size;
+  },
+  clear: () => memoryStore.clear(),
+  getItem: (key) => memoryStore.get(key) ?? null,
+  key: (index) => Array.from(memoryStore.keys())[index] ?? null,
+  removeItem: (key) => {
+    memoryStore.delete(key);
+  },
+  setItem: (key, value) => {
+    memoryStore.set(key, String(value));
+  },
+};
+
 function storage(): Storage | null {
+  if (typeof window === "undefined") return memoryStorage;
   try {
-    if (typeof window === "undefined") return null;
     return window.localStorage;
   } catch {
     // Private mode / blocked storage: the demo still works, just not persisted.

@@ -70,3 +70,50 @@ exits 1 on the same budgets: mobile JS 489–540KB (vs 180KB), mobile LCP
 2.7–12s (home-fa 12s), INP 64–2552ms, CLS ≤0.004 (passes); desktop LCP
 0.65–0.96s. The needed data-layer split and lazy palette/motion are still the
 next steps.
+
+## Re-measured after the D-038 client-bundle split (2026-12-30, later)
+
+The mock adapter and seeded database now run behind `/api/data/[...path]`;
+`motion/react` is gone, overlays (`CommandPalette`, `Concierge`, `DemoNavigator`,
+`MobileMenu`) and `cmdk` are lazy, the palette uses a slim `search.index()`,
+Geist Mono/Vazirmatn are not preloaded, and the hero is served at quality 55.
+
+`pnpm qa:perf` (production build, mobile 4G + 4x CPU) exit 1:
+
+| Page | LCP | CLS | INP | JS | Budget |
+|---|---|---|---|---|---|
+| mobile `/` (en) | 4.57s | 0 | 1.23s | 226 KB | FAIL |
+| mobile `/fa` | 3.52s | 0 | 1.26s | 226 KB | FAIL |
+| mobile `/tours` | 2.26s | 0 | 0.20s | 227 KB | FAIL |
+| mobile `/tours/[slug]` | 1.73s | 0 | 0.39s | 226 KB | FAIL (INP, JS) |
+| mobile `/destinations` | 2.61s | 0 | 0.30s | 213 KB | FAIL |
+| mobile `/destinations/[slug]` | 2.45s | 0 | 0.42s | 228 KB | FAIL |
+| desktop `/` | 1.44s | 0 | 48ms | 237 KB | reference |
+| desktop `/tours` | 0.40s | 0 | 32ms | 252 KB | reference |
+| desktop `/tours/[slug]` | 0.35s | 0 | 16ms | 244 KB | reference |
+
+First-load JS dropped from ~500 KB to 213-228 KB gz. The remaining 226 KB is
+mostly framework baseline: react-dom 72 KB, Next runtime 46 KB, next-intl
+13 KB, next/image 12 KB, tailwind-merge 9 KB, app shell (`site-shell`,
+header/footer/tab bar) 13 KB, stores/api 10 KB, two lucide chunks 9 KB each,
+Next navigation 7 KB, home client components 7 KB, turbopack 5 KB. The 180 KB
+budget would need dropping or replacing some of those (next/image, tailwind-merge,
+next-intl) plus further shell splitting; mobile LCP also waits on the 123 KB
+hero image and font files at 4G, and INP includes the designed 150-600 ms mock
+network latency for clicks that start a query. Budgets were not weakened.
+
+A second run of the same build (local emulation is noisy):
+
+| Page | LCP | CLS | INP | JS | Budget |
+|---|---|---|---|---|---|
+| mobile `/` (en) | 2.71s | 0 | 176ms | 226 KB | FAIL (LCP, JS) |
+| mobile `/fa` | 4.08s | 0.013 | 136ms | 226 KB | FAIL (LCP, JS) |
+| mobile `/tours` | 2.24s | 0 | 104ms | 242 KB | FAIL (LCP, JS) |
+| mobile `/tours/[slug]` | 1.64s | 0 | 88ms | 233 KB | FAIL (JS only) |
+| mobile `/destinations` | 2.32s | 0 | 104ms | 234 KB | FAIL (LCP, JS) |
+| mobile `/destinations/[slug]` | 2.06s | 0 | 176ms | 228 KB | FAIL (LCP, JS) |
+
+In this run INP and LCP on `/tours/[slug]` were inside budget, showing the
+INP failures in the first run were partly noise; the JS budget (180 KB) and
+home/listing LCP still fail reproducibly. The mobile budget therefore stays
+`[~]` in `PLAN.md`.

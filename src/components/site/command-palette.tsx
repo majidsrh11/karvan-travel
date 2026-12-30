@@ -73,49 +73,22 @@ export function CommandPalette() {
   const [tours, setTours] = React.useState<PaletteItem[]>([]);
   const [helpArticles, setHelpArticles] = React.useState<HelpItem[]>([]);
 
-  // Global hotkeys.
-  React.useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      const target = event.target as HTMLElement | null;
-      const inField =
-        target?.tagName === "INPUT" ||
-        target?.tagName === "TEXTAREA" ||
-        target?.isContentEditable;
-
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setOpen(!open);
-        return;
-      }
-      if (event.key === "/" && !inField && !open) {
-        event.preventDefault();
-        setOpen(true);
-      }
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, setOpen]);
-
   // Load the catalog once the palette is first opened.
   React.useEffect(() => {
     if (!open || destinations.length > 0) return;
     let cancelled = false;
     void (async () => {
-      const [destinationList, tourPage, helpList] = await Promise.all([
-        api.destinations.list(),
-        api.tours.list({ pageSize: 40, sort: "recommended" }),
-        api.help.list(),
-      ]);
+      const index = await api.search.index();
       if (cancelled) return;
       setHelpArticles(
-        helpList.map((article) => ({
+        index.help.map((article) => ({
           slug: article.slug,
           category: article.category,
           title: { en: article.title.en, fa: article.title.fa },
         })),
       );
       setDestinations(
-        destinationList.map((destination) => ({
+        index.destinations.map((destination) => ({
           id: destination.id,
           label: locale === "fa" ? destination.name.fa : destination.name.en,
           hint: locale === "fa" ? destination.country.fa : destination.country.en,
@@ -124,7 +97,7 @@ export function CommandPalette() {
         })),
       );
       setTours(
-        tourPage.items.map((tour) => ({
+        index.tours.map((tour) => ({
           id: tour.id,
           label: locale === "fa" ? tour.title.fa : tour.title.en,
           hint: `${tour.durationDays}d`,

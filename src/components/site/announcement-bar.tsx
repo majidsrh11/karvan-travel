@@ -40,6 +40,9 @@ export function AnnouncementBar() {
   const dismissed = dismissedNow || dismissedStored;
 
   React.useEffect(() => {
+    // The countdown is hidden below `sm` (`hidden sm:inline-flex`), so small
+    // screens do not fetch it — no pointless request on mobile (D-038).
+    if (!window.matchMedia("(min-width: 640px)").matches) return;
     let cancelled = false;
     void (async () => {
       try {

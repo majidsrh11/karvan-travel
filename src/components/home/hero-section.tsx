@@ -18,7 +18,7 @@ export async function HeroSection({
   return (
     <section className="relative isolate overflow-hidden bg-night text-night-foreground">
       <div className="absolute inset-0 -z-10">
-        <KarvanImage id="hero-1" locale={locale} priority fill sizes="100vw" className="size-full" />
+        <KarvanImage id="hero-1" locale={locale} priority fill sizes="100vw" quality={55} className="size-full" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,17,24,0.22)_0%,rgba(8,17,24,0.68)_58%,rgba(8,17,24,0.96)_100%)]" />
       </div>
 

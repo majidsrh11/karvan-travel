@@ -339,3 +339,39 @@ Added on the user's instruction to close the remaining open items (2026-12-30):
   mostly fail the quality gate, and parallel requests were throttled. The gap
   stays open (D-032). `pnpm images:build` and `scripts/images/credits.ts` were
   re-run; `docs/CREDITS.md` has 32 credits.
+
+
+### D-038 · Mock adapter moves behind a server gateway; motion, sonner and overlays leave first-load JS
+Implemented 2026-12-30 to work on the mobile performance budgets (D-034):
+- **Server API gateway** (`src/app/api/data/[...path]/route.ts`): the browser `api`
+  proxy calls `POST /api/data/<namespace>/<method>` through `throughMockNetwork`
+  (latency + seeded error toggle kept), and the route handler runs `mockAdapter`
+  on the server. On the server (SSR) `api` dynamically imports `mockAdapter`
+  directly. The seeded db and faker are no longer in the client bundle.
+  `local-overlay.ts` now falls back to a module-level memory storage in Node so
+  demo mutations persist in the server process; jsdom tests keep localStorage.
+- **Slim search index** (`api.search.index()`): the command palette loads
+  destinations/tours/help titles only, not the 205 KB tours list.
+- **Motion primitives** (`src/components/motion/primitives.tsx`): rewritten with
+  IntersectionObserver + CSS transitions; `motion/react` no longer ships.
+- **Lazy overlays**: `CommandPalette` (and `cmdk`), `ConciergePanel`,
+  `DemoNavigatorPanel`, `MobileMenu` are `next/dynamic` + store-gated render;
+  `PaletteHotkey` owns Cmd/Ctrl+K and `/`; `MobileTabBar` is its own module.
+- **Fetch gating**: announcement countdown only at >= sm; header catalog only when
+  a popover opens.
+- **Fonts/hero**: `preload: false` for Geist Mono/Vazirmatn, Arabic subset only;
+  `images.qualities: [55, 75]` with hero at 55 (L-078).
+- **Result**: first-load JS 540 KB -> 226 KB gz; `qa:perf` still exits 1
+  (JS 226KB > 180KB, mobile LCP ~2.2-4.6s, INP 200-1264ms; CLS passes). The
+  next budget gap is framework baseline (~164 KB gz: react-dom 72, Next runtime
+  46, next-intl 13, next/image 12, tailwind-merge 9, next nav 7, turbopack 5)
+  plus ~62 KB of app shell code; see `docs/PERFORMANCE.md`.
+- **PDF**: title/summary overlap fixed with explicit lineHeight (L-077) and
+  verified in PDF.js for en and fa.
+- **QA timing**: after the server gateway, `qa:states` waits for the
+  `[data-empty-state]` element (5s max) instead of a fixed 1100 ms after typing a
+  search, and `qa:motion` waits for `networkidle` before measuring normal-motion
+  transitions on key pages (the loading skeleton has a transient 2s pulse). The
+  assertions and thresholds are unchanged.
+- **QR a11y**: the `QRCodeSVG` in `AppBand` now gets `title` and `aria-label` (the
+  scan label), clearing the `svg-img-alt` axe violation on the home page.

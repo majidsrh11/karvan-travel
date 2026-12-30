@@ -99,8 +99,15 @@ async function auditRoute(browser: Browser, route: ExpandedRoute): Promise<State
     if (!isForm && (await search.count()) > 0 && (await search.isVisible())) {
       result.searchable = true;
       await search.fill(NONSENSE);
-      await page.waitForTimeout(1100);
-      result.emptySeen = (await page.locator("[data-empty-state]").count()) > 0;
+      // The 250 ms search debounce plus the mock latency now also includes the
+      // round trip to the server data gateway (D-038), so wait for the state
+      // instead of a fixed delay.
+      result.emptySeen = await page
+        .locator("[data-empty-state]")
+        .first()
+        .waitFor({ state: "visible", timeout: 5000 })
+        .then(() => true)
+        .catch(() => false);
       if (!result.emptySeen) result.failures.push("empty: no empty state after nonsense search");
     }
   } catch (error) {

@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { RouteProgress, OfflineBanner } from "@/components/site/route-progress";
-import { ToastProvider } from "@/components/site/toast-provider";
 
 export async function generateMetadata({
   params,
@@ -34,7 +33,6 @@ export default async function AuthLayout({
       <RouteProgress />
       {children}
       <OfflineBanner />
-      <ToastProvider />
     </div>
   );
 }

@@ -26,10 +26,10 @@ lists what is actually installed and used. Never use canary/beta.
 | @tanstack/react-query | 5.108.7 | hooks over the service layer |
 | zustand | 5.1.0 | persisted client stores + localStorage overlays |
 | date-fns / date-fns-jalali | 4.4.0 / 4.4.0-2 | Gregorian and Jalali formatting |
-| motion | 15.0.2 | motion primitives (`src/components/motion/`) |
+| motion | 15.0.2 | installed earlier; no longer imported by the client - `src/components/motion/primitives.tsx` uses IntersectionObserver + CSS (D-038) |
 | lucide-react | 1.91.0 | UI icons (brand marks are hand-drawn, D-016) |
 | cmdk | 1.1.1 | command palette |
-| sonner | 2.0.8 | toasts |
+| sonner | 2.0.8 | installed earlier; the `ToastProvider` is no longer mounted (`toast.*` has no callers in `src`), so it is out of the first-load bundle (D-038) |
 | class-variance-authority | 0.7.1 | component variants |
 | clsx / tailwind-merge | ^2.1.1 / ^3.3.1 | class composition |
 | @faker-js/faker | 10.6.0 | seeded mock database |

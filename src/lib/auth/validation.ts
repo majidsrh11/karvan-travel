@@ -203,23 +203,4 @@ export function errorsByField(error: z.ZodError): Record<string, string> {
   return out;
 }
 
-/**
- * Demo credentials from the brief. The login page shows them as a chip that
- * autofills the form; the mock auth service accepts exactly these.
- *
- * The emails are the ones already in the seed (`build-people.ts` for Sara,
- * `build-partners.ts` for Daniel) — a demo chip that autofills an address no
- * customer owns would sign the visitor in as nobody.
- */
-export const DEMO_ACCOUNTS = {
-  traveler: {
-    email: "sara.ahmadi@example.com",
-    password: "karvan-demo-2027",
-    customerId: "cus-sara-ahmadi",
-  },
-  admin: {
-    email: "daniel@karvanjourneys.example",
-    password: "karvan-demo-2027",
-    staffId: "staff-daniel",
-  },
-} as const;
+export { DEMO_ACCOUNTS } from "./demo-accounts";

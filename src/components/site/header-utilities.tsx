@@ -8,7 +8,7 @@ import { useCurrencyStore } from "@/stores/currency-store";
 import { useDemoStore } from "@/stores/demo-store";
 import { CURRENCIES, type CurrencyCode } from "@/lib/format";
 import { LocaleSwitcher } from "@/components/theme/locale-switcher";
-import { DEMO_ACCOUNTS } from "@/lib/auth/validation";
+import { DEMO_ACCOUNTS } from "@/lib/auth/demo-accounts";
 import { api } from "@/lib/api/client";
 import { cn } from "@/lib/cn";
 
@@ -47,8 +47,14 @@ export function HeaderUtilities({ compact = false }: { compact?: boolean }) {
       : "text-foreground/80 hover:bg-muted hover:text-foreground",
   );
 
-  // Load the catalog once on mount; the lists resolve ids to titles.
+  // Load the catalog when a popover is first opened (D-038): the header shows
+  // on every page, and a 100-tour payload on page load competed with the LCP
+  // image on mobile for no visible benefit.
+  const requestedLocale = React.useRef<string | null>(null);
   React.useEffect(() => {
+    if (!panel) return;
+    if (requestedLocale.current === locale) return;
+    requestedLocale.current = locale;
     let cancelled = false;
     void (async () => {
       try {
@@ -72,7 +78,7 @@ export function HeaderUtilities({ compact = false }: { compact?: boolean }) {
     return () => {
       cancelled = true;
     };
-  }, [locale]);
+  }, [panel, locale]);
 
   React.useEffect(() => {
     if (!panel) return;

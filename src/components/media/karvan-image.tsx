@@ -37,6 +37,8 @@ export interface KarvanImageProps {
   alt?: string;
   fill?: boolean;
   aspect?: string;
+  /** next/image quality (55 or 75, see next.config.ts). */
+  quality?: number;
 }
 
 /**
@@ -53,6 +55,7 @@ export function KarvanImage({
   alt,
   fill = false,
   aspect,
+  quality = 75,
 }: KarvanImageProps) {
   const entry = META.get(id);
   const altText = alt ?? (entry ? (locale === "fa" ? entry.alt.fa : entry.alt.en) : "");
@@ -91,6 +94,7 @@ export function KarvanImage({
       height={fill ? undefined : entry.height}
       fill={fill}
       sizes={sizes}
+      quality={quality}
       priority={priority}
       placeholder="blur"
       blurDataURL={entry.blurDataURL}

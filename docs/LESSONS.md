@@ -1231,3 +1231,57 @@ verifiable and free of guesses.
 - **Fix:** deleted the `runtime` export from `src/app/api/itinerary/[slug]/route.ts`; the route uses `request.url` and `params` at request time. `pnpm build` then passed.
 - **Evidence:** `GET /api/itinerary/kyoto-autumn-lanterns?locale=en` → `200 application/pdf 14377 bytes`, `locale=fa` → `200 application/pdf 21371 bytes`, unknown slug → `404`; build exit 0 with 0 `MISSING_MESSAGE`.
 - **Scope:** any route handler added to a Cache Components project; read Next's error text before adding segment config.
+
+### L-074 · A lazy-mounted mobile menu closed itself on mount because its pathname effect fired on first render
+- **Kind:** my-mistake
+- **Assumed:** `MobileMenu` could load with `next/dynamic` and keep its existing `useEffect(() => setOpen(false), [pathname, setOpen])` route-change guard.
+- **Happened:** the menu now mounts only when `mobileMenuOpen` is true, so the effect ran immediately on first mount and set `open` to false before the sheet could render; tapping the hamburger flashed and closed.
+- **Why:** the old component was always mounted (with `open` false) and the effect only re-ran when `pathname` changed. Mounting lazily turns the initial effect run into a close on open.
+- **Fix:** remember the path seen at mount in a ref (`lastPath = useRef(pathname)`) and only call `setOpen(false)` when `pathname` differs from it (`src/components/site/mobile-menu.tsx`).
+- **Evidence:** browser probe after the change: mobile menu sheet stays open on tap and closes after navigating; 133 tests pass (`shell.test.tsx` MobileMenu suite).
+- **Scope:** any overlay moved behind a store-gated conditional render or `next/dynamic` that has a route-change or focus effect.
+
+### L-075 · The mock adapter's seeded database kept ~300 KB gz in the client bundle until the browser called a server route
+- **Kind:** not-in-docs
+- **Assumed:** marking pages as client components was enough to isolate demo data; the mock adapter only ran in the browser.
+- **Happened:** `pnpm qa:perf` measured 489–540 KB gz first-load JS; the seeded db (`@faker-js/faker` + builders) was pulled in by every client view through `api` and `mockAdapter`.
+- **Why:** `src/lib/api/client.ts` imported `mockAdapter` statically, and any import from a `"use client"` file becomes part of the client graph, including the whole seeded database and faker.
+- **Fix:** `api` is now a callable proxy: in the browser it sends `POST /api/data/<namespace>/<method>` (after `throughMockNetwork` so the latency and error toggle still work) to a catch-all route handler that calls `mockAdapter` on the server; on the server (SSR) it dynamically `import()`s `mockAdapter` directly (D-038).
+- **Evidence:** after the split, first-load JS fell from ~500 KB gz to 226 KB gz (`pnpm qa:perf`); `POST /api/data/announcement/current` returns the countdown JSON; 133 tests pass with `KARVAN_MOCK_INSTANT=1`.
+- **Scope:** any client-imported service layer that wraps a large in-memory mock or seeded dataset.
+
+### L-076 · Demo mutations sent to the server gateway were lost because `local-overlay.ts` returned `localStorage` in a route handler
+- **Kind:** my-mistake
+- **Assumed:** moving `mockAdapter` to a route handler would keep `resetDemoData`/overlay writes working because the handlers still run the same code.
+- **Happened:** in Node there is no `window.localStorage`, so overlay reads/writes in `/api/data` would throw or be skipped (the browser had been the only place the overlays ran before).
+- **Why:** `src/lib/mock/local-overlay.ts` reads `window.localStorage`; jsdom tests provide it, a Node route handler does not.
+- **Fix:** `storage()` returns a module-level `Map`-backed `memoryStorage` when `window` is undefined, so demo mutations persist in the server process for the life of the server; browser/jsdom still use `localStorage`.
+- **Evidence:** `POST /api/data/...` mutation followed by a read returned the updated row; `KARVAN_MOCK_INSTANT=1 pnpm test:run` 133/133; `src/lib/mock/local-overlay.ts`.
+- **Scope:** any localStorage overlay reached from a server route handler or SSR; keep a memory fallback for Node.
+
+### L-077 · @react-pdf/renderer overlapped the PDF title and summary until each text style set an explicit lineHeight
+- **Kind:** not-in-docs
+- **Assumed:** `lineHeight: 1.5` on the page style would apply to the brand, title and summary texts in the Vazirmatn PDF.
+- **Happened:** in the rendered PDF (PDF.js in Chrome, en and fa) the 22pt title sat on top of the first summary line (`Kyoto in Autumn: Lanterns & Maple` over `Eight days through…`); `pdftotext` extracted the text correctly, so only the picture revealed it.
+- **Why:** with the embedded Vazirmatn TTF, per-text font sizes without an explicit `lineHeight` fall back to a tight default box in `@react-pdf/renderer`, and the page style did not carry through to the inline text boxes.
+- **Fix:** set an explicit `lineHeight` and top margin on each header text style (`brand 1.4`, `title marginTop 6 / lineHeight 1.4`, `summary marginTop 5 / lineHeight 1.6`, `dayTitle lineHeight 1.5`) in `src/lib/pdf/itinerary.tsx`.
+- **Evidence:** PDF.js render of `GET /api/itinerary/kyoto-autumn-lanterns?locale=en|fa` before the fix showed the overlap; after the rebuild the rendered PNGs (`.cache/qa/pdf-en.png`, `pdf-fa.png`) show separate lines for both locales; 1 page A4 both.
+- **Scope:** every `@react-pdf/renderer` document using a custom TTF; verify by rendering to an image, not by text extraction.
+
+### L-078 · next/font preloaded Geist Mono and Vazirmatn on English pages that never render them
+- **Kind:** newer
+- **Assumed:** declaring `Geist_Mono` and `Vazirmatn` in the root layout with `preload` left at its default cost nothing on English pages.
+- **Happened:** the home page preloaded six woff2 files (~178 KB) before first paint, including the mono face (unused above the fold) and the Arabic Vazirmatn subset used only on Persian pages; LCP competed with those requests.
+- **Why:** `next/font/google` emits `<link rel="preload">` for every font declared in the module unless `preload: false` is set, independent of whether any rendered element uses the family.
+- **Fix:** `Geist_Mono` `preload: false`; `Vazirmatn` `subsets: ["arabic"]` and `preload: false` in `src/app/[locale]/layout.tsx`; also set `images.qualities: [55, 75]` in `next.config.ts` and pass `quality={55}` for the hero (`KarvanImage` now takes `quality`).
+- **Evidence:** `pnpm qa:perf` after the change still lists the Arabic fonts but they start after LCP candidates and no mono preload remains; home resource probe shows hero image 123 KB at q=75 (q=55 returns 400 unless listed in `images.qualities`).
+- **Scope:** any Next 16 layout declaring multiple `next/font` families; check `<link rel="preload" as="font">` in the served HTML.
+
+### L-079 · After moving data to a server route, QA timing assumptions (fixed waits, animation = transition) became wrong
+- **Kind:** tools
+- **Assumed:** `qa:states` waiting 1100 ms after typing in an admin search and `qa:motion` sampling key pages 900 ms after `domcontentloaded` would still be settled once `api` calls left the browser.
+- **Happened:** `qa:states` failed 4 admin routes with "empty: no empty state after nonsense search" (the 250 ms search debounce + 150-600 ms mock latency + HTTP round trip to `/api/data` finished after the fixed wait), and `qa:motion` failed 5 key pages with `longest=2.00s` because the loading skeleton's `animate-pulse` (Tailwind default 2s infinite) was still on screen. A later run exposed the checkout hold-timer dot (`animate-pulse`) as an infinite animation that `inspectDurations` counted as a 2s transition, although the script header says the normal pass checks transitions and only reports infinite animations as info.
+- **Why:** the browser gateway adds a network round trip after the designed mock latency, so page data is ready later than before; and computed `animationDuration` was folded into `maxDuration` in both motion passes.
+- **Fix:** `qa:states` waits for `[data-empty-state]` (5s timeout) instead of a fixed delay; `qa:motion` waits for `networkidle` (8s cap) in the normal pass and uses a separate `maxTransition` (transition-duration only) for the normal pass; the reduced-motion pass still checks both animation and transition durations and rejects any infinite animation.
+- **Evidence:** `qa:states` 81/81 clean; `qa:motion` reduced 121/121 clean, normal 9/9 under 1.0s, exit 0 (`/checkout` longest 0.26s, infinite=1 reported as info); `qa:a11y` 130/130 after adding the QR `title`/`aria-label`.
+- **Scope:** Playwright QA scripts that rely on fixed waits or on distinguishing animations from transitions after a data-layer change.

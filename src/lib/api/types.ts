@@ -182,6 +182,14 @@ export interface KarvanApi {
   help: {
     list(): Promise<HelpArticle[]>;
   };
+  /** Slim search index for the command palette (no bodies, no itineraries). */
+  search: {
+    index(): Promise<{
+      destinations: { id: string; slug: string; name: { en: string; fa: string }; country: { en: string; fa: string } }[];
+      tours: { id: string; slug: string; title: { en: string; fa: string }; durationDays: number }[];
+      help: { slug: string; category: string; title: { en: string; fa: string } }[];
+    }>;
+  };
   announcement: {
     current(): Promise<{ endsAt: string } | null>;
   };

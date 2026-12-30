@@ -3,7 +3,6 @@ import { Lock, LifeBuoy } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/logo";
 import { RouteProgress, OfflineBanner } from "@/components/site/route-progress";
-import { ToastProvider } from "@/components/site/toast-provider";
 
 export async function generateMetadata({
   params,
@@ -72,7 +71,6 @@ export default async function CheckoutLayout({
       </footer>
 
       <OfflineBanner />
-      <ToastProvider />
     </div>
   );
 }

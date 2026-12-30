@@ -44,7 +44,16 @@ export function AppBand({
             <StoreBadges downloadLabel={badgeLabels.download} getLabel={badgeLabels.get} />
             <span className="inline-flex items-center gap-2 rounded-xl bg-white/5 px-3 py-1.5">
               <span className="inline-flex rounded-sm bg-white p-0.5 text-night">
-                <QRCodeSVG value={APP_URL} size={34} level="M" marginSize={0} bgColor="#ffffff" fgColor="#081118" />
+                <QRCodeSVG
+                  value={APP_URL}
+                  size={34}
+                  level="M"
+                  marginSize={0}
+                  bgColor="#ffffff"
+                  fgColor="#081118"
+                  title={scanLabel}
+                  aria-label={scanLabel}
+                />
               </span>
               <span className="font-sans text-[11px] text-night-foreground/60">{scanLabel}</span>
             </span>

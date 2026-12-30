@@ -18,6 +18,8 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+  // Monospace is only used for a few labels; do not preload it (D-038).
+  preload: false,
 });
 
 const instrumentSerif = Instrument_Serif({
@@ -30,8 +32,11 @@ const instrumentSerif = Instrument_Serif({
 
 const vazirmatn = Vazirmatn({
   variable: "--font-vazirmatn",
-  subsets: ["arabic", "latin"],
+  // Persian only: Latin text uses Geist. Not preloaded so English pages do not
+  // download the Arabic variable font; Persian pages fetch it when used (D-038).
+  subsets: ["arabic"],
   display: "swap",
+  preload: false,
 });
 
 export function generateStaticParams() {
