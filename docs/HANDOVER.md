@@ -51,8 +51,9 @@ Update this file at the end of every phase.
 | `df83987` | Phase 7 step 3: departures module — list, calendar, manifest, QA, lessons L-055..L-056 |
 | `8dafd74` | Phase 7 close: widget configure, overlays, QA 203/203 |
 | `7b73bb8` | Phase 8: QA scripts, a11y fixes, admin messages + email-template route, docs, marketing screenshots |
+| `c4962b2` | Phase 8 follow-up: motion/states/perf QA, announcement bar, header popovers, palette help, store badges, L-070/L-071 |
 
-Everything through `8dafd74` (Phase 7 closed) is pushed to `origin/main`; the
+Everything through `c4962b2` (Phase 8 closed) is pushed to `origin/main`; the
 working tree is clean.
 
 ## Phase 8 follow-up — 2026-12-30
