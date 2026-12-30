@@ -98,7 +98,7 @@ export function ReviewWall({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setFilter(active ? null : row.score)}
-                    className="flex w-full items-center gap-2 font-sans text-xs"
+                    className="flex min-h-6 w-full items-center gap-2 font-sans text-xs"
                   >
                     <span className="w-6 text-end text-muted-foreground tabular">{row.score}</span>
                     <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
@@ -132,7 +132,7 @@ export function ReviewWall({
                 {visible.map((review) => (
                   <li key={review.id} className="flex flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-card p-5">
                     <div className="flex items-center gap-1.5">
-                      <span className="inline-flex items-center gap-0.5" aria-label={`${review.rating} / 5`}>
+                      <span className="inline-flex items-center gap-0.5" role="img" aria-label={`${review.rating} / 5`}>
                         {Array.from({ length: 5 }, (_, index) => (
                           <span
                             key={index}

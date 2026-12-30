@@ -9,9 +9,11 @@ Providers: **Openverse** (aggregator) then **Wikimedia Commons**. The Unsplash
 and Pexels adapters exist in code but were disabled in this build for lack of
 API keys (`docs/DECISIONS.md`, D-004).
 
-Populated in this build: **31 of 267 slots**. The rest are listed as
-MISSING in `.cache/contact-sheets/` and scheduled for Phase 8 — see
-`docs/IMAGES.md`.
+Populated in this build: **31 of 267 slots** (unchanged at Phase 8 close;
+see `docs/DECISIONS.md` D-032). The rest are listed as MISSING in
+`.cache/contact-sheets/` and render the branded placeholder — see
+`docs/IMAGES.md`. Regenerate this file from the lock file with
+`pnpm exec tsx scripts/images/credits.ts` after any image change.
 
 | Slot | Title | Author | Licence | Source | Licence text |
 |---|---|---|---|---|---|

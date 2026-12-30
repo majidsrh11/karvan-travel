@@ -32,7 +32,7 @@ export function CouponCard({ coupon, featured }: { coupon: Coupon; featured?: bo
       <div className="flex items-stretch">
         <div className="flex-1 p-5">
           {featured ? (
-            <p className="text-overline text-accent">{fa ? "پیشنهاد ویژه" : "Featured offer"}</p>
+            <p className="text-overline text-accent-ink">{fa ? "پیشنهاد ویژه" : "Featured offer"}</p>
           ) : null}
           <p className="mt-1 font-display text-xl leading-tight">
             {fa ? coupon.description.fa : coupon.description.en}

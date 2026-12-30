@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { api } from "@/lib/api/client";
 import { formatNumber, formatPrice } from "@/lib/format";
 import type { AdminReportsHub, AdminSettingsSection } from "@/lib/schemas/admin";
@@ -172,7 +173,7 @@ export function SettingsSectionView({ sectionKey }: { sectionKey: string }) {
       <PageHeader title={section.title} lede={section.description} action={headerAction} />
       <nav aria-label={t("nav")} className="mb-4 flex flex-wrap gap-1.5">
         {SETTINGS_TABS.map((tab) => (
-          <a
+          <Link
             key={tab}
             href={`/admin/settings/${tab}`}
             className={`rounded-full border px-3 py-1 font-sans text-xs capitalize ${
@@ -180,7 +181,7 @@ export function SettingsSectionView({ sectionKey }: { sectionKey: string }) {
             }`}
           >
             {tab.replace("-", " ")}
-          </a>
+          </Link>
         ))}
       </nav>
       <Panel bodyClassName="divide-y divide-border">

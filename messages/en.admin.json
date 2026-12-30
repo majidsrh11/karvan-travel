@@ -795,7 +795,9 @@
     "destinations": {
       "actions": {
         "new": "New destination",
-        "edit": "Edit destination"
+        "edit": "Edit destination",
+        "back": "Back to destinations",
+        "refresh": "Refresh destinations"
       },
       "form": {
         "titleNew": "New destination",
@@ -818,12 +820,52 @@
         "save": "Save",
         "saving": "Saving...",
         "cancel": "Cancel"
+      },
+      "title": "Destinations",
+      "lede": "Where Karvan travels: tour count, stays and revenue for every destination.",
+      "columns": {
+        "name": "Destination",
+        "tours": "Tours",
+        "stays": "Stays",
+        "bookings": "Bookings",
+        "revenue": "Revenue"
+      },
+      "kpis": {
+        "total": "Destinations",
+        "withTours": "With tours",
+        "withStays": "With stays"
+      },
+      "filters": {
+        "search": "Search",
+        "searchPlaceholder": "Name, country or region"
+      },
+      "table": {
+        "title": "Destinations",
+        "summary": "{count} destinations",
+        "emptyTitle": "No destinations match your search",
+        "emptyLede": "Try another name or region, or clear the search."
+      },
+      "detail": {
+        "notFound": "Destination not found",
+        "climate": "Climate and visa",
+        "bestMonths": "Best months",
+        "tours": "Tours",
+        "noTours": "No tours yet.",
+        "stays": "Stays",
+        "noStays": "No stays yet.",
+        "kpis": {
+          "tours": "Tours",
+          "stays": "Stays",
+          "bookings": "Bookings",
+          "revenue": "Revenue"
+        }
       }
     },
     "extras": {
       "actions": {
         "new": "New extra",
-        "edit": "Edit extra"
+        "edit": "Edit extra",
+        "refresh": "Refresh extras"
       },
       "form": {
         "titleNew": "New extra",
@@ -837,12 +879,27 @@
         "save": "Save",
         "saving": "Saving...",
         "cancel": "Cancel"
+      },
+      "title": "Extras",
+      "lede": "Add-ons that can be attached to a booking: insurance, transfers, activities and upgrades.",
+      "columns": {
+        "name": "Extra",
+        "category": "Category",
+        "price": "Price",
+        "description": "Description"
+      },
+      "table": {
+        "title": "Extras",
+        "summary": "{count} extras",
+        "emptyTitle": "No extras yet",
+        "emptyLede": "Add your first extra to offer it on tour bookings."
       }
     },
     "stays": {
       "actions": {
         "new": "New stay",
-        "edit": "Edit stay"
+        "edit": "Edit stay",
+        "refresh": "Refresh stays"
       },
       "form": {
         "titleNew": "New stay",
@@ -858,11 +915,30 @@
         "save": "Save",
         "saving": "Saving...",
         "cancel": "Cancel"
+      },
+      "title": "Stays",
+      "lede": "Hotels, riads, ryokans and lodges used across Karvan tours.",
+      "columns": {
+        "name": "Stay",
+        "destination": "Destination",
+        "stars": "Stars",
+        "rating": "Rating",
+        "amenities": "Amenities",
+        "roomType": "Room type"
+      },
+      "table": {
+        "title": "Stays",
+        "summary": "{count} stays",
+        "emptyTitle": "No stays yet",
+        "emptyLede": "Add your first stay to attach it to a destination."
       }
     },
     "customers": {
       "actions": {
-        "new": "New customer"
+        "new": "New customer",
+        "back": "Back to customers",
+        "refresh": "Refresh customers",
+        "segments": "Segments"
       },
       "form": {
         "title": "New customer",
@@ -895,6 +971,69 @@
         "cancel": "Cancel",
         "failed": "Could not save the customer.",
         "saved": "Customer saved"
+      },
+      "title": "Customers",
+      "segments": {
+        "title": "Segments",
+        "lede": "Groups of customers by tier, tag and country, with revenue and average lifetime value.",
+        "empty": "No customers in this segment yet.",
+        "tierTitle": "By tier",
+        "tagTitle": "By tag",
+        "countryTitle": "By country",
+        "columns": {
+          "segment": "Segment",
+          "count": "Customers",
+          "revenue": "Revenue",
+          "avgLtv": "Average LTV"
+        }
+      },
+      "lede": "Every traveller who has booked or asked for a quote, with lifetime value and trip history.",
+      "columns": {
+        "name": "Customer",
+        "tier": "Tier",
+        "country": "Country",
+        "bookings": "Bookings",
+        "revenue": "Revenue",
+        "ltv": "Lifetime value"
+      },
+      "kpis": {
+        "total": "Total customers",
+        "voyager": "Voyager members",
+        "elite": "Nomad Elite members",
+        "optedIn": "Marketing opt-in"
+      },
+      "filters": {
+        "search": "Search",
+        "searchPlaceholder": "Name, email, country or tag"
+      },
+      "table": {
+        "title": "Customers",
+        "summary": "{count} customers",
+        "emptyTitle": "No customers match your search",
+        "emptyLede": "Try another name, email or country, or clear the search."
+      },
+      "detail": {
+        "notFound": "Customer not found",
+        "profile": "Profile",
+        "tier": "Tier",
+        "country": "Country",
+        "ltv": "Lifetime value",
+        "marketing": "Marketing",
+        "optedIn": "Opted in",
+        "optedOut": "Not opted in",
+        "since": "Customer since",
+        "travelers": "Travellers",
+        "noTravelers": "No travellers saved yet.",
+        "bookings": "Bookings",
+        "noBookings": "No bookings yet.",
+        "reviews": "Reviews",
+        "noReviews": "No reviews written yet.",
+        "kpis": {
+          "bookings": "Bookings",
+          "revenue": "Revenue",
+          "travelers": "Travellers",
+          "reviews": "Reviews"
+        }
       }
     },
     "ops": {
@@ -1608,6 +1747,17 @@
         "reviews": "Reviews",
         "reviewsLede": "Traveler reviews for this tour.",
         "noReviews": "No reviews yet"
+      },
+      "review": {
+        "missingTitle": "Add an English title",
+        "missingDestination": "Choose a destination",
+        "missingItinerary": "Add at least one itinerary day",
+        "missingPrice": "Set a base price above zero",
+        "missingImages": "Add at least one gallery image"
+      },
+      "views": {
+        "table": "Table view",
+        "grid": "Grid view"
       }
     },
     "payments": {

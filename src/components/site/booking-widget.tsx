@@ -127,7 +127,6 @@ export function BookingWidget({
           <Row
             label={fa ? "مانده" : "Balance later"}
             value={formatPrice(total - deposit, { locale })}
-            muted
           />
         </dl>
 
@@ -204,16 +203,14 @@ function Row({
   label,
   value,
   strong,
-  muted,
 }: {
   label: string;
   value: string;
   strong?: boolean;
-  muted?: boolean;
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <dt className={cn("text-muted-foreground", muted && "opacity-80")}>{label}</dt>
+      <dt className="text-muted-foreground">{label}</dt>
       <dd className={cn("tabular", strong ? "font-semibold text-foreground" : "text-foreground")}>
         {value}
       </dd>

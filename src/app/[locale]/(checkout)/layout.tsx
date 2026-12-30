@@ -41,7 +41,7 @@ export default async function CheckoutLayout({
 
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex w-full max-w-[1100px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link href="/" className="shrink-0" aria-label={t("back")}>
+          <Link href="/" className="shrink-0">
             <Logo variant="full" size={28} />
           </Link>
 

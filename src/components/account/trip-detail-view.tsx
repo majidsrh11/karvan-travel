@@ -630,7 +630,7 @@ export function TripDetailView({ reference }: { reference: string }) {
                           : "bg-muted"
                       }`}
                     >
-                      <p className="text-[10px] font-semibold opacity-75">
+                      <p className="text-[10px] font-semibold">
                         {message.author === "customer" ? t("messages.you") : thread.coordinatorName}
                       </p>
                       <p className="mt-0.5">{message.body}</p>

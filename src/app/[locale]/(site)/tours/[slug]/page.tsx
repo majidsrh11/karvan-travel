@@ -250,7 +250,7 @@ export default async function TourDetailPage({
                 reviews.map((review) => (
                   <article key={review.id} className="rounded-[var(--radius-card)] border border-border bg-card p-4">
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-0.5" aria-label={`${review.rating} of 5`}>
+                      <span className="inline-flex items-center gap-0.5" role="img" aria-label={`${review.rating} of 5`}>
                         {Array.from({ length: 5 }, (_, index) => (
                           <Star
                             key={index}
@@ -318,7 +318,7 @@ export default async function TourDetailPage({
         className="mx-auto w-full max-w-[1320px] scroll-mt-24 px-4 pb-24 sm:px-6"
       >
         <SectionHeading title={t("departures")} />
-        <div className="overflow-x-auto rounded-[var(--radius-card)] border border-border">
+        <div tabIndex={0} className="overflow-x-auto rounded-[var(--radius-card)] border border-border">
           <table className="w-full min-w-[560px] border-collapse font-sans text-sm">
             <thead className="bg-muted text-muted-foreground">
               <tr>

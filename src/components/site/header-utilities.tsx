@@ -98,7 +98,7 @@ function CurrencyLanguagePopover({
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label={`${t("currency")} · ${t("language")}`}
+        aria-label={`${active} · ${t("currency")} · ${t("language")}`}
         className={cn(
           "inline-flex h-9 items-center gap-1.5 rounded-full border px-2.5 font-sans text-xs font-semibold",
           "transition-colors duration-[var(--duration-1)] ease-[var(--ease-karvan)]",

@@ -73,11 +73,10 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
                   : "border-border bg-card text-muted-foreground hover:text-foreground",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]",
               )}
-              aria-label={t("openSearch")}
             >
               <SearchIcon />
               <span className="hidden lg:inline">{t("openSearch")}</span>
-              <kbd className="hidden rounded border border-current/25 px-1 text-[10px] lg:inline">
+              <kbd aria-hidden="true" className="hidden rounded border border-current/25 px-1 text-[10px] lg:inline">
                 ⌘K
               </kbd>
             </button>

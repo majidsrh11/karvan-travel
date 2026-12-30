@@ -15,7 +15,10 @@
     "images:fetch": "tsx scripts/images/fetch.ts",
     "images:build": "tsx scripts/images/build.ts",
     "images:sheets": "tsx scripts/images/sheets.ts",
-    "images:all": "pnpm images:fetch && pnpm images:build && pnpm images:sheets"
+    "images:all": "pnpm images:fetch && pnpm images:build && pnpm images:sheets",
+    "qa:screens": "tsx scripts/qa/screens.ts",
+    "qa:a11y": "tsx scripts/qa/a11y.ts",
+    "qa:links": "tsx scripts/qa/links.ts"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",

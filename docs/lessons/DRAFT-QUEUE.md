@@ -16,12 +16,12 @@ from `docs/LESSONS.md` (or `docs/lessons/LESSONS.md`), and use the title, rule,
 ### Batch 1 (2026-12-28) — drafted 2026-12-28, waiting for the user (10 of 10 today)
 L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-059, L-060, L-061
 
-### Batch 2 (2026-12-29) — BLOCKED by UpFork daily cap, retry after the 24h window
+### Batch 2 (2026-12-29) — STILL BLOCKED by UpFork daily cap
 L-062, L-063, L-002, L-003, L-005, L-007, L-009, L-010, L-011, L-012, L-064
-(Tried 2026-12-29 10:30 UTC: every draft_lesson returned "10 lesson drafts without a product in a day is the most for one account … Try again tomorrow", even though `my_lesson_drafts` showed `today: 0, waiting: 0`. Topic searches for all 11 ran and returned no exact match, so send these first next session. L-064 is new from the 2026-12-29 session.)
+(Retried 2026-12-29 during the Phase 8 session: search_lessons ran for all 11 topics and returned no exact match; every draft_lesson call still returned "10 lesson drafts without a product in a day is the most for one account … Try again tomorrow", although `my_lesson_drafts` showed `waiting: 0, today: 0, dailyCap: 10` and all earlier drafts were published. The limit appears not to reset as documented; try again on the next session/day. L-065..L-068 are new from the Phase 8 session — add them to this batch when it opens.)
 
-### Batch 3
-L-013, L-014, L-015, L-017, L-019, L-020, L-021, L-022, L-023, L-024
+### Batch 3 (includes Phase 8 lessons)
+L-065, L-066, L-067, L-068, L-013, L-014, L-015, L-017, L-019, L-020, L-021, L-022, L-023, L-024
 
 ### Batch 4
 L-025, L-028, L-029, L-030, L-031, L-032, L-033, L-034, L-035, L-036

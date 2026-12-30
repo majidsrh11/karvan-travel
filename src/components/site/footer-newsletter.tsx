@@ -76,7 +76,7 @@ export function NewsletterForm() {
       </div>
 
       <p
-        className="mt-2 text-[11px] text-night-foreground/45"
+        className="mt-2 text-[11px] text-night-foreground/70"
         role="status"
         aria-live="polite"
       >

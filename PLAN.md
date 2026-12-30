@@ -171,15 +171,16 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
       saves persist in this browser)
 
 ## Phase 8 — Polish & QA
-- [ ] Motion pass
-- [ ] Empty / loading / error states everywhere
-- [ ] RTL pass
-- [ ] Dark-mode pass
-- [ ] Accessibility pass (axe, zero serious/critical)
-- [ ] Performance pass (LCP/CLS/INP budgets)
-- [ ] `qa:screens`, `qa:a11y`, `qa:links` all green
-- [ ] Docs complete: STACK, DECISIONS, CUSTOMIZATION, IMAGES, CREDITS, README
-- [ ] `marketing/screenshots/` 16 shots
+- `[~]` Motion pass — reduced-motion styles exist from earlier phases; no dedicated motion audit was run (D-033).
+- `[~]` Empty / loading / error states everywhere — states exist from earlier phases and were exercised by flows; Phase 8 did not audit every state on every route.
+- [x] RTL pass — every `fa` route renders `dir="rtl"` and passes `qa:screens`, `qa:a11y` and `qa:links`.
+- [x] Dark-mode pass — dark variants pass the screen matrix and axe.
+- [x] Accessibility pass (axe, zero serious/critical) — `qa:a11y` 130/130 clean.
+- `[~]` Performance pass (LCP/CLS/INP budgets) — not measured; no Lighthouse run in this environment.
+- [x] `qa:screens`, `qa:a11y`, `qa:links` all green — links 121/121 pages, a11y 130/130, screens 0 failures (see `docs/HANDOVER.md`).
+- [x] Docs complete: STACK, DECISIONS, CUSTOMIZATION, IMAGES, CREDITS, README
+- [x] `marketing/screenshots/` 16 shots
+- `[~]` Known gaps kept honest: 236 of 267 image slots still use the branded placeholder (D-032); MapLibre basemap, branded PDFs (`@react-pdf/renderer`), announcement bar, wishlist/compare popovers, help articles in the palette and real store badges stay open as `[ ]` / `[~]` above.
 
 ---
 

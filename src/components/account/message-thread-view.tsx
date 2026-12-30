@@ -119,7 +119,7 @@ export function MessageThreadView({ slug }: { slug: string }) {
                   mine ? "ms-auto bg-primary text-primary-foreground" : "bg-muted"
                 }`}
               >
-                <p className="text-[10px] font-semibold opacity-75">
+                <p className="text-[10px] font-semibold">
                   {mine ? t("messages.you") : thread.coordinatorName} ·{" "}
                   {formatDate(item.createdAt.slice(0, 10), locale)}
                 </p>

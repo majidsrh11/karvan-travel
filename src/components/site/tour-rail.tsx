@@ -106,9 +106,10 @@ export function TourRail({
         {ordered.map((tour) => (
           <article
             key={tour.id}
-            className="group w-[280px] shrink-0 snap-start overflow-hidden rounded-[var(--radius-card)] border border-border bg-card shadow-sm transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-lg"
+            className="group relative w-[280px] shrink-0 snap-start overflow-hidden rounded-[var(--radius-card)] border border-border bg-card shadow-sm transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-lg"
           >
             <Link href={`/tours/${tour.slug}`} className="block">
+              <span className="sr-only">{fa ? tour.title.fa : tour.title.en}</span>
               <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                 <KarvanImage
                   id={tour.images[0]}

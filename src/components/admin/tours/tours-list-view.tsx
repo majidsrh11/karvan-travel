@@ -394,6 +394,7 @@ export function ToursListView() {
                 type="button"
                 onClick={() => setView("table")}
                 aria-pressed={view === "table"}
+                aria-label={t("views.table")}
                 className={cn(
                   "inline-flex size-8 items-center justify-center rounded-full",
                   view === "table" ? "bg-primary-soft text-primary" : "text-muted-foreground",
@@ -405,6 +406,7 @@ export function ToursListView() {
                 type="button"
                 onClick={() => setView("grid")}
                 aria-pressed={view === "grid"}
+                aria-label={t("views.grid")}
                 className={cn(
                   "inline-flex size-8 items-center justify-center rounded-full",
                   view === "grid" ? "bg-primary-soft text-primary" : "text-muted-foreground",

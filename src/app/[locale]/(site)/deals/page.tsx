@@ -53,7 +53,7 @@ export default async function DealsPage({ params }: PageProps<"/[locale]/deals">
                 className="ticket relative overflow-hidden rounded-[var(--radius-card)] border border-border bg-card p-5 shadow-sm"
               >
                 {coupon.featured ? (
-                  <p className="text-overline text-accent">{t("featured")}</p>
+                  <p className="text-overline text-accent-ink">{t("featured")}</p>
                 ) : null}
                 <p className="mt-1 font-display text-2xl leading-tight">
                   {fa ? coupon.description.fa : coupon.description.en}

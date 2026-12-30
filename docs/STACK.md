@@ -1,67 +1,74 @@
 # Karvan — Stack
 
-Versions verified with `npm view <pkg> version` on 2026-12-14, then pinned.
-Never use canary/beta. Update this file when a version changes.
+Versions pinned in `package.json` and `pnpm-lock.yaml`. `npm view` was used to
+check latest stable versions at the start of the build (2026-12-14); this file
+lists what is actually installed and used. Never use canary/beta.
 
 ## Core
 
 | Package | Version | Notes |
 |---|---|---|
-| next | 16.5.1 | App Router, Turbopack, typed routes, Cache Components |
+| next | 16.5.1 | App Router, Turbopack, Cache Components, typed routes |
 | react / react-dom | 19.3.1 | React Compiler on |
-| typescript | 5.9.x | `strict: true` (npm `latest` showed 7.0.2; stay on 5.x until the ecosystem catches up — see DECISIONS) |
-| tailwindcss | 4.3.5 | CSS-first `@theme` |
-| @tailwindcss/turbopack | 4.3.x | installed via the Next scaffold |
-| pnpm | 12.29.0 | package manager |
+| typescript | 5.9.x (`^5`) | `strict: true`; TypeScript 7 was skipped (D-001) |
+| tailwindcss | 4.3.3 | CSS-first `@theme`, OKLCH tokens |
+| @tailwindcss/turbopack | 4.3.3 | CSS loader for Turbopack |
+| pnpm | 12.29.0 | only package manager (D-003) |
 
-## Application libraries (latest stable at time of writing)
+## Application libraries (installed)
 
-| Package | Version |
-|---|---|
-| next-intl | 4.17.3 |
-| zod | 4.6.7 |
-| react-hook-form | 7.93.0 |
-| @hookform/resolvers | 7.0.16 |
-| @tanstack/react-query | 5.108.7 |
-| @tanstack/react-table | 9.3.1 |
-| nuqs | 2.10.3 |
-| zustand | 5.1.0 |
-| date-fns | 4.4.0 |
-| react-day-picker | 10.0.3 |
-| recharts | 3.11.3 |
-| cmdk | 1.1.1 |
-| sonner | 2.0.8 |
-| vaul | 1.1.2 |
-| embla-carousel-react | 8.6.0 |
-| cobe | 2.2.0 |
-| maplibre-gl | 6.22.0 |
-| react-map-gl | 8.1.3 |
-| @tiptap/react | 3.35.2 |
-| @react-pdf/renderer | 4.9.2 |
-| qrcode.react | 4.2.0 |
-| @dicebear/core | 11.2.0 |
-| canvas-confetti | 1.9.4 |
-| sharp | 0.35.6 |
-| @faker-js/faker | 10.6.0 |
-| class-variance-authority | 0.7.1 |
-| lenis | 1.3.30 |
-| @dnd-kit/core | 6.3.1 |
-| react-dropzone | 20.2.3 |
-| yet-another-react-lightbox | 3.33.2 |
-| react-phone-number-input | 3.4.18 |
-| flag-icons | 7.8.0 |
-| motion | 15.0.2 |
-| lucide-react | 1.91.0 |
+| Package | Version | Used for |
+|---|---|---|
+| next-intl | 4.17.3 | `en` + `fa` routing, messages, RTL direction |
+| next-themes | 0.4.6 | `.dark` class, no-flash theme |
+| @base-ui/react | 1.9.0 | UI primitives in `src/components/ui/` (D-009) |
+| zod | 4.6.7 | schemas and inferred types (`src/lib/schemas/`) |
+| @tanstack/react-query | 5.108.7 | hooks over the service layer |
+| zustand | 5.1.0 | persisted client stores + localStorage overlays |
+| date-fns / date-fns-jalali | 4.4.0 / 4.4.0-2 | Gregorian and Jalali formatting |
+| motion | 15.0.2 | motion primitives (`src/components/motion/`) |
+| lucide-react | 1.91.0 | UI icons (brand marks are hand-drawn, D-016) |
+| cmdk | 1.1.1 | command palette |
+| sonner | 2.0.8 | toasts |
+| class-variance-authority | 0.7.1 | component variants |
+| clsx / tailwind-merge | ^2.1.1 / ^3.3.1 | class composition |
+| @faker-js/faker | 10.6.0 | seeded mock database |
+| sharp | 0.35.6 | image optimisation and QA contact sheets |
 
 ## Quality
 
-| Package | Version |
-|---|---|
-| vitest | 3.2.x (project) — npm latest is 5.1.2, upgrade tracked in DECISIONS |
-| playwright | 1.66.0 |
-| @testing-library/react | 16.3.x |
+| Package | Version | Notes |
+|---|---|---|
+| vitest | 3.2.7 (^3.2.4) | 132 unit/behaviour tests; Vitest 5 skipped (D-002) |
+| @testing-library/react | 16.3.x | component tests (jsdom) |
+| @testing-library/jest-dom | 6.9.x | matchers |
+| @testing-library/user-event | 14.6.x | interactions |
+| jsdom | 27.1.0 | DOM for tests |
+| eslint | 10.x | flat config; must stay at zero errors and warnings |
+| eslint-config-next | 16.5.1 | Next rules |
+| playwright | 1.66.0 | QA scripts; launches installed Chrome (`channel: "chrome"`, L-009) |
+| axe-core | 4.14.1 | present transitively via `eslint-plugin-jsx-a11y`; `qa:a11y` injects it from `node_modules/.pnpm` (L-068) |
+| tsx | 4.23.16 | runs TypeScript scripts and QA scripts (CJS; wrap in `main()`, L-012) |
 
-## Not installed yet, decided in Phase 1
-- shadcn/ui with **Base UI** primitives (installed through the CLI, then restyled)
-- `next-themes` for the no-flash dark-mode toggle
-- `@axe-core/playwright` for `qa:a11y`
+## Not installed in this build (and what was used instead)
+
+The brief listed more packages than this build needed. These are **not**
+dependencies of the repo; the gaps are recorded in `docs/DECISIONS.md` and
+`docs/HANDOVER.md`:
+
+- `react-hook-form`, `@hookform/resolvers`, `react-phone-number-input` — forms
+  use controlled React state with zod validation.
+- `@tanstack/react-table`, `@tanstack/react-virtual` — admin tables use the
+  shared `DataTable` in `src/components/admin/data-table.tsx`.
+- `nuqs` — listing filters use plain URL search params.
+- `recharts` — dashboard charts are hand-built SVG components in
+  `src/components/admin/charts.tsx`.
+- `react-day-picker`, `embla-carousel-react`, `yet-another-react-lightbox`,
+  `vaul`, `@dnd-kit/*`, `@tiptap/react`, `react-dropzone`, `cobe`,
+  `maplibre-gl`, `react-map-gl`, `lenis`, `canvas-confetti`, `qrcode.react`,
+  `@dicebear/*`, `flag-icons`, `@react-pdf/renderer` — replaced by lightweight
+  in-repo components or left as honest `[~]` gaps (maps, PDFs, real store
+  badges). See `PLAN.md` and `docs/HANDOVER.md`.
+- `@axe-core/playwright` — `scripts/qa/a11y.ts` injects the transitive
+  `axe-core` file instead; no extra dependency is needed.
+- shadcn CLI output — UI primitives are hand-written Base UI wrappers (D-009).

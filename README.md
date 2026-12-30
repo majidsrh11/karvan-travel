@@ -4,10 +4,13 @@ A bilingual (English / Persian) booking website, traveller account area and
 operations console for travel agencies and tour operators. Built with Next.js 16
 (App Router), React 19, TypeScript and Tailwind CSS v4.
 
-> **Status: work in progress.** Phases 0–7 of 8 are complete: the public site,
-> checkout, traveller area and the full ops console (`/admin`). The next phase is
-> Phase 8 (Polish & QA). See [`docs/HANDOVER.md`](docs/HANDOVER.md) for exactly
-> what exists and what to do next, and [`PLAN.md`](PLAN.md) for the checklist.
+> **Status:** the public site, checkout, auth, traveller area and full ops
+> console are built (Phases 0–7). Phase 8 (Polish & QA) added the QA scripts,
+> fixed missing admin translations and a dead email-template route, generated
+> the screenshot contact sheets and the 16 marketplace screenshots, and updated
+> the docs. Known limits are listed in [`docs/HANDOVER.md`](docs/HANDOVER.md):
+> 236 of 267 photo slots still render the branded placeholder, and maps use a
+> styled panel instead of MapLibre tiles.
 
 ## Quick start
 
@@ -28,9 +31,26 @@ Requires Node 22+ and pnpm 12 (the only package manager this repo uses).
 | `pnpm lint` | ESLint (must stay at zero errors **and** zero warnings) |
 | `pnpm test:run` | Vitest, 132 tests |
 | `pnpm verify` | typecheck → lint → tests → build |
+| `pnpm qa:screens` | Screenshots every route; key pages at 390/768/1440 × light/dark × en/fa; PNG contact sheets; 16 marketing shots |
+| `pnpm qa:a11y` | axe-core on every route; fails on any serious/critical violation |
+| `pnpm qa:links` | Crawls every route: no 404s, no `href="#"`, no console errors |
 | `pnpm images:fetch` | Download photography into `.cache/images-raw` |
 | `pnpm images:build` | Optimise to AVIF/WebP + write `image-meta.json` |
 | `pnpm images:sheets` | HTML contact sheets for visual review |
+
+QA scripts need a production server on port 3005:
+
+```bash
+pnpm build
+PORT=3005 pnpm start
+QA_BASE=http://localhost:3005 pnpm qa:screens
+QA_BASE=http://localhost:3005 pnpm qa:a11y
+QA_BASE=http://localhost:3005 pnpm qa:links
+```
+
+They use the installed Chrome channel by default (`QA_CHANNEL=chrome`, L-009).
+Outputs: `.cache/qa/`, `.cache/qa/sheets/` (contact sheets) and
+`marketing/screenshots/`.
 
 ## Layout
 
@@ -39,22 +59,21 @@ src/
   app/[locale]/            # en (no prefix) and fa (/fa, RTL)
     (site)/                # public site: header, footer, 23 route folders
   components/
-    ui/                    # Base UI primitives, restyled to Karvan tokens
-    site/                  # header, mega menus, palette, footer, cards, widgets
-    home/                  # the fifteen home sections
-    brand/ motion/ media/ icons/ theme/
+    ui/                    # Base UI primitives restyled to Karvan tokens
+    site/ home/ admin/ account/ checkout/ auth/ brand/ motion/ theme/
   config/routes.ts         # single route registry
   i18n/                    # routing, request config, navigation
   lib/
     api/                   # typed service layer: mock + http adapters
     mock/                  # seeded database, generators, image metadata
     schemas/               # zod schemas (single source of truth for types)
-    format/ ai/
-  stores/                  # zustand: currency, recently viewed, demo, overlays
+    format/ ai/ auth/ checkout/ account/
+  stores/                  # zustand: currency, recently viewed, overlays
   styles/globals.css       # OKLCH tokens, six theme presets
-messages/                  # en/fa split by area (.json, .shell, .pages, .home)
-scripts/                   # image pipeline + Playwright QA
-docs/                      # BRIEF, HANDOVER, STACK, DECISIONS, LESSONS, IMAGES, CREDITS
+messages/                  # en/fa split by area (.json, .shell, .pages, .home, .admin, ...)
+scripts/                   # image pipeline + Playwright QA (scripts/qa/)
+docs/                      # BRIEF, HANDOVER, STACK, DECISIONS, CUSTOMIZATION, LESSONS, IMAGES, CREDITS
+marketing/screenshots/     # 16 marketplace shots (1440×900, light-en + dark-fa)
 ```
 
 ## Environment
@@ -65,25 +84,36 @@ docs/                      # BRIEF, HANDOVER, STACK, DECISIONS, LESSONS, IMAGES,
 | `NEXT_PUBLIC_DEMO_MODE` | `false` hides the Demo Navigator |
 | `NEXT_PUBLIC_SITE_URL` | Base URL used for metadata |
 | `UNSPLASH_ACCESS_KEY` / `PEXELS_API_KEY` | Optional; the image fetcher currently uses the keyless providers |
+| `NEXT_PUBLIC_MAP_STYLE_URL` | Reserved map style URL |
 | `KARVAN_MOCK_INSTANT` | `1` disables the simulated latency (used by tests) |
 
 Copy `.env.example` if present; no secrets are committed.
 
+## Demo accounts
+
+Demo credentials are declared once in `src/lib/auth/validation.ts`
+(`DEMO_ACCOUNTS`). The login page shows demo chips for the traveller and admin
+accounts; use them instead of typing a password. The Demo Navigator (when
+`NEXT_PUBLIC_DEMO_MODE=true`) lists every route, switches role and resets demo
+data.
+
 ## Docs
 
-- [`docs/HANDOVER.md`](docs/HANDOVER.md) — status, gaps, next phase
+- [`docs/HANDOVER.md`](docs/HANDOVER.md) — status, gaps, next steps
 - [`docs/BRIEF.md`](docs/BRIEF.md) — the full product brief
-- [`docs/DECISIONS.md`](docs/DECISIONS.md) — 28 recorded decisions
-- [`docs/LESSONS.md`](docs/LESSONS.md) — 56 verified lessons from this build
+- [`docs/CUSTOMIZATION.md`](docs/CUSTOMIZATION.md) — brand, themes, fonts, locales, API, QA
+- [`docs/DECISIONS.md`](docs/DECISIONS.md) — recorded decisions (D-001 … D-032)
+- [`docs/LESSONS.md`](docs/LESSONS.md) — verified lessons from this build (68)
 - [`docs/IMAGES.md`](docs/IMAGES.md) — image pipeline and what is still missing
-- [`docs/STACK.md`](docs/STACK.md) — pinned versions
+- [`docs/STACK.md`](docs/STACK.md) — installed versions
 - [`docs/CREDITS.md`](docs/CREDITS.md) — photo credits
 
 ## Photography
 
 Demo photography is downloaded from Openverse and Wikimedia Commons into this
 repository and credited in `docs/CREDITS.md`; **it is for preview only**. 31 of
-267 slots are filled; the rest render the branded placeholder until Phase 8.
+267 slots are filled; the rest render the branded placeholder and are listed as
+MISSING in the image contact sheets. See `docs/IMAGES.md`.
 
 ## License
 

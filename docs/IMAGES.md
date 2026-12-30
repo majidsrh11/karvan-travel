@@ -51,24 +51,31 @@ are HTML you can open rather than a table of dimensions.
 
 ## What is actually in the repo now
 
-**Status after Phase 2: partially populated — by design, with your approval.**
+**Status after Phase 8: still partially populated — documented, not hidden.**
 
-- 6 home-hero slots fetched, optimised and reviewed (`hero-1` … `hero-6`).
-- The remaining ~261 slots are declared in the manifest but have **no file**.
-  They are listed in the contact sheets as `MISSING` with a red outline.
-- The remaining fills are scheduled for **Phase 8 (Polish & QA)**, because:
-  1. this network does roughly 6 images in 4 minutes, so 267 is a multi-hour
-     job that would block the whole phase;
-  2. Openverse's coverage of the poetic queries in the first draft was poor
-     ("Silk Road desert caravan dunes golden hour" → 2 unusable results,
-     "Isfahan Naqsh-e Jahan Square" → 210);
-  3. Wikimedia's search API answered `Search is currently too busy` for
-     every probe during this phase, so the fallback is not dependable yet.
+- **31 of 267 slots** have files (`public/images/<slot>.avif` + `.webp`),
+  metadata in `src/lib/mock/image-meta.json`, and rows in `docs/CREDITS.md`.
+  Filled: the 6 home heroes (`hero-1` … `hero-6`), the Kyoto and Tokyo
+  destinations galleries, Bali, Ha Long Bay, Maldives, Jaipur and Kerala
+  (31 credits total).
+- The remaining **236 slots** are declared in the manifest but have **no
+  file**. They are listed in the contact sheets as `MISSING` with a red
+  outline, and components render the branded placeholder (D-011, D-019).
+- Why Phase 8 did not fill them (D-032):
+  1. the keyless providers take roughly 6 images in 4 minutes on this network,
+     so a full fill is a multi-hour network job;
+  2. Openverse's coverage of mood phrases is poor; queries must be concrete
+     place names (L-013);
+  3. Wikimedia's search API was throttling during the Phase 2 run.
+- The QA screenshot set in `.cache/qa/` and `marketing/screenshots/` was taken
+  with these placeholders in place — the state is visible, not concealed.
 
-Do not report the template as complete while slots are missing; the
-`MISSING` markers in the contact sheets are the honest inventory.
+Do not report the template as fully photographed while slots are missing; the
+`MISSING` markers in the contact sheets and this count are the honest inventory.
+To finish the fill: add `UNSPLASH_ACCESS_KEY` or `PEXELS_API_KEY` to
+`.env.local`, re-probe Wikimedia, then run `pnpm images:all` and open every sheet.
 
-## Known fixes for the Phase 8 fill
+## Notes for the remaining fill
 
 1. **Queries must be concrete place names.** "Isfahan Naqsh-e Jahan Square",
    "Kyoto Fushimi Inari torii", "Santorini Oia caldera" work; mood phrases do

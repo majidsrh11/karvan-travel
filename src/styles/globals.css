@@ -76,14 +76,15 @@
 
   --accent: oklch(0.776 0.148 69.4); /* #F2A33A Saffron */
   --accent-foreground: oklch(0.192 0.028 71.3); /* #1C1206 */
-  --highlight: oklch(0.614 0.191 28.2); /* #E0473C Pomegranate */
+  --accent-ink: oklch(0.498 0.125 63); /* dark saffron for text on light surfaces (≥4.5:1) */
+  --highlight: oklch(0.545 0.19 28.2); /* #BD342C Pomegranate (white text ≥4.5:1) */
   --highlight-foreground: oklch(1 0 0);
 
   --lapis: oklch(0.474 0.167 270.6); /* #3B4FB8 */
-  --success: oklch(0.621 0.132 160.0); /* #1E9E6A */
-  --warning: oklch(0.666 0.157 58.3); /* #D97706 */
-  --destructive: oklch(0.587 0.196 27.3); /* #D83A34 */
-  --info: oklch(0.563 0.182 260.6); /* #2F6FDE */
+  --success: oklch(0.44 0.11 160.0); /* #006943, ≥4.5:1 on light and tinted surfaces */
+  --warning: oklch(0.5 0.135 58.3); /* #9A4E00, ≥4.5:1 on light surfaces */
+  --destructive: oklch(0.5 0.19 27.3); /* #B3221D, ≥4.5:1 on light surfaces */
+  --info: oklch(0.48 0.16 260.6); /* #2A55B7, ≥4.5:1 on light surfaces */
   --night: oklch(0.195 0.026 247.0); /* #0B1620 */
   --night-foreground: oklch(0.980 0.007 80.7);
 
@@ -123,6 +124,7 @@
 
   --accent: oklch(0.815 0.137 75.7); /* #F5B551 */
   --accent-foreground: oklch(0.192 0.028 71.3);
+  --accent-ink: oklch(0.815 0.137 75.7);
   --highlight: oklch(0.709 0.183 27.7); /* #FF6B5E */
   --highlight-foreground: oklch(0.192 0.028 71.3);
 
@@ -286,6 +288,7 @@
   --color-primary-soft: var(--primary-soft);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-lapis: var(--lapis);

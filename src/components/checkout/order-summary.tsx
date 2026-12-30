@@ -89,7 +89,6 @@ export function OrderSummary({
             key={extra.id}
             label={`${extra.label} × ${extra.quantity}`}
             value={formatPrice(extra.priceCents * extra.quantity, { locale })}
-            muted
           />
         ))}
 
@@ -151,17 +150,15 @@ export function OrderSummary({
 function Row({
   label,
   value,
-  muted,
   accent,
 }: {
   label: string;
   value: string;
-  muted?: boolean;
   accent?: boolean;
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <dt className={cn("min-w-0 truncate text-muted-foreground", muted && "opacity-80")}>
+      <dt className="min-w-0 truncate text-muted-foreground">
         {label}
       </dt>
       <dd

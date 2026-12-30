@@ -505,7 +505,7 @@ export function DashboardView() {
         return data.tours.length === 0 ? (
           <EmptyState title={td("tours.empty")} />
         ) : (
-          <div className="relative overflow-x-auto">
+          <div tabIndex={0} className="relative overflow-x-auto">
             <table className="w-full min-w-[620px] font-sans text-sm">
               <thead>
                 <tr className="border-b border-border text-start font-sans text-xs text-muted-foreground">

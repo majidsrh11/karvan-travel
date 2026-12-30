@@ -215,7 +215,7 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
         aria-label={t("nav.mainLabel")}
       >
         <div className={cn("flex h-16 items-center border-b border-border px-4", collapsed && "justify-center px-2")}>
-          <Link href="/account" className="flex items-center gap-2 font-display text-xl" aria-label={t("title")}>
+          <Link href="/account" className="flex items-center gap-2 font-display text-xl">
             <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground">
               K
             </span>
@@ -389,7 +389,7 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={switchLocale}
-                aria-label={t("topbar.language")}
+                aria-label={`${locale === "fa" ? "EN" : "فا"} · ${t("topbar.language")}`}
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-2.5 font-sans text-xs font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
               >
                 <Globe className="size-3.5" aria-hidden="true" />
@@ -403,12 +403,12 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
               </span>
               <Link
                 href="/account/notifications"
-                aria-label={t("topbar.notifications")}
                 className="relative inline-flex size-10 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
               >
+                <span className="sr-only">{unreadCount > 0 ? `${t("topbar.notifications")} (${unreadCount > 9 ? "9+" : formatNumber(unreadCount, locale)})` : t("topbar.notifications")}</span>
                 <Bell className="size-4.5" aria-hidden="true" />
                 {unreadCount > 0 ? (
-                  <span className="absolute end-1.5 top-1.5 inline-flex size-4 items-center justify-center rounded-full bg-highlight font-sans text-[9px] font-bold text-highlight-foreground">
+                  <span aria-hidden="true" className="absolute end-1.5 top-1.5 inline-flex size-4 items-center justify-center rounded-full bg-highlight font-sans text-[9px] font-bold text-highlight-foreground">
                     {unreadCount > 9 ? "9+" : formatNumber(unreadCount, locale)}
                   </span>
                 ) : null}
@@ -424,7 +424,7 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
               <details className="relative">
                 <summary
                   className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-full border border-border py-1 pe-2 ps-1 hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)] [&::-webkit-details-marker]:hidden"
-                  aria-label={t("topbar.menu")}
+                  aria-label={`${displayName.split(" ").map((part) => part[0]).slice(0, 2).join("").toUpperCase() || "S"} · ${t("topbar.menu")}`}
                 >
                   <span className="inline-flex size-8 items-center justify-center rounded-full bg-primary-soft font-sans text-xs font-semibold text-primary">
                     {displayName

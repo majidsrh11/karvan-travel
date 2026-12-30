@@ -62,8 +62,9 @@ export function KarvanImage({
   if (!entry) {
     return (
       <div
-        role="img"
-        aria-label={altText}
+        role={altText ? "img" : undefined}
+        aria-label={altText || undefined}
+        aria-hidden={altText ? undefined : true}
         className={cn(
           "topo flex items-center justify-center bg-muted text-[11px] font-medium text-muted-foreground",
           aspect,
@@ -74,7 +75,10 @@ export function KarvanImage({
             "linear-gradient(135deg, color-mix(in oklch, var(--primary) 12%, var(--muted)) 0%, var(--muted) 100%)",
         }}
       >
-        <span className="opacity-60">Karvan</span>
+        <svg viewBox="0 0 32 32" className="size-6 opacity-50" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M4 24c5-10 9-10 12-4s7 6 12-8" strokeLinecap="round" />
+          <circle cx="16" cy="18" r="2" fill="currentColor" stroke="none" />
+        </svg>
       </div>
     );
   }

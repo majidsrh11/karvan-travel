@@ -663,7 +663,7 @@ export function BookingsListView() {
                   )}
                 >
                   {t(`status.${status}`)}
-                  <span className="tabular opacity-70">{count}</span>
+                  <span className="tabular">{count}</span>
                 </button>
               );
             })}

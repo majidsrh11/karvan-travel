@@ -1150,3 +1150,39 @@ verifiable and free of guesses.
 - **Fix:** in QA, click the Overview tab before asserting overview panels (or reset tab state when the record id changes). The app keeps the user's last tab; the test was wrong.
 - **Evidence:** debug run visiting Payments → Activity → Edit → Save printed BUTTONS without "Edit customer" and main text starting `Activity | Booking updated`; clicking Overview restored the button; typecheck 0.
 - **Scope:** every tabbed detail route reached again through `router.push` or back/forward; QA scripts for tabbed views.
+
+### L-065 · Admin modules whose message namespace was never added render raw keys and log MISSING_MESSAGE only in the browser
+- **Kind:** my-mistake
+- **Assumed:** The admin catalog and customers modules were translated because their dialogs and forms worked and the build passed.
+- **Happened:** Visiting /admin/destinations, /admin/extras, /admin/stays, /admin/customers, /admin/customers/segments and /admin/customers/[id] showed text like admin.destinations.lede and admin.customers.columns.name; the browser console logged MISSING_MESSAGE: admin.destinations.columns.name (en). Build and typecheck stayed green. Only ~10 keys existed per namespace (actions, form); the list, KPI, detail and segment keys were absent in both en and fa. admin.tours.review.missing* was also absent.
+- **Why:** next-intl resolves keys at render time in the client; a build only checks keys used by server components (generateMetadata). The Phase 7 catalog/customers work added components without adding their message keys, and the earlier QA script did not assert raw keys on those routes.
+- **Fix:** Added all missing keys (about 90) for both locales with a deep-merge script (L-063) into messages/en.admin.json and messages/fa.admin.json, and added admin.tours.review.missing* messages. qa:links now fails on console MISSING_MESSAGE; qa:screens fails on raw keys in the main text.
+- **Evidence:** A crawl of every registry route in en and fa printed 80 unique missing keys before the patch and zero after; pnpm build stderr had 0 MISSING_MESSAGE lines; pnpm qa:links and pnpm qa:screens re-run clean for those routes.
+- **Scope:** any new admin/account module with next-intl; add keys for every state (list, empty, detail, validation) in every locale before QA.
+
+### L-066 · A route declared in the route registry with no page folder returns 404 and only the link crawl catches it
+- **Kind:** my-mistake
+- **Assumed:** Every entry in src/config/routes.ts had a matching page, because the registry powers the sitemap and Demo Navigator.
+- **Happened:** /admin/settings/email-templates/booking-confirmation returned 404 while /admin/settings/email-templates (the [section] page) was 200. The registry declared /admin/settings/email-templates/[id] with sampleParams id "booking-confirmation", but the app folder had only admin/settings/[section].
+- **Why:** The registry and the app router tree are separate lists; nothing validates that every registry route has a page until a crawl visits it.
+- **Fix:** Added src/app/[locale]/(admin)/admin/settings/email-templates/[id]/page.tsx rendering SettingsSectionView sectionKey="email-templates" (with generateStaticParams for the four template ids). qa:links now treats any non-200 registry route as a failure.
+- **Evidence:** curl on the route returned 404 before, 200 after the new page; pnpm qa:links reported no 404 for any of the ~110 registry routes.
+- **Scope:** every route registry + QA script; also fix hard-coded <a href="/admin/..."> links to use the locale-aware Link so the fa route keeps its prefix.
+
+### L-067 · A prerender can exit 0 while its stderr is full of MISSING_MESSAGE for generateMetadata
+- **Kind:** not-in-docs
+- **Assumed:** pnpm build exit code 0 meant every message key resolved, since missing keys normally fail the build.
+- **Happened:** pnpm build printed 327 lines of stderr including Error: MISSING_MESSAGE: admin.customers.title (fa) at generateMetadata for admin/customers/[id]/page.tsx, yet the command exited 0 and generated all 445 pages. admin.destinations.title, admin.extras.title, admin.stays.title and admin.customers.segments.title were missing the same way.
+- **Why:** Next.js catches the error inside generateMetadata and falls back to the default title; the route still builds, so only stderr records it.
+- **Fix:** Added the missing namespace title keys in both locales and grepped the build log for MISSING_MESSAGE (grep -o ... | sort -u) as part of the check.
+- **Evidence:** pnpm build stderr had MISSING_MESSAGE lines before the patch, zero after; exit code was 0 both times.
+- **Scope:** every Next.js build with next-intl metadata; inspect stderr, not only the exit code.
+
+### L-068 · pnpm does not hoist transitive axe-core, so require.resolve('axe-core') fails; inject it from the .pnpm store
+- **Kind:** tools
+- **Assumed:** axe-core was available to require because node_modules/.pnpm contained axe-core@4.14.1.
+- **Happened:** node -e "require.resolve('axe-core')" failed with Error: Cannot find module 'axe-core'; axe-core exists only at node_modules/.pnpm/node_modules/axe-core and node_modules/.pnpm/axe-core@4.14.1/node_modules/axe-core.
+- **Why:** pnpm uses a strict node_modules layout and does not hoist transitive dependencies to the project root.
+- **Fix:** scripts/qa/a11y.ts locates axe.min.js by scanning node_modules/.pnpm for a directory starting with axe-core@ and injects the file with page.addScriptTag; no new direct dependency was needed.
+- **Evidence:** a crawl using the resolved axe.min.js reported 0 serious/critical violations on the routes checked; require.resolve failed before the scanner was added.
+- **Scope:** any script that relies on a transitive dependency under pnpm.

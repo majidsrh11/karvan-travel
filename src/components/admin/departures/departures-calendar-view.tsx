@@ -117,7 +117,7 @@ export function DeparturesCalendarView() {
           capacity: departure.capacity,
         })}`}
         className={cn(
-          "block truncate rounded-[4px] px-1 py-0.5 text-[10px] font-medium",
+          "flex min-h-6 items-center truncate rounded-[4px] px-1 py-0.5 text-[10px] font-medium",
           departure.remaining === 0
             ? "bg-destructive/10 text-destructive"
             : departure.remaining <= 3
@@ -233,7 +233,7 @@ export function DeparturesCalendarView() {
                       <span
                         className={cn(
                           "font-sans text-[11px] font-medium",
-                          inMonth ? "text-foreground" : "text-muted-foreground/60",
+                          inMonth ? "text-foreground" : "text-muted-foreground",
                           cell === data.today && "text-primary",
                         )}
                       >

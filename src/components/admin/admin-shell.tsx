@@ -506,7 +506,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {navItems().map((group) => (
           <div key={group.key} className="mb-3">
             {!collapsed ? (
-              <p className="px-2.5 pb-1 font-sans text-[10px] font-semibold uppercase tracking-wide text-muted-foreground/80">
+              <p className="px-2.5 pb-1 font-sans text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                 {t(`groups.${group.key}` as never)}
               </p>
             ) : null}
@@ -639,7 +639,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 "flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-[10px] px-1.5 py-1 hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)] [&::-webkit-details-marker]:hidden",
                 collapsed && "justify-center",
               )}
-              aria-label={t("workspace.switch")}
             >
               <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary font-display text-sm font-semibold text-primary-foreground">
                 K
@@ -712,8 +711,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 className="inline-flex min-h-9 items-center gap-2 rounded-full border border-border bg-background px-2.5 font-sans text-xs text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-[var(--ring)] sm:min-w-56"
               >
                 <Search className="size-3.5" aria-hidden="true" />
-                <span className="hidden flex-1 text-start sm:inline">{t("topbar.search")}</span>
-                <kbd className="hidden items-center gap-0.5 rounded border border-border px-1 py-0.5 font-mono text-[10px] sm:inline-flex">
+                <span className="sr-only flex-1 text-start sm:not-sr-only">{t("topbar.search")}</span>
+                <kbd aria-hidden="true" className="hidden items-center gap-0.5 rounded border border-border px-1 py-0.5 font-mono text-[10px] sm:inline-flex">
                   <Command className="size-2.5" aria-hidden="true" />K
                 </kbd>
               </button>
@@ -755,7 +754,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                         type="button"
                         disabled
                         title={t("common.soon")}
-                        className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 font-sans text-sm text-muted-foreground/70"
+                        className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 font-sans text-sm text-muted-foreground"
                       >
                         {content}
                       </button>
@@ -837,7 +836,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={switchLocale}
-                aria-label={t("topbar.language")}
+                aria-label={`${locale === "fa" ? "EN" : "فا"} · ${t("topbar.language")}`}
                 className="hidden min-h-9 items-center gap-1 rounded-full border border-border px-2.5 font-sans text-xs font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)] sm:inline-flex"
               >
                 <Globe className="size-3.5" aria-hidden="true" />
@@ -846,7 +845,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
               <details className="relative">
                 <summary
-                  aria-label={t("topbar.menu")}
+                  aria-label={`${displayName.split(" ").map((part) => part[0]).slice(0, 2).join("").toUpperCase()} · ${t("topbar.menu")}`}
                   className="flex min-h-9 cursor-pointer list-none items-center gap-1 rounded-full border border-border py-0.5 pe-1.5 ps-0.5 hover:bg-muted focus-visible:outline-2 focus-visible:outline-[var(--ring)] [&::-webkit-details-marker]:hidden"
                 >
                   <span className="inline-flex size-8 items-center justify-center rounded-full bg-primary-soft font-sans text-[11px] font-semibold text-primary">
@@ -866,7 +865,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                     <p className="truncate font-sans text-[11px] text-muted-foreground">{session.email}</p>
                   </div>
                   <div className="flex flex-col py-1">
-                    <span className="flex min-h-9 cursor-default items-center gap-2 rounded-lg px-2 font-sans text-sm text-muted-foreground/70">
+                    <span className="flex min-h-9 cursor-default items-center gap-2 rounded-lg px-2 font-sans text-sm text-muted-foreground">
                       <Users className="size-4" aria-hidden="true" />
                       <span className="flex-1">{t("topbar.profile")}</span>
                       <span className="rounded-full bg-muted px-1.5 py-0.5 font-sans text-[9px] font-semibold uppercase">

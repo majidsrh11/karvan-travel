@@ -268,6 +268,7 @@ export function WishlistCollectionView({ slug }: { slug: string }) {
               >
                 <div className="flex flex-col sm:flex-row">
                   <Link href={`/tours/${tour.slug}`} className="relative block h-36 shrink-0 sm:h-auto sm:w-56">
+                    <span className="sr-only">{locale === "fa" ? tour.title.fa : tour.title.en}</span>
                     <KarvanImage
                       id={tour.images[0]!}
                       locale={locale}

@@ -60,6 +60,7 @@ export function TourGallery({
           }}
           className="group relative aspect-[16/10] overflow-hidden rounded-[var(--radius-media)] bg-muted sm:col-span-2 sm:row-span-2 sm:aspect-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
         >
+          <span className="sr-only">{`${t("label")} 1`}</span>
           <KarvanImage id={images[0]} locale={locale} fill priority sizes="(max-width: 640px) 100vw, 50vw" />
         </button>
         {images.slice(1, 4).map((image) => (
@@ -72,6 +73,7 @@ export function TourGallery({
             }}
             className="relative hidden aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-muted sm:block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
           >
+            <span className="sr-only">{`${t("label")} ${images.indexOf(image) + 1}`}</span>
             <KarvanImage id={image} locale={locale} fill sizes="25vw" />
           </button>
         ))}

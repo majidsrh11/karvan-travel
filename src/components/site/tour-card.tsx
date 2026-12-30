@@ -84,7 +84,7 @@ export function TourCard({
         <span className="inline-flex items-center gap-0.5">
           <Star className="size-3 fill-accent text-accent" aria-hidden="true" />
           {tour.ratingAvg.toFixed(1)}
-          <span className="text-muted-foreground/70">({tour.ratingCount})</span>
+          <span className="text-muted-foreground">({tour.ratingCount})</span>
         </span>
       </p>
 

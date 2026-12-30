@@ -133,7 +133,7 @@ export async function AppAndPressSection({ locale }: { locale: string }) {
 
       <section className="bg-night pb-16 text-night-foreground">
         <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
-          <p className="text-overline text-night-foreground/45">{t("press.label")}</p>
+          <p className="text-overline text-night-foreground/70">{t("press.label")}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 opacity-70">
             {["Travel Weekly", "Silk Road Review", "The Continental", "Wander"].map((name) => (
               <span key={name} className="font-display text-lg tracking-tight">

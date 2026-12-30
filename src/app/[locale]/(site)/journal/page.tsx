@@ -65,6 +65,7 @@ export default async function JournalPage({ params }: PageProps<"/[locale]/journ
           {rest.map((post) => (
             <article key={post.id} className="group flex flex-col gap-3">
               <Link href={`/journal/${post.slug}`} className="block overflow-hidden rounded-[var(--radius-card)]">
+                <span className="sr-only">{fa ? post.title.fa : post.title.en}</span>
                 <div className="relative aspect-[16/10] bg-muted">
                   <KarvanImage id={post.coverImage} locale={locale} fill sizes="33vw" className="transition-transform duration-[var(--duration-4)] group-hover:scale-[1.03]" />
                 </div>

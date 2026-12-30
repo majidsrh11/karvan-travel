@@ -280,7 +280,7 @@ export function BookingsCalendarView() {
                       <span
                         className={cn(
                           "font-sans text-[11px] font-medium",
-                          inMonth ? "text-foreground" : "text-muted-foreground/60",
+                          inMonth ? "text-foreground" : "text-muted-foreground",
                           cell === data.today && "text-primary",
                         )}
                       >

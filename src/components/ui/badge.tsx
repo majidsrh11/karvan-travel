@@ -8,7 +8,7 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: "bg-primary-soft text-primary",
-        accent: "bg-accent/20 text-[color:color-mix(in_oklch,var(--accent)_55%,var(--foreground))]",
+        accent: "bg-accent/20 text-accent-ink",
         highlight: "bg-highlight text-highlight-foreground",
         outline: "border border-border text-foreground",
         success: "bg-success/15 text-success",

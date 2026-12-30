@@ -645,8 +645,9 @@ export function PreferencesView() {
       <Panel className="max-w-2xl">
         <form onSubmit={save} className="grid grid-cols-1 gap-4 sm:grid-cols-2" noValidate>
           <div className="flex flex-col gap-1.5">
-            <span className="font-sans text-sm font-medium">{t("settings.language")}</span>
+            <label htmlFor="pref-language" className="font-sans text-sm font-medium">{t("settings.language")}</label>
             <Select
+              id="pref-language"
               value={prefs.language}
               onChange={(value) => update({ language: value as AccountPreferences["language"] })}
               options={[
@@ -656,8 +657,9 @@ export function PreferencesView() {
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="font-sans text-sm font-medium">{t("settings.currency")}</span>
+            <label htmlFor="pref-currency" className="font-sans text-sm font-medium">{t("settings.currency")}</label>
             <Select
+              id="pref-currency"
               value={prefs.currency}
               onChange={(value) => update({ currency: value as AccountPreferences["currency"] })}
               options={CURRENCIES.map((currency) => ({
@@ -667,8 +669,9 @@ export function PreferencesView() {
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="font-sans text-sm font-medium">{t("settings.calendar")}</span>
+            <label htmlFor="pref-calendar" className="font-sans text-sm font-medium">{t("settings.calendar")}</label>
             <Select
+              id="pref-calendar"
               value={prefs.calendar}
               onChange={(value) => update({ calendar: value as AccountPreferences["calendar"] })}
               options={[
@@ -678,8 +681,9 @@ export function PreferencesView() {
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="font-sans text-sm font-medium">{t("settings.units")}</span>
+            <label htmlFor="pref-units" className="font-sans text-sm font-medium">{t("settings.units")}</label>
             <Select
+              id="pref-units"
               value={prefs.units}
               onChange={(value) => update({ units: value as AccountPreferences["units"] })}
               options={[
@@ -689,8 +693,9 @@ export function PreferencesView() {
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="font-sans text-sm font-medium">{t("settings.seat")}</span>
+            <label htmlFor="pref-seat" className="font-sans text-sm font-medium">{t("settings.seat")}</label>
             <Select
+              id="pref-seat"
               value={prefs.seat}
               onChange={(value) => update({ seat: value as AccountPreferences["seat"] })}
               options={[
@@ -701,8 +706,9 @@ export function PreferencesView() {
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="font-sans text-sm font-medium">{t("settings.room")}</span>
+            <label htmlFor="pref-room" className="font-sans text-sm font-medium">{t("settings.room")}</label>
             <Select
+              id="pref-room"
               value={prefs.room}
               onChange={(value) => update({ room: value as AccountPreferences["room"] })}
               options={[

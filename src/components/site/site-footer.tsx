@@ -192,7 +192,7 @@ export function SiteFooter() {
               Google Play
             </span>
           </div>
-          <p className="text-[11px] text-night-foreground/45">{t("app.scan")}</p>
+          <p className="text-[11px] text-night-foreground/70">{t("app.scan")}</p>
         </div>
       </div>
 
@@ -206,12 +206,14 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
-            <FooterLink href="/legal/terms">{t("legal.terms")}</FooterLink>
-            <FooterLink href="/legal/privacy">{t("legal.privacy")}</FooterLink>
-            <FooterLink href="/legal/cookies">{t("legal.cookies")}</FooterLink>
-            <FooterLink href="/legal/booking-conditions">{t("legal.bookingConditions")}</FooterLink>
-            <FooterLink href="/sitemap">{t("legal.sitemap")}</FooterLink>
+          <nav aria-label="Legal" className="text-xs">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              <FooterLink href="/legal/terms">{t("legal.terms")}</FooterLink>
+              <FooterLink href="/legal/privacy">{t("legal.privacy")}</FooterLink>
+              <FooterLink href="/legal/cookies">{t("legal.cookies")}</FooterLink>
+              <FooterLink href="/legal/booking-conditions">{t("legal.bookingConditions")}</FooterLink>
+              <FooterLink href="/sitemap">{t("legal.sitemap")}</FooterLink>
+            </ul>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -242,7 +244,7 @@ export function SiteFooter() {
 function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-overline text-night-foreground/45">{title}</p>
+      <p className="text-overline text-night-foreground/70">{title}</p>
       <ul className="flex flex-col gap-1.5">{children}</ul>
     </div>
   );

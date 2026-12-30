@@ -344,7 +344,7 @@ export function Heatmap({
   return (
     // `relative` keeps the cells' `sr-only` (position:absolute) spans inside
     // the rail; without it they widen the document (lesson L-R71P).
-    <div className="relative overflow-x-auto">
+    <div tabIndex={0} className="relative overflow-x-auto">
       <div role="table" aria-label={label} className="font-sans text-xs">
         <div role="row" className="mb-1 grid grid-cols-[7rem_repeat(12,minmax(0,1fr))] gap-1 sm:grid-cols-[12rem_repeat(12,minmax(0,1fr))]">
           <span role="columnheader" />

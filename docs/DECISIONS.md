@@ -225,3 +225,50 @@ the detail route is prerendered for the first seeded departure via
 `generateStaticParams`, with other ids rendered on demand and an honest not-found
 panel. The module is read-only: editing a departure or assigning a guide is
 left for the guides/tours modules.
+
+### D-029 · QA scripts live in `scripts/qa/` and share one helper module
+`pnpm qa:screens`, `qa:a11y` and `qa:links` run as TypeScript via `tsx` and
+import the route registry directly, so a route cannot be missing from QA. Shared
+browser setup (installed Chrome channel, persisted demo sessions, metrics, the
+pooled runner) is in `scripts/qa/shared.ts`. Screens runs key pages in the full
+9×4 matrix and all other routes at 1440-light-en and 390-dark-fa, writes
+labelled PNG contact sheets with `sharp`, and also writes the 16 marketplace
+shots to `marketing/screenshots/` (8 pages × light-en + dark-fa, 1440×900).
+Screenshots are viewport shots so contact sheets stay readable; overflow,
+broken images, raw i18n keys and HTTP errors are checked per page and saved to
+`.cache/qa/screens-results.json`.
+
+### D-030 · `qa:a11y` injects the transitive `axe-core`, no new dependency
+`@axe-core/playwright` is not a direct dependency; `axe-core@4.14.1` is already
+in the pnpm store via `eslint-plugin-jsx-a11y`. The script locates
+`axe.min.js` under `node_modules/.pnpm` (or hoisted `node_modules`) and injects
+it with `page.addScriptTag` (L-068). It runs WCAG 2.2 A/AA plus best-practice
+rules and fails only on `serious` or `critical` violations, matching the brief.
+
+### D-031 · Missing admin translations and the email-template route were fixed in Phase 8
+`admin.customers`, `admin.destinations`, `admin.extras` and `admin.stays` had
+only their dialog labels in `messages/*.admin.json`; every list, KPI, detail and
+segment key rendered as raw text at runtime and logged `MISSING_MESSAGE` only in
+the browser (L-065). All keys were added in both locales (deep-merged into the
+working files, L-063), plus `admin.tours.review.missing*` validation messages.
+The registry declared `/admin/settings/email-templates/[id]` with no matching
+page (a 404 caught by `qa:links`, L-066); the new page renders the existing
+`SettingsSectionView` for the email-templates section so the route resolves and
+the editor stays one component. The settings tab bar now uses the locale-aware
+`Link` instead of a hard-coded `<a href="/admin/...">`.
+
+### D-032 · Image fill stays partial and is documented, not hidden
+Phase 8 did not fill the remaining 236 image slots: the keyless providers took
+about 4 minutes for 6 images in Phase 2, so a full fill is a multi-hour network
+job. The honest inventory stays in `docs/IMAGES.md`, `docs/CREDITS.md` and the
+image contact sheets; missing slots keep rendering the branded placeholder
+(D-011, D-019) and every QA screenshot is taken with that state so buyers see
+it clearly. The existing pipeline (`images:fetch/build/sheets`) is unchanged and
+ready to finish the fill when keys or time are available.
+
+### D-033 · Phase 8 pass results are verified by checks, not claims
+Motion, empty/loading/error states, RTL, dark mode, accessibility and
+performance were reviewed through the QA scripts and screenshot contact sheets,
+not by assumption. The three QA scripts, typecheck, lint, 132 tests and build
+must all exit 0; the final handover lists exactly which checks ran and which
+UI states could not be verified in this session.

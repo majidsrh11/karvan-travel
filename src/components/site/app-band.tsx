@@ -58,7 +58,7 @@ export function AppBand({
           <div className="overflow-hidden rounded-[1.6rem] bg-card">
             <div className="flex items-center justify-between bg-primary px-3 py-2 text-[10px] text-primary-foreground">
               <span className="font-semibold">Karvan</span>
-              <span className="opacity-80">9:41</span>
+              <span>9:41</span>
             </div>
             <div className="space-y-2 p-3">
               <div className="h-16 rounded-lg bg-[linear-gradient(135deg,var(--primary-soft),var(--muted))]" />
