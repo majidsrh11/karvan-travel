@@ -94,15 +94,12 @@ working tree is clean.
 - Contact sheets were generated; only a sample was inspected visually in this
   session.
 
-**UpFork lesson drafts (blocked by daily cap):**
-- Batch 2 (L-062, L-063, L-002, L-003, L-005, L-007, L-009, L-010, L-011, L-012,
-  L-064) and the new L-065..L-068 were tried on 2026-12-29 (L-069 is queued in
-  Batch 3); `search_lessons`
-  returned no exact matches, but every `draft_lesson` call returned the daily-cap
-  error ("10 lesson drafts without a product in a day…") while
-  `my_lesson_drafts` showed `today: 0, waiting: 0, dailyCap: 10`. Nothing was
-  drafted; the full queue is in `docs/lessons/DRAFT-QUEUE.md`. Retry in a later
-  session once the cap resets.
+**UpFork lesson drafts:**
+- Batch 2's first 10 (L-062, L-063, L-002, L-003, L-005, L-007, L-009, L-010,
+  L-011, L-012) were tried on 2026-12-29 and refused by the daily-cap error,
+  then accepted on 2026-12-30 and published at once (L-HADK, L-78X2, L-XRMH,
+  L-GB1Y, L-QPRC, L-5V9S, L-XQVM, L-R1M4, L-6FTP, L-YYSH). L-064 (the 11th) and
+  L-065..L-069 wait in Batch 3 in `docs/lessons/DRAFT-QUEUE.md`.
 
 ## Session state — end of Phase 7 / start of Phase 8 (2026-12-29)
 
@@ -115,20 +112,20 @@ working tree is clean.
 
 ### Lesson drafts (UpFork)
 - Total lessons in `docs/LESSONS.md`: **69** (L-001..L-069).
-- **Waiting drafts: 0.** The 10 drafts filed 2026-12-28 (L-050..L-056, L-059..L-061)
-  were published by the user; 7 older lessons are published too. Publishing stays
-  with the user at https://upfork.dev/developer/lessons.
-- **Next action (first thing next session):** send **Batch 2** from
-  `docs/lessons/DRAFT-QUEUE.md`: L-062, L-063, L-002, L-003, L-005, L-007, L-009,
-  L-010, L-011, L-012, **L-064** (11 items; 10 per day, so L-064 can go in the
-  next batch if the cap refuses the 11th). On 2026-12-29 10:30 UTC UpFork refused
-  every draft with "10 lesson drafts without a product in a day is the most for
-  one account … Try again tomorrow" although `my_lesson_drafts` showed
-  `today: 0`; the earlier drafts were created 2026-12-28 16:31 UTC, so retry
-  after that 24h window. `search_lessons` already ran for each topic (no exact
-  match). Rules: no product, `kind: tools`, `learned_by: ai`, `model` = session
-  name; run `search_lessons` again if in doubt, then `draft_lesson`, then show
-  `my_lesson_drafts`.
+- **Waiting drafts: 0.** Batch 2 (L-062, L-063, L-002, L-003, L-005, L-007, L-009,
+  L-010, L-011, L-012) was accepted and published by UpFork on 2026-12-30 as
+  L-HADK, L-78X2, L-XRMH, L-GB1Y, L-QPRC, L-5V9S, L-XQVM, L-R1M4, L-6FTP, L-YYSH.
+  The 10 drafts filed 2026-12-28 (L-050..L-056, L-059..L-061) were published
+  earlier; 7 older lessons are published too. Publishing stays with the user at
+  https://upfork.dev/developer/lessons.
+- **Next action (first thing next session):** send **Batch 3** from
+  `docs/lessons/DRAFT-QUEUE.md`: L-064 (the 11th item of Batch 2), then
+  L-065, L-066, L-067, L-068, L-069, L-013, L-014, L-015, L-017, L-019, L-020,
+  L-021, L-022, L-023, L-024 (15 items; 10 per day). The daily cap refused drafts
+  on 2026-12-29 but accepted them on 2026-12-30. `search_lessons` already ran
+  for the Batch 2 topics (no exact match). Rules: no product, `learned_by: ai`,
+  `model` = session name, lesson's own `kind`; run `search_lessons` again if in
+  doubt, then `draft_lesson`, then show `my_lesson_drafts`.
 - New lessons from the 2026-12-29 session: L-064 (App Router restores cached
   route state after `router.push`). Full text for every field (assumed, happened,
   why, fix, evidence, snippet) is in `docs/LESSONS.md`; for the remaining queue

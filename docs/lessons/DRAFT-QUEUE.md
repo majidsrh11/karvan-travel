@@ -16,12 +16,13 @@ from `docs/LESSONS.md` (or `docs/lessons/LESSONS.md`), and use the title, rule,
 ### Batch 1 (2026-12-28) — drafted 2026-12-28, waiting for the user (10 of 10 today)
 L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-059, L-060, L-061
 
-### Batch 2 (2026-12-29) — STILL BLOCKED by UpFork daily cap
-L-062, L-063, L-002, L-003, L-005, L-007, L-009, L-010, L-011, L-012, L-064
-(Retried 2026-12-29 during the Phase 8 session: search_lessons ran for all 11 topics and returned no exact match; every draft_lesson call still returned "10 lesson drafts without a product in a day is the most for one account … Try again tomorrow", although `my_lesson_drafts` showed `waiting: 0, today: 0, dailyCap: 10` and all earlier drafts were published. The limit appears not to reset as documented; try again on the next session/day. L-065..L-068 are new from the Phase 8 session — add them to this batch when it opens.)
+### Batch 2 (2026-12-30) — published 2026-12-30
+L-062, L-063, L-002, L-003, L-005, L-007, L-009, L-010, L-011, L-012
+(Blocked by the UpFork daily-cap error on 2026-12-29; the same 10 went through on 2026-12-30 and UpFork published them at once: L-HADK, L-78X2, L-XRMH, L-GB1Y, L-QPRC, L-5V9S, L-XQVM, L-R1M4, L-6FTP, L-YYSH.)
 
 ### Batch 3 (includes Phase 8 lessons)
-L-065, L-066, L-067, L-068, L-069, L-013, L-014, L-015, L-017, L-019, L-020, L-021, L-022, L-023, L-024
+L-064, L-065, L-066, L-067, L-068, L-069, L-013, L-014, L-015, L-017, L-019, L-020, L-021, L-022, L-023, L-024
+(L-064 was the 11th item of Batch 2 and waits for the next day's 10; L-065..L-069 are new from the Phase 8 session.)
 
 ### Batch 4
 L-025, L-028, L-029, L-030, L-031, L-032, L-033, L-034, L-035, L-036
@@ -30,7 +31,8 @@ L-025, L-028, L-029, L-030, L-031, L-032, L-033, L-034, L-035, L-036
 L-037, L-039, L-040, L-041, L-042, L-043, L-044
 
 ## Already drafted or published
-- Drafted 2026-12-28 (waiting): L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-059, L-060, L-061
+- Published 2026-12-30: L-062 (L-HADK), L-063 (L-78X2), L-002 (L-XRMH), L-003 (L-GB1Y), L-005 (L-QPRC), L-007 (L-5V9S), L-009 (L-XQVM), L-010 (L-R1M4), L-011 (L-6FTP), L-012 (L-YYSH)
+- Drafted 2026-12-28 (published by the user): L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-059, L-060, L-061
 - Published: L-018, L-026, L-038, L-045, L-046, L-047, L-048
 - No longer waiting (published or dropped by the user): L-001, L-004, L-006, L-008, L-016, L-027
 - L-020 redraft with a shorter rule (rule > 200 chars failed before).
