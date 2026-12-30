@@ -91,7 +91,7 @@
   "itinerary": {
     "download": "Download itinerary",
     "print": "Print",
-    "hint": "Print-ready; save as PDF from the print dialog.",
+    "hint": "Branded PDF download, or print the page.",
     "heading": "Itinerary",
     "day": "Day",
     "route": "Route map",

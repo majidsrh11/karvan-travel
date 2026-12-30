@@ -158,6 +158,7 @@ export default async function TourDetailPage({
                 days={tour.itinerary}
                 title={title}
                 locale={locale}
+                pdfHref={`/api/itinerary/${tour.slug}?locale=${locale}`}
                 labels={{
                   download: itiT("download"),
                   print: itiT("print"),

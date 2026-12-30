@@ -370,5 +370,17 @@
     "width": 5184,
     "height": 3456,
     "file": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Kinkakuji_%28Golden_Pavilion%29%2C_Kyoto%2C_Japan_-_34036736784.jpg"
+  },
+  {
+    "slot": "dest-santorini-1",
+    "provider": "openverse",
+    "title": "Vesuvius - Pompeii e Santorini- L'Eternita e un Giorno",
+    "author": "MumblerJamie",
+    "license": "BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=179226782",
+    "width": 4032,
+    "height": 1960,
+    "file": "https://upload.wikimedia.org/wikipedia/commons/8/82/Vesuvius_-_Pompeii_e_Santorini-_L%27Eternita_e_un_Giorno.jpg"
   }
 ]

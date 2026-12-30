@@ -34,12 +34,16 @@ lists what is actually installed and used. Never use canary/beta.
 | clsx / tailwind-merge | ^2.1.1 / ^3.3.1 | class composition |
 | @faker-js/faker | 10.6.0 | seeded mock database |
 | sharp | 0.35.6 | image optimisation and QA contact sheets |
+| maplibre-gl | 6.23.1 | tour map basemap with OSM raster tiles, lazy-loaded (`TourMapPanel`); its worker ships in `public/maplibre/` |
+| @react-pdf/renderer | 4.9.2 | branded itinerary PDF route (`/api/itinerary/[slug]`, server only) |
+| qrcode.react | 4.2.0 | real scannable QR in the app band (`AppBand`) |
+| Vazirmatn (TTF, OFL) | 33.0.3 | embedded font for the PDFs in `public/fonts/` (same family as the site) |
 
 ## Quality
 
 | Package | Version | Notes |
 |---|---|---|
-| vitest | 3.2.7 (^3.2.4) | 132 unit/behaviour tests; Vitest 5 skipped (D-002) |
+| vitest | 3.2.7 (^3.2.4) | 133 unit/behaviour tests; Vitest 5 skipped (D-002) |
 | @testing-library/react | 16.3.x | component tests (jsdom) |
 | @testing-library/jest-dom | 6.9.x | matchers |
 | @testing-library/user-event | 14.6.x | interactions |
@@ -65,10 +69,11 @@ dependencies of the repo; the gaps are recorded in `docs/DECISIONS.md` and
   `src/components/admin/charts.tsx`.
 - `react-day-picker`, `embla-carousel-react`, `yet-another-react-lightbox`,
   `vaul`, `@dnd-kit/*`, `@tiptap/react`, `react-dropzone`, `cobe`,
-  `maplibre-gl`, `react-map-gl`, `lenis`, `canvas-confetti`, `qrcode.react`,
-  `@dicebear/*`, `flag-icons`, `@react-pdf/renderer` — replaced by lightweight
-  in-repo components or left as honest `[~]` gaps (maps, PDFs, real store
-  badges). See `PLAN.md` and `docs/HANDOVER.md`.
+  `react-map-gl`, `lenis`, `canvas-confetti`,
+  `@dicebear/*`, `flag-icons` — replaced by lightweight in-repo components.
+  `maplibre-gl`, `@react-pdf/renderer` and `qrcode.react` were added on
+  2026-12-30 to close the map, PDF and QR gaps (D-037). See `PLAN.md` and
+  `docs/HANDOVER.md`.
 - `@axe-core/playwright` — `scripts/qa/a11y.ts` injects the transitive
   `axe-core` file instead; no extra dependency is needed.
 - shadcn CLI output — UI primitives are hand-written Base UI wrappers (D-009).

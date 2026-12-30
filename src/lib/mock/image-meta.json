@@ -418,6 +418,28 @@
     }
   },
   {
+    "id": "dest-santorini-1",
+    "src": "/images/dest-santorini-1.avif",
+    "width": 1600,
+    "height": 778,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAgAA4BaJagCdH8ADR7dl4AA/D8I1qzy6fICI1+u0+yU4QlxLHKj1nKhLQ+IEElCsiE273OT0fQKOliSHUlKOvj+Z5OnHSH2paDUAAA=",
+    "dominantColor": "#c8b898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Santorini, landmark",
+      "fa": "سانتورینی، landmark"
+    },
+    "credit": {
+      "author": "MumblerJamie",
+      "license": "BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=179226782"
+    }
+  },
+  {
     "id": "dest-tokyo-1",
     "src": "/images/dest-tokyo-1.avif",
     "width": 1600,

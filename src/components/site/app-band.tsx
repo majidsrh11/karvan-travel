@@ -1,13 +1,15 @@
 import * as React from "react";
+import { QRCodeSVG } from "qrcode.react";
 import { cn } from "@/lib/cn";
 import { StoreBadges } from "./store-badges";
 
 /**
  * App band (brief §8.1 section 14 / §12 row 15): night-coloured, with a device
  * frame drawn in CSS showing a real screen rather than a stock mockup image.
- * The QR is a deterministic block pattern — a decorative stand-in until
- * `qrcode.react` is wired in Phase 8; it is labelled as such in the copy.
+ * The QR is a real scannable code (`qrcode.react`) pointing at the demo app
+ * URL; set `NEXT_PUBLIC_APP_URL` in a real deployment.
  */
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://karvanjourneys.example/app";
 export function AppBand({
   title,
   body,
@@ -41,7 +43,9 @@ export function AppBand({
           <div className="mt-6 flex flex-wrap items-center gap-2">
             <StoreBadges downloadLabel={badgeLabels.download} getLabel={badgeLabels.get} />
             <span className="inline-flex items-center gap-2 rounded-xl bg-white/5 px-3 py-1.5">
-              <QrPattern />
+              <span className="inline-flex rounded-sm bg-white p-0.5 text-night">
+                <QRCodeSVG value={APP_URL} size={34} level="M" marginSize={0} bgColor="#ffffff" fgColor="#081118" />
+              </span>
               <span className="font-sans text-[11px] text-night-foreground/60">{scanLabel}</span>
             </span>
           </div>
@@ -74,20 +78,3 @@ export function AppBand({
   );
 }
 
-/** Deterministic QR-like square. Decorative only. */
-function QrPattern() {
-  const cells = 9;
-  const seed = [
-    "110010011", "101011010", "110010011", "001100100", "111011111",
-    "000100010", "110011011", "101010100", "110011001",
-  ];
-  return (
-    <svg width="34" height="34" viewBox={`0 0 ${cells} ${cells}`} aria-hidden="true">
-      {seed.map((row, y) =>
-        row.split("").map((cell, x) =>
-          cell === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="currentColor" /> : null,
-        ),
-      )}
-    </svg>
-  );
-}

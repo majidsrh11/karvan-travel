@@ -4,18 +4,19 @@ import * as React from "react";
 import { Download, Printer } from "lucide-react";
 
 /**
- * Itinerary download (brief §8.3). A true branded PDF via @react-pdf/renderer is
- * a Phase 8 item; what ships now is honest: a print-ready document rendered from
- * the same itinerary data, opened in a new window and handed to the browser's
- * print-to-PDF. It is labelled as such in the UI copy, not sold as a PDF.
+ * Itinerary download (brief §8.3). "Download" fetches the branded PDF rendered
+ * on the server by `@react-pdf/renderer` (`/api/itinerary/[slug]`); "Print"
+ * still opens a print-ready document from the same itinerary data.
  */
 export function ItineraryActions({
   title,
   days,
+  pdfHref,
   labels,
 }: {
   title: string;
   days: { day: number; title: string; description: string; meals: string[] }[];
+  pdfHref: string;
   labels: { download: string; print: string; hint: string; heading: string; day: string };
 }) {
   const [busy, setBusy] = React.useState(false);
@@ -63,15 +64,14 @@ ${body}
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <button
-        type="button"
-        onClick={printItinerary}
-        disabled={busy}
-        className="inline-flex h-10 items-center gap-1.5 rounded-[var(--radius-control)] bg-primary px-4 font-sans text-sm font-semibold text-primary-foreground hover:brightness-110 disabled:opacity-50"
+      <a
+        href={pdfHref}
+        download
+        className="inline-flex h-10 items-center gap-1.5 rounded-[var(--radius-control)] bg-primary px-4 font-sans text-sm font-semibold text-primary-foreground hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
       >
         <Download className="size-4" aria-hidden="true" />
         {labels.download}
-      </button>
+      </a>
       <button
         type="button"
         onClick={printItinerary}

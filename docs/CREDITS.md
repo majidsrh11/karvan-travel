@@ -9,11 +9,9 @@ Providers: **Openverse** (aggregator) then **Wikimedia Commons**. The Unsplash
 and Pexels adapters exist in code but were disabled in this build for lack of
 API keys (`docs/DECISIONS.md`, D-004).
 
-Populated in this build: **31 of 267 slots** (unchanged at Phase 8 close;
-see `docs/DECISIONS.md` D-032). The rest are listed as MISSING in
-`.cache/contact-sheets/` and render the branded placeholder — see
-`docs/IMAGES.md`. Regenerate this file from the lock file with
-`pnpm exec tsx scripts/images/credits.ts` after any image change.
+Populated in this build: **32 of 267 slots**. The rest are listed as
+MISSING in `.cache/contact-sheets/` and scheduled for Phase 8 — see
+`docs/IMAGES.md`.
 
 | Slot | Title | Author | Licence | Source | Licence text |
 |---|---|---|---|---|---|
@@ -48,3 +46,4 @@ see `docs/DECISIONS.md` D-032). The rest are listed as MISSING in
 | `dest-kerala-cover` | Astamudi Lake Kerala | Sanunsanu | BY-SA 4.0 | [source](https://commons.wikimedia.org/w/index.php?curid=49542443) | [licence](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `dest-kerala-1` | Astamudi Lake Kerala | Sanunsanu | BY-SA 4.0 | [source](https://commons.wikimedia.org/w/index.php?curid=49542443) | [licence](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `dest-kyoto-4` | Kinkakuji (Golden Pavilion), Kyoto, Japan - 34036736784 | Ray in Manila | BY 2.0 | [source](https://commons.wikimedia.org/w/index.php?curid=88175292) | [licence](https://creativecommons.org/licenses/by/2.0/) |
+| `dest-santorini-1` | Vesuvius - Pompeii e Santorini- L'Eternita e un Giorno | MumblerJamie | BY-SA 2.0 | [source](https://commons.wikimedia.org/w/index.php?curid=179226782) | [licence](https://creativecommons.org/licenses/by-sa/2.0/) |

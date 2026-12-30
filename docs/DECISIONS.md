@@ -311,3 +311,31 @@ empty state (`[data-empty-state]`) on every admin/account route.
 - **Store badges** (`store-badges.tsx`): two-line badge artwork with an icon
   replaces the text pills in the app band and footer. The QR in the app band is
   still the labelled decorative pattern (a real QR needs `qrcode.react`).
+
+### D-037 · MapLibre basemap, branded PDFs and a real QR closed with three new dependencies
+Added on the user's instruction to close the remaining open items (2026-12-30):
+- **`maplibre-gl@6.23.1`** — `TourMapPanel` creates a MapLibre map with
+  OpenStreetMap raster tiles (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`),
+  real markers as DOM buttons (price, hover/focus sync, click opens quick view),
+  bounds fitting and the zoom/reset controls. The library is loaded with a
+  dynamic `import()` inside the effect, so it stays out of first-load JS; the
+  old styled canvas with the same markers remains as the fallback until the map
+  is ready or when WebGL/tiles fail. MapLibre v6 needs its worker file: the
+  bundler could not resolve the worker URL (`Worker failed to load`), so
+  `maplibre-gl-worker.mjs` is copied to `public/maplibre/` and registered with
+  `maplibregl.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs")`.
+- **`@react-pdf/renderer@4.9.2`** — `GET /api/itinerary/[slug]?locale=en|fa`
+  renders a branded A4 itinerary PDF on the server (`src/lib/pdf/itinerary.tsx`)
+  with Vazirmatn (TTF, OFL) embedded from `public/fonts/` for Latin and Persian;
+  the Download button on the tour page is now a real download link, Print stays.
+  The library is imported only by that route, so it never reaches the client
+  bundle. Route segment `runtime` config is not allowed with Cache Components —
+  the route is nodejs by default and reads `request.url`/`params` at request time.
+- **`qrcode.react@4.2.0`** — the app band QR is a real scannable SVG code for
+  `NEXT_PUBLIC_APP_URL` (default `https://karvanjourneys.example/app`) instead of
+  the decorative pattern.
+- **Images**: a sequential retry with the keyless providers filled only
+  `dest-santorini-1` (32 of 267 filled, 235 left) — Openverse/Wikimedia results
+  mostly fail the quality gate, and parallel requests were throttled. The gap
+  stays open (D-032). `pnpm images:build` and `scripts/images/credits.ts` were
+  re-run; `docs/CREDITS.md` has 32 credits.

@@ -14,12 +14,14 @@ export function ItineraryPanel({
   days,
   title,
   locale,
+  pdfHref,
   labels,
   isItineraryTab
 }: {
   days: ItineraryDay[];
   title: string;
   locale: string;
+  pdfHref: string;
   labels: {
     download: string;
     print: string;
@@ -46,6 +48,7 @@ export function ItineraryPanel({
         <ItineraryActions
           title={title}
           days={printable}
+          pdfHref={pdfHref}
           labels={{
             download: labels.download,
             print: labels.print,

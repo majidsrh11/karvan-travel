@@ -1213,3 +1213,21 @@ verifiable and free of guesses.
 - **Fix:** before `goto`, call `page.addInitScript({ content: "window.__name = window.__name || function (fn) { return fn; };" })` so the helper exists in the page. The alternative is to define the inspected function inside the evaluate callback.
 - **Evidence:** `pnpm qa:motion` → `motion reduced: 121/121 clean`, key pages 9/9 under 1.0s, exit 0.
 - **Scope:** every Playwright script run through `tsx` that passes a named function to `page.evaluate`.
+
+### L-072 · MapLibre v6 loaded through a bundler failed with "Worker failed to load" until its worker file was served from `public/`
+- **Kind:** tools
+- **Assumed:** `import("maplibre-gl")` inside a client effect is enough; the bundler resolves MapLibre's own worker URL like the rest of the package.
+- **Happened:** the map canvas and OSM tiles loaded, attribution showed, but the console logged `Error: Worker failed to load. Check that the worker URL is correct.` The map never fired `load`, so markers added in the `load` handler never appeared (`markers: 0`).
+- **Why:** MapLibre v6 ships the worker as a separate file (`dist/maplibre-gl-worker.mjs`) and the bundled `new Worker(...)` URL does not resolve under Turbopack/Next.
+- **Fix:** copy `node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs` to `public/maplibre/` and call `maplibregl.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs")` before creating the map in `src/components/site/tour-map-panel.tsx`.
+- **Evidence:** browser probe on `/tours` Map view: no console errors, canvas true, 12 OSM tiles fetched, price markers visible in the screenshot; `pnpm typecheck` and `pnpm build` pass.
+- **Scope:** any bundler-loaded MapLibre v6 client; check console errors and count fetched tiles and rendered markers, not just the canvas.
+
+### L-073 · `export const runtime = "nodejs"` broke the build under Cache Components
+- **Kind:** nextjs
+- **Assumed:** a new PDF route at `/api/itinerary/[slug]` should declare `export const runtime = "nodejs"` because `@react-pdf/renderer` and `process.cwd()` font reads need Node.
+- **Happened:** `pnpm build` failed: `Route segment config "runtime" is not compatible with nextConfig.cacheComponents. Please remove it.`
+- **Why:** Next 16 with `cacheComponents: true` rejects route segment config exports; route handlers already run on the Node runtime by default.
+- **Fix:** deleted the `runtime` export from `src/app/api/itinerary/[slug]/route.ts`; the route uses `request.url` and `params` at request time. `pnpm build` then passed.
+- **Evidence:** `GET /api/itinerary/kyoto-autumn-lanterns?locale=en` → `200 application/pdf 14377 bytes`, `locale=fa` → `200 application/pdf 21371 bytes`, unknown slug → `404`; build exit 0 with 0 `MISSING_MESSAGE`.
+- **Scope:** any route handler added to a Cache Components project; read Next's error text before adding segment config.

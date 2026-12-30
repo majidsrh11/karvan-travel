@@ -1,7 +1,7 @@
 # Karvan — Handover
 
-Everything a fresh session needs to continue. Updated at the **close of Phase 8
-(2026-12-30 follow-up)**: the template is complete — public site, checkout/auth,
+Everything a fresh session needs to continue. Updated at the **final Phase 8
+close-out (2026-12-30)**: the template is complete — public site, checkout/auth,
 traveler area and ops console are built and verified, plus six Phase 8 QA
 scripts (`qa:screens`, `qa:a11y`, `qa:links`, `qa:motion`, `qa:states`,
 `qa:perf`), the docs set and the 16 marketing screenshots. Checks on the final
@@ -9,7 +9,9 @@ build: typecheck 0, lint 0, 133 tests, build 0 with 0 `MISSING_MESSAGE`,
 links 121/121, a11y 130/130, screens 332/332, motion 121/121 + key pages 9/9,
 states 81/81. `qa:perf` measures the performance budgets and the mobile
 profile misses them (D-034, `docs/PERFORMANCE.md`). Remaining gaps stay listed
-in `PLAN.md` as `[~]` / `[ ]`.
+in `PLAN.md` as `[~]` / `[ ]`: mobile performance budgets (D-034) and 235
+image slots (D-032). The MapLibre basemap, branded PDF and real QR are now
+closed (D-037).
 Update this file at the end of every phase.
 
 - **Repo**: `https://github.com/majidsrh11/karvan-travel` (public, branch `main`)
@@ -21,8 +23,8 @@ Update this file at the end of every phase.
 ## Where to read first
 
 1. `PLAN.md` — the checklist; `[x]` done, `[~]` partly done with the gap stated.
-2. `docs/DECISIONS.md` — 36 decisions already made; do not re-litigate.
-3. `docs/LESSONS.md` — 71 lessons; read the ones for the area you touch.
+2. `docs/DECISIONS.md` — 37 decisions already made; do not re-litigate.
+3. `docs/LESSONS.md` — 73 lessons; read the ones for the area you touch.
 4. `docs/STACK.md` — pinned versions.
 5. `docs/PERFORMANCE.md` — measured LCP/CLS/INP/JS numbers and why the mobile
    budgets miss (D-034).
@@ -52,8 +54,10 @@ Update this file at the end of every phase.
 | `8dafd74` | Phase 7 close: widget configure, overlays, QA 203/203 |
 | `7b73bb8` | Phase 8: QA scripts, a11y fixes, admin messages + email-template route, docs, marketing screenshots |
 | `c4962b2` | Phase 8 follow-up: motion/states/perf QA, announcement bar, header popovers, palette help, store badges, L-070/L-071 |
+| `55a70f7` | Docs: handover commits table and Phase 8 follow-up section |
+| `<HASH>` | Phase 8 close-out: MapLibre map + OSM tiles, branded PDF route, real QR, `dest-santorini-1`, L-072/L-073 |
 
-Everything through `c4962b2` (Phase 8 closed) is pushed to `origin/main`; the
+Everything through `<HASH>` (Phase 8 closed) is pushed to `origin/main`; the
 working tree is clean.
 
 ## Phase 8 follow-up — 2026-12-30
@@ -101,6 +105,43 @@ Closed the rest of the Phase 8 list and the small dependency-free gaps:
 build 0 (0 `MISSING_MESSAGE`), `qa:links` 121/121, `qa:a11y` 130/130,
 `qa:screens` 332/332, `qa:motion` exit 0, `qa:states` exit 0, `qa:perf` exit 1
 (budgets missed, numbers recorded).
+
+## Phase 8 close-out — 2026-12-30 (later the same day)
+
+Finished the open Phase 8 items with the user's approval for three new
+dependencies (`maplibre-gl`, `@react-pdf/renderer`, `qrcode.react`):
+
+- **MapLibre basemap** (`src/components/site/tour-map-panel.tsx`): lazy-loaded
+  `maplibre-gl` map with OpenStreetMap raster tiles, real marker buttons
+  (price, hover/focus sync, click opens quick view), bounds fitting and the
+  zoom/reset controls; styled fallback stays until the map is ready. The v6
+  worker ships in `public/maplibre/` and is registered with `setWorkerUrl`
+  (L-072, D-037). Verified in a browser probe: canvas, 12 OSM tiles, price
+  markers visible, no console errors.
+- **Branded PDF** (`src/lib/pdf/itinerary.tsx`, `src/app/api/itinerary/[slug]/route.ts`):
+  `GET /api/itinerary/<slug>?locale=en|fa` returns an A4 PDF with Vazirmatn
+  (TTF, OFL, `public/fonts/`) embedded; the tour page Download button is a
+  real link, Print stays. Verified with curl: en 200 / 14377 B, fa 200 /
+  21371 B, `application/pdf`; unknown slug 404. The PDF layout was not opened
+  in a PDF viewer — only the response and `%PDF-1.3` header were checked.
+- **Real QR** (`src/components/site/app-band.tsx`): `qrcode.react` SVG code
+  for `NEXT_PUBLIC_APP_URL` (default `https://karvanjourneys.example/app`).
+- **Images**: sequential retry filled only `dest-santorini-1` → 32 of 267
+  slots filled, 235 missing; lock, built files, `image-meta.json` and
+  `docs/CREDITS.md` regenerated (32 credits). Still `[~]` (D-032).
+- **Performance**: unchanged and still `[~]` — `qa:perf` exit 1 on the same
+  budgets (mobile JS ~490–540KB vs 180KB; LCP 2.7–12s; INP up to 2.6s; CLS
+  passes; desktop LCP 0.65–0.96s). Needs the data-layer split (mock adapter
+  out of the client bundle), out of scope here (D-034).
+- **Lessons**: L-072 (MapLibre v6 worker under a bundler), L-073 (route
+  `runtime` config rejected by Cache Components); 73 total; Batch 5 of the
+  UpFork queue gained both. UpFork still refused drafts on 2026-12-30 with the
+  10/day cap, so Batch 3 and Batch 5 stay queued for the next day.
+
+**Final checks on the 2026-12-30 close-out build:** typecheck 0, lint 0, tests
+133/133, build 0 (0 `MISSING_MESSAGE`), `qa:links` 121/121, `qa:a11y`
+130/130, `qa:screens` 332/332, `qa:motion` exit 0, `qa:states` exit 0,
+`qa:perf` exit 1 (as above).
 
 ## Phase 8 closed — 2026-12-29
 

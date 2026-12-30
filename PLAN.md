@@ -47,7 +47,7 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] `docs/CREDITS.md` + `/credits` page data
   - `[~]` `docs/CREDITS.md` generated (31 credits). The `/credits` **page**
     itself is Phase 4.
-- `[~]` **Images are partial by your decision**: 31 of 267 slots are filled.
+- `[~]` **Images are partial by your decision**: 32 of 267 slots are filled.
   The rest are declared, listed as MISSING in the contact sheets, and
   scheduled for Phase 8. See `docs/IMAGES.md`.
 
@@ -61,9 +61,8 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
     group (closed in the Phase 8 session).
 - [x] Karvan AI Concierge panel with `MockAIProvider`
 - [x] Rich footer (pre-footer CTA, newsletter, 5-col links, trust, app row, legal)
-  - `[~]` the App Store / Google Play badges are now badge artwork
-    (`StoreBadges`); the QR code is still a labelled decorative pattern (a real
-    QR needs `qrcode.react`).
+  - [x] App Store / Google Play badge artwork (`StoreBadges`) and a real
+    scannable QR code (`qrcode.react`, value from `NEXT_PUBLIC_APP_URL`).
 - [x] Demo Navigator (gated by `NEXT_PUBLIC_DEMO_MODE`)
 - [x] Cookie consent, toasts, back-to-top, route progress bar, skip link
 - [x] Announcement bar above the header (countdown + rotating messages) —
@@ -94,12 +93,12 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
       filters both lists, echoes the query and shows an empty state (L-035).
 - [x] `/gift-cards`, `/partners`, `/careers`
 - [x] `/legal/*`, `/credits`, `/sitemap`
-- `[~]` MapLibre tiles: the map, markers, clustering interaction and route
-      geometry are real, but the basemap is a styled panel; adding `maplibre-gl`
-      needs the user's permission for a new dependency.
-- `[~]` A true branded PDF via `@react-pdf/renderer` at `/api/*`: the itinerary
-      currently opens a print-ready document the browser saves as PDF; adding
-      the package needs the user's permission.
+- [x] MapLibre basemap: `TourMapPanel` uses `maplibre-gl` (lazy-loaded) with
+      OpenStreetMap raster tiles, real markers, bounds fitting and zoom controls;
+      the styled canvas stays as the fallback until the map is ready.
+- [x] A true branded PDF via `@react-pdf/renderer`: `GET /api/itinerary/[slug]?locale=en|fa`
+      (Vazirmatn embedded, `src/lib/pdf/itinerary.tsx`), wired to the Download
+      button; Print still opens the print-ready page.
 - `[~]` Tour cards render the branded placeholder while their image slots are
       empty (Decision D-011); hero, destinations and styles are filled.
 

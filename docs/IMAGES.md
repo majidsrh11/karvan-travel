@@ -53,13 +53,16 @@ are HTML you can open rather than a table of dimensions.
 
 **Status after Phase 8: still partially populated — documented, not hidden.**
 
-- **31 of 267 slots** have files (`public/images/<slot>.avif` + `.webp`),
+- **32 of 267 slots** have files (`public/images/<slot>.avif` + `.webp`),
   metadata in `src/lib/mock/image-meta.json`, and rows in `docs/CREDITS.md`.
   Filled: the 6 home heroes (`hero-1` … `hero-6`), the Kyoto and Tokyo
-  destinations galleries, Bali, Ha Long Bay, Maldives, Jaipur and Kerala
-  (31 credits total).
-- The remaining **236 slots** are declared in the manifest but have **no
-  file**. They are listed in the contact sheets as `MISSING` with a red
+  destinations galleries, Bali, Ha Long Bay, Maldives, Jaipur and Kerala,
+  plus `dest-santorini-1` from the Phase 8 retry (32 credits total).
+- The remaining **235 slots** are declared in the manifest but have **no
+  file**. A full sequential retry on 2026-12-30 filled only 1 of the 236
+  missing slots (the keyless providers' results mostly fail the quality gate:
+  too small or file-name titles), and 4 parallel requests were throttled to
+  0 fills — so the fill still needs Unsplash/Pexels keys. They are listed in the contact sheets as `MISSING` with a red
   outline, and components render the branded placeholder (D-011, D-019).
 - Why Phase 8 did not fill them (D-032):
   1. the keyless providers take roughly 6 images in 4 minutes on this network,

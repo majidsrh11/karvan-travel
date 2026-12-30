@@ -60,3 +60,13 @@ but the miss is far outside that noise.
 
 Until then the performance line in `PLAN.md` stays `[~]` and the measured
 numbers are reported here instead of claiming the budget is met (D-034).
+
+## Re-measured after the Phase 8 close-out (2026-12-30, later)
+
+The MapLibre map is lazy-loaded (dynamic `import()`), so it is in its own
+~266KB gz chunk and is **not** part of first-load JS; `@react-pdf/renderer`
+stays on the server route; `qrcode.react` adds a few KB. `pnpm qa:perf` still
+exits 1 on the same budgets: mobile JS 489–540KB (vs 180KB), mobile LCP
+2.7–12s (home-fa 12s), INP 64–2552ms, CLS ≤0.004 (passes); desktop LCP
+0.65–0.96s. The needed data-layer split and lazy palette/motion are still the
+next steps.
