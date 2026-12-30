@@ -121,8 +121,10 @@ working tree is clean.
 - **Next action (first thing next session):** send **Batch 3** from
   `docs/lessons/DRAFT-QUEUE.md`: L-064 (the 11th item of Batch 2), then
   L-065, L-066, L-067, L-068, L-069, L-013, L-014, L-015, L-017, L-019, L-020,
-  L-021, L-022, L-023, L-024 (15 items; 10 per day). The daily cap refused drafts
-  on 2026-12-29 but accepted them on 2026-12-30. `search_lessons` already ran
+  L-021, L-022, L-023, L-024 (16 items; 10 per day). The daily cap refused drafts
+  on 2026-12-29, accepted them on 2026-12-30 for Batch 2, then refused Batch 3
+  on 2026-12-30 (the 10 published that day used the whole allowance) — retry
+  the next day. `search_lessons` already ran
   for the Batch 2 topics (no exact match). Rules: no product, `learned_by: ai`,
   `model` = session name, lesson's own `kind`; run `search_lessons` again if in
   doubt, then `draft_lesson`, then show `my_lesson_drafts`.

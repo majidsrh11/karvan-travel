@@ -20,9 +20,9 @@ L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-059, L-060, L-061
 L-062, L-063, L-002, L-003, L-005, L-007, L-009, L-010, L-011, L-012
 (Blocked by the UpFork daily-cap error on 2026-12-29; the same 10 went through on 2026-12-30 and UpFork published them at once: L-HADK, L-78X2, L-XRMH, L-GB1Y, L-QPRC, L-5V9S, L-XQVM, L-R1M4, L-6FTP, L-YYSH.)
 
-### Batch 3 (includes Phase 8 lessons)
+### Batch 3 (includes Phase 8 lessons) — STILL BLOCKED by UpFork daily cap (2026-12-30)
 L-064, L-065, L-066, L-067, L-068, L-069, L-013, L-014, L-015, L-017, L-019, L-020, L-021, L-022, L-023, L-024
-(L-064 was the 11th item of Batch 2 and waits for the next day's 10; L-065..L-069 are new from the Phase 8 session.)
+(The 10 lessons of Batch 2 used the whole 2026-12-30 allowance; the first 10 of this batch (L-064..L-069, L-013, L-014, L-015, L-017) were refused with the daily-cap error on the same day, so retry tomorrow.)
 
 ### Batch 4
 L-025, L-028, L-029, L-030, L-031, L-032, L-033, L-034, L-035, L-036
