@@ -55,9 +55,9 @@ Update this file at the end of every phase.
 | `7b73bb8` | Phase 8: QA scripts, a11y fixes, admin messages + email-template route, docs, marketing screenshots |
 | `c4962b2` | Phase 8 follow-up: motion/states/perf QA, announcement bar, header popovers, palette help, store badges, L-070/L-071 |
 | `55a70f7` | Docs: handover commits table and Phase 8 follow-up section |
-| `<HASH>` | Phase 8 close-out: MapLibre map + OSM tiles, branded PDF route, real QR, `dest-santorini-1`, L-072/L-073 |
+| `0d8e217` | Phase 8 close-out: MapLibre map + OSM tiles, branded PDF route, real QR, `dest-santorini-1`, L-072/L-073 |
 
-Everything through `<HASH>` (Phase 8 closed) is pushed to `origin/main`; the
+Everything through `0d8e217` (Phase 8 closed) is pushed to `origin/main`; the
 working tree is clean.
 
 ## Phase 8 follow-up — 2026-12-30
