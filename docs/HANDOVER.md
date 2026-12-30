@@ -56,9 +56,10 @@ Update this file at the end of every phase.
 | `c4962b2` | Phase 8 follow-up: motion/states/perf QA, announcement bar, header popovers, palette help, store badges, L-070/L-071 |
 | `55a70f7` | Docs: handover commits table and Phase 8 follow-up section |
 | `0d8e217` | Phase 8 close-out: MapLibre map + OSM tiles, branded PDF route, real QR, `dest-santorini-1`, L-072/L-073 |
+| `f3bded5` | Phase 8 follow-up: server data gateway, bundle split (226 KB JS), PDF overlap fix, QR a11y, QA timing, L-074..L-079, D-038 |
 
-Everything through `0d8e217` (Phase 8 closed) is pushed to `origin/main`; the
-working tree is clean.
+Everything through `f3bded5` is pushed to `origin/main`; the working tree is
+clean.
 
 ## Phase 8 follow-up — 2026-12-30
 
