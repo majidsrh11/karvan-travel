@@ -1186,3 +1186,12 @@ verifiable and free of guesses.
 - **Fix:** scripts/qa/a11y.ts locates axe.min.js by scanning node_modules/.pnpm for a directory starting with axe-core@ and injects the file with page.addScriptTag; no new direct dependency was needed.
 - **Evidence:** a crawl using the resolved axe.min.js reported 0 serious/critical violations on the routes checked; require.resolve failed before the scanner was added.
 - **Scope:** any script that relies on a transitive dependency under pnpm.
+
+### L-069 · An `sr-only` label inside a horizontal rail card escaped the rail and made the home page 3317px wide at 390px
+- **Kind:** ui
+- **Assumed:** `overflow-x-auto` on the tour rail clipped everything inside its cards, including the visually hidden tour title added for the link name.
+- **Happened:** 12 `qa:screens` runs on `/` and `/fa` failed with horizontal overflow; `root.scrollWidth` was 3317 while `body.scrollWidth` stayed 390. A probe showed that hiding the rail section dropped `scrollWidth` to 390, and hiding the `span.sr-only` alone dropped it by 300px.
+- **Why:** Tailwind `sr-only` is `position: absolute`. The rail card `article` had no `position`, so the span was positioned against the page, outside the `overflow-x-auto` rail, and stretched the document (same class of bug as L-049).
+- **Fix:** added `relative` to the rail card `article` in `src/components/site/tour-rail.tsx` so the `sr-only` span is contained by the card's own `overflow-hidden`.
+- **Evidence:** `qa:screens` went from 320/332 to 332/332 clean; `qa:a11y` stayed 130/130 clean; `pnpm build` passed.
+- **Scope:** any `overflow-x-auto` / `overflow-hidden` rail whose cards contain `sr-only` or other absolutely positioned children; give the card `relative` (L-049).

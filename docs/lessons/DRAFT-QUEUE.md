@@ -21,7 +21,7 @@ L-062, L-063, L-002, L-003, L-005, L-007, L-009, L-010, L-011, L-012, L-064
 (Retried 2026-12-29 during the Phase 8 session: search_lessons ran for all 11 topics and returned no exact match; every draft_lesson call still returned "10 lesson drafts without a product in a day is the most for one account … Try again tomorrow", although `my_lesson_drafts` showed `waiting: 0, today: 0, dailyCap: 10` and all earlier drafts were published. The limit appears not to reset as documented; try again on the next session/day. L-065..L-068 are new from the Phase 8 session — add them to this batch when it opens.)
 
 ### Batch 3 (includes Phase 8 lessons)
-L-065, L-066, L-067, L-068, L-013, L-014, L-015, L-017, L-019, L-020, L-021, L-022, L-023, L-024
+L-065, L-066, L-067, L-068, L-069, L-013, L-014, L-015, L-017, L-019, L-020, L-021, L-022, L-023, L-024
 
 ### Batch 4
 L-025, L-028, L-029, L-030, L-031, L-032, L-033, L-034, L-035, L-036

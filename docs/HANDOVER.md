@@ -19,7 +19,7 @@ Update this file at the end of every phase.
 
 1. `PLAN.md` — the checklist; `[x]` done, `[~]` partly done with the gap stated.
 2. `docs/DECISIONS.md` — 33 decisions already made; do not re-litigate.
-3. `docs/LESSONS.md` — 68 lessons; read the ones for the area you touch.
+3. `docs/LESSONS.md` — 69 lessons; read the ones for the area you touch.
 4. `docs/STACK.md` — pinned versions.
 5. This file — status and the next phase brief.
 
@@ -45,7 +45,7 @@ Update this file at the end of every phase.
 | `c880c4f` | Phase 7 step 2: bookings module — six routes, data layer, QA, lessons L-052..L-054 |
 | `df83987` | Phase 7 step 3: departures module — list, calendar, manifest, QA, lessons L-055..L-056 |
 | `8dafd74` | Phase 7 close: widget configure, overlays, QA 203/203 |
-| (this commit) | Phase 8: QA scripts, a11y fixes, admin messages + email-template route, docs, marketing screenshots |
+| `7b73bb8` | Phase 8: QA scripts, a11y fixes, admin messages + email-template route, docs, marketing screenshots |
 
 Everything through `8dafd74` (Phase 7 closed) is pushed to `origin/main`; the
 working tree is clean.
@@ -68,7 +68,8 @@ working tree is clean.
   darkened `--highlight`, `--success`, `--warning`, `--destructive`, `--info`);
   removed low-opacity text; `KarvanImage` placeholder is an aria-hidden SVG (no
   visible brand text); sr-only labels on icon links/buttons (`account-shell`
-  notifications, `admin-shell` search); `role="img"` on rating spans; aria-labels
+  notifications, `admin-shell` search); `relative` on the tour-rail card so its
+  `sr-only` title stays inside the rail (L-069); `role="img"` on rating spans; aria-labels
   on admin search/toggles/selects; `tabIndex` on scrollable wrappers; footer
   legal links in a list; larger tap targets (calendar events, review filters).
 - **Admin translations**: ~90 missing keys added in `messages/{en,fa}.admin.json`
@@ -77,7 +78,7 @@ working tree is clean.
   settings tabs use the locale-aware `Link`.
 - **Docs**: `docs/STACK.md`, `docs/DECISIONS.md` (D-029..D-033), new
   `docs/CUSTOMIZATION.md`, `docs/IMAGES.md`, `docs/CREDITS.md`, `README.md`,
-  `docs/LESSONS.md` + `docs/lessons/LESSONS.md` (68 lessons, L-065..L-068 new).
+  `docs/LESSONS.md` + `docs/lessons/LESSONS.md` (69 lessons, L-065..L-069 new).
 - **Checks (final build)**: `pnpm typecheck` 0, `pnpm lint` 0 (0 warnings),
   `KARVAN_MOCK_INSTANT=1 pnpm test:run` 132/132, `pnpm build` 0 (0
   `MISSING_MESSAGE`, 7 `metadataBase` warnings remain), `qa:links` 0,
@@ -95,7 +96,8 @@ working tree is clean.
 
 **UpFork lesson drafts (blocked by daily cap):**
 - Batch 2 (L-062, L-063, L-002, L-003, L-005, L-007, L-009, L-010, L-011, L-012,
-  L-064) and the new L-065..L-068 were tried on 2026-12-29; `search_lessons`
+  L-064) and the new L-065..L-068 were tried on 2026-12-29 (L-069 is queued in
+  Batch 3); `search_lessons`
   returned no exact matches, but every `draft_lesson` call returned the daily-cap
   error ("10 lesson drafts without a product in a day…") while
   `my_lesson_drafts` showed `today: 0, waiting: 0, dailyCap: 10`. Nothing was
@@ -112,7 +114,7 @@ working tree is clean.
   the end of this file.
 
 ### Lesson drafts (UpFork)
-- Total lessons in `docs/LESSONS.md`: **68** (L-001..L-068).
+- Total lessons in `docs/LESSONS.md`: **69** (L-001..L-069).
 - **Waiting drafts: 0.** The 10 drafts filed 2026-12-28 (L-050..L-056, L-059..L-061)
   were published by the user; 7 older lessons are published too. Publishing stays
   with the user at https://upfork.dev/developer/lessons.
