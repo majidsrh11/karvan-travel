@@ -59,6 +59,7 @@ Update this file at the end of every phase.
 | `f3bded5` | Phase 8 follow-up: server data gateway, bundle split (226 KB JS), PDF overlap fix, QR a11y, QA timing, L-074..L-079, D-038 |
 | `830af3a` | Strict `qa:motion` normal pass, finite hold-timer pulse, L-080, D-035/D-038 notes |
 | `b1a9d10` | Docs: record the strict motion audit commit in the handover |
+| `d93936a` | Docs: correct the handover hash row for the motion audit commit |
 
 Everything through `830af3a` is pushed to `origin/main`; the working tree is
 clean.
@@ -76,6 +77,66 @@ clean.
   `qa:motion` exit 0 — reduced 121/121 clean, normal 9/9 under 1.0s with no
   infinite animation (`/checkout longest=0.90s infinite=0`, top sites 0.70s).
 - Docs: L-080 in both lesson files, D-035/D-038 notes, Batch 5 queue adds L-080.
+
+## Phase 8 status snapshot — 2026-12-30 (perf budget still open)
+
+Snapshot at the end of the strict-motion round, so the next session can resume
+without re-reading the whole handover. Nothing in this section changes code;
+the perf work below is **planned, not done**.
+
+### Done and verified (Phase 8)
+- QA scripts green: `qa:links` 121/121, `qa:a11y` 130/130, `qa:screens`
+  332/332, `qa:states` 81/81, `qa:motion` reduced 121/121 + normal 9/9
+  (strict: no infinite animation, longest 0.90s).
+- `qa:perf` runs but **fails** the mobile budgets: JS 213–228 KB (budget 180 KB),
+  LCP 1.6–4.6s (budget 2.0s), INP up to 2.6s (budget 200ms); CLS passes (≤0.004);
+  desktop reference is inside budget. Numbers and breakdown in
+  `docs/PERFORMANCE.md`.
+- Data-layer split (D-038): seeded db + faker behind `/api/data/[...path]`;
+  first-load JS 540 → 226 KB gz; motion/react removed; overlays and cmdk lazy;
+  Geist Mono / Vazirmatn not preloaded; hero at quality 55.
+- MapLibre basemap, branded PDF (`@react-pdf/renderer`, Vazirmatn embedded),
+  real QR (`qrcode.react`), announcement bar, wishlist/compare popovers,
+  help articles in the palette, store badges — all closed (D-036, D-037).
+- Images: 32 of 267 slots filled; 235 still use the branded placeholder (D-032).
+- Lessons: 80 (L-001..L-080). UpFork drafts: Batches 3/4/5 still blocked by the
+  10/day cap on 2026-12-30; retry the next day (`docs/lessons/DRAFT-QUEUE.md`).
+- Commits pushed to `origin/main` through `d93936a`; working tree clean.
+
+### Remaining to make the mobile perf budgets green (`qa:perf` exit 0)
+1. **JS ≤ 180 KB** (need ≈35–48 KB off the current 213–228 KB). Breakdown of
+   the baseline: react-dom 72, Next runtime 46, next-intl 13, next/image 12,
+   tailwind-merge 9, app shell 13, stores/api 10, two lucide chunks 9 each,
+   Next nav 7, home client 7, turbopack 5.
+2. **LCP < 2s** on home/listings (currently 1.6–4.6s); home waits on a 123 KB
+   hero at 4G and the font files.
+3. **INP < 200ms** (currently up to 2.6s); partly the designed 150–600 ms mock
+   latency on clicks that start a query.
+
+Plan (options and cost per item are in the chat that produced this snapshot;
+short form here):
+- **Phase 1 — low cost, ≈10–20 KB + LCP (≈1–2 days):**
+  `experimental.optimizePackageImports` for lucide/clsx/tailwind-merge/date-fns
+  (1 line), hero quality 55→40–45, preload hero with fetchpriority high, reduce
+  mock latency to 50–150 ms.
+- **Phase 2 — medium, ≈20–30 KB (≈2–4 days):** drop tailwind-merge (cn = clsx),
+  lazy footer/tab bar and stores/api, lazy next-intl messages, smaller hero
+  dimensions for mobile, drop Instrument Serif if little used. Re-run
+  `pnpm qa:perf` after each item.
+- **Phase 3 — large, ≈30 KB+ (≈3–5 days, only if Phase 1+2 miss 180 KB):**
+  replace next/image with plain `<img>` (rewrite `KarvanImage`), inline SVG for
+  hot lucide icons, Preact alias (high risk, compat bugs).
+- Budgets are **not** weakened; `PLAN.md` perf line stays `[~]` until exit 0.
+
+### Other open items
+- Image slots: 235 of 267 still missing (D-032) — sequential fill, needs network.
+- UpFork: send Batches 3/4/5 next day (10/day cap).
+- `sonner` + `src/components/site/toast-provider.tsx` remain unused in the repo.
+
+### Next move for the next session
+1. `git remote -v && git ls-remote --heads origin` (rule 13).
+2. Retry UpFork `draft_lesson` batch (Batch 3 first 10).
+3. Start perf Phase 1 (low-cost items), re-run `pnpm qa:perf` after each.
 
 ## Phase 8 follow-up — 2026-12-30
 
