@@ -1854,7 +1854,10 @@
       "actions": {
         "refresh": "Refresh",
         "new": "New invoice",
-        "back": "Back to invoices"
+        "back": "Back to invoices",
+        "download": "Download PDF",
+        "markSent": "Mark as sent",
+        "markPaid": "Mark as paid"
       },
       "filters": {
         "search": "Search",

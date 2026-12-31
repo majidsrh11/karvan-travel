@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Download, Send } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { formatPrice } from "@/lib/format";
 import type { AdminInvoiceDetail } from "@/lib/schemas/admin";
@@ -18,6 +18,7 @@ export function InvoiceDetailView({ id }: { id: string }) {
   const t = useTranslations("admin.invoices");
   const locale = useLocale();
   const hydrated = React.useSyncExternalStore(subscribeNoop, getClientSnapshot, getServerSnapshot);
+  const [busy, setBusy] = React.useState<string | null>(null);
 
   const query = useAdminQuery<AdminInvoiceDetail | null>(async () => {
     if (!hydrated) return null;
@@ -32,12 +33,51 @@ export function InvoiceDetailView({ id }: { id: string }) {
   const data = query.data;
   const inv = data.invoice;
 
+  async function mark(next: "sent" | "paid") {
+    setBusy(next);
+    try {
+      await api.admin.invoices.update(inv.id, { status: next });
+      query.reload();
+    } finally {
+      setBusy(null);
+    }
+  }
+
   return (
     <>
       <PageHeader title={inv.number} lede={inv.status} action={
-        <Link href="/admin/invoices" className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-3 font-sans text-xs font-semibold hover:bg-muted">
-          <ArrowLeft className="size-3.5" aria-hidden="true" /> {t("actions.back")}
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href={`/api/invoice/${inv.id}?locale=${locale}`}
+            download
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-3 font-sans text-xs font-semibold hover:bg-muted"
+          >
+            <Download className="size-3.5" aria-hidden="true" /> {t("actions.download")}
+          </a>
+          {inv.status !== "sent" && inv.status !== "paid" ? (
+            <button
+              type="button"
+              disabled={busy !== null}
+              onClick={() => mark("sent")}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-3 font-sans text-xs font-semibold hover:bg-muted disabled:opacity-45"
+            >
+              <Send className="size-3.5" aria-hidden="true" /> {t("actions.markSent")}
+            </button>
+          ) : null}
+          {inv.status !== "paid" ? (
+            <button
+              type="button"
+              disabled={busy !== null}
+              onClick={() => mark("paid")}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-primary px-3 font-sans text-xs font-semibold text-primary-foreground hover:brightness-110 disabled:opacity-45"
+            >
+              <CheckCircle2 className="size-3.5" aria-hidden="true" /> {t("actions.markPaid")}
+            </button>
+          ) : null}
+          <Link href="/admin/invoices" className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-3 font-sans text-xs font-semibold hover:bg-muted">
+            <ArrowLeft className="size-3.5" aria-hidden="true" /> {t("actions.back")}
+          </Link>
+        </div>
       } />
       <Panel className="mb-4" title={t("detail.invoice")} bodyClassName="flex flex-col gap-2">
         <p className="font-sans text-xs text-muted-foreground">{t("detail.number")}: {inv.number}</p>

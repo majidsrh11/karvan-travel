@@ -65,6 +65,7 @@ import type {
   AdminInvoiceList,
   AdminInvoiceDetail,
   AdminInvoiceCreateInput,
+  AdminInvoiceStatus,
   AdminLeadList,
   AdminLeadDetail,
   AdminReviewList,
@@ -357,6 +358,7 @@ export interface KarvanApi {
       list(): Promise<AdminInvoiceList>;
       byId(id: string): Promise<AdminInvoiceDetail | null>;
       create(input: AdminInvoiceCreateInput): Promise<Invoice>;
+      update(id: string, patch: { status: AdminInvoiceStatus }): Promise<Invoice>;
     };
     leads: {
       list(): Promise<AdminLeadList>;

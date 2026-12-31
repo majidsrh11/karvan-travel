@@ -266,8 +266,10 @@ the brief and say what is missing.
 - [x] 56 Tour overview analytics
 - [x] 57 Promotions with coupon builder
 - [x] 58 Ledger + refunds + payouts
-- `[~]` 59 Invoice builder with A4 preview — live A4 preview in the builder and
-  the detail view; no PDF download, send or mark-paid actions yet
+- [x] 59 Invoice builder with A4 preview — live A4 preview in the builder and
+  the detail view, branded PDF download (`GET /api/invoice/[id]?locale=` via
+  `@react-pdf/renderer`), and mark-sent / mark-paid actions persisted through
+  the invoice overlay
 - [x] 60 General + Branding + Localization + Booking rules
 - [x] 61 Team with invites
 - [x] 62 Roles & permissions matrix

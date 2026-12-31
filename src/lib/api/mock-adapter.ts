@@ -1439,6 +1439,17 @@ export const mockAdapter: KarvanApi = {
         upsertOverlay(INVOICES_KEY, invoice);
         return clone(invoice);
       },
+      async update(id, patch) {
+        const db = mergedInvoicesDb();
+        const existing = db.invoices.find((invoice) => invoice.id === id);
+        if (!existing) throw new Error(`Unknown invoice ${id}`);
+        const updated: Invoice = {
+          ...existing,
+          ...(patch.status !== undefined ? { status: patch.status } : {}),
+        };
+        upsertOverlay(INVOICES_KEY, updated);
+        return clone(updated);
+      },
     },
     leads: {
       async list() {
