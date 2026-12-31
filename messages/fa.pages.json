@@ -88,7 +88,15 @@
     "similar": "سفرهای مشابه",
     "writeReview": "نوشتن نظر",
     "helpful": "مفید بود",
-    "included": "شامل"
+    "included": "شامل",
+    "reviewsCount": "{count} نظر",
+    "categoryScores": "امتیاز بخش‌ها",
+    "guide": "راهنما",
+    "accommodation": "اقامتگاه‌ها",
+    "value": "ارزش",
+    "itinerary": "برنامهٔ سفر",
+    "aiSummary": "خلاصهٔ هوشمند",
+    "aiSummaryNote": "از روی امتیاز بخش‌های منتشرشده ساخته شده است (ارائه‌دهندهٔ نمایشی، بدون مدل زنده)."
   },
   "gallery": {
     "label": "گالری عکس",

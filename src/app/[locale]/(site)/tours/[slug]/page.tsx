@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Star, Check, X, Utensils } from "lucide-react";
+import { Star, Check, X, Utensils, Sparkles } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/site/page-hero";
 import { KarvanImage } from "@/components/media/karvan-image";
 import { BookingWidget } from "@/components/site/booking-widget";
@@ -12,6 +12,7 @@ import { ItineraryPanel } from "@/components/site/itinerary-panel";
 import { RecentlyViewedRail, RecordTourView } from "@/components/site/recently-viewed-rail";
 import { Badge } from "@/components/ui/badge";
 import { api } from "@/lib/api/client";
+import { aiProvider } from "@/lib/ai";
 import { getDatabase } from "@/lib/mock/db";
 import { formatDate, formatPrice } from "@/lib/format";
 
@@ -54,12 +55,42 @@ export default async function TourDetailPage({
   const galT = await getTranslations("gallery");
   const fa = locale === "fa";
 
-  const [departures, reviews, similar, destinations] = await Promise.all([
+  const [departures, allReviews, similar, destinations] = await Promise.all([
     api.tours.departures(tour.id),
-    api.reviews.forTour(tour.id, 6),
+    api.reviews.forTour(tour.id, 200),
     api.tours.similar(tour.id, 3),
     api.destinations.list(),
   ]);
+  const reviews = allReviews.slice(0, 6);
+
+  const categoryAverage = (key: keyof (typeof allReviews)[number]["categories"]) =>
+    allReviews.length
+      ? Math.round(
+          (allReviews.reduce((sum, review) => sum + review.categories[key], 0) / allReviews.length) *
+            10,
+        ) / 10
+      : 0;
+  const categoryRows = [
+    { key: "guide" as const, value: categoryAverage("guide") },
+    { key: "accommodation" as const, value: categoryAverage("accommodation") },
+    { key: "value" as const, value: categoryAverage("value") },
+    { key: "itinerary" as const, value: categoryAverage("itinerary") },
+  ];
+  const aiSummary = allReviews.length
+    ? aiProvider.reviewSummary(
+        {
+          ratingAvg: tour.ratingAvg,
+          ratingCount: tour.ratingCount,
+          categories: {
+            guide: categoryRows[0].value,
+            accommodation: categoryRows[1].value,
+            value: categoryRows[2].value,
+            itinerary: categoryRows[3].value,
+          },
+        },
+        locale,
+      )
+    : null;
 
   const destination = destinations.find((item) => item.id === tour.destinationId);
   const title = fa ? tour.title.fa : tour.title.en;
@@ -263,7 +294,62 @@ export default async function TourDetailPage({
                   {fa ? "هنوز نظری ثبت نشده." : "No reviews yet."}
                 </p>
               ) : (
-                reviews.map((review) => (
+                <>
+                  <div className="grid gap-4 lg:grid-cols-2">
+                    <div className="rounded-[var(--radius-card)] border border-border bg-card p-5">
+                      <div className="flex items-baseline gap-2">
+                        <p className="font-display text-4xl tabular">{tour.ratingAvg.toFixed(1)}</p>
+                        <span className="inline-flex items-center gap-0.5" role="img" aria-label={`${tour.ratingAvg.toFixed(1)} / 5`}>
+                          {Array.from({ length: 5 }, (_, index) => (
+                            <Star
+                              key={index}
+                              className={
+                                index < Math.round(tour.ratingAvg)
+                                  ? "size-4 fill-accent text-accent"
+                                  : "size-4 text-border"
+                              }
+                              aria-hidden="true"
+                            />
+                          ))}
+                        </span>
+                      </div>
+                      <p className="mt-1 font-sans text-xs text-muted-foreground">
+                        {t("reviewsCount", { count: tour.ratingCount })}
+                      </p>
+                      {aiSummary ? (
+                        <div className="mt-4 rounded-[var(--radius-control)] border border-primary/25 bg-primary-soft/60 p-3">
+                          <p className="flex items-center gap-1.5 font-sans text-xs font-semibold text-primary">
+                            <Sparkles className="size-3.5" aria-hidden="true" />
+                            {t("aiSummary")}
+                          </p>
+                          <p className="mt-1.5 font-sans text-sm leading-relaxed">{aiSummary}</p>
+                          <p className="mt-1.5 font-sans text-[10px] text-muted-foreground">
+                            {t("aiSummaryNote")}
+                          </p>
+                        </div>
+                      ) : null}
+                    </div>
+                    <div className="rounded-[var(--radius-card)] border border-border bg-card p-5">
+                      <p className="text-overline text-muted-foreground">{t("categoryScores")}</p>
+                      <ul className="mt-4 flex flex-col gap-3">
+                        {categoryRows.map((row) => (
+                          <li key={row.key} className="flex items-center gap-3 font-sans text-xs">
+                            <span className="w-28 text-muted-foreground">{t(row.key)}</span>
+                            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                              <span
+                                className="block h-full bg-primary"
+                                style={{ width: `${(row.value / 5) * 100}%` }}
+                              />
+                            </span>
+                            <span className="w-8 text-end font-semibold tabular">
+                              {row.value.toFixed(1)}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  {reviews.map((review) => (
                   <article key={review.id} className="rounded-[var(--radius-card)] border border-border bg-card p-4">
                     <div className="flex items-center gap-2">
                       <span className="inline-flex items-center gap-0.5" role="img" aria-label={`${review.rating} of 5`}>
@@ -289,7 +375,8 @@ export default async function TourDetailPage({
                     </div>
                     <p className="mt-1.5 font-sans text-sm text-muted-foreground">{review.body}</p>
                   </article>
-                ))
+                  ))}
+                </>
               )}
             </div>
           </section>

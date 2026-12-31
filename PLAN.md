@@ -234,8 +234,9 @@ the brief and say what is missing.
 - [x] 26 Highlights with photos + designer's note
 - [x] 27 Itinerary timeline synced to route map + PDF
 - [x] 28 Booking widget with live breakdown
-- `[~]` 29 Reviews module with category scores — review list with rating, photos
-  and replies; no category scores or AI summary
+- [x] 29 Reviews module with category scores — review list with rating, photos
+  and replies, category score bars computed from the tour's reviews, and an AI
+  summary through the `AiProvider` seam (`MockAIProvider.reviewSummary`)
 - [x] 30 Two-column inclusions + extras
 - [x] 31 Know-before-you-go + cancellation timeline
 - [x] 32 Auth split screens with distinct photos

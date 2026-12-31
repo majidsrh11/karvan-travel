@@ -18,10 +18,18 @@ export interface AiMessage {
   blocks: AiBlock[];
 }
 
+export interface ReviewSummaryInput {
+  ratingAvg: number;
+  ratingCount: number;
+  categories: { guide: number; accommodation: number; value: number; itinerary: number };
+}
+
 export interface AiProvider {
   /** Streams a reply as blocks; the mock typewrites the first text block. */
   reply(input: string, context: AiContext): AsyncGenerator<AiBlock>;
   suggestedPrompts(locale: string): string[];
+  /** One-paragraph review digest from the computed category averages (row 29). */
+  reviewSummary(input: ReviewSummaryInput, locale: string): string;
 }
 
 export interface AiContext {
@@ -50,6 +58,34 @@ const SUGGESTIONS: Record<string, string[]> = {
 export class MockAIProvider implements AiProvider {
   suggestedPrompts(locale: string): string[] {
     return SUGGESTIONS[locale] ?? SUGGESTIONS.en;
+  }
+
+  reviewSummary(input: ReviewSummaryInput, locale: string): string {
+    const labels: Record<string, { en: string; fa: string }> = {
+      guide: { en: "the guide", fa: "راهنما" },
+      accommodation: { en: "the stays", fa: "اقامتگاه‌ها" },
+      value: { en: "value for money", fa: "ارزش در برابر قیمت" },
+      itinerary: { en: "the itinerary", fa: "برنامهٔ سفر" },
+    };
+    const entries = Object.entries(input.categories).sort((a, b) => b[1] - a[1]);
+    const best = entries[0];
+    const worst = entries[entries.length - 1];
+    const fa = locale === "fa";
+    const bestLabel = fa ? labels[best[0]].fa : labels[best[0]].en;
+    const worstLabel = fa ? labels[worst[0]].fa : labels[worst[0]].en;
+    const rating = input.ratingAvg.toFixed(1);
+    if (fa) {
+      const gap =
+        best[1] - worst[1] >= 0.5
+          ? ` و ${worstLabel} با ${worst[1].toFixed(1)} از ۵ جای بهبود دارد.`
+          : " و همهٔ بخش‌ها امتیاز نزدیکی دارند.";
+      return `مسافران این سفر را ${rating} از ۵ در ${input.ratingCount} نظر ارزیابی کرده‌اند. ${bestLabel} با ${best[1].toFixed(1)} از ۵ بالاترین امتیاز را دارد${gap}`;
+    }
+    const gap =
+      best[1] - worst[1] >= 0.5
+        ? ` ${worstLabel[0].toUpperCase()}${worstLabel.slice(1)} is the area to watch at ${worst[1].toFixed(1)}/5.`
+        : " All parts score closely together.";
+    return `Travellers rate this journey ${rating} out of 5 across ${input.ratingCount} reviews. ${bestLabel[0].toUpperCase()}${bestLabel.slice(1)} scores highest at ${best[1].toFixed(1)}/5.${gap}`;
   }
 
   async *reply(input: string, context: AiContext): AsyncGenerator<AiBlock> {

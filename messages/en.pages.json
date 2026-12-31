@@ -88,7 +88,15 @@
     "similar": "Similar journeys",
     "writeReview": "Write a review",
     "helpful": "Helpful",
-    "included": "Included"
+    "included": "Included",
+    "reviewsCount": "{count} reviews",
+    "categoryScores": "Category scores",
+    "guide": "Guide",
+    "accommodation": "Stays",
+    "value": "Value",
+    "itinerary": "Itinerary",
+    "aiSummary": "AI summary",
+    "aiSummaryNote": "Generated from the published category scores (demo provider, no live model)."
   },
   "gallery": {
     "label": "Photo gallery",
