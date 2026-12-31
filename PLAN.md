@@ -202,8 +202,10 @@ the brief and say what is missing.
   crossfade and the animated route line are built; there is no 3D globe (the
   destination explorer uses region tabs and photo cards)
 - [x] 7 Destination Card v2
-- `[~]` 8 Region tabs synced to globe/map — region tabs filter the list and link
-  into the destination explorer; they are not synced to a globe or map
+- [x] 8 Region tabs synced to globe/map — the destinations page has a MapLibre
+  map tied to the `?region=` tabs and the URL: tabs filter markers and the grid,
+  the map fits the active region, and clicking a marker selects it (and switches
+  the tab to its region)
 - [x] 9 Tour rails with tabs
 - [x] 10 Tour Card v2 (grid/list/compact)
 - [x] 11 Signature tier

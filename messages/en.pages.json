@@ -126,7 +126,11 @@
     "currency": "Currency",
     "language": "Language",
     "timezone": "Time zone",
-    "related": "You might also like"
+    "related": "You might also like",
+    "mapLabel": "Destination map",
+    "interactiveMap": "Interactive map",
+    "openDestination": "Open destination",
+    "showingCount": "{count} destinations shown"
   },
   "travelStyles": {
     "title": "Travel styles",

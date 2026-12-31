@@ -126,7 +126,11 @@
     "currency": "ارز",
     "language": "زبان",
     "timezone": "منطقهٔ زمانی",
-    "related": "شاید اینها را هم بپسندید"
+    "related": "شاید اینها را هم بپسندید",
+    "mapLabel": "نقشهٔ مقصدها",
+    "interactiveMap": "نقشهٔ تعاملی",
+    "openDestination": "باز کردن مقصد",
+    "showingCount": "{count} مقصد نمایش داده شد"
   },
   "travelStyles": {
     "title": "سبک سفر",

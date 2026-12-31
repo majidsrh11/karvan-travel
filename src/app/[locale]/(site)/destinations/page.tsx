@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero, SectionHeading } from "@/components/site/page-hero";
 import { KarvanImage } from "@/components/media/karvan-image";
+import { DestinationExplorerMap } from "@/components/site/destination-explorer-map";
 import { Link } from "@/i18n/navigation";
 import { api } from "@/lib/api/client";
 import { formatPrice } from "@/lib/format";
 import type { Region } from "@/lib/schemas";
-import { cn } from "@/lib/cn";
 
 /**
  * This route reads `searchParams` for the region filter, which Cache Components
@@ -42,7 +42,6 @@ export default async function DestinationsPage({
   setRequestLocale(locale);
 
   const t = await getTranslations("destinations");
-  const tn = await getTranslations("nav");
   const fa = locale === "fa";
   const resolved = (await searchParams) as Record<string, string | string[] | undefined>;
   const regionParam = Array.isArray(resolved.region) ? resolved.region[0] : resolved.region;
@@ -75,33 +74,18 @@ export default async function DestinationsPage({
       />
 
       <div className="mx-auto w-full max-w-[1320px] px-4 pb-20 sm:px-6">
-        <nav aria-label={t("title")} className="mb-8 flex flex-wrap gap-1.5">
-          <Link
-            href="/destinations"
-            className={cn(
-              "rounded-full border px-3 py-1 font-sans text-xs",
-              !activeRegion
-                ? "border-primary bg-primary-soft text-primary"
-                : "border-border text-muted-foreground hover:border-foreground/30",
-            )}
-          >
-            {fa ? "همه" : "All"}
-          </Link>
-          {REGIONS.map((region) => (
-            <Link
-              key={region}
-              href={`/destinations?region=${region}`}
-              className={cn(
-                "rounded-full border px-3 py-1 font-sans text-xs",
-                activeRegion === region
-                  ? "border-primary bg-primary-soft text-primary"
-                  : "border-border text-muted-foreground hover:border-foreground/30",
-              )}
-            >
-              {tn(`regions.${region}` as never)}
-            </Link>
-          ))}
-        </nav>
+        <DestinationExplorerMap
+          activeRegion={activeRegion}
+          destinations={destinations.map((destination) => ({
+            id: destination.id,
+            slug: destination.slug,
+            name: destination.name,
+            country: destination.country,
+            region: destination.region,
+            lat: destination.lat,
+            lng: destination.lng,
+          }))}
+        />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visible.map((destination, index) => {
