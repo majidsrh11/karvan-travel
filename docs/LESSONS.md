@@ -1312,3 +1312,21 @@ verifiable and free of guesses.
 - **Fix:** changed the manifest query to "compass on wooden table" with fallbacks "old compass travel" and "compass navigation"; reran the slot.
 - **Evidence:** `IMAGES_SLOTS=system-maintenance pnpm images:fetch` → `OK system-maintenance · pixabay · Pixabay Content License`; lock file has 267 entries.
 - **Scope:** `scripts/images/manifest.ts`, `scripts/images/quality.ts`; any slot query that uses a rejected word.
+
+### L-083 · eslint react-hooks/set-state-in-effect rejects loading localStorage in a mount effect; use useSyncExternalStore
+- **Kind:** not-in-docs
+- **Assumed:** reading saved data from `localStorage` in a `useEffect(() => { setSaved(JSON.parse(...)); setLoaded(true); }, [])` was the normal hydration-safe pattern.
+- **Happened:** `eslint src/components/site/tour-filters.tsx` failed with `react-hooks/set-state-in-effect: Calling setState synchronously within an effect can trigger cascading renders`.
+- **Why:** the React 19 eslint plugin flags synchronous setState in effects; this project's lint must stay at 0 warnings, so an effect-based read of browser storage is not allowed.
+- **Fix:** added a tiny module store for saved searches (cache + `window.addEventListener("storage")`) and read it with `React.useSyncExternalStore(subscribe, read, () => EMPTY)`, the same pattern the recently-viewed rail and preset provider already use; writes go through a helper that updates the cache and notifies listeners.
+- **Evidence:** `pnpm exec eslint src/components/site/tour-filters.tsx` exit 0; `pnpm typecheck` exit 0 after the change.
+- **Scope:** any client component that reads localStorage or another browser API for initial state (`.eslintrc` here: eslint-config-next 16.5.1, react 19.3.1).
+
+### L-084 · react-hooks/purity flags Date.now inside a click handler defined in the component body; use a ref counter for new ids
+- **Kind:** not-in-docs
+- **Assumed:** `Date.now()` inside an `onClick` handler (e.g. for a new block id) runs only on user input, so the purity rule would not apply.
+- **Happened:** `eslint src/components/admin/email-template-editor.tsx` failed with `react-hooks/purity: Cannot call impure function during render. Date.now is an impure function` on `id: \`blk-${Date.now().toString(36)}-...\`` inside `addBlock()`.
+- **Why:** the React Compiler lint rules treat any function created in the component body as render code, even event handlers, so impure calls like `Date.now()` or `Math.random()` are rejected there.
+- **Fix:** replaced the timestamp with a `const blockSeq = React.useRef(0)` counter: `id: \`blk-new-${blockSeq.current++}-${current.blocks.length}\``.
+- **Evidence:** `pnpm exec eslint src/components/admin/email-template-editor.tsx` exit 0; `pnpm typecheck` exit 0.
+- **Scope:** client components with generated ids or other impure calls inside handlers (react 19.3.1, eslint-config-next 16.5.1).
