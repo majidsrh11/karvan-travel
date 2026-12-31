@@ -106,9 +106,10 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 ## Phase 5 — Booking & auth
 - [x] `/checkout` multi-step (travelers → extras → payment → review)
 - [x] `/checkout/success/[ref]`, `/checkout/failed`
-- `[~]` PDFs: itinerary, voucher, invoice — the itinerary downloads as a branded
-      PDF (`GET /api/itinerary/[slug]`, `@react-pdf/renderer`, D-037); voucher and
-      invoice still download as print-ready text documents in the browser.
+- `[~]` PDFs: itinerary, voucher, invoice — the itinerary (`GET /api/itinerary/[slug]`)
+      and the invoice (`GET /api/invoice/[id]`) download as branded PDFs
+      (`@react-pdf/renderer`, D-037, row 59); the voucher still downloads as a
+      print-ready text document in the browser.
 - [x] Auth pages (login, register, forgot, reset, verify, two-factor, magic-link, onboarding)
 - [x] System pages: 404, 500, maintenance, coming soon, offline
 
@@ -184,7 +185,8 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] `qa:screens`, `qa:a11y`, `qa:links` all green — links 121/121 pages, a11y 130/130, screens 0 failures (see `docs/HANDOVER.md`).
 - [x] Docs complete: STACK, DECISIONS, CUSTOMIZATION, IMAGES, CREDITS, README
 - [x] `marketing/screenshots/` 16 shots
-- `[~]` Known gaps kept honest: mobile performance budgets (D-034) and the full contact-sheet review of the 267 images remain open. Closed: all 267 image slots (Pixabay, 2026-12-31), announcement bar, wishlist/compare popovers, help articles in the palette and badge artwork (D-036), MapLibre basemap, branded itinerary PDF (`@react-pdf/renderer`) and real QR (`qrcode.react`) (D-037). Voucher and invoice are still print-ready downloads, not branded PDFs.
+- `[~]` Known gaps kept honest: mobile performance budgets (D-034) and the full contact-sheet review of the 267 images remain open. Closed: all 267 image slots (Pixabay, 2026-12-31), announcement bar, wishlist/compare popovers, help articles in the palette and badge artwork (D-036), MapLibre basemap, branded itinerary PDF (`@react-pdf/renderer`) and real QR (`qrcode.react`) (D-037). The invoice now downloads as a branded PDF (row 59); the voucher is still a
+print-ready download, not a branded PDF.
 
 ---
 

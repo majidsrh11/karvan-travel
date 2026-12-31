@@ -167,6 +167,30 @@ short form here):
   about empty image slots and open MapLibre/PDF/QR corrected.
 - **Docs commits**: `2e79963` (DRAFT-QUEUE), `2ed93b9` (PERFORMANCE.md).
 
+## Upgrade matrix round 2 — 2026-12-31 (later)
+
+Closed every remaining `[~]` row of the upgrade matrix in `PLAN.md` (rows 12, 64,
+21, 13, 20, 29, 59, 8, 63, 6). After each row: `pnpm typecheck` 0 and `eslint`
+clean on the changed files. No page was opened in a browser in this round —
+the UI still needs an eye check. Each row was committed and pushed on its own:
+
+| Row | Commit | What changed |
+|---|---|---|
+| 12 | `845b39a` | Coupon: one-shot confetti burst + tear-off nudge on copy, terms tooltip from the seeded coupon |
+| 64 | `6c42d89` | Reviews moderation: operator reply dialog with templates, feature toggle, persisted in `karvan:admin-reviews` overlay |
+| 21 | `d6b01c3` | Saved tour searches in the filter panel (`useSyncExternalStore` + localStorage, named save/apply/remove) |
+| 13 | `195e604` | Video reviews: `Review.video`, two seeded mp4 clips in `public/videos/`, poster + player dialog on the review wall |
+| 20 | `393a037` | Theme customizer: display font, radius scale and density controls (design-system preset switcher, `data-font`/`data-radius`/`data-density`) |
+| 29 | `11e6fad` | Tour reviews: category score bars + AI summary via `AiProvider.reviewSummary` in `MockAIProvider` |
+| 59 | `f53b8ae` | Invoice: branded PDF (`GET /api/invoice/[id]?locale=`, `src/lib/pdf/invoice.tsx`), mark-sent and mark-paid actions through `invoices.update` |
+| 8 | `cf03137` | Destinations page: MapLibre map synced with `?region=` tabs, markers fit the active region and clicking a marker selects it |
+| 63 | `bed6e31` | Email template editor on `/admin/settings/email-templates/[id]`: block editor, variable chips, EN/FA RTL preview, desktop/mobile preview, simulated send-test (edits in localStorage) |
+| 6 | `a40e0ac` | Home explorer: SVG orthographic globe (no new dependency) synced with region tabs and destination dots |
+
+Open after round 2: mobile performance budgets (D-034, `[~]`), the contact-sheet
+eye review, UpFork Batch 4/5, and the voucher branded PDF (row 59 covers invoices
+only). No upgrade-matrix row is `[~]` anymore.
+
 ## Upgrade matrix round 1 — 2026-12-31 (later)
 
 First pass on the `[~]` rows of the upgrade matrix in `PLAN.md`. Typecheck 0;
