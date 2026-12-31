@@ -207,8 +207,10 @@ the brief and say what is missing.
 - [x] 9 Tour rails with tabs
 - [x] 10 Tour Card v2 (grid/list/compact)
 - [x] 11 Signature tier
-- `[~]` 12 Ticket coupon with tear-off copy — perforated ticket, code stub and
-  copy confirm; no confetti animation or terms tooltip
+- [x] 12 Ticket coupon with tear-off copy — perforated ticket, code stub, copy
+  confirm, tear-off nudge and one-shot confetti burst on copy, and a terms
+  tooltip built from the seeded coupon (min spend, end date, first-booking,
+  redemption cap)
 - `[~]` 13 Review wall — rating summary, distribution, filters, verified badges
   and photos; no video reviews
 - [x] 14 Searchable categorized FAQ

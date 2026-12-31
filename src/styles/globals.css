@@ -70,6 +70,35 @@
       transform: scale(0.8);
     }
   }
+
+  /* coupon tear-off on copy + one-shot confetti burst (row 12), never infinite */
+  --animate-coupon-tear: coupon-tear 400ms var(--ease-karvan) 1;
+
+  @keyframes coupon-tear {
+    0% {
+      transform: translateX(0) rotate(0deg);
+    }
+    40% {
+      transform: translateX(3px) rotate(1.5deg);
+    }
+    100% {
+      transform: translateX(0) rotate(0deg);
+    }
+  }
+
+  --animate-coupon-confetti: coupon-confetti 600ms var(--ease-karvan) both;
+
+  @keyframes coupon-confetti {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--confetti-x), var(--confetti-y)) scale(0.4)
+        rotate(var(--confetti-r));
+    }
+  }
 }
 
 /* ---------------------------------------------------------------
