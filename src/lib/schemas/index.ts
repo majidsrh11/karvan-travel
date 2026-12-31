@@ -345,6 +345,8 @@ export const reviewSchema = z.object({
   body: z.string(),
   language: z.enum(["en", "fa"]),
   photos: z.array(z.string()),
+  /** Optional short video review; photos[0] is the poster when a video exists. */
+  video: z.string().nullable(),
   operatorReply: z.string().nullable(),
   status: z.enum(["pending", "published", "hidden"]),
   helpfulVotes: z.number().int().min(0),

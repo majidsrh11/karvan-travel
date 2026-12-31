@@ -164,7 +164,9 @@
       "photos": "Photos",
       "withPhotos": "{count} photos",
       "allRatings": "Show all ratings",
-      "notReviews": "No reviews at that rating."
+      "notReviews": "No reviews at that rating.",
+      "video": "Video review",
+      "playVideo": "Play video review"
     },
     "journal": {
       "overline": "Journal",

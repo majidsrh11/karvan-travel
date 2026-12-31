@@ -2,6 +2,9 @@
 
 import * as React from "react";
 import { useLocale } from "next-intl";
+import { Play } from "lucide-react";
+import { KarvanImage } from "@/components/media/karvan-image";
+import { Dialog, DialogContent } from "@/components/ui/overlays";
 
 type RailTour = { id: string; title: { en: string; fa: string } };
 
@@ -24,6 +27,7 @@ export function ReviewWall({
     body: string;
     language: string;
     photos: string[];
+    video?: string | null;
     operatorReply: string | null;
     createdAt: string;
   }[];
@@ -36,12 +40,15 @@ export function ReviewWall({
     withPhotos: string;
     allRatings: string;
     notReviews: string;
+    video: string;
+    playVideo: string;
   };
 }) {
   const locale = useLocale();
   const fa = locale === "fa";
   const [filter, setFilter] = React.useState<number | null>(null);
   const [sort, setSort] = React.useState<SortValue>("recommended");
+  const [videoReview, setVideoReview] = React.useState<(typeof reviews)[number] | null>(null);
 
   const total = reviews.length;
   const average = total ? reviews.reduce((sum, review) => sum + review.rating, 0) / total : 0;
@@ -153,6 +160,31 @@ export function ReviewWall({
                     </div>
                     <p className="font-sans text-sm font-semibold">{review.title}</p>
                     <p className="line-clamp-4 font-sans text-sm text-muted-foreground">{review.body}</p>
+                    {review.video ? (
+                      <button
+                        type="button"
+                        onClick={() => setVideoReview(review)}
+                        aria-label={`${labels.playVideo}: ${review.title}`}
+                        className="group relative block aspect-video w-full overflow-hidden rounded-[var(--radius-control)] border border-border bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+                      >
+                        {review.photos[0] ? (
+                          <KarvanImage
+                            id={review.photos[0]}
+                            locale={locale}
+                            fill
+                            sizes="(max-width: 640px) 100vw, 50vw"
+                          />
+                        ) : null}
+                        <span className="absolute inset-0 flex items-center justify-center bg-[color:color-mix(in_oklch,var(--night)_30%,transparent)]">
+                          <span className="inline-flex size-11 items-center justify-center rounded-full bg-card text-foreground shadow-md transition-transform group-hover:scale-105 motion-reduce:transition-none">
+                            <Play className="size-4 translate-x-0.5" aria-hidden="true" />
+                          </span>
+                        </span>
+                        <span className="absolute start-2 top-2 rounded-full bg-night/75 px-2 py-0.5 font-sans text-[10px] font-semibold text-night-foreground">
+                          {labels.video}
+                        </span>
+                      </button>
+                    ) : null}
                     {review.photos.length > 0 ? (
                       <p className="text-[11px] text-muted-foreground">
                         {labels.withPhotos.replace("{count}", String(review.photos.length))}
@@ -170,6 +202,28 @@ export function ReviewWall({
           </div>
         </div>
       </div>
+      <Dialog
+        open={videoReview !== null}
+        onOpenChange={(open) => {
+          if (!open) setVideoReview(null);
+        }}
+      >
+        <DialogContent
+          title={labels.video}
+          description={videoReview ? videoReview.title : undefined}
+          closeLabel={fa ? "بستن" : "Close"}
+        >
+          {videoReview?.video ? (
+            <video
+              src={videoReview.video}
+              poster={videoReview.photos[0] ? `/images/${videoReview.photos[0]}.webp` : undefined}
+              controls
+              playsInline
+              className="aspect-video w-full rounded-[var(--radius-control)] bg-night"
+            />
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

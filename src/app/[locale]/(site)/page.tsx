@@ -139,6 +139,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           body: review.body,
           language: review.language,
           photos: review.photos,
+          video: review.video,
           operatorReply: review.operatorReply,
           createdAt: review.createdAt,
         }))}
@@ -151,6 +152,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           withPhotos: t("reviews.withPhotos"),
           allRatings: t("reviews.allRatings"),
           notReviews: t("reviews.notReviews"),
+          video: t("reviews.video"),
+          playVideo: t("reviews.playVideo"),
         }}
       />
 

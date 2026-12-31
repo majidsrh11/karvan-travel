@@ -164,7 +164,9 @@
       "photos": "عکس‌ها",
       "withPhotos": "{count} عکس",
       "allRatings": "نمایش همهٔ امتیازها",
-      "notReviews": "نظری با این امتیاز نیست."
+      "notReviews": "نظری با این امتیاز نیست.",
+      "video": "نظر ویدیویی",
+      "playVideo": "پخش نظر ویدیویی"
     },
     "journal": {
       "overline": "مجله",

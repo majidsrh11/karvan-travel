@@ -211,8 +211,9 @@ the brief and say what is missing.
   confirm, tear-off nudge and one-shot confetti burst on copy, and a terms
   tooltip built from the seeded coupon (min spend, end date, first-booking,
   redemption cap)
-- `[~]` 13 Review wall — rating summary, distribution, filters, verified badges
-  and photos; no video reviews
+- [x] 13 Review wall — rating summary, distribution, filters, verified badges,
+  photos, and video reviews (poster + play opens a player dialog; seeded clips
+  in `public/videos/`, `Review.video` in the schema)
 - [x] 14 Searchable categorized FAQ
 - [x] 15 Night app band with device frame
 - [x] 16 Six-part rich footer

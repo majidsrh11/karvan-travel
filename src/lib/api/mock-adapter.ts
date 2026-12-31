@@ -450,6 +450,7 @@ export const mockAdapter: KarvanApi = {
         body: input.body,
         language: "en",
         photos: input.photos,
+        video: null,
         operatorReply: null,
         status: "published",
         helpfulVotes: 0,

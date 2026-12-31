@@ -269,6 +269,7 @@ export function buildReviews(tours: Tour[]) {
       { value: 1, weight: 2 },
     ]);
     const customer = customers[(index * 5 + 1) % customers.length];
+    const hasVideo = index === 0 || index === 4;
     reviews.push({
       id: `rev-${index + 1}`,
       tourId: tour.id,
@@ -295,7 +296,8 @@ export function buildReviews(tours: Tour[]) {
         "Only note: the transfer on day one took longer than expected. Everything after that was excellent.",
       ]),
       language: faker.helpers.arrayElement(["en", "fa"] as const),
-      photos: index % 5 === 0 ? [tour.images[1]] : [],
+      photos: hasVideo ? [tour.images[0]] : index % 5 === 0 ? [tour.images[1]] : [],
+      video: hasVideo ? `/videos/review-${index === 0 ? 1 : 2}.mp4` : null,
       operatorReply:
         index % 4 === 0
           ? "Thank you for the kind words — we will pass them to your guide. See you on the next one."
