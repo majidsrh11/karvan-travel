@@ -18,6 +18,15 @@
     "jungle": "جنگل",
     "noir": "نوآر لوکس"
   },
+  "customizer": {
+    "title": "سفارشی‌سازی تم",
+    "font": "فونت نمایشی",
+    "fonts": { "editorial": "سریف سرمقاله‌ای", "classic": "سریف کلاسیک", "modern": "سنس مدرن" },
+    "radius": "گردی گوشه‌ها",
+    "radii": { "sharp": "تیز", "soft": "نرم", "round": "گرد" },
+    "density": "فشردگی",
+    "densities": { "compact": "فشرده", "comfortable": "معمولی", "spacious": "باز" }
+  },
   "home": {
     "overline": "سفر، با تمام جزئیات",
     "title": "سفرها، با ظرافت طراحی‌شده.",

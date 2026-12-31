@@ -48,3 +48,31 @@ export function presetAttribute(slug: ThemePresetSlug): string | undefined {
 export function isPresetSlug(value: string): value is ThemePresetSlug {
   return THEME_PRESETS.some((preset) => preset.slug === value);
 }
+
+/** Theme customizer extras (brief §12 row 20): display font, radius scale and density. */
+export const FONT_OPTIONS = [
+  { slug: "editorial", labelKey: "customizer.fonts.editorial" },
+  { slug: "classic", labelKey: "customizer.fonts.classic" },
+  { slug: "modern", labelKey: "customizer.fonts.modern" },
+] as const;
+export type ThemeFont = (typeof FONT_OPTIONS)[number]["slug"];
+export const DEFAULT_FONT: ThemeFont = "editorial";
+export const FONT_STORAGE_KEY = "karvan-theme-font";
+
+export const RADIUS_OPTIONS = [
+  { slug: "sharp", labelKey: "customizer.radii.sharp" },
+  { slug: "soft", labelKey: "customizer.radii.soft" },
+  { slug: "round", labelKey: "customizer.radii.round" },
+] as const;
+export type ThemeRadius = (typeof RADIUS_OPTIONS)[number]["slug"];
+export const DEFAULT_RADIUS: ThemeRadius = "round";
+export const RADIUS_STORAGE_KEY = "karvan-theme-radius";
+
+export const DENSITY_OPTIONS = [
+  { slug: "compact", labelKey: "customizer.densities.compact" },
+  { slug: "comfortable", labelKey: "customizer.densities.comfortable" },
+  { slug: "spacious", labelKey: "customizer.densities.spacious" },
+] as const;
+export type ThemeDensity = (typeof DENSITY_OPTIONS)[number]["slug"];
+export const DEFAULT_DENSITY: ThemeDensity = "comfortable";
+export const DENSITY_STORAGE_KEY = "karvan-theme-density";

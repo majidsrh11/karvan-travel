@@ -221,8 +221,9 @@ the brief and say what is missing.
 - [x] 18 Recently-viewed rail (home, tours listing, tour detail + palette
   section)
 - [x] 19 Grouped actionable notifications
-- `[~]` 20 Theme customizer with 6 presets — 6 presets plus light/dark/system;
-  no font, radius or density controls
+- [x] 20 Theme customizer with 6 presets — 6 presets plus light/dark/system and
+  font pairing, corner-radius scale and density controls (design-system preset
+  switcher; persisted in this browser as `data-font`/`data-radius`/`data-density`)
 - [x] 21 Faceted filters with histogram — facets, price range, price histogram,
   mobile sheet with live count, and saved searches (save the current filter
   query with a name, re-apply or remove; kept in this browser)

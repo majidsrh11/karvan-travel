@@ -18,6 +18,15 @@
     "jungle": "Jungle",
     "noir": "Noir Luxe"
   },
+  "customizer": {
+    "title": "Customize theme",
+    "font": "Display font",
+    "fonts": { "editorial": "Editorial serif", "classic": "Classic serif", "modern": "Modern sans" },
+    "radius": "Corner radius",
+    "radii": { "sharp": "Sharp", "soft": "Soft", "round": "Round" },
+    "density": "Density",
+    "densities": { "compact": "Compact", "comfortable": "Comfortable", "spacious": "Spacious" }
+  },
   "home": {
     "overline": "Travel, thoughtfully handled",
     "title": "Journeys, beautifully orchestrated.",
