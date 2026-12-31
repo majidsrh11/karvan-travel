@@ -46,8 +46,8 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
     and a missing alt text, both fixed. All 267 slots are filled (Pixabay,
     2026-12-31); the full contact-sheet review is still open.
 - [x] `docs/CREDITS.md` + `/credits` page data
-  - `[~]` `docs/CREDITS.md` generated (31 credits). The `/credits` **page**
-    itself is Phase 4.
+  - `[x]` `docs/CREDITS.md` has 267 rows (one per slot, 2026-12-31). The
+    `/credits` **page** itself is Phase 4.
 - [x] **Images filled**: 267 of 267 slots (Pixabay API, 2026-12-31). See
   `docs/IMAGES.md` and `docs/CREDITS.md`.
 
@@ -99,15 +99,16 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] A true branded PDF via `@react-pdf/renderer`: `GET /api/itinerary/[slug]?locale=en|fa`
       (Vazirmatn embedded, `src/lib/pdf/itinerary.tsx`), wired to the Download
       button; Print still opens the print-ready page.
-- `[~]` Tour cards render the branded placeholder while their image slots are
-      empty (Decision D-011); hero, destinations and styles are filled.
+- [x] Tour cards and every other slot use real images; all 267 slots are filled
+      (Pixabay, 2026-12-31). The branded placeholder stays only as a fallback
+      (Decision D-011).
 
 ## Phase 5 — Booking & auth
 - [x] `/checkout` multi-step (travelers → extras → payment → review)
 - [x] `/checkout/success/[ref]`, `/checkout/failed`
-- `[~]` PDFs: itinerary, voucher, invoice — voucher and invoice download as
-      print-ready text documents in the browser; a branded PDF via
-      `@react-pdf/renderer` stays in Phase 8 (same gap as Phase 4's itinerary).
+- `[~]` PDFs: itinerary, voucher, invoice — the itinerary downloads as a branded
+      PDF (`GET /api/itinerary/[slug]`, `@react-pdf/renderer`, D-037); voucher and
+      invoice still download as print-ready text documents in the browser.
 - [x] Auth pages (login, register, forgot, reset, verify, two-factor, magic-link, onboarding)
 - [x] System pages: 404, 500, maintenance, coming soon, offline
 
@@ -179,50 +180,61 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] RTL pass — every `fa` route renders `dir="rtl"` and passes `qa:screens`, `qa:a11y` and `qa:links`.
 - [x] Dark-mode pass — dark variants pass the screen matrix and axe.
 - [x] Accessibility pass (axe, zero serious/critical) — `qa:a11y` 130/130 clean.
-- `[~]` Performance pass — `pnpm qa:perf` measures it (`docs/PERFORMANCE.md`, D-034). CLS passes (≤ 0.004); mobile 4G + 4× CPU misses: LCP 2.7–12s (budget 2.0s), INP up to 2.6s (200ms), first-load JS ~500 KB gz (180 KB). Cause: the seeded db + faker in the client bundle; fixing it is a data-layer change (D-034).
+- `[~]` Performance pass — `pnpm qa:perf` measures it (`docs/PERFORMANCE.md`, D-034). After perf Phase 1 and 2 (data-layer split, tailwind-merge removed, lazy footer/tab bar, lighter hero): CLS passes (≤ 0.004), first-load JS is 172–180 KB gz on most pages, and `/tours/[slug]` passes. Still open on mobile 4G + 4× CPU: LCP 2.0–3.0s (budget 2.0s) and INP up to 0.35s (budget 200ms). Phase 3 (replace `next/image`, inline SVG icons, smaller hero) is the next step.
 - [x] `qa:screens`, `qa:a11y`, `qa:links` all green — links 121/121 pages, a11y 130/130, screens 0 failures (see `docs/HANDOVER.md`).
 - [x] Docs complete: STACK, DECISIONS, CUSTOMIZATION, IMAGES, CREDITS, README
 - [x] `marketing/screenshots/` 16 shots
-- `[~]` Known gaps kept honest: performance budgets (D-034) and the full contact-sheet review remain open; all 267 image slots are filled; the announcement bar, wishlist/compare popovers, help articles in the palette and badge artwork are closed (D-036). Still open and needing new dependencies/session: MapLibre basemap, branded PDFs (`@react-pdf/renderer`), a real QR (`qrcode.react`), and the performance work in D-034.
+- `[~]` Known gaps kept honest: mobile performance budgets (D-034) and the full contact-sheet review of the 267 images remain open. Closed: all 267 image slots (Pixabay, 2026-12-31), announcement bar, wishlist/compare popovers, help articles in the palette and badge artwork (D-036), MapLibre basemap, branded itinerary PDF (`@react-pdf/renderer`) and real QR (`qrcode.react`) (D-037). Voucher and invoice are still print-ready downloads, not branded PDFs.
 
 ---
 
 ## Upgrade matrix (§12 of the brief)
 Every row must be implemented; see the brief for the exact expectation.
+Checked against the code on 2026-12-31. `[~]` rows are built but miss part of
+the brief and say what is missing.
 
-- [ ] 1 Single-row liquid-glass header with mega menus
-- [ ] 2 ⌘K command palette
-- [ ] 3 Hero Trip Search Console (where/when/who/style)
-- [ ] 4 Deals bento with countdowns
-- [ ] 5 Quick-discovery chip rail
-- [ ] 6 Cinematic hero + animated route line, 3D globe explorer
-- [ ] 7 Destination Card v2
-- [ ] 8 Region tabs synced to globe/map
-- [ ] 9 Tour rails with tabs
-- [ ] 10 Tour Card v2 (grid/list/compact)
-- [ ] 11 Signature tier
-- [ ] 12 Ticket coupon with tear-off copy
-- [ ] 13 Review wall
-- [ ] 14 Searchable categorized FAQ
-- [ ] 15 Night app band with device frame
-- [ ] 16 Six-part rich footer
-- [ ] 17 Locale & currency popover
-- [ ] 18 Recently-viewed rail
-- [ ] 19 Grouped actionable notifications
-- [ ] 20 Theme customizer with 6 presets
-- [ ] 21 Faceted filters with histogram
-- [ ] 22 Sort + Grid/List/Map control
-- [ ] 23 Infinite scroll + Load more
-- [ ] 24 Gallery + lightbox
-- [ ] 25 Key-facts grid + activity meter
-- [ ] 26 Highlights with photos + designer's note
-- [ ] 27 Itinerary timeline synced to route map + PDF
-- [ ] 28 Booking widget with live breakdown
-- [ ] 29 Reviews module with category scores
-- [ ] 30 Two-column inclusions + extras
-- [ ] 31 Know-before-you-go + cancellation timeline
-- [ ] 32 Auth split screens with distinct photos
-- [ ] 33 Editorial 404 + 500/maintenance/coming-soon/offline
+- [x] 1 Single-row liquid-glass header with mega menus
+- [x] 2 ⌘K command palette
+- [x] 3 Hero Trip Search Console (where/when/who/style)
+- [x] 4 Deals bento with countdowns
+- [x] 5 Quick-discovery chip rail
+- `[~]` 6 Cinematic hero + animated route line, 3D globe explorer — the hero
+  crossfade and the animated route line are built; there is no 3D globe (the
+  destination explorer uses region tabs and photo cards)
+- [x] 7 Destination Card v2
+- `[~]` 8 Region tabs synced to globe/map — region tabs filter the list and link
+  into the destination explorer; they are not synced to a globe or map
+- [x] 9 Tour rails with tabs
+- [x] 10 Tour Card v2 (grid/list/compact)
+- [x] 11 Signature tier
+- `[~]` 12 Ticket coupon with tear-off copy — perforated ticket, code stub and
+  copy confirm; no confetti animation or terms tooltip
+- `[~]` 13 Review wall — rating summary, distribution, filters, verified badges
+  and photos; no video reviews
+- [x] 14 Searchable categorized FAQ
+- [x] 15 Night app band with device frame
+- [x] 16 Six-part rich footer
+- [x] 17 Locale & currency popover
+- `[~]` 18 Recently-viewed rail — recent items live in the command palette; no
+  rail on pages
+- [x] 19 Grouped actionable notifications
+- `[~]` 20 Theme customizer with 6 presets — 6 presets plus light/dark/system;
+  no font, radius or density controls
+- `[~]` 21 Faceted filters with histogram — facets, price range and mobile sheet
+  with live count; no price histogram or saved searches
+- [x] 22 Sort + Grid/List/Map control
+- [x] 23 Infinite scroll + Load more
+- [x] 24 Gallery + lightbox
+- [x] 25 Key-facts grid + activity meter
+- [x] 26 Highlights with photos + designer's note
+- [x] 27 Itinerary timeline synced to route map + PDF
+- [x] 28 Booking widget with live breakdown
+- `[~]` 29 Reviews module with category scores — review list with rating, photos
+  and replies; no category scores or AI summary
+- [x] 30 Two-column inclusions + extras
+- [x] 31 Know-before-you-go + cancellation timeline
+- [x] 32 Auth split screens with distinct photos
+- [x] 33 Editorial 404 + 500/maintenance/coming-soon/offline
 - [x] 34 Dedicated account shell
 - [x] 35 Next-trip countdown + readiness checklist
 - [x] 36 Trip cards with payment progress
@@ -237,22 +249,25 @@ Every row must be implemented; see the brief for the exact expectation.
 - [x] 45 Correct conversion funnel
 - [x] 46 Departures seat-fill + occupancy heatmap
 - [x] 47 Channel performance
-- [x] 48 Bubble map + ranked destinations (styled panel, MapLibre basemap stays Phase 8)
+- [x] 48 Bubble map + ranked destinations (styled panel; MapLibre basemap done, D-037)
 - [x] 49 Top tours table
-- [ ] 50 Month/Week/Timeline calendar + Kanban
-- [ ] 51 Booking wizard with diff review
-- [ ] 52 Booking detail with tabs + timeline
-- [ ] 53 CRM with timeline + segments
-- [ ] 54 Tour builder wizard
-- [ ] 55 Destination editor with climate data
-- [ ] 56 Tour overview analytics
-- [ ] 57 Promotions with coupon builder
-- [ ] 58 Ledger + refunds + payouts
-- [ ] 59 Invoice builder with A4 preview
-- [ ] 60 General + Branding + Localization + Booking rules
-- [ ] 61 Team with invites
-- [ ] 62 Roles & permissions matrix
-- [ ] 63 Email template editor
-- [ ] 64 Review moderation queue
-- [ ] 65 Demo Navigator + `/design-system` + `docs/`
-- [ ] 66 No floating "Buy Now"
+- [x] 50 Month/Week/Timeline calendar + Kanban
+- [x] 51 Booking wizard with diff review
+- [x] 52 Booking detail with tabs + timeline
+- [x] 53 CRM with timeline + segments
+- [x] 54 Tour builder wizard
+- [x] 55 Destination editor with climate data
+- [x] 56 Tour overview analytics
+- [x] 57 Promotions with coupon builder
+- [x] 58 Ledger + refunds + payouts
+- `[~]` 59 Invoice builder with A4 preview — invoice create form and detail view;
+  no live A4 preview
+- [x] 60 General + Branding + Localization + Booking rules
+- [x] 61 Team with invites
+- [x] 62 Roles & permissions matrix
+- `[~]` 63 Email template editor — the template page shows the settings editor;
+  no visual block editor or device preview
+- `[~]` 64 Review moderation queue — approve/hide queue with KPIs; no sentiment
+  column or replies
+- [x] 65 Demo Navigator + `/design-system` + `docs/`
+- [x] 66 No floating "Buy Now"

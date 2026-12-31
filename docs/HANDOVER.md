@@ -9,9 +9,10 @@ build: typecheck 0, lint 0, 133 tests, build 0 with 0 `MISSING_MESSAGE`,
 links 121/121, a11y 130/130, screens 332/332, motion 121/121 + key pages 9/9,
 states 81/81. `qa:perf` measures the performance budgets and the mobile
 profile misses them (D-034, `docs/PERFORMANCE.md`). Remaining gaps stay listed
-in `PLAN.md` as `[~]` / `[ ]`: mobile performance budgets (D-034) and 235
-image slots (D-032). The MapLibre basemap, branded PDF and real QR are now
-closed (D-037).
+in `PLAN.md` as `[~]` / `[ ]`: mobile performance budgets (D-034) and the full
+contact-sheet review of the 267 images. All 267 image slots are filled
+(Pixabay, 2026-12-31); the MapLibre basemap, branded itinerary PDF and real QR
+are closed (D-037).
 Update this file at the end of every phase.
 
 - **Repo**: `https://github.com/majidsrh11/karvan-travel` (public, branch `main`)
@@ -98,7 +99,8 @@ the perf work below is **planned, not done**.
 - MapLibre basemap, branded PDF (`@react-pdf/renderer`, Vazirmatn embedded),
   real QR (`qrcode.react`), announcement bar, wishlist/compare popovers,
   help articles in the palette, store badges — all closed (D-036, D-037).
-- Images: 32 of 267 slots filled; 235 still use the branded placeholder (D-032).
+- Images: 32 of 267 slots filled at snapshot time; all 267 filled on 2026-12-31
+  (Pixabay adapter, `docs/CREDITS.md` 267 rows).
 - Lessons: 80 (L-001..L-080). UpFork drafts: Batches 3/4/5 still blocked by the
   10/day cap on 2026-12-30; retry the next day (`docs/lessons/DRAFT-QUEUE.md`).
 - Commits pushed to `origin/main` through `d93936a`; working tree clean.
@@ -129,7 +131,8 @@ short form here):
 - Budgets are **not** weakened; `PLAN.md` perf line stays `[~]` until exit 0.
 
 ### Other open items
-- Image slots: 235 of 267 still missing (D-032) — sequential fill, needs network.
+- Image slots: 235 of 267 were missing at snapshot time; all 267 filled on
+  2026-12-31 (Pixabay adapter, 8 contact sheets, 267 credits rows).
 - UpFork: send Batches 3/4/5 next day (10/day cap).
 - `sonner` + `src/components/site/toast-provider.tsx` remain unused in the repo.
 
@@ -137,6 +140,31 @@ short form here):
 1. `git remote -v && git ls-remote --heads origin` (rule 13).
 2. Retry UpFork `draft_lesson` batch (Batch 3 first 10).
 3. Start perf Phase 1 (low-cost items), re-run `pnpm qa:perf` after each.
+
+## Images filled, perf Phase 1+2, docs sync — 2026-12-31
+
+- **Images: 267 of 267 slots filled** (commit `a62644e`). Pixabay is the main
+  provider with a 700 ms throttle; fallback order Unsplash → Pexels → Pixabay →
+  Openverse → Wikimedia. `pnpm images:build` wrote 267 avif + webp pairs and
+  `src/lib/mock/image-meta.json`; `pnpm images:sheets` wrote 8 contact sheets in
+  `.cache/contact-sheets/`; `docs/CREDITS.md` has 267 rows. The branded
+  placeholder is now only a fallback.
+- **Contact-sheet review**: the user is reviewing the 8 sheets by eye; a bad slot
+  is fixed by changing its query in `scripts/images/manifest.ts`, deleting the
+  lock entry and raw file, then `IMAGES_SLOTS=<id> pnpm images:fetch` and
+  `pnpm images:build && pnpm images:sheets && npx tsx scripts/images/credits.ts`.
+- **Lessons**: L-081 and L-082 added to both lesson files. UpFork Batch 3 sent:
+  8 drafts (L-064..L-068, L-013..L-015) plus a confirmation on `L-R71P` for
+  L-069; the 10/day cap refused L-017, which is first in Batch 4
+  (`docs/lessons/DRAFT-QUEUE.md`).
+- **Perf Phase 1 and 2** (see `docs/PERFORMANCE.md`): data-layer split (D-038),
+  tailwind-merge removed, lazy footer/tab bar, lighter hero with `sizes` cap.
+  JS is 172–180 KB gz on most pages; mobile LCP is still 2.0–3.0 s and fails,
+  so the perf line in `PLAN.md` stays `[~]`. Phase 3 is the next step.
+- **Docs**: `PLAN.md` upgrade matrix checked against the code (rows 6, 8, 12,
+  13, 18, 20, 21, 29, 59, 63, 64 are `[~]` with the gap stated); stale gap lines
+  about empty image slots and open MapLibre/PDF/QR corrected.
+- **Docs commits**: `2e79963` (DRAFT-QUEUE), `2ed93b9` (PERFORMANCE.md).
 
 ## Phase 8 follow-up — 2026-12-30
 
@@ -177,7 +205,8 @@ Closed the rest of the Phase 8 list and the small dependency-free gaps:
 - **Still open** (`[~]` in `PLAN.md`): performance budgets (D-034), 236 image
   slots, MapLibre basemap (`maplibre-gl`), branded PDFs
   (`@react-pdf/renderer`), real QR (`qrcode.react`) — the last three need new
-  dependencies and the user's permission.
+  dependencies and the user's permission. (All closed later: MapLibre, branded
+  itinerary PDF and QR in D-037 on 2026-12-30; all 267 images on 2026-12-31.)
 
 **Final checks on the 2026-12-30 build:** typecheck 0, lint 0, tests 133/133,
 build 0 (0 `MISSING_MESSAGE`), `qa:links` 121/121, `qa:a11y` 130/130,
@@ -256,7 +285,9 @@ dependencies (`maplibre-gl`, `@react-pdf/renderer`, `qrcode.react`):
   `MISSING_MESSAGE`, 7 `metadataBase` warnings remain), `qa:links` 0,
   `qa:a11y` 0, `qa:screens` 0.
 
-**Known gaps (kept honest in `PLAN.md`):**
+**Known gaps (kept honest in `PLAN.md`):** (state on 2026-12-29; closed later —
+images filled 2026-12-31, MapLibre/PDF/QR in D-037, announcement bar, popovers,
+palette help and badge artwork in D-036)
 - 236 of 267 image slots still render the branded placeholder (network speed,
   D-032); pipeline is unchanged and ready to finish the fill.
 - MapLibre basemap, branded PDFs via `@react-pdf/renderer`, announcement bar,
@@ -566,6 +597,10 @@ Playwright uses the installed Chrome (`chromium.launch({ channel: "chrome" })`)
 because the bundled Chromium download times out here (L-009).
 
 ## Known gaps (all tracked in PLAN.md as `[~]`)
+
+> Phase 4-era table, kept as history. All rows are closed now except: images
+> (all 267 filled 2026-12-31), Map/MapLibre and Itinerary PDF (D-037), and
+> voucher/invoice branded PDFs (still print-ready downloads).
 
 | Area | Gap | Planned |
 |---|---|---|
