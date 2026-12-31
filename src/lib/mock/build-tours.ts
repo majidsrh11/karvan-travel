@@ -217,7 +217,7 @@ export function tourFromCreateInput(
     exclusions: input.exclusions.map((text) => ({ en: text, fa: text })),
     designerNote: { en: "", fa: "" },
     designerId: "staff-daniel",
-    images: [`tour-${id}-1`, `tour-${id}-2`],
+    images: db.destinations.find((item) => item.id === input.destinationId)?.images?.slice(0, 2) ?? [],
     createdAt: now,
     ratingAvg: 0,
     ratingCount: 0,
