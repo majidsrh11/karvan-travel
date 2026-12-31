@@ -117,3 +117,57 @@ In this run INP and LCP on `/tours/[slug]` were inside budget, showing the
 INP failures in the first run were partly noise; the JS budget (180 KB) and
 home/listing LCP still fail reproducibly. The mobile budget therefore stays
 `[~]` in `PLAN.md`.
+
+## Re-measured after perf Phase 1 (2026-12-30, later)
+
+Applied the low-cost items from D-034: `experimental.optimizePackageImports`
+for lucide/clsx/tailwind-merge/date-fns, hero quality 55→45, `fetchPriority="high"`
+on the hero image, and mock latency 150–600ms→50–150ms (MIN/MAX_LATENCY_MS).
+
+`pnpm qa:perf` (production build, mobile 4G + 4× CPU) exit 1:
+
+| Page | LCP | CLS | INP | JS | Budget |
+|---|---|---|---|---|---|
+| mobile `/` (en) | 3.78s | 0 | 2.60s | 226 KB | FAIL |
+| mobile `/fa` | 3.49s | 0.0069 | 0.22s | 226 KB | FAIL |
+| mobile `/tours` | 4.00s | 0.0039 | 2.37s | 227 KB | FAIL |
+| mobile `/tours/[slug]` | 2.94s | 0 | 0.14s | 226 KB | FAIL |
+| mobile `/destinations` | 4.30s | 0 | 0.10s | 213 KB | FAIL |
+| mobile `/destinations/[slug]` | 3.62s | 0 | 1.78s | 221 KB | FAIL |
+| desktop `/` | 2.58s | 0 | 0.07s | 226 KB | reference |
+| desktop `/tours` | 1.20s | 0 | 0.05s | 252 KB | reference |
+| desktop `/tours/[slug]` | 0.59s | 0 | 0.04s | 244 KB | reference |
+
+Outcome: the latency cut did not move the needle on JS (still 213–227 KB, so
+`optimizePackageImports` saved little or nothing on this codebase — most imports
+are already named) and LCP/INP stayed in the same range, so the mobile budget
+remains `[~]`. The remaining wins need Phase 2 (drop tailwind-merge, lazy footer/
+stores, lazy next-intl messages, smaller hero dimensions, drop Instrument Serif)
+and Phase 3 (replace next/image, inline SVG, Preact) from the handover.
+
+## Re-measured after perf Phase 2 (2026-12-30, later)
+
+Applied: cn = clsx (tailwind-merge removed), SiteFooter/MobileTabBar dynamic,
+Instrument Serif preload: false, hero quality 55→35 with sizes capped at 640px on
+mobile.
+
+`pnpm qa:perf` (production build, mobile 4G + 4× CPU) exit 1:
+
+| Page | LCP | CLS | INP | JS | Budget |
+|---|---|---|---|---|---|
+| mobile `/` (en) | 2.91s | 0 | 0.35s | 172 KB | FAIL (LCP) |
+| mobile `/fa` | 2.17s | 0 | 0.14s | 172 KB | FAIL (LCP) |
+| mobile `/tours` | 2.37s | 0 | 0.08s | 180 KB | FAIL (LCP, JS) |
+| mobile `/tours/[slug]` | 1.60s | 0 | 0.15s | 179 KB | pass |
+| mobile `/destinations` | 3.04s | 0 | 0.05s | 172 KB | FAIL (LCP) |
+| mobile `/destinations/[slug]` | 2.64s | 0 | 0.20s | 174 KB | FAIL (LCP, INP) |
+| desktop `/` | 0.31s | 0 | 0.04s | 172 KB | reference |
+| desktop `/tours` | 0.38s | 0 | 0.02s | 181 KB | reference |
+| desktop `/tours/[slug]` | 0.26s | 0 | 0.02s | 179 KB | reference |
+
+Outcome: JS is now at/under 180 KB on most pages (home 172 KB); LCP remains
+the blocker (2.0–3.0 s). lazy next-intl messages and dropping Instrument Serif
+were not applied: Instrument Serif is used heavily (font-display across the
+site), and per-route message splitting needs route-level providers (high risk).
+Further LCP wins need Phase 3 (replace next/image with plain img, inline SVG
+for hot lucide icons, smaller hero dimensions, preload tuning).
