@@ -44,6 +44,7 @@ export const GIFTCARDS_KEY = "karvan:admin-giftcards";
 export const PAYOUTS_KEY = "karvan:admin-payouts";
 export const BANNERS_KEY = "karvan:admin-banners";
 export const REFERRALS_KEY = "karvan:admin-referrals";
+export const REVIEWS_KEY = "karvan:admin-reviews";
 
 /** One key per mutable account collection. */
 export const ACCOUNT_KEYS = {
@@ -261,5 +262,6 @@ export function clearOverlays(): void {
   store.removeItem(PAYOUTS_KEY);
   store.removeItem(BANNERS_KEY);
   store.removeItem(REFERRALS_KEY);
+  store.removeItem(REVIEWS_KEY);
   for (const key of Object.values(ACCOUNT_KEYS)) store.removeItem(key);
 }

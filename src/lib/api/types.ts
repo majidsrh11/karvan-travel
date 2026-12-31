@@ -365,6 +365,8 @@ export interface KarvanApi {
     reviews: {
       list(): Promise<AdminReviewList>;
       moderate(id: string, status: AdminReviewStatus): Promise<boolean>;
+      reply(id: string, reply: string): Promise<boolean>;
+      feature(id: string, featured: boolean): Promise<boolean>;
     };
     support: {
       list(): Promise<AdminSupportList>;

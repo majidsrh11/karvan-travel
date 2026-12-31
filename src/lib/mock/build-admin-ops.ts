@@ -130,6 +130,8 @@ export function listAdminReviews(db: MockDatabase): AdminReviewList {
     body: r.body,
     status: r.status,
     sentiment: r.rating >= 4 ? "positive" : r.rating >= 3 ? "neutral" : "negative",
+    operatorReply: r.operatorReply,
+    featured: false,
     createdAt: r.createdAt,
   }));
   const pending = rows.filter((r) => r.status === "pending").length;

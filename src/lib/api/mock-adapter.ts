@@ -15,7 +15,7 @@ import type {
   WishlistItem,
 } from "@/lib/schemas/account";
 import type { Booking, Coupon, Customer, Departure, Destination, Extra, GiftCard, Invoice, Lead, Notification, Refund, Review, Stay, Tour, Traveler } from "@/lib/schemas";
-import type { AdminSettingsField } from "@/lib/schemas/admin";
+import type { AdminReviewPatch, AdminSettingsField } from "@/lib/schemas/admin";
 import type {
   AdminBannerRow,
   AdminGiftCardRow,
@@ -87,7 +87,6 @@ import {
   listAdminReviews,
   listAdminSuppliers,
   listAdminSupport,
-  moderateAdminReview,
   replyAdminSupport,
 } from "@/lib/mock/build-admin-ops";
 import { calculateRefund, fareAdjustment, slugify } from "@/lib/account/logic";
@@ -103,6 +102,7 @@ import {
   INVOICES_KEY,
   PAYOUTS_KEY,
   REFERRALS_KEY,
+  REVIEWS_KEY,
   STAYS_KEY,
   addDeletedId,
   addLeadOverlay,
@@ -206,6 +206,35 @@ function accountTransactionSeed(): AccountTransaction[] {
 /** Seed refunds plus the ones recorded when a booking was cancelled. */
 function mergedRefunds(): Refund[] {
   return mergeRows(getDatabase().refunds, readRefundOverlay());
+}
+
+/** Seed reviews with the moderation overlay (status, operator reply) applied. */
+function mergedReviewsDb(): MockDatabase {
+  const db = getDatabase();
+  const patches = readOverlay<AdminReviewPatch>(REVIEWS_KEY);
+  if (patches.length === 0) return db;
+  const map = new Map(patches.map((patch) => [patch.id, patch]));
+  return {
+    ...db,
+    reviews: db.reviews.map((review) => {
+      const patch = map.get(review.id);
+      if (!patch) return review;
+      return {
+        ...review,
+        ...(patch.status !== undefined ? { status: patch.status } : {}),
+        ...(patch.operatorReply !== undefined ? { operatorReply: patch.operatorReply } : {}),
+      };
+    }),
+  };
+}
+
+/** Writes one moderation edit into the persisted overlay (L-040 pattern). */
+function patchAdminReview(id: string, patch: Omit<AdminReviewPatch, "id">): boolean {
+  if (!getDatabase().reviews.some((review) => review.id === id)) return false;
+  const current = readOverlay<AdminReviewPatch>(REVIEWS_KEY);
+  const existing = current.find((entry) => entry.id === id) ?? { id };
+  upsertOverlay(REVIEWS_KEY, { ...existing, ...patch, id });
+  return true;
 }
 
 /** Seed + persisted bookings for one customer, without going through `this` (L-040). */
@@ -1420,10 +1449,29 @@ export const mockAdapter: KarvanApi = {
     },
     reviews: {
       async list() {
-        return clone(listAdminReviews(getDatabase()));
+        const base = listAdminReviews(mergedReviewsDb());
+        const patches = readOverlay<AdminReviewPatch>(REVIEWS_KEY);
+        const featured = new Set(patches.filter((patch) => patch.featured).map((patch) => patch.id));
+        const rows = base.rows.map((row) => ({ ...row, featured: featured.has(row.id) }));
+        const pending = rows.filter((row) => row.status === "pending").length;
+        const published = rows.filter((row) => row.status === "published").length;
+        const average = rows.length ? rows.reduce((sum, row) => sum + row.rating, 0) / rows.length : 0;
+        return clone({
+          rows,
+          filteredTotal: rows.length,
+          kpis: { total: rows.length, pending, published, average },
+        });
       },
       async moderate(id, status) {
-        return moderateAdminReview(getDatabase(), id, status);
+        return patchAdminReview(id, { status });
+      },
+      async reply(id, reply) {
+        const body = reply.trim();
+        if (!body) return false;
+        return patchAdminReview(id, { operatorReply: body });
+      },
+      async feature(id, featured) {
+        return patchAdminReview(id, { featured });
       },
     },
     support: {

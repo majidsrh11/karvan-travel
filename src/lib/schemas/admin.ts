@@ -853,7 +853,16 @@ export interface AdminReviewRow {
   body: string;
   status: AdminReviewStatus;
   sentiment: AdminReviewSentiment;
+  operatorReply: string | null;
+  featured: boolean;
   createdAt: string;
+}
+/** Persisted moderation edits for one review (overlay key `karvan:admin-reviews`). */
+export interface AdminReviewPatch {
+  id: string;
+  status?: AdminReviewStatus;
+  operatorReply?: string | null;
+  featured?: boolean;
 }
 export interface AdminReviewList {
   rows: AdminReviewRow[];

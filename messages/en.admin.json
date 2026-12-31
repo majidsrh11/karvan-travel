@@ -1098,7 +1098,27 @@
         },
         "actions": {
           "approve": "Approve",
-          "hide": "Hide"
+          "hide": "Hide",
+          "feature": "Feature",
+          "unfeature": "Unfeature",
+          "reply": "Reply"
+        },
+        "featuredBadge": "Featured",
+        "operatorReply": "Operator reply",
+        "reply": {
+          "title": "Reply as operator",
+          "lede": "The reply is shown under the review on the tour page.",
+          "placeholder": "Write a public reply to this traveller...",
+          "template": "Template",
+          "templates": {
+            "none": "Start from scratch",
+            "thanks": "Thank you so much for sharing your trip with us. We are glad you enjoyed it.",
+            "apology": "We are sorry this part of the trip fell short. Our team has reviewed it and will follow up by email.",
+            "followup": "Thank you for the helpful notes. We have shared them with the local team to improve the next departures."
+          },
+          "send": "Send reply",
+          "sending": "Sending...",
+          "cancel": "Cancel"
         },
         "kpis": {
           "total": "Total",

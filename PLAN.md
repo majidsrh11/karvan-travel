@@ -269,7 +269,8 @@ the brief and say what is missing.
 - [x] 62 Roles & permissions matrix
 - `[~]` 63 Email template editor — the template page shows the settings editor;
   no visual block editor or device preview
-- `[~]` 64 Review moderation queue — approve/hide queue with KPIs and a
-  sentiment column; no replies or feature toggle
+- [x] 64 Review moderation queue — approve/hide queue with KPIs, sentiment
+  column, operator reply dialog (with templates) and a per-review feature
+  toggle; edits persist in the browser overlay (`karvan:admin-reviews`)
 - [x] 65 Demo Navigator + `/design-system` + `docs/`
 - [x] 66 No floating "Buy Now"

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
-import { ArrowLeft, Send } from "lucide-react";
+import { ArrowLeft, Send, Star } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { formatNumber } from "@/lib/format";
 import type {
@@ -13,6 +13,7 @@ import type {
   AdminSupportList,
   AdminSupportRow,
 } from "@/lib/schemas/admin";
+import { Dialog, DialogContent } from "@/components/ui/overlays";
 import { EmptyState, ErrorPanel, LoadingPanel, PageHeader, Panel, useAdminQuery } from "./ui";
 import { AdminListPage, useDebounced, useHydrated } from "./opsutil";
 import type { DataTableColumn } from "./data-table";
@@ -24,6 +25,9 @@ export function ReviewsListView() {
   const [search, setSearch] = React.useState("");
   const debounced = useDebounced(search);
   const [busyId, setBusyId] = React.useState<string | null>(null);
+  const [replyFor, setReplyFor] = React.useState<AdminReviewRow | null>(null);
+  const [replyBody, setReplyBody] = React.useState("");
+  const [replyBusy, setReplyBusy] = React.useState(false);
 
   const query = useAdminQuery<AdminReviewList | null>(async () => {
     if (!hydrated) return null;
@@ -53,6 +57,35 @@ export function ReviewsListView() {
     }
   }
 
+  async function toggleFeatured(id: string, featured: boolean) {
+    setBusyId(id);
+    try {
+      await api.admin.reviews.feature(id, featured);
+      query.reload();
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  function openReply(row: AdminReviewRow) {
+    setReplyFor(row);
+    setReplyBody(row.operatorReply ?? "");
+  }
+
+  async function sendReply(event: React.FormEvent) {
+    event.preventDefault();
+    if (!replyFor || !replyBody.trim()) return;
+    setReplyBusy(true);
+    try {
+      await api.admin.reviews.reply(replyFor.id, replyBody);
+      setReplyFor(null);
+      setReplyBody("");
+      query.reload();
+    } finally {
+      setReplyBusy(false);
+    }
+  }
+
   const columns: DataTableColumn<AdminReviewRow>[] = [
     {
       key: "title",
@@ -60,8 +93,23 @@ export function ReviewsListView() {
       sortValue: (r) => r.title,
       render: (r) => (
         <div className="min-w-0">
-          <p className="truncate font-medium">{r.title}</p>
-          <p className="truncate text-xs text-muted-foreground">{r.customerName} · {r.tourTitle}</p>
+          <p className="flex items-center gap-1.5 truncate font-medium">
+            {r.title}
+            {r.featured ? (
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent/20 px-2 py-0.5 font-sans text-[10px] font-semibold text-accent-ink">
+                <Star className="size-2.5" aria-hidden="true" />
+                {t("featuredBadge")}
+              </span>
+            ) : null}
+          </p>
+          <p className="truncate text-xs text-muted-foreground">
+            {r.customerName} · {r.tourTitle}
+          </p>
+          {r.operatorReply ? (
+            <p className="mt-1 truncate text-[11px] text-primary">
+              {t("operatorReply")}: {r.operatorReply}
+            </p>
+          ) : null}
         </div>
       ),
     },
@@ -89,7 +137,7 @@ export function ReviewsListView() {
       key: "actions",
       header: t("columns.actions"),
       render: (r) => (
-        <div className="flex gap-1.5">
+        <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
             disabled={busyId === r.id || r.status === "published"}
@@ -106,40 +154,119 @@ export function ReviewsListView() {
           >
             {t("actions.hide")}
           </button>
+          <button
+            type="button"
+            disabled={busyId === r.id}
+            aria-pressed={r.featured}
+            onClick={() => toggleFeatured(r.id, !r.featured)}
+            className="rounded-full border border-border px-2.5 py-1 font-sans text-[11px] font-semibold hover:bg-muted disabled:opacity-40"
+          >
+            {r.featured ? t("actions.unfeature") : t("actions.feature")}
+          </button>
+          <button
+            type="button"
+            disabled={busyId === r.id}
+            onClick={() => openReply(r)}
+            className="rounded-full border border-border px-2.5 py-1 font-sans text-[11px] font-semibold hover:bg-muted disabled:opacity-40"
+          >
+            {t("actions.reply")}
+          </button>
         </div>
       ),
     },
   ];
 
   return (
-    <AdminListPage
-      title={t("title")}
-      lede={t("lede")}
-      loading={!hydrated || query.loading}
-      error={query.error}
-      reload={query.reload}
-      kpis={
-        data
-          ? [
-              { label: t("kpis.total"), value: formatNumber(data.kpis.total, locale) },
-              { label: t("kpis.pending"), value: formatNumber(data.kpis.pending, locale) },
-              { label: t("kpis.published"), value: formatNumber(data.kpis.published, locale) },
-              { label: t("kpis.average"), value: data.kpis.average.toFixed(2) },
-            ]
-          : undefined
-      }
-      searchLabel={t("filters.search")}
-      searchPlaceholder={t("filters.searchPlaceholder")}
-      searchValue={search}
-      onSearchChange={setSearch}
-      rows={rows}
-      columns={columns}
-      getRowKey={(r) => r.id}
-      tableLabel={t("table.title")}
-      summary={t("table.summary", { count: rows.length })}
-      emptyTitle={t("table.emptyTitle")}
-      emptyLede={t("table.emptyLede")}
-    />
+    <>
+      <AdminListPage
+        title={t("title")}
+        lede={t("lede")}
+        loading={!hydrated || query.loading}
+        error={query.error}
+        reload={query.reload}
+        kpis={
+          data
+            ? [
+                { label: t("kpis.total"), value: formatNumber(data.kpis.total, locale) },
+                { label: t("kpis.pending"), value: formatNumber(data.kpis.pending, locale) },
+                { label: t("kpis.published"), value: formatNumber(data.kpis.published, locale) },
+                { label: t("kpis.average"), value: data.kpis.average.toFixed(2) },
+              ]
+            : undefined
+        }
+        searchLabel={t("filters.search")}
+        searchPlaceholder={t("filters.searchPlaceholder")}
+        searchValue={search}
+        onSearchChange={setSearch}
+        rows={rows}
+        columns={columns}
+        getRowKey={(r) => r.id}
+        tableLabel={t("table.title")}
+        summary={t("table.summary", { count: rows.length })}
+        emptyTitle={t("table.emptyTitle")}
+        emptyLede={t("table.emptyLede")}
+      />
+      <Dialog
+        open={replyFor !== null}
+        onOpenChange={(open) => {
+          if (!open) setReplyFor(null);
+        }}
+      >
+        <DialogContent
+          title={t("reply.title")}
+          description={replyFor ? `${replyFor.title} · ${replyFor.customerName}` : t("reply.lede")}
+          closeLabel={t("reply.cancel")}
+        >
+          <form onSubmit={sendReply} className="flex flex-col gap-3">
+            <label className="flex flex-col gap-1 font-sans text-xs">
+              <span className="text-muted-foreground">{t("reply.template")}</span>
+              <select
+                value=""
+                onChange={(event) => {
+                  const key = event.target.value;
+                  if (key && key !== "none") setReplyBody(t(`reply.templates.${key}` as never));
+                }}
+                className="rounded-[var(--radius-control)] border border-border bg-card px-3 py-2 font-sans text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+              >
+                {["none", "thanks", "apology", "followup"].map((key) => (
+                  <option key={key} value={key}>
+                    {t(`reply.templates.${key}` as never)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 font-sans text-xs">
+              <span className="text-muted-foreground">{t("operatorReply")}</span>
+              <textarea
+                value={replyBody}
+                onChange={(event) => setReplyBody(event.target.value)}
+                rows={4}
+                placeholder={t("reply.placeholder")}
+                className="w-full rounded-[var(--radius-control)] border border-border bg-background p-2.5 font-sans text-sm focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                required
+              />
+            </label>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setReplyFor(null)}
+                className="inline-flex min-h-9 items-center rounded-full border border-border px-4 font-sans text-xs font-semibold hover:bg-muted"
+              >
+                {t("reply.cancel")}
+              </button>
+              <button
+                type="submit"
+                disabled={replyBusy || !replyBody.trim()}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-primary px-4 font-sans text-xs font-semibold text-primary-foreground hover:brightness-110 disabled:opacity-45"
+              >
+                <Send className="size-3.5" aria-hidden="true" />
+                {replyBusy ? t("reply.sending") : t("reply.send")}
+              </button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 
