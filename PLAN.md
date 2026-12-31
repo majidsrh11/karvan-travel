@@ -198,9 +198,11 @@ the brief and say what is missing.
 - [x] 3 Hero Trip Search Console (where/when/who/style)
 - [x] 4 Deals bento with countdowns
 - [x] 5 Quick-discovery chip rail
-- `[~]` 6 Cinematic hero + animated route line, 3D globe explorer — the hero
-  crossfade and the animated route line are built; there is no 3D globe (the
-  destination explorer uses region tabs and photo cards)
+- [x] 6 Cinematic hero + animated route line, 3D globe explorer — the hero
+  crossfade and animated route line are built, and the home destination explorer
+  now has an SVG orthographic globe (no new dependency): region tabs move the
+  globe centre and filter the cards, dots select a destination, link goes to the
+  filtered destinations page
 - [x] 7 Destination Card v2
 - [x] 8 Region tabs synced to globe/map — the destinations page has a MapLibre
   map tied to the `?region=` tabs and the URL: tabs filter markers and the grid,

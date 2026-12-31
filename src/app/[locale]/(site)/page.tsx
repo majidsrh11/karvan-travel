@@ -2,7 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { api } from "@/lib/api/client";
 import { getDatabase } from "@/lib/mock/db";
 import { HeroSection } from "@/components/home/hero-section";
-import { DiscoveryStrip, ExplorerSection } from "@/components/home/discovery-explorer";
+import { DiscoveryStrip } from "@/components/home/discovery-explorer";
+import { GlobeExplorer } from "@/components/home/globe-explorer";
 import { WhySection, HowSection, StylesSection, SignatureSection } from "@/components/home/mid-sections";
 import {
   CouponsSection,
@@ -101,10 +102,18 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         />
       </section>
 
-      <ExplorerSection
-        locale={locale}
-        destinations={destinations}
-        cheapestByDestination={cheapestByDestination}
+      <GlobeExplorer
+        destinations={destinations.map((destination) => ({
+          id: destination.id,
+          slug: destination.slug,
+          name: destination.name,
+          country: destination.country,
+          region: destination.region,
+          lat: destination.lat,
+          lng: destination.lng,
+          image: destination.images[0]!,
+          from: cheapestByDestination.get(destination.id),
+        }))}
       />
 
       <TourRail

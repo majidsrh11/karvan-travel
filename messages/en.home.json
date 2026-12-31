@@ -82,7 +82,10 @@
       "overline": "Destinations",
       "title": "Where the caravans went",
       "body": "Thirty places we know well enough to plan around the crowds. Pick a region, or start with a map.",
-      "viewAll": "All destinations"
+      "viewAll": "All destinations",
+      "globeLabel": "Destination globe",
+      "globeHint": "Pick a region or a dot on the globe",
+      "openDestination": "Open destination"
     },
     "rail": {
       "overline": "Tours",
