@@ -221,6 +221,7 @@ export function Tooltip({
       <BaseTooltip.Portal>
         <BaseTooltip.Positioner sideOffset={6}>
           <BaseTooltip.Popup
+            role="tooltip"
             className={cn(
               "max-w-64 rounded-lg bg-foreground px-2.5 py-1.5 font-sans text-xs text-background shadow-md",
               "transition-opacity duration-[var(--duration-1)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",

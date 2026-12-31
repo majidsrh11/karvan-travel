@@ -1330,3 +1330,21 @@ verifiable and free of guesses.
 - **Fix:** replaced the timestamp with a `const blockSeq = React.useRef(0)` counter: `id: \`blk-new-${blockSeq.current++}-${current.blocks.length}\``.
 - **Evidence:** `pnpm exec eslint src/components/admin/email-template-editor.tsx` exit 0; `pnpm typecheck` exit 0.
 - **Scope:** client components with generated ids or other impure calls inside handlers (react 19.3.1, eslint-config-next 16.5.1).
+
+### L-085 · `useSyncExternalStore` snapshot that parses JSON into a fresh object crashes the page on the next state change
+- **Kind:** bug
+- **Assumed:** `useSyncExternalStore(subscribeConsent, () => JSON.parse(localStorage.getItem(KEY)))` was fine because the stored string rarely changes.
+- **Happened:** in production, clicking “Essential only” on the cookie banner replaced the home page with the error boundary (`Something broke`, React error #185). Before any decision the snapshot was `null` (stable), so the bug only appeared after saving consent. The effect: every page click looked dead because the crash unmounted the tree.
+- **Why:** React compares snapshots with `Object.is`. `readConsent()` returned a new parsed object on every call, so after consent was stored React saw a changed snapshot on every render and looped until error #185 (same class as L-046).
+- **Fix:** make the snapshot the raw localStorage string (`readConsentRaw()`), then `React.useMemo` the parsed object from it in `src/components/site/cookie-consent.tsx`.
+- **Evidence:** `pnpm build` exit 0; Playwright on `pnpm start` clicked “Essential only” on home, tours, destinations and admin pages with no page errors and all later interactions worked.
+- **Scope:** every `useSyncExternalStore` snapshot that returns a parsed object or array; return a primitive string or a cached reference.
+
+### L-086 · MapLibre marker root with Tailwind `hover:scale-*` jumps away from the pointer and swallows clicks
+- **Kind:** bug
+- **Assumed:** putting `hover:scale-125 transition-transform` on the `<button>` passed as MapLibre `Marker({ element })` only grew the dot on hover.
+- **Happened:** real mouse clicks on a destination marker never fired (events hit the canvas instead). The marker alternated between 14px and 18px and jumped ~175px between frames, so Playwright reported “element is not stable”. Programmatic `element.click()` worked, which hid the problem in the first check.
+- **Why:** MapLibre uses the given element itself as the positioned root and sets its inline `transform: translate(-50%,-50%) translate(x,y)`. Tailwind v4 `scale-*` sets the individual `scale` property, which also scales that translate; hovering moved the dot out from under the pointer, un-hovered it, moved it back, and looped.
+- **Fix:** keep the root button free of transform/transition classes; put size, colour and `group-hover:scale-*` on an inner `<span>` dot, and mark selection with `data-active` plus `zIndex` (`src/components/site/destination-explorer-map.tsx`).
+- **Evidence:** Playwright real mouse click on “Amalfi Coast” opened the card, set `data-active=true`, zoom moved the marker, no console errors; 31 compact markers on All.
+- **Scope:** any DOM element handed to a map/positioning library that owns its `transform` (MapLibre markers, popups, drag handles).

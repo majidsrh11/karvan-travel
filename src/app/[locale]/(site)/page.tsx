@@ -155,10 +155,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         labels={{
           title: t("reviews.title"),
           overline: t("reviews.overline"),
-          summary: t("reviews.summary"),
+          summary: t.raw("reviews.summary"),
           verified: t("reviews.verified"),
           photos: t("reviews.photos"),
-          withPhotos: t("reviews.withPhotos"),
+          withPhotos: t.raw("reviews.withPhotos"),
           allRatings: t("reviews.allRatings"),
           notReviews: t("reviews.notReviews"),
           video: t("reviews.video"),

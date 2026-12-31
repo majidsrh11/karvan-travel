@@ -188,7 +188,8 @@ export function buildPeople(tours: Tour[], departures: Departure[]) {
       });
     }
 
-    // Invoices for fully paid bookings.
+    // Invoices for fully paid bookings. A few stay draft/sent so the admin
+    // mark-sent and mark-paid actions are reachable in the demo data.
     if (status === "fully-paid" || status === "completed") {
       invoices.push({
         id: `inv-${index + 1}`,
@@ -196,7 +197,7 @@ export function buildPeople(tours: Tour[], departures: Departure[]) {
         bookingId: `bkg-${index + 1}`,
         customerId: customer.id,
         amountCents: totalCents,
-        status: "paid",
+        status: index % 5 === 0 ? "sent" : index % 7 === 3 ? "draft" : "paid",
         dueDate: isoDate(addDays(new Date(createdAt), 14)),
         issuedAt: createdAt,
       });

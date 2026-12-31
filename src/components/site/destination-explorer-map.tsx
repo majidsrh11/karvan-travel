@@ -21,9 +21,19 @@ export interface ExplorerDestination {
 
 const REGIONS: Region[] = ["asia", "europe", "mena", "africa", "americas", "oceania"];
 
+// Compact dots, not text pills: at world zoom the labels of 31 destinations
+// overlap into an unreadable pile. The selected destination opens the card
+// below/over the map; the name stays available as aria-label and title.
+//
+// The root button must not carry a transform or transform transition: MapLibre
+// uses the marker element itself as the positioned root and sets its inline
+// transform. A hover `scale` on that root also scales its translation, jumping
+// the dot away from the pointer and causing a flicker loop that swallows clicks.
+// Scale and colour changes live on the inner dot only.
 const MARKER_BASE =
-  "rounded-full border px-2 py-1 font-sans text-[11px] font-semibold shadow-sm transition-[transform,background-color] border-border bg-card text-foreground hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]";
-const MARKER_ACTIVE = "z-10 scale-110 border-primary bg-primary text-primary-foreground";
+  "group inline-flex size-7 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--ring)]";
+const MARKER_DOT =
+  "block size-3.5 rounded-full border-2 border-card bg-primary shadow-sm transition-[scale,background-color] group-hover:scale-125 group-data-[active=true]:scale-150 group-data-[active=true]:border-card group-data-[active=true]:bg-accent";
 
 /**
  * Destinations explorer (row 8): region tabs filter the list, the map markers
@@ -46,6 +56,7 @@ export function DestinationExplorerMap({
   const router = useRouter();
 
   const [ready, setReady] = React.useState(false);
+  const [fallbackZoom, setFallbackZoom] = React.useState(0);
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
   const mapContainer = React.useRef<HTMLDivElement>(null);
   const mapRef = React.useRef<MapLibreMap | null>(null);
@@ -71,6 +82,7 @@ export function DestinationExplorerMap({
     (destination: ExplorerDestination) => {
       setSelectedId(destination.id);
       if (destination.region !== activeRegion) {
+        setFallbackZoom(0);
         router.push(`/destinations?region=${destination.region}`);
       }
     },
@@ -142,9 +154,13 @@ export function DestinationExplorerMap({
       const element = document.createElement("button");
       element.type = "button";
       element.dataset.destinationId = destination.id;
-      element.textContent = fa ? destination.name.fa : destination.name.en;
       element.setAttribute("aria-label", fa ? destination.name.fa : destination.name.en);
+      element.title = fa ? destination.name.fa : destination.name.en;
       element.className = MARKER_BASE;
+      const dot = document.createElement("span");
+      dot.className = MARKER_DOT;
+      dot.setAttribute("aria-hidden", "true");
+      element.appendChild(dot);
       element.addEventListener("click", () => handlersRef.current(destination));
       const marker = new maplibregl.Marker({ element })
         .setLngLat([destination.lng, destination.lat])
@@ -172,7 +188,8 @@ export function DestinationExplorerMap({
     if (!root) return;
     for (const element of root.querySelectorAll<HTMLButtonElement>("button[data-destination-id]")) {
       const active = element.dataset.destinationId === selectedId;
-      element.className = active ? `${MARKER_BASE} ${MARKER_ACTIVE}` : MARKER_BASE;
+      element.dataset.active = active ? "true" : "false";
+      element.style.zIndex = active ? "10" : "";
     }
   }, [selectedId, ready, visible]);
 
@@ -180,13 +197,17 @@ export function DestinationExplorerMap({
 
   const zoomIn = () => {
     if (ready && mapRef.current) mapRef.current.zoomIn();
+    else setFallbackZoom((value) => Math.min(3, value + 1));
   };
   const zoomOut = () => {
     if (ready && mapRef.current) mapRef.current.zoomOut();
+    else setFallbackZoom((value) => Math.max(0, value - 1));
   };
   const reset = () => {
     if (ready && mapRef.current) fitRef.current();
+    else setFallbackZoom(0);
   };
+  const spread = 2 ** fallbackZoom;
 
   return (
     <div className="mb-8 flex flex-col gap-4">
@@ -194,7 +215,10 @@ export function DestinationExplorerMap({
         <button
           type="button"
           aria-pressed={!activeRegion}
-          onClick={() => router.push("/destinations")}
+          onClick={() => {
+            setFallbackZoom(0);
+            router.push("/destinations");
+          }}
           className={cn(
             "rounded-full border px-3 py-1 font-sans text-xs",
             !activeRegion
@@ -209,7 +233,10 @@ export function DestinationExplorerMap({
             key={region}
             type="button"
             aria-pressed={activeRegion === region}
-            onClick={() => router.push(`/destinations?region=${region}`)}
+            onClick={() => {
+              setFallbackZoom(0);
+              router.push(`/destinations?region=${region}`);
+            }}
             className={cn(
               "rounded-full border px-3 py-1 font-sans text-xs",
               activeRegion === region
@@ -233,25 +260,26 @@ export function DestinationExplorerMap({
         {!ready ? (
           <div className="absolute inset-0">
             <div className="topo absolute inset-0" aria-hidden="true" />
-            {visible.map((destination) => (
+            {visible.map((destination) => {
+              const rawLeft = ((destination.lng + 180) / 360) * 100;
+              const rawTop = ((90 - destination.lat) / 180) * 100;
+              const left = Math.min(96, Math.max(4, 50 + (rawLeft - 50) * spread));
+              const top = Math.min(94, Math.max(6, 50 + (rawTop - 50) * spread));
+              return (
               <button
                 key={destination.id}
                 type="button"
                 onClick={() => selectDestination(destination)}
-                style={{
-                  left: `${((destination.lng + 180) / 360) * 100}%`,
-                  top: `${((90 - destination.lat) / 180) * 100}%`,
-                }}
-                className={cn(
-                  "absolute -translate-x-1/2 -translate-y-1/2",
-                  MARKER_BASE,
-                  selectedId === destination.id && MARKER_ACTIVE,
-                )}
+                style={{ left: `${left}%`, top: `${top}%` }}
+                data-active={selectedId === destination.id ? "true" : "false"}
+                className={cn("absolute -translate-x-1/2 -translate-y-1/2", MARKER_BASE, selectedId === destination.id && "z-10")}
                 aria-label={fa ? destination.name.fa : destination.name.en}
+                title={fa ? destination.name.fa : destination.name.en}
               >
-                {fa ? destination.name.fa : destination.name.en}
+                <span className={MARKER_DOT} aria-hidden="true" />
               </button>
-            ))}
+              );
+            })}
             <div className="absolute bottom-3 start-3 flex items-center gap-1.5 rounded-full bg-card/90 px-2.5 py-1 text-[11px] text-muted-foreground shadow-sm">
               <MapIcon className="size-3" aria-hidden="true" />
               {t("interactiveMap")}
@@ -259,7 +287,8 @@ export function DestinationExplorerMap({
           </div>
         ) : null}
 
-        <div className="absolute bottom-3 end-3 flex flex-col gap-1">
+        {/* Top-end, not bottom-end: MapLibre's attribution chip sits bottom-right. */}
+        <div className="absolute end-3 top-3 flex flex-col gap-1">
           <button
             type="button"
             onClick={zoomIn}

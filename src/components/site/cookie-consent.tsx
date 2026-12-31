@@ -14,15 +14,14 @@ interface Consent {
   decidedAt: string;
 }
 
-function readConsent(): Consent | null {
+/**
+ * The snapshot is the raw stored string, not a parsed object: React compares
+ * snapshots with Object.is, and a fresh object per call loops until React error
+ * #185 (L-046). Parse the string in useMemo instead.
+ */
+function readConsentRaw(): string | null {
   if (typeof window === "undefined") return null;
-  const raw = window.localStorage.getItem(STORAGE_KEY);
-  if (!raw) return null;
-  try {
-    return JSON.parse(raw) as Consent;
-  } catch {
-    return null;
-  }
+  return window.localStorage.getItem(STORAGE_KEY);
 }
 
 function subscribeConsent(callback: () => void): () => void {
@@ -32,10 +31,6 @@ function subscribeConsent(callback: () => void): () => void {
     window.removeEventListener("storage", callback);
     window.removeEventListener(CONSENT_EVENT, callback);
   };
-}
-
-function readConsentSnapshot(): Consent | null {
-  return readConsent();
 }
 
 /**
@@ -50,11 +45,15 @@ export function CookieConsent() {
   const [marketing, setMarketing] = React.useState(false);
   // The stored decision is external state: read it through useSyncExternalStore
   // so there is no setState-in-effect and no hydration mismatch.
-  const consent = React.useSyncExternalStore(
-    subscribeConsent,
-    readConsentSnapshot,
-    () => null,
-  );
+  const consentRaw = React.useSyncExternalStore(subscribeConsent, readConsentRaw, () => null);
+  const consent = React.useMemo<Consent | null>(() => {
+    if (!consentRaw) return null;
+    try {
+      return JSON.parse(consentRaw) as Consent;
+    } catch {
+      return null;
+    }
+  }, [consentRaw]);
 
   function save(next: Omit<Consent, "essential" | "decidedAt">) {
     const record: Consent = {
