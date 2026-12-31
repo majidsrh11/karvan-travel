@@ -18,6 +18,13 @@
       "signatureOnly": "فقط تورهای ویژه",
       "histogram": "پراکندگی قیمت (روی هر ستون بزنید تا سقف را ببندد)",
       "histogramBar": "{from} تا {to}: {count} تور",
+      "savedSearches": "جستجوهای ذخیره‌شده",
+      "savedEmpty": "هنوز جستجویی ذخیره نشده است.",
+      "saveSearch": "ذخیرهٔ این جستجو",
+      "savePlaceholder": "نام این جستجو",
+      "save": "ذخیره",
+      "cancel": "انصراف",
+      "removeSaved": "حذف {name}",
       "clear": "پاک کردن فیلترها"
     },
     "duration": {

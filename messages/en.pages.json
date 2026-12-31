@@ -18,6 +18,13 @@
       "signatureOnly": "Signature tours only",
       "histogram": "Price distribution (click a bar to set the cap)",
       "histogramBar": "{from} to {to}: {count} tours",
+      "savedSearches": "Saved searches",
+      "savedEmpty": "No saved searches yet.",
+      "saveSearch": "Save this search",
+      "savePlaceholder": "Name this search",
+      "save": "Save",
+      "cancel": "Cancel",
+      "removeSaved": "Remove {name}",
       "clear": "Clear all filters"
     },
     "duration": {

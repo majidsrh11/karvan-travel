@@ -222,8 +222,9 @@ the brief and say what is missing.
 - [x] 19 Grouped actionable notifications
 - `[~]` 20 Theme customizer with 6 presets — 6 presets plus light/dark/system;
   no font, radius or density controls
-- `[~]` 21 Faceted filters with histogram — facets, price range, price histogram
-  and mobile sheet with live count; no saved searches
+- [x] 21 Faceted filters with histogram — facets, price range, price histogram,
+  mobile sheet with live count, and saved searches (save the current filter
+  query with a name, re-apply or remove; kept in this browser)
 - [x] 22 Sort + Grid/List/Map control
 - [x] 23 Infinite scroll + Load more
 - [x] 24 Gallery + lightbox

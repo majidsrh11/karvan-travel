@@ -17,6 +17,65 @@ export interface FilterState {
   sort?: string;
 }
 
+interface SavedSearch {
+  id: string;
+  name: string;
+  query: string;
+  createdAt: number;
+}
+
+const SAVED_SEARCHES_KEY = "karvan-tours-saved-searches";
+const EMPTY_SAVED: SavedSearch[] = [];
+const savedListeners = new Set<() => void>();
+let savedRawCache: string | null = null;
+let savedListCache: SavedSearch[] = EMPTY_SAVED;
+
+/** localStorage-backed saved searches read through useSyncExternalStore (no setState in an effect). */
+function readSavedSearches(): SavedSearch[] {
+  try {
+    const raw = window.localStorage.getItem(SAVED_SEARCHES_KEY);
+    if (raw !== savedRawCache) {
+      savedRawCache = raw;
+      const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+      savedListCache = Array.isArray(parsed) ? (parsed as SavedSearch[]) : EMPTY_SAVED;
+    }
+  } catch {
+    savedListCache = EMPTY_SAVED;
+  }
+  return savedListCache;
+}
+
+function subscribeSavedSearches(listener: () => void): () => void {
+  savedListeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    savedListeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
+function writeSavedSearches(next: SavedSearch[]): void {
+  savedListCache = next;
+  try {
+    const raw = JSON.stringify(next);
+    savedRawCache = raw;
+    window.localStorage.setItem(SAVED_SEARCHES_KEY, raw);
+  } catch {
+    // Quota or private mode: the in-memory list still works for this page.
+  }
+  for (const listener of savedListeners) listener();
+}
+
+/** Same serialization for URL writes and saved searches, so a saved query re-opens the same view. */
+function buildQuery(state: FilterState): string {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(state)) {
+    if (value === undefined || value === false || value === "") continue;
+    params.set(key, String(value));
+  }
+  return params.toString();
+}
+
 const STYLES = [
   "adventure",
   "cultural",
@@ -63,6 +122,53 @@ export function TourFilters({
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
+  const saved = React.useSyncExternalStore(
+    subscribeSavedSearches,
+    readSavedSearches,
+    () => EMPTY_SAVED,
+  );
+  const [saveOpen, setSaveOpen] = React.useState(false);
+  const [saveName, setSaveName] = React.useState("");
+
+  const currentQuery = buildQuery(initial);
+
+  function persistSaved(next: SavedSearch[]) {
+    writeSavedSearches(next);
+  }
+
+  function defaultName(): string {
+    const parts: string[] = [];
+    if (initial.style) parts.push(t(`styles.${initial.style}` as never));
+    if (initial.groupType) parts.push(t(`group.${initial.groupType}` as never));
+    if (initial.minDays !== undefined && initial.maxDays !== undefined) {
+      const duration = DURATIONS.find(
+        (item) => item.minDays === initial.minDays && item.maxDays === initial.maxDays,
+      );
+      if (duration) parts.push(t(`duration.${duration.key}` as never));
+    }
+    if (initial.maxPrice) {
+      parts.push(`${t("filters.upTo")} $${Math.round(initial.maxPrice / 100).toLocaleString("en-US")}`);
+    }
+    if (initial.signature) parts.push(t("filters.signatureOnly"));
+    return parts.join(" · ") || t("filters.title");
+  }
+
+  function saveSearch(event: React.FormEvent) {
+    event.preventDefault();
+    if (!currentQuery) return;
+    const entry: SavedSearch = {
+      id: `search-${Date.now().toString(36)}`,
+      name: saveName.trim() || defaultName(),
+      query: currentQuery,
+      createdAt: Date.now(),
+    };
+    persistSaved([
+      entry,
+      ...saved.filter((item) => !(item.query === entry.query && item.name === entry.name)),
+    ].slice(0, 8));
+    setSaveName("");
+    setSaveOpen(false);
+  }
 
   const histogram = React.useMemo(() => {
     const buckets = PRICE_EDGES.slice(0, -1).map((low, index) => {
@@ -77,13 +183,7 @@ export function TourFilters({
   }, [prices]);
 
   function apply(patch: Partial<FilterState>) {
-    const next = { ...initial, ...patch };
-    const params = new URLSearchParams();
-    for (const [key, value] of Object.entries(next)) {
-      if (value === undefined || value === false || value === "") continue;
-      params.set(key, String(value));
-    }
-    const query = params.toString();
+    const query = buildQuery({ ...initial, ...patch });
     router.push(query ? `${pathname}?${query}` : pathname);
   }
 
@@ -260,6 +360,85 @@ export function TourFilters({
           className="size-4 accent-[var(--primary)]"
         />
       </label>
+
+      <fieldset>
+        <legend className="text-overline text-muted-foreground">{t("filters.savedSearches")}</legend>
+        <div>
+          <>
+            {saved.length > 0 ? (
+              <ul className="mt-2 flex flex-col gap-1.5">
+                {saved.map((item) => {
+                  const active = item.query === currentQuery;
+                  return (
+                    <li key={item.id} className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => router.push(`${pathname}?${item.query}`)}
+                        className={cn(
+                          "min-w-0 flex-1 truncate rounded-full border px-3 py-1 text-start font-sans text-xs",
+                          active
+                            ? "border-primary bg-primary-soft text-primary"
+                            : "border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground",
+                        )}
+                      >
+                        {item.name}
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={t("filters.removeSaved", { name: item.name })}
+                        onClick={() => persistSaved(saved.filter((entry) => entry.id !== item.id))}
+                        className="rounded-full border border-border px-2 py-1 font-sans text-xs text-muted-foreground hover:bg-muted hover:text-foreground"
+                      >
+                        ×
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="mt-2 font-sans text-xs text-muted-foreground">{t("filters.savedEmpty")}</p>
+            )}
+            {activeCount > 0 ? (
+              saveOpen ? (
+                <form onSubmit={saveSearch} className="mt-2 flex flex-col gap-1.5">
+                  <input
+                    value={saveName}
+                    onChange={(event) => setSaveName(event.target.value)}
+                    placeholder={t("filters.savePlaceholder")}
+                    aria-label={t("filters.savePlaceholder")}
+                    maxLength={60}
+                    className="w-full rounded-[var(--radius-control)] border border-border bg-background px-3 py-1.5 font-sans text-xs focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                  />
+                  <div className="flex gap-1.5">
+                    <button
+                      type="submit"
+                      className="rounded-full bg-primary px-3 py-1 font-sans text-xs font-semibold text-primary-foreground hover:brightness-110"
+                    >
+                      {t("filters.save")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSaveOpen(false)}
+                      className="rounded-full border border-border px-3 py-1 font-sans text-xs font-semibold hover:bg-muted"
+                    >
+                      {t("filters.cancel")}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setSaveOpen(true)}
+                  className="mt-2 w-full rounded-[var(--radius-control)] border border-border px-3 py-2 font-sans text-xs font-semibold hover:bg-muted"
+                >
+                  {t("filters.saveSearch")}
+                </button>
+              )
+            ) : null}
+          </>
+        </div>
+      </fieldset>
 
       {activeCount > 0 ? (
         <button
