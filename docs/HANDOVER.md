@@ -191,6 +191,38 @@ Open after round 2: mobile performance budgets (D-034, `[~]`), the contact-sheet
 eye review, UpFork Batch 4/5, and the voucher branded PDF (row 59 covers invoices
 only). No upgrade-matrix row is `[~]` anymore.
 
+### Browser QA of round 2 — 2026-12-31 (commit `c29c71b`)
+
+Opened every round-2 page against the production build (`pnpm build && PORT=3005
+pnpm start`, not `next dev`, which did not hydrate in this environment). Pages
+checked: home (globe + region tabs), coupon card (tooltip, copy, confetti), tours
+saved searches, destinations map (MapLibre markers, zoom, region sync), tour
+detail (category scores + AI summary), admin reviews (reply + feature toggle),
+admin invoices (draft/sent/paid states, PDF route), email template editor, in EN,
+FA and mobile. Checks: `pnpm typecheck` 0, `eslint` clean on changed files,
+`pnpm build` 0, no page or console errors in the final runs.
+
+Bugs found and fixed:
+- Home: `t("reviews.summary")` / `t("reviews.withPhotos")` threw FORMATTING_ERROR
+  (missing `{count}`); now `t.raw(...)` in `src/app/[locale]/(site)/page.tsx`.
+- Cookie consent crash: the `useSyncExternalStore` snapshot parsed JSON into a
+  new object each call (React #185 after saving consent, crashed any page).
+  Fixed with a raw string snapshot + `useMemo` parse in
+  `src/components/site/cookie-consent.tsx` (L-085).
+- Shared `Tooltip` (`src/components/ui/overlays.tsx`) had no `role="tooltip"`.
+- Destination map (`src/components/site/destination-explorer-map.tsx`): marker
+  labels overlapped, so markers became compact dots with inner-span scaling
+  (`data-active` z-index); fallback markers got working zoom; root marker
+element carries no transform classes (MapLibre owns the transform, L-086);
+  zoom controls moved top-end to clear the attribution.
+- Invoice demo seed (`src/lib/mock/build-people.ts`) now mixes draft/sent/paid so
+  the mark-sent and mark-paid buttons are reachable.
+
+Lessons L-085 (useSyncExternalStore parsed-object snapshot) and L-086 (MapLibre
+marker root hover transform) added to both lesson files. UpFork drafts for
+L-083..L-086 are still pending: the 10/day cap refused them; retry on a new day.
+Screenshots from this pass are in the system temp folder (not committed).
+
 ## Upgrade matrix round 1 — 2026-12-31 (later)
 
 First pass on the `[~]` rows of the upgrade matrix in `PLAN.md`. Typecheck 0;
