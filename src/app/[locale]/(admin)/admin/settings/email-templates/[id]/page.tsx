@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { SettingsSectionView } from "@/components/admin/ops-reports-settings";
+import { EmailTemplateEditor } from "@/components/admin/email-template-editor";
 
 export async function generateMetadata({
   params,
@@ -27,5 +27,5 @@ export default async function EmailTemplateEditorPage({
 }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  return <SettingsSectionView key={id} sectionKey="email-templates" />;
+  return <EmailTemplateEditor templateId={id} />;
 }

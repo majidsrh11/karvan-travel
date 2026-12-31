@@ -275,8 +275,11 @@ the brief and say what is missing.
 - [x] 60 General + Branding + Localization + Booking rules
 - [x] 61 Team with invites
 - [x] 62 Roles & permissions matrix
-- `[~]` 63 Email template editor — the template page shows the settings editor;
-  no visual block editor or device preview
+- [x] 63 Email template editor — dedicated editor on `/admin/settings/email-templates/[id]`:
+  visual block list (heading, paragraph, detail row, button) with reorder/remove/add,
+  variable chips (`{{customerName}}` etc.), EN/FA tabs with RTL preview,
+  desktop/mobile device preview and a simulated send-test; edits persist in
+  this browser
 - [x] 64 Review moderation queue — approve/hide queue with KPIs, sentiment
   column, operator reply dialog (with templates) and a per-review feature
   toggle; edits persist in the browser overlay (`karvan:admin-reviews`)
