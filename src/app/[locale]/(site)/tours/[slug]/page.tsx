@@ -9,6 +9,7 @@ import { TourCard } from "@/components/site/tour-card";
 import { TourGallery } from "@/components/site/tour-gallery";
 import { SectionNav } from "@/components/site/section-nav";
 import { ItineraryPanel } from "@/components/site/itinerary-panel";
+import { RecentlyViewedRail, RecordTourView } from "@/components/site/recently-viewed-rail";
 import { Badge } from "@/components/ui/badge";
 import { api } from "@/lib/api/client";
 import { getDatabase } from "@/lib/mock/db";
@@ -67,6 +68,20 @@ export default async function TourDetailPage({
 
   return (
     <>
+      <RecordTourView
+        entry={{
+          id: tour.id,
+          slug: tour.slug,
+          title: tour.title,
+          href: `/tours/${tour.slug}`,
+          image: tour.images[0],
+          durationDays: tour.durationDays,
+          ratingAvg: tour.ratingAvg,
+          ratingCount: tour.ratingCount,
+          basePriceCents: tour.basePriceCents,
+          discountPercent: tour.discountPercent,
+        }}
+      />
       {/* Gallery: 1 large + 3 small, with a fullscreen lightbox (brief §8.3) */}
       <section className="mx-auto w-full max-w-[1320px] px-4 pt-6 sm:px-6">
         <TourGallery
@@ -362,6 +377,7 @@ export default async function TourDetailPage({
         </div>
         <p className="mt-2 text-xs text-muted-foreground">{td("climateNote")}</p>
       </section>
+      <RecentlyViewedRail locale={locale} />
     </>
   );
 }

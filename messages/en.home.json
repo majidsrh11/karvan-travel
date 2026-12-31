@@ -95,6 +95,11 @@
         "lastMinute": "Last minute"
       }
     },
+    "recent": {
+      "overline": "Your history",
+      "title": "Recently viewed",
+      "clear": "Clear history"
+    },
     "why": {
       "overline": "Why Karvan",
       "title": "Travel that is planned, not improvised",

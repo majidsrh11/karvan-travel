@@ -215,13 +215,13 @@ the brief and say what is missing.
 - [x] 15 Night app band with device frame
 - [x] 16 Six-part rich footer
 - [x] 17 Locale & currency popover
-- `[~]` 18 Recently-viewed rail — recent items live in the command palette; no
-  rail on pages
+- [x] 18 Recently-viewed rail (home, tours listing, tour detail + palette
+  section)
 - [x] 19 Grouped actionable notifications
 - `[~]` 20 Theme customizer with 6 presets — 6 presets plus light/dark/system;
   no font, radius or density controls
-- `[~]` 21 Faceted filters with histogram — facets, price range and mobile sheet
-  with live count; no price histogram or saved searches
+- `[~]` 21 Faceted filters with histogram — facets, price range, price histogram
+  and mobile sheet with live count; no saved searches
 - [x] 22 Sort + Grid/List/Map control
 - [x] 23 Infinite scroll + Load more
 - [x] 24 Gallery + lightbox
@@ -260,14 +260,14 @@ the brief and say what is missing.
 - [x] 56 Tour overview analytics
 - [x] 57 Promotions with coupon builder
 - [x] 58 Ledger + refunds + payouts
-- `[~]` 59 Invoice builder with A4 preview — invoice create form and detail view;
-  no live A4 preview
+- `[~]` 59 Invoice builder with A4 preview — live A4 preview in the builder and
+  the detail view; no PDF download, send or mark-paid actions yet
 - [x] 60 General + Branding + Localization + Booking rules
 - [x] 61 Team with invites
 - [x] 62 Roles & permissions matrix
 - `[~]` 63 Email template editor — the template page shows the settings editor;
   no visual block editor or device preview
-- `[~]` 64 Review moderation queue — approve/hide queue with KPIs; no sentiment
-  column or replies
+- `[~]` 64 Review moderation queue — approve/hide queue with KPIs and a
+  sentiment column; no replies or feature toggle
 - [x] 65 Demo Navigator + `/design-system` + `docs/`
 - [x] 66 No floating "Buy Now"

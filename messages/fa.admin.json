@@ -1087,8 +1087,14 @@
         "columns": {
           "review": "نظر",
           "rating": "امتیاز",
+          "sentiment": "احساسات",
           "status": "وضعیت",
           "actions": "عملیات"
+        },
+        "sentiment": {
+          "positive": "مثبت",
+          "neutral": "بیطرف",
+          "negative": "منفی"
         },
         "actions": {
           "approve": "تأیید",
@@ -1877,6 +1883,22 @@
         "status": "وضعیت",
         "create": "ایجاد فاکتور",
         "creating": "در حال ایجاد..."
+      },
+      "preview": {
+        "title": "پیش‌نمایش A4 فاکتور",
+        "invoice": "فاکتور",
+        "number": "شمارهٔ فاکتور",
+        "issued": "تاریخ صدور",
+        "due": "سررسید",
+        "status": "وضعیت",
+        "billTo": "به نام",
+        "description": "شرح",
+        "amount": "مبلغ",
+        "service": "خدمات سفر",
+        "total": "مبلغ قابل پرداخت",
+        "draft": "پیش‌نویس",
+        "noCustomer": "مشتری انتخاب نشده",
+        "footer": "از اینکه با کاروان سفر کردید سپاسگزاریم."
       }
     }
   }

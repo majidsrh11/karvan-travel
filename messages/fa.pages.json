@@ -16,6 +16,8 @@
       "upTo": "تا",
       "any": "هر مقدار",
       "signatureOnly": "فقط تورهای ویژه",
+      "histogram": "پراکندگی قیمت (روی هر ستون بزنید تا سقف را ببندد)",
+      "histogramBar": "{from} تا {to}: {count} تور",
       "clear": "پاک کردن فیلترها"
     },
     "duration": {

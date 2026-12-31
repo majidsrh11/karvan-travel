@@ -34,7 +34,12 @@ export function ReviewsListView() {
   const needle = debounced.trim().toLowerCase();
   const rows = data
     ? data.rows.filter((r) =>
-        !needle ? true : [r.title, r.body, r.customerName, r.tourTitle, r.status].join(" ").toLowerCase().includes(needle),
+        !needle
+          ? true
+          : [r.title, r.body, r.customerName, r.tourTitle, r.status, r.sentiment]
+              .join(" ")
+              .toLowerCase()
+              .includes(needle),
       )
     : [];
 
@@ -61,6 +66,24 @@ export function ReviewsListView() {
       ),
     },
     { key: "rating", header: t("columns.rating"), align: "end", sortValue: (r) => r.rating, render: (r) => <span className="tabular">{r.rating.toFixed(1)}</span> },
+    {
+      key: "sentiment",
+      header: t("columns.sentiment"),
+      sortValue: (r) => r.sentiment,
+      render: (r) => (
+        <span
+          className={
+            r.sentiment === "positive"
+              ? "inline-flex rounded-full bg-success/15 px-2 py-0.5 font-sans text-[11px] font-semibold text-success"
+              : r.sentiment === "negative"
+                ? "inline-flex rounded-full bg-destructive/15 px-2 py-0.5 font-sans text-[11px] font-semibold text-destructive"
+                : "inline-flex rounded-full bg-muted px-2 py-0.5 font-sans text-[11px] font-semibold text-muted-foreground"
+          }
+        >
+          {t(`sentiment.${r.sentiment}` as never)}
+        </span>
+      ),
+    },
     { key: "status", header: t("columns.status"), sortValue: (r) => r.status, render: (r) => <span className="text-xs capitalize">{r.status}</span> },
     {
       key: "actions",

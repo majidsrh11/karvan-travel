@@ -1087,8 +1087,14 @@
         "columns": {
           "review": "Review",
           "rating": "Rating",
+          "sentiment": "Sentiment",
           "status": "Status",
           "actions": "Actions"
+        },
+        "sentiment": {
+          "positive": "Positive",
+          "neutral": "Neutral",
+          "negative": "Negative"
         },
         "actions": {
           "approve": "Approve",
@@ -1877,6 +1883,22 @@
         "status": "Status",
         "create": "Create invoice",
         "creating": "Creating..."
+      },
+      "preview": {
+        "title": "Invoice A4 preview",
+        "invoice": "Invoice",
+        "number": "Invoice no.",
+        "issued": "Issued",
+        "due": "Due",
+        "status": "Status",
+        "billTo": "Bill to",
+        "description": "Description",
+        "amount": "Amount",
+        "service": "Travel services",
+        "total": "Total due",
+        "draft": "DRAFT",
+        "noCustomer": "Customer not selected",
+        "footer": "Thank you for travelling with Karvan."
       }
     }
   }

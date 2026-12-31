@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/site/page-hero";
 import { TourFilters, TourToolbar, type FilterState } from "@/components/site/tour-filters";
 import { TourResults } from "@/components/site/tour-results";
+import { RecentlyViewedRail } from "@/components/site/recently-viewed-rail";
 import { api } from "@/lib/api/client";
 
 export async function generateMetadata({
@@ -90,7 +91,11 @@ export default async function ToursPage({
 
       <div className="mx-auto w-full max-w-[1320px] px-4 pb-20 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
-          <TourFilters initial={filters} total={page.total} />
+          <TourFilters
+            initial={filters}
+            total={page.total}
+            prices={page.items.map((tour) => tour.basePriceCents)}
+          />
 
           <div>
             <TourToolbar initial={filters} total={page.total} />
@@ -103,6 +108,7 @@ export default async function ToursPage({
           </div>
         </div>
       </div>
+      <RecentlyViewedRail locale={locale} />
     </>
   );
 }

@@ -842,6 +842,7 @@ export interface AdminLeadDetail {
 }
 
 export type AdminReviewStatus = "pending" | "published" | "hidden";
+export type AdminReviewSentiment = "positive" | "neutral" | "negative";
 export interface AdminReviewRow {
   id: string;
   tourId: string;
@@ -851,6 +852,7 @@ export interface AdminReviewRow {
   title: string;
   body: string;
   status: AdminReviewStatus;
+  sentiment: AdminReviewSentiment;
   createdAt: string;
 }
 export interface AdminReviewList {

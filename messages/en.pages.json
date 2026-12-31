@@ -16,6 +16,8 @@
       "upTo": "Up to",
       "any": "any",
       "signatureOnly": "Signature tours only",
+      "histogram": "Price distribution (click a bar to set the cap)",
+      "histogramBar": "{from} to {to}: {count} tours",
       "clear": "Clear all filters"
     },
     "duration": {

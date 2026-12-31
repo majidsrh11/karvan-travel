@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { api } from "@/lib/api/client";
 import type { AdminCustomerList } from "@/lib/schemas/admin";
 import { ErrorPanel, LoadingPanel, PageHeader, Panel, useAdminQuery } from "../ui";
+import { InvoiceA4Preview } from "./invoice-a4-preview";
 
 const subscribeNoop = () => () => {};
 const getClientSnapshot = () => true;
@@ -63,6 +64,7 @@ export function InvoiceNewView() {
           <ArrowLeft className="size-3.5" aria-hidden="true" /> {t("actions.back")}
         </button>
       } />
+      <div className="grid items-start gap-4 lg:grid-cols-2">
       <Panel bodyClassName="flex flex-col gap-3">
         <form onSubmit={submit} className="flex flex-col gap-3">
           <label className="flex flex-col gap-1">
@@ -95,6 +97,14 @@ export function InvoiceNewView() {
           </button>
         </form>
       </Panel>
+      <InvoiceA4Preview
+        customerName={customers.find((customer) => customer.id === customerId)?.name}
+        amountCents={Number.isFinite(Number(amount)) && Number(amount) > 0 ? Math.round(Number(amount) * 100) : undefined}
+        dueDate={dueDate || undefined}
+        issuedDate={new Date().toISOString().slice(0, 10)}
+        status={status}
+      />
+      </div>
     </>
   );
 }

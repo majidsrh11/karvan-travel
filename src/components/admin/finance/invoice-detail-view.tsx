@@ -8,6 +8,7 @@ import { api } from "@/lib/api/client";
 import { formatPrice } from "@/lib/format";
 import type { AdminInvoiceDetail } from "@/lib/schemas/admin";
 import { EmptyState, ErrorPanel, LoadingPanel, PageHeader, Panel, useAdminQuery } from "../ui";
+import { InvoiceA4Preview } from "./invoice-a4-preview";
 
 const subscribeNoop = () => () => {};
 const getClientSnapshot = () => true;
@@ -45,6 +46,16 @@ export function InvoiceDetailView({ id }: { id: string }) {
         <p className="font-sans text-xs text-muted-foreground">{t("detail.due")}: {inv.dueDate.slice(0, 10)}</p>
         <p className="font-sans text-xs text-muted-foreground">{t("detail.issued")}: {inv.issuedAt.slice(0, 10)}</p>
       </Panel>
+      <div className="mb-4">
+        <InvoiceA4Preview
+          number={inv.number}
+          customerName={data.customer ? `${data.customer.firstName} ${data.customer.lastName}` : undefined}
+          amountCents={inv.amountCents}
+          dueDate={inv.dueDate}
+          issuedDate={inv.issuedAt}
+          status={inv.status}
+        />
+      </div>
       <Panel className="mb-4" title={t("detail.customer")} bodyClassName="flex flex-col gap-2">
         {data.customer ? (
           <>

@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { formatPrice } from "@/lib/format";
 
 export interface FilterState {
   destinationId?: string;
@@ -43,19 +44,37 @@ const SORTS = ["recommended", "price-asc", "price-desc", "rating", "duration"] a
  * view is shareable and the back button works; this component only writes to
  * the query string and lets the server page do the filtering.
  */
+/** Price histogram buckets in USD cents; the last bucket closes at 600000 like the slider. */
+const PRICE_EDGES = [50000, 100000, 150000, 200000, 300000, 400000, 500000, 600000];
+
 export function TourFilters({
   initial,
   total,
+  prices,
   className,
 }: {
   initial: FilterState;
   total: number;
+  prices: number[];
   className?: string;
 }) {
   const t = useTranslations("tours");
+  const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
+
+  const histogram = React.useMemo(() => {
+    const buckets = PRICE_EDGES.slice(0, -1).map((low, index) => {
+      const high = PRICE_EDGES[index + 1];
+      const last = index === PRICE_EDGES.length - 2;
+      const count = prices.filter((price) =>
+        last ? price >= low && price <= high : price >= low && price < high,
+      ).length;
+      return { low, high, count };
+    });
+    return { buckets, max: Math.max(1, ...buckets.map((bucket) => bucket.count)) };
+  }, [prices]);
 
   function apply(patch: Partial<FilterState>) {
     const next = { ...initial, ...patch };
@@ -187,6 +206,49 @@ export function TourFilters({
           className="mt-2 w-full accent-[var(--primary)]"
           aria-label={t("filters.price")}
         />
+        <div className="mt-3">
+          <p className="font-sans text-[11px] text-muted-foreground">{t("filters.histogram")}</p>
+          <div className="mt-2 flex h-14 items-end gap-1">
+            {histogram.buckets.map((bucket) => {
+              const active = initial.maxPrice === bucket.high;
+              const percent = Math.round((bucket.count / histogram.max) * 100);
+              return (
+                <button
+                  key={bucket.low}
+                  type="button"
+                  aria-pressed={active}
+                  aria-label={t("filters.histogramBar", {
+                    from: formatPrice(bucket.low, { locale, currency: "USD" }),
+                    to: formatPrice(bucket.high, { locale, currency: "USD" }),
+                    count: bucket.count,
+                  })}
+                  title={`${formatPrice(bucket.low, { locale, currency: "USD" })}–${formatPrice(
+                    bucket.high,
+                    { locale, currency: "USD" },
+                  )}: ${bucket.count}`}
+                  onClick={() =>
+                    apply({ maxPrice: bucket.high >= 600000 ? undefined : bucket.high })
+                  }
+                  className="group flex h-full flex-1 items-end rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+                >
+                  <span
+                    style={{ height: `${Math.max(percent, 4)}%` }}
+                    className={cn(
+                      "block w-full rounded-t-sm transition-colors",
+                      active
+                        ? "bg-primary"
+                        : "bg-primary/35 group-hover:bg-primary/60",
+                    )}
+                  />
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-1 flex justify-between font-sans text-[10px] text-muted-foreground tabular">
+            <span>{formatPrice(PRICE_EDGES[0], { locale, currency: "USD" })}</span>
+            <span>{formatPrice(PRICE_EDGES[PRICE_EDGES.length - 1], { locale, currency: "USD" })}</span>
+          </div>
+        </div>
       </fieldset>
 
       <label className="flex items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border px-3 py-2 font-sans text-sm">

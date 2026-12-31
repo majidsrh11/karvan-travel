@@ -11,6 +11,7 @@ import {
 } from "@/components/home/bottom-sections";
 import { DealsBento } from "@/components/site/deals-bento";
 import { TourRail } from "@/components/site/tour-rail";
+import { RecentlyViewedRail } from "@/components/site/recently-viewed-rail";
 import { ReviewWall } from "@/components/site/review-wall";
 import { FaqSearch } from "@/components/site/faq-search";
 import { Link } from "@/i18n/navigation";
@@ -121,6 +122,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           },
         }}
       />
+
+      <RecentlyViewedRail locale={locale} />
 
       <WhySection locale={locale} />
       <HowSection locale={locale} />

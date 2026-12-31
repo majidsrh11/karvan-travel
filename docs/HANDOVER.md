@@ -9,8 +9,9 @@ build: typecheck 0, lint 0, 133 tests, build 0 with 0 `MISSING_MESSAGE`,
 links 121/121, a11y 130/130, screens 332/332, motion 121/121 + key pages 9/9,
 states 81/81. `qa:perf` measures the performance budgets and the mobile
 profile misses them (D-034, `docs/PERFORMANCE.md`). Remaining gaps stay listed
-in `PLAN.md` as `[~]` / `[ ]`: mobile performance budgets (D-034) and the full
-contact-sheet review of the 267 images. All 267 image slots are filled
+in `PLAN.md` as `[~]` / `[ ]`: mobile performance budgets (D-034), the full
+contact-sheet review of the 267 images and 10 partly built upgrade-matrix rows
+(list in "Upgrade matrix round 1" below). All 267 image slots are filled
 (Pixabay, 2026-12-31); the MapLibre basemap, branded itinerary PDF and real QR
 are closed (D-037).
 Update this file at the end of every phase.
@@ -165,6 +166,56 @@ short form here):
   13, 18, 20, 21, 29, 59, 63, 64 are `[~]` with the gap stated); stale gap lines
   about empty image slots and open MapLibre/PDF/QR corrected.
 - **Docs commits**: `2e79963` (DRAFT-QUEUE), `2ed93b9` (PERFORMANCE.md).
+
+## Upgrade matrix round 1 — 2026-12-31 (later)
+
+First pass on the `[~]` rows of the upgrade matrix in `PLAN.md`. Typecheck 0;
+`eslint` clean on the changed files. The UI was not opened in a browser — check
+it by eye. Not committed yet at the time of writing (the same turn commits it).
+
+**Done in this round:**
+- **Row 18 — Recently viewed rail (`[x]`)**: `recently-viewed-store.ts` now also
+  keeps image, days, rating, price and discount; new
+  `src/components/site/recently-viewed-rail.tsx` with `RecordTourView` (writes on
+  the tour detail page) and `RecentlyViewedRail` (home after the TourRail, tours
+  listing below the grid, tour detail). Hides itself when history is empty; uses
+  `useSyncExternalStore` to avoid a hydration mismatch with localStorage.
+- **Row 21 — price histogram (still `[~]`)**: 7-bucket histogram above the price
+  slider in `tour-filters.tsx`; clicking a bar sets that cap; `tours/page.tsx`
+  passes the tour prices. Still missing: saved searches.
+- **Row 59 — invoice A4 preview (still `[~]`)**: new
+  `src/components/admin/finance/invoice-a4-preview.tsx` (A4 sheet, own light
+  colours in both themes). Live in `/admin/invoices/new`, static in
+  `/admin/invoices/[id]`. Still missing: PDF download, send, mark paid.
+- **Row 64 — review sentiment (still `[~]`)**: `AdminReviewRow.sentiment`
+  (`positive` ≥4, `neutral` 3, `negative` ≤2) from `listAdminReviews`; new
+  "Sentiment" column with coloured badges in `/admin/reviews`; search includes it.
+  Still missing: replies and the feature toggle.
+- Messages added in `en/fa.home.json` (`homeSections.recent`), `en/fa.pages.json`
+  (`tours.filters.histogram*`) and `en/fa.admin.json` (`invoices.preview`,
+  `ops.reviews.columns.sentiment`, `ops.reviews.sentiment`).
+
+**What is left after this round (pick up here next session):**
+1. Matrix `[~]` rows, smallest first:
+   - 12 coupon: confetti on copy + terms tooltip (small).
+   - 64 review queue: operator replies + publish feature toggle (small).
+   - 21 filters: saved searches (small–medium).
+   - 13 review wall: video reviews (medium: data + player).
+   - 20 theme customizer: font, radius and density controls (medium).
+   - 29 tour detail reviews: category scores + AI summary (medium).
+   - 59 invoice: PDF (reuse `@react-pdf/renderer` pattern from the itinerary),
+     send and mark-paid actions (medium).
+   - 8 region tabs synced to globe/map (medium).
+   - 63 email template editor: visual block editor, variables, EN/FA, device
+     preview, send test (large).
+   - 6 3D globe in the destination explorer (large; needs a 3D approach or a
+     CSS/SVG globe to stay inside the JS budget).
+2. Perf Phase 3 (replace `next/image`, inline hot lucide icons, smaller hero) to
+   bring mobile LCP under 2.0 s (D-034, `docs/PERFORMANCE.md`).
+3. User eye review of the 8 image contact sheets (`.cache/contact-sheets/`).
+4. UpFork: send Batch 4 (`L-017` first) and Batch 5 when the daily cap resets
+   (`docs/lessons/DRAFT-QUEUE.md`).
+5. Minor: voucher/invoice branded PDFs; unused `sonner` + `toast-provider.tsx`.
 
 ## Phase 8 follow-up — 2026-12-30
 

@@ -9,6 +9,13 @@ export interface RecentlyViewedEntry {
   title: { en: string; fa: string };
   href: string;
   viewedAt: number;
+  /** Card extras for the rail; older saved entries may not have them. */
+  image?: string;
+  durationDays?: number;
+  ratingAvg?: number;
+  ratingCount?: number;
+  basePriceCents?: number;
+  discountPercent?: number;
 }
 
 interface RecentlyViewedState {
@@ -20,8 +27,8 @@ interface RecentlyViewedState {
 const MAX_ITEMS = 12;
 
 /**
- * Recently viewed rail + command-palette section (brief §7.6). Newest first,
- * de-duplicated by id, capped so localStorage stays small.
+ * Recently viewed rail + command-palette section (brief §7.6 and §12 row 18).
+ * Newest first, de-duplicated by id, capped so localStorage stays small.
  */
 export const useRecentlyViewedStore = create<RecentlyViewedState>()(
   persist(
