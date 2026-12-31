@@ -1294,3 +1294,21 @@ verifiable and free of guesses.
 - **Fix:** added a finite keyframe in `src/styles/globals.css` (`--animate-hold-pulse: hold-pulse 0.9s var(--ease-karvan) 1`, opacity + scale, one iteration) and used `animate-hold-pulse motion-reduce:animate-none` on the dot with `key={secondsLeft}` so the 0.9s pulse restarts on each countdown tick — a heartbeat with no infinite animation. `scripts/qa/motion.ts` is strict again: the normal pass measures `maxDuration` (animation + transition) and fails when it exceeds 1.0s **or** when `infinite` is non-empty; the `networkidle` wait stays because the loading skeletons' pulse is transient.
 - **Evidence:** `pnpm typecheck` 0, `pnpm lint` 0 errors, `pnpm build` 0 (0 `MISSING_MESSAGE`); `QA_BASE=http://localhost:3005 pnpm qa:motion` → `motion reduced: 121/121 clean`, `motion normal (key pages): 9/9 under 1.0s with no infinite animation`, `/checkout longest=0.90s infinite=0`, exit 0.
 - **Scope:** `scripts/qa/motion.ts`, `src/components/checkout/hold-timer.tsx`, `src/styles/globals.css`; any steady-state indicator that uses `animate-pulse` or another infinite utility.
+
+### L-081 · Pixabay API key is shown inline on its docs page after login; Unsplash sign-up is blocked from Iran
+- **Kind:** not-in-docs
+- **Assumed:** Unsplash or Pexels keys were the only practical way to fill the remaining 235 image slots.
+- **Happened:** Unsplash did not allow sign-up from the user's network (Iran); Pexels says "New API key issuance is currently paused and cannot be requested"; the keyless Openverse/Wikimedia providers filled under 20% and were throttled.
+- **Why:** geo blocking and provider policy; Pixabay shows the personal key in the `key (required)` row of https://pixabay.com/api/docs/ once logged in, with a limit of 100 requests per 60 seconds.
+- **Fix:** added `fromPixabay` in `scripts/images/fetch.ts` (env `PIXABAY_API_KEY`) with `pixabayThrottle()` keeping 700 ms between requests; the key goes in `.env.local` (git-ignored) and is never printed.
+- **Evidence:** `IMAGES_SLOTS=dest-bali-1 pnpm images:fetch` → `OK dest-bali-1 · pixabay · Pixabay Content License`; full run filled 233 + 2 retries → `pnpm images:build` wrote 267 images; `pnpm images:sheets` wrote 8 contact sheets; `docs/CREDITS.md` has 267 credits.
+- **Scope:** `scripts/images/fetch.ts`, `.env.local`, `.env.example`, `scripts/images/credits.ts`.
+
+### L-082 · The quality gate rejects any title containing "map", so a query with "map" can never match
+- **Kind:** my-mistake
+- **Assumed:** the `system-maintenance` query "compass map on wooden table" would return a compass photo whose tags pass the gate.
+- **Happened:** every candidate printed `skip system-maintenance: looks like a file name or a graphic`; the slot stayed MISSING after both queries.
+- **Why:** `REJECT_TITLE` in `scripts/images/quality.ts` includes `/\b(logo|watermark|screenshot|scan|poster|cover art|map|diagram|chart)\b/i`. Matching Pixabay tags contain "map", so the relevance rule (need a query keyword in the tags) and the reject rule contradicted each other.
+- **Fix:** changed the manifest query to "compass on wooden table" with fallbacks "old compass travel" and "compass navigation"; reran the slot.
+- **Evidence:** `IMAGES_SLOTS=system-maintenance pnpm images:fetch` → `OK system-maintenance · pixabay · Pixabay Content License`; lock file has 267 entries.
+- **Scope:** `scripts/images/manifest.ts`, `scripts/images/quality.ts`; any slot query that uses a rejected word.

@@ -16,10 +16,10 @@ pnpm images:all      # all three
   seeded database so ids always match what components ask for: destination
   galleries, tour galleries, stays, extras, journal covers, auth screens,
   system pages and about. Currently **267 slots**.
-- **Providers**, in order: **Openverse** (commercial + modification allowed,
-  no key) then **Wikimedia Commons** (CC0 / PD / CC BY / CC BY-SA, no key).
-  The Unsplash and Pexels adapters are described in `docs/DECISIONS.md` (D-004)
-  but disabled — no keys on this machine.
+- **Providers**, in order: **Unsplash**, **Pexels**, **Pixabay** (keys in
+  `.env.local`: `UNSPLASH_ACCESS_KEY`, `PEXELS_API_KEY`, `PIXABAY_API_KEY`),
+  then **Openverse** and **Wikimedia Commons** (no key). Pixabay requests are
+  throttled to one every 700 ms (limit is 100/min).
 - **Raw downloads** go to `.cache/images-raw/` (git-ignored). The chosen
   candidate per slot, with licence and attribution, is written to
   `scripts/images/images.lock.json`. Re-running only fills gaps.
@@ -51,42 +51,30 @@ are HTML you can open rather than a table of dimensions.
 
 ## What is actually in the repo now
 
-**Status after Phase 8: still partially populated — documented, not hidden.**
+**Status: fully populated — 267 of 267 slots.**
 
-- **32 of 267 slots** have files (`public/images/<slot>.avif` + `.webp`),
-  metadata in `src/lib/mock/image-meta.json`, and rows in `docs/CREDITS.md`.
-  Filled: the 6 home heroes (`hero-1` … `hero-6`), the Kyoto and Tokyo
-  destinations galleries, Bali, Ha Long Bay, Maldives, Jaipur and Kerala,
-  plus `dest-santorini-1` from the Phase 8 retry (32 credits total).
-- The remaining **235 slots** are declared in the manifest but have **no
-  file**. A full sequential retry on 2026-12-30 filled only 1 of the 236
-  missing slots (the keyless providers' results mostly fail the quality gate:
-  too small or file-name titles), and 4 parallel requests were throttled to
-  0 fills — so the fill still needs Unsplash/Pexels keys. They are listed in the contact sheets as `MISSING` with a red
-  outline, and components render the branded placeholder (D-011, D-019).
-- Why Phase 8 did not fill them (D-032):
-  1. the keyless providers take roughly 6 images in 4 minutes on this network,
-     so a full fill is a multi-hour network job;
-  2. Openverse's coverage of mood phrases is poor; queries must be concrete
-     place names (L-013);
-  3. Wikimedia's search API was throttling during the Phase 2 run.
+- Every slot has `public/images/<slot>.avif` + `.webp`, a row in
+  `src/lib/mock/image-meta.json`, and a credit in `docs/CREDITS.md`.
+- Filled on 2026-12-31 through the **Pixabay** API (key in `.env.local`,
+  git-ignored). The 32 slots from Phase 2/8 were kept; the remaining 235 were
+  fetched in one run and `system-maintenance` after its query was fixed
+  (L-082).
 - The QA screenshot set in `.cache/qa/` and `marketing/screenshots/` was taken
-  with these placeholders in place — the state is visible, not concealed.
+  before this fill and still shows some branded placeholders.
+- Contact sheets may contain a few wrong photos: the quality gate proves
+  relevance, not good composition (L-081). Review `.cache/contact-sheets/`
+  before publishing.
 
-Do not report the template as fully photographed while slots are missing; the
-`MISSING` markers in the contact sheets and this count are the honest inventory.
-To finish the fill: add `UNSPLASH_ACCESS_KEY` or `PEXELS_API_KEY` to
-`.env.local`, re-probe Wikimedia, then run `pnpm images:all` and open every sheet.
-
-## Notes for the remaining fill
+## Notes for future refills
 
 1. **Queries must be concrete place names.** "Isfahan Naqsh-e Jahan Square",
    "Kyoto Fushimi Inari torii", "Santorini Oia caldera" work; mood phrases do
    not. The hero queries were rewritten this way in Phase 2.
 2. **Hero minimum is 2000px.** A 2400px minimum rejected every usable Petra
    candidate in this phase.
-3. **Re-probe Wikimedia later**; if it still throttles, add an Unsplash or
-   Pexels key to `.env.local` and enable those adapters.
+3. **Queries must not include words the gate rejects** (`map`, `logo`,
+   `chart`, `diagram`, `screenshot`): matching photos would be rejected too.
+   Use a related noun instead (L-082).
 4. **Check dominant colour** in `image-meta.json` as a smell test: a
    destination "cover" with `#e8e8e8` (near-white) or `#080818` (near-black)
    is probably a graphic or a night shot, not a landmark.

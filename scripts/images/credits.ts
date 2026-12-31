@@ -36,13 +36,10 @@ downloaded into the repository from a provider that allows commercial use and
 modification, and is credited here as its licence requires. Generated from
 \`scripts/images/images.lock.json\` — do not edit by hand.
 
-Providers: **Openverse** (aggregator) then **Wikimedia Commons**. The Unsplash
-and Pexels adapters exist in code but were disabled in this build for lack of
-API keys (\`docs/DECISIONS.md\`, D-004).
+Providers tried in order: **Unsplash**, **Pexels**, **Pixabay**, **Openverse**, **Wikimedia Commons** (per brief §6.2).
 
-Populated in this build: **${lock.length} of 267 slots**. The rest are listed as
-MISSING in \`.cache/contact-sheets/\` and scheduled for Phase 8 — see
-\`docs/IMAGES.md\`.
+Populated in this build: **${lock.length} of 267 slots**. Contact sheets are in
+\`.cache/contact-sheets/\` — see \`docs/IMAGES.md\`.
 
 | Slot | Title | Author | Licence | Source | Licence text |
 |---|---|---|---|---|---|

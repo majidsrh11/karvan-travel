@@ -1,5 +1,357 @@
 [
   {
+    "id": "about-1",
+    "src": "/images/about-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQAgCdASoQAAsAA4BaJYwCdIMgglStAepXLCgA/vCtPqoFu5TXkD4dYrOS352/0/fpTvJ9Y7AD0Tstr6p9DjII1Wer5mKID/3vzdkflD024dPZkxWs+CKweyN53OJpkFeMYPi5Rbfa+/xu6I2vgx3GYqAAAA==",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "The Karvan team",
+      "fa": "تیم کاروان"
+    },
+    "credit": {
+      "author": "089photoshootings",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/people-business-meeting-1979261/"
+    }
+  },
+  {
+    "id": "about-2",
+    "src": "/images/about-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQAgCdASoQAAsAA4BaJYwCdIMgglStAepXLCgA/vCtPqoFu5TXkD4dYrOS352/0/fpTvJ9Y7AD0Tstr6p9DjII1Wer5mKID/3vzdkflD024dPZkxWs+CKweyN53OJpkFeMYPi5Rbfa+/xu6I2vgx3GYqAAAA==",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "The Karvan team",
+      "fa": "تیم کاروان"
+    },
+    "credit": {
+      "author": "089photoshootings",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/people-business-meeting-1979261/"
+    }
+  },
+  {
+    "id": "about-3",
+    "src": "/images/about-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQAgCdASoQAAsAA4BaJYwCdIMgglStAepXLCgA/vCtPqoFu5TXkD4dYrOS352/0/fpTvJ9Y7AD0Tstr6p9DjII1Wer5mKID/3vzdkflD024dPZkxWs+CKweyN53OJpkFeMYPi5Rbfa+/xu6I2vgx3GYqAAAA==",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "The Karvan team",
+      "fa": "تیم کاروان"
+    },
+    "credit": {
+      "author": "089photoshootings",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/people-business-meeting-1979261/"
+    }
+  },
+  {
+    "id": "auth-1",
+    "src": "/images/auth-1.avif",
+    "width": 980,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JQBdkBLhjq2fmiL98w/scNUTEUqAA/tF2wrw3Aiee66deBGGROTWfg7ZR2vdP0M4bMPbz3oQVKaNEGRbIsquWlInDyU5HKwmy3LaMbNyuwfeTqlhHj7ADcsH9Gl8a69tjivPUzbZwugi7oJHFJAp4eL7ldP9ajaDIEozEplDOkMVzZ6CgihE6x7QAAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Travel preparation",
+      "fa": "آماده‌سازی سفر"
+    },
+    "credit": {
+      "author": "3652586",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/smile-happy-people-fun-young-2072907/"
+    }
+  },
+  {
+    "id": "auth-2",
+    "src": "/images/auth-2.avif",
+    "width": 853,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZQC06YvCby0YMrVxi78654AAzaTcIQC01kZpoSjPQRvEVWOQddwq5Jl/ttPNPOITqjHawdiCtkS/RQ+DLFmdWaM22FWoAP6X0WJPKegocT9I5yhqJme7B9T1ZL3nLd9Ij/abqckDvzXPl5943HTnsFKHW+GNTiqdgUl4WYJQAA==",
+    "dominantColor": "#282838",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Travel preparation",
+      "fa": "آماده‌سازی سفر"
+    },
+    "credit": {
+      "author": "katyveldhorst",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/travel-luggage-airport-waiting-823299/"
+    }
+  },
+  {
+    "id": "auth-3",
+    "src": "/images/auth-3.avif",
+    "width": 853,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADQAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JQBOmUABlQ1f3FiXmVKAA/uztLhrBR7dcBTBOPlVYiD+ANHIpFJ65GNIHjohCiZ4z6HwICoCOu5f8GrmR3yXpqJXmayKIYLwFn0E2cvWncK9YbYIEpDsQ60CtW/+/dcxoNS6t6MKVwtQZ4CWfMjIDWSAAAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Travel preparation",
+      "fa": "آماده‌سازی سفر"
+    },
+    "credit": {
+      "author": "andreas160578",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/airport-board-flying-scoreboard-1890944/"
+    }
+  },
+  {
+    "id": "auth-4",
+    "src": "/images/auth-4.avif",
+    "width": 854,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYgCdMoADZgs/Lrr1YyRwPH4aSwAA/rdzxbeEB/w/9Q3z41vk7T1vyVPaG81DhanSIkLghR2gnrOezuWoVYMVTb0p0hDllBCuHaQpsKSdtcrfzFdLYDBKHQcrxaJIReYTLpftr4J+PDorotb2vRT/OouaYExG3bFu9j5w3hmQzA4No7Sq2h+WvAAAAA==",
+    "dominantColor": "#988888",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Travel preparation",
+      "fa": "آماده‌سازی سفر"
+    },
+    "credit": {
+      "author": "Pexels",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/adult-annoyed-blur-burnout-1850268/"
+    }
+  },
+  {
+    "id": "auth-5",
+    "src": "/images/auth-5.avif",
+    "width": 853,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoQABgAPu1iqU2ppaQiMAgBMB2JagABHu9oREvVnYmO9gAA/v35cjVY/dzpHHmoawKVk2Oyvs6rOFP9SpwnEw/5Ul/zoDrjOeGlHsM724FJBJI85EJ4BsaMxKsTLxAA",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Travel preparation",
+      "fa": "آماده‌سازی سفر"
+    },
+    "credit": {
+      "author": "zapCulture",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mountain-sunrise-sun-clouds-alpine-5649827/"
+    }
+  },
+  {
+    "id": "auth-6",
+    "src": "/images/auth-6.avif",
+    "width": 850,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JZwAAQx2FoABAowpK1PtQAP7ll//gr2aB/FiaA4hBK3xTlMnOg6JJZW97s9jy6e5ruvFWpKluxwdc4fKZ12zg1E1zRX4/7KEiD/dq0k5FEJN1NagAAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Travel preparation",
+      "fa": "آماده‌سازی سفر"
+    },
+    "credit": {
+      "author": "Lucent_Designs_dinoson20",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/trees-road-forest-nature-path-5928982/"
+    }
+  },
+  {
+    "id": "dest-amalfi-1",
+    "src": "/images/dest-amalfi-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQAAsAA4BaJbACdAC2O3v+wnAA/ZyhuELIdvP5AYG46qA70JPaM/fmSi+IiOQshbqC/JLJ2J0OpYsr0IQpervGuNAVH44hb+kTjbyb5rFACwXl1VWQBTmwAAA=",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Amalfi Coast, landmark",
+      "fa": "ساحل آمالفی، landmark"
+    },
+    "credit": {
+      "author": "luckysilver1",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/italy-sorrento-villa-cimbrone-228952/"
+    }
+  },
+  {
+    "id": "dest-amalfi-2",
+    "src": "/images/dest-amalfi-2.avif",
+    "width": 1280,
+    "height": 720,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkAA4BaJbACdAEVkw/m06AA+U80+afGYi+Ve1EvlqvXdQTkWti0fXeLNrNv7crYuLQ/9U00CaGzgEJXQ7BD54dFIAAA",
+    "dominantColor": "#88b8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Amalfi Coast, street",
+      "fa": "ساحل آمالفی، street"
+    },
+    "credit": {
+      "author": "monikawl999",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/italy-amalfi-coast-ravella-garden-1085237/"
+    }
+  },
+  {
+    "id": "dest-amalfi-3",
+    "src": "/images/dest-amalfi-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQAgCdASoQAAsAA4BaJbACdAC8+DgBtLhAAM4fYu3g6/Vzx5/yTt3IMbsFZJsrS4QaDgokb3/lPyb3G7y44blIEY+hL0XO04rvEpA7wz5ctzf2eB33loCB4OldO5b1t8gIUzxvqtQAAA==",
+    "dominantColor": "#f8e8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Amalfi Coast, food",
+      "fa": "ساحل آمالفی، food"
+    },
+    "credit": {
+      "author": "TheDesignLady87",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/lemon-cake-cake-dessert-lemon-8274419/"
+    }
+  },
+  {
+    "id": "dest-amalfi-4",
+    "src": "/images/dest-amalfi-4.avif",
+    "width": 1280,
+    "height": 720,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkAA4BaJbACdAEVkw/m06AA+U80+afGYi+Ve1EvlqvXdQTkWti0fXeLNrNv7crYuLQ/9U00CaGzgEJXQ7BD54dFIAAA",
+    "dominantColor": "#88b8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Amalfi Coast, nature",
+      "fa": "ساحل آمالفی، nature"
+    },
+    "credit": {
+      "author": "monikawl999",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/italy-amalfi-coast-ravella-garden-1085237/"
+    }
+  },
+  {
+    "id": "dest-amalfi-5",
+    "src": "/images/dest-amalfi-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQAAsAA4BaJbACdAEfAsYXMAYGAAD+vEjNm7DJR4QVAVG1qe8Cj3/hXWlrrz/4Amoih93szsA9XKDfuAjwu6r68pBjnljeZo6hQg9wAAA=",
+    "dominantColor": "#081808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Amalfi Coast, aerial",
+      "fa": "ساحل آمالفی، aerial"
+    },
+    "credit": {
+      "author": "Namden",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/vietnam-soil-country-terraces-9757895/"
+    }
+  },
+  {
+    "id": "dest-amalfi-cover",
+    "src": "/images/dest-amalfi-cover.avif",
+    "width": 1280,
+    "height": 830,
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwAgCdASoQAAoAA4BaJbACdDiMwSkTd34ZcvUAAP6i8MhSUKuKWvLmv+jprtXGv80TyHkQtf24w3LO2KY7SbZ46Ki1kBPzn0DrMPcIEObwDXOjHYl9IXH+piN098KnyW+RDuuH5eDRI/sV9d6gROAAAAA=",
+    "dominantColor": "#c8d8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Amalfi Coast — Lemon groves, cliffside villages and a blue that is not a colour.",
+      "fa": "ساحل آمالفی — باغ‌های لیمو، روستاهای کنار صخره و آبی‌ای که رنگ نیست."
+    },
+    "credit": {
+      "author": "user32212",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/amalfi-coast-italy-positano-2180537/"
+    }
+  },
+  {
+    "id": "dest-bali-1",
+    "src": "/images/dest-bali-1.avif",
+    "width": 1280,
+    "height": 657,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAgAA4BaJZAAAm243mXGAP6b34/UPo+Zs+oneWcdvBb2d3nHyQkG4D3Larlk0O0JlvQkXtoyqikX9QGD+m0dAAA=",
+    "dominantColor": "#e8e8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Bali, landmark",
+      "fa": "بالی، landmark"
+    },
+    "credit": {
+      "author": "Michelle-Maria",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/ubud-indonesia-temple-bali-history-277349/"
+    }
+  },
+  {
     "id": "dest-bali-2",
     "src": "/images/dest-bali-2.avif",
     "width": 1600,
@@ -41,6 +393,28 @@
       "license": "BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=26917667"
+    }
+  },
+  {
+    "id": "dest-bali-4",
+    "src": "/images/dest-bali-4.avif",
+    "width": 1280,
+    "height": 720,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAQCdASoQAAkAA4BaJQBOgBnUCHNgfAD+t5j23W6v+u0J9VQjuz6Di5jIEdOumoAc6RYMesfM0svU8ycqK42CxjStCj9qDPQEugS1V8+7w4s380tAAA==",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Bali, nature",
+      "fa": "بالی، nature"
+    },
+    "credit": {
+      "author": "NicholasDeloitteMedia",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/monkeys-primates-animals-wildlife-4550159/"
     }
   },
   {
@@ -88,6 +462,666 @@
     }
   },
   {
+    "id": "dest-banff-1",
+    "src": "/images/dest-banff-1.avif",
+    "width": 1280,
+    "height": 862,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAsAA4BaJbACdADHTMZu3o+AAP6qHIHfm+tSqyAbNGtI/2x9fg0yb4V+nmxog9aQj6Zhs7oq4x4uLY6O5tTVp4QI7a5zXVvYlvt0SRCf9vOAoIUAAA==",
+    "dominantColor": "#087898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Banff, landmark",
+      "fa": "بنف، landmark"
+    },
+    "credit": {
+      "author": "jameswheeler",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/alberta-canada-lake-mountains-2297204/"
+    }
+  },
+  {
+    "id": "dest-banff-2",
+    "src": "/images/dest-banff-2.avif",
+    "width": 1280,
+    "height": 862,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAsAA4BaJbACdADHTMZu3o+AAP6qHIHfm+tSqyAbNGtI/2x9fg0yb4V+nmxog9aQj6Zhs7oq4x4uLY6O5tTVp4QI7a5zXVvYlvt0SRCf9vOAoIUAAA==",
+    "dominantColor": "#087898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Banff, street",
+      "fa": "بنف، street"
+    },
+    "credit": {
+      "author": "jameswheeler",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/alberta-canada-lake-mountains-2297204/"
+    }
+  },
+  {
+    "id": "dest-banff-3",
+    "src": "/images/dest-banff-3.avif",
+    "width": 1280,
+    "height": 862,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAsAA4BaJbACdADHTMZu3o+AAP6qHIHfm+tSqyAbNGtI/2x9fg0yb4V+nmxog9aQj6Zhs7oq4x4uLY6O5tTVp4QI7a5zXVvYlvt0SRCf9vOAoIUAAA==",
+    "dominantColor": "#087898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Banff, food",
+      "fa": "بنف، food"
+    },
+    "credit": {
+      "author": "jameswheeler",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/alberta-canada-lake-mountains-2297204/"
+    }
+  },
+  {
+    "id": "dest-banff-4",
+    "src": "/images/dest-banff-4.avif",
+    "width": 1280,
+    "height": 862,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAsAA4BaJbACdADHTMZu3o+AAP6qHIHfm+tSqyAbNGtI/2x9fg0yb4V+nmxog9aQj6Zhs7oq4x4uLY6O5tTVp4QI7a5zXVvYlvt0SRCf9vOAoIUAAA==",
+    "dominantColor": "#087898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Banff, nature",
+      "fa": "بنف، nature"
+    },
+    "credit": {
+      "author": "jameswheeler",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/alberta-canada-lake-mountains-2297204/"
+    }
+  },
+  {
+    "id": "dest-banff-5",
+    "src": "/images/dest-banff-5.avif",
+    "width": 1280,
+    "height": 862,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAsAA4BaJbACdADHTMZu3o+AAP6qHIHfm+tSqyAbNGtI/2x9fg0yb4V+nmxog9aQj6Zhs7oq4x4uLY6O5tTVp4QI7a5zXVvYlvt0SRCf9vOAoIUAAA==",
+    "dominantColor": "#087898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Banff, aerial",
+      "fa": "بنف، aerial"
+    },
+    "credit": {
+      "author": "jameswheeler",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/alberta-canada-lake-mountains-2297204/"
+    }
+  },
+  {
+    "id": "dest-banff-cover",
+    "src": "/images/dest-banff-cover.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJbACdAERB46sS7IAAP7wGn61rK2Jg+WFilY648tGl9vm9pw7Nh3pN2b8MjSVp9MNcHSpugqfEf4HLZsUF+VrYF6IdBCYidjrHqIgAAA=",
+    "dominantColor": "#0888a8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Banff — Turquoise lakes under the Rockies, canoes at sunrise.",
+      "fa": "بنف — دریاچه‌های فیروزه‌ای زیر کوه‌های راکی، قایق‌ها در سپیده‌دم."
+    },
+    "credit": {
+      "author": "NUNZG",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/banff-banff-national-park-10349707/"
+    }
+  },
+  {
+    "id": "dest-cairo-1",
+    "src": "/images/dest-cairo-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwAgCdASoQAAsAA4BaJbACdAEPDDu9LT0SAAD+6e87gBoDNKawYPrOs3IQQBzY1y8Mvn2YvOLo9DgJY13cUbzeIWkvlGVhNz2h3FlRq25oiTWHj0JXP/GZN9hhQHRZknDuYGW8H6J0aZuwugAAAA==",
+    "dominantColor": "#180808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cairo & Giza, landmark",
+      "fa": "قاهره و جیزه، landmark"
+    },
+    "credit": {
+      "author": "derMolf",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/egypt-cairo-lamps-bazaar-lanterns-4269151/"
+    }
+  },
+  {
+    "id": "dest-cairo-2",
+    "src": "/images/dest-cairo-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwAgCdASoQAAsAA4BaJbACdAEPDDu9LT0SAAD+6e87gBoDNKawYPrOs3IQQBzY1y8Mvn2YvOLo9DgJY13cUbzeIWkvlGVhNz2h3FlRq25oiTWHj0JXP/GZN9hhQHRZknDuYGW8H6J0aZuwugAAAA==",
+    "dominantColor": "#180808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cairo & Giza, street",
+      "fa": "قاهره و جیزه، street"
+    },
+    "credit": {
+      "author": "derMolf",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/egypt-cairo-lamps-bazaar-lanterns-4269151/"
+    }
+  },
+  {
+    "id": "dest-cairo-3",
+    "src": "/images/dest-cairo-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwAgCdASoQAAsAA4BaJbACdAEPDDu9LT0SAAD+6e87gBoDNKawYPrOs3IQQBzY1y8Mvn2YvOLo9DgJY13cUbzeIWkvlGVhNz2h3FlRq25oiTWHj0JXP/GZN9hhQHRZknDuYGW8H6J0aZuwugAAAA==",
+    "dominantColor": "#180808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cairo & Giza, food",
+      "fa": "قاهره و جیزه، food"
+    },
+    "credit": {
+      "author": "derMolf",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/egypt-cairo-lamps-bazaar-lanterns-4269151/"
+    }
+  },
+  {
+    "id": "dest-cairo-4",
+    "src": "/images/dest-cairo-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwAgCdASoQAAsAA4BaJbACdAEPDDu9LT0SAAD+6e87gBoDNKawYPrOs3IQQBzY1y8Mvn2YvOLo9DgJY13cUbzeIWkvlGVhNz2h3FlRq25oiTWHj0JXP/GZN9hhQHRZknDuYGW8H6J0aZuwugAAAA==",
+    "dominantColor": "#180808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cairo & Giza, nature",
+      "fa": "قاهره و جیزه، nature"
+    },
+    "credit": {
+      "author": "derMolf",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/egypt-cairo-lamps-bazaar-lanterns-4269151/"
+    }
+  },
+  {
+    "id": "dest-cairo-5",
+    "src": "/images/dest-cairo-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwAgCdASoQAAsAA4BaJbACdAEPDDu9LT0SAAD+6e87gBoDNKawYPrOs3IQQBzY1y8Mvn2YvOLo9DgJY13cUbzeIWkvlGVhNz2h3FlRq25oiTWHj0JXP/GZN9hhQHRZknDuYGW8H6J0aZuwugAAAA==",
+    "dominantColor": "#180808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cairo & Giza, aerial",
+      "fa": "قاهره و جیزه، aerial"
+    },
+    "credit": {
+      "author": "derMolf",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/egypt-cairo-lamps-bazaar-lanterns-4269151/"
+    }
+  },
+  {
+    "id": "dest-cairo-cover",
+    "src": "/images/dest-cairo-cover.avif",
+    "width": 1280,
+    "height": 480,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAYAA4BaJaACdAECv98/TlNAAPzYXVyjsqhisa12l0FdFx8FoiDCMszn/lWoLYtNulBwkk6rcmF4KjsCddSlDs1SwxzoaAAAAA==",
+    "dominantColor": "#b8a8b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cairo & Giza — The pyramids at opening time, and a city of a hundred million behind them.",
+      "fa": "قاهره و جیزه — اهرام هنگام باز شدن، و شهری با صد میلیون نفر پشت آن‌ها."
+    },
+    "credit": {
+      "author": "TheDigitalArtist",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/pyramids-egypt-egyptian-ancient-2371501/"
+    }
+  },
+  {
+    "id": "dest-cape-town-1",
+    "src": "/images/dest-cape-town-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAsAA4BaJbACdADdZ3491X7AAP6jQ7h7HXjHTOjiRPIp544BShGauBj5N5Dm3Sp+qsdjY3lJ3yaCWdJ49/3S68oXX+VNQwKqD5m4Nj86jMaDRCZyAAAA",
+    "dominantColor": "#483838",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cape Town, landmark",
+      "fa": "کیپ‌تاون، landmark"
+    },
+    "credit": {
+      "author": "fietzfotos",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/road-coast-cliff-sunset-mountains-5904909/"
+    }
+  },
+  {
+    "id": "dest-cape-town-2",
+    "src": "/images/dest-cape-town-2.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAsAA4BaJbACdADdZ3491X7AAP6jQ7h7HXjHTOjiRPIp544BShGauBj5N5Dm3Sp+qsdjY3lJ3yaCWdJ49/3S68oXX+VNQwKqD5m4Nj86jMaDRCZyAAAA",
+    "dominantColor": "#483838",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cape Town, street",
+      "fa": "کیپ‌تاون، street"
+    },
+    "credit": {
+      "author": "fietzfotos",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/road-coast-cliff-sunset-mountains-5904909/"
+    }
+  },
+  {
+    "id": "dest-cape-town-3",
+    "src": "/images/dest-cape-town-3.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAsAA4BaJbACdADdZ3491X7AAP6jQ7h7HXjHTOjiRPIp544BShGauBj5N5Dm3Sp+qsdjY3lJ3yaCWdJ49/3S68oXX+VNQwKqD5m4Nj86jMaDRCZyAAAA",
+    "dominantColor": "#483838",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cape Town, food",
+      "fa": "کیپ‌تاون، food"
+    },
+    "credit": {
+      "author": "fietzfotos",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/road-coast-cliff-sunset-mountains-5904909/"
+    }
+  },
+  {
+    "id": "dest-cape-town-4",
+    "src": "/images/dest-cape-town-4.avif",
+    "width": 1280,
+    "height": 850,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAsAA4BaJbACdAEefV7gFdhAAP2TdQKkjWIFHEIx+eJFm74c+pBxJXtCzMALFte2N/HhLx4KI5Xxnq7wgkAA",
+    "dominantColor": "#4888d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cape Town, nature",
+      "fa": "کیپ‌تاون، nature"
+    },
+    "credit": {
+      "author": "Lloyd_De_Jongh",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/chapmans-peak-drive-hout-bay-2280447/"
+    }
+  },
+  {
+    "id": "dest-cape-town-5",
+    "src": "/images/dest-cape-town-5.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAsAA4BaJbACdADdZ3491X7AAP6jQ7h7HXjHTOjiRPIp544BShGauBj5N5Dm3Sp+qsdjY3lJ3yaCWdJ49/3S68oXX+VNQwKqD5m4Nj86jMaDRCZyAAAA",
+    "dominantColor": "#483838",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cape Town, aerial",
+      "fa": "کیپ‌تاون، aerial"
+    },
+    "credit": {
+      "author": "fietzfotos",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/road-coast-cliff-sunset-mountains-5904909/"
+    }
+  },
+  {
+    "id": "dest-cape-town-cover",
+    "src": "/images/dest-cape-town-cover.avif",
+    "width": 1280,
+    "height": 720,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAkAA4BaJZACdAEfhSoLIGAA98V/yaoC98Mo0ocdVlAIxywKUuQTTfXHdzzFOqtTwi/13qaRWxK9/ny4C6a4AAA=",
+    "dominantColor": "#6888b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cape Town — A mountain in the middle of a city and two oceans beyond.",
+      "fa": "کیپ‌تاون — کوهی در میان شهر و دو اقیانوس آن‌سوتر."
+    },
+    "credit": {
+      "author": "HPBotha",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/cape-town-table-mountain-waterfront-1562907/"
+    }
+  },
+  {
+    "id": "dest-cappadocia-1",
+    "src": "/images/dest-cappadocia-1.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAwAA4BaJZACsAEN5S40daffZAD+6DfASI0k0oRxxcOhfobOPP0gdFggIddhueeFiI3eLQAFuO/YSvmHfiJAygD2SJTtSqQIxff4b/C8wAAA",
+    "dominantColor": "#e8e8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cappadocia, landmark",
+      "fa": "کاپادوکیه، landmark"
+    },
+    "credit": {
+      "author": "Hans",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/g%C3%B6reme-open-air-museum-73676/"
+    }
+  },
+  {
+    "id": "dest-cappadocia-2",
+    "src": "/images/dest-cappadocia-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAgCdASoQAAsAA4BaJagCdAEWudUi8Mi3gQAA/sDPu6Y+itVmQd9KOzHcqZd5GnM2O6W5vIMJ41KlPlsOWc2we0p7LZ4uRu5P/vCFygAAAA==",
+    "dominantColor": "#a8b8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cappadocia, street",
+      "fa": "کاپادوکیه، street"
+    },
+    "credit": {
+      "author": "hpgruesen",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/turkey-cappadocia-rock-apartments-3112487/"
+    }
+  },
+  {
+    "id": "dest-cappadocia-3",
+    "src": "/images/dest-cappadocia-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAgCdASoQAAsAA4BaJagCdAEWudUi8Mi3gQAA/sDPu6Y+itVmQd9KOzHcqZd5GnM2O6W5vIMJ41KlPlsOWc2we0p7LZ4uRu5P/vCFygAAAA==",
+    "dominantColor": "#a8b8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cappadocia, food",
+      "fa": "کاپادوکیه، food"
+    },
+    "credit": {
+      "author": "hpgruesen",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/turkey-cappadocia-rock-apartments-3112487/"
+    }
+  },
+  {
+    "id": "dest-cappadocia-4",
+    "src": "/images/dest-cappadocia-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAgCdASoQAAsAA4BaJagCdAEWudUi8Mi3gQAA/sDPu6Y+itVmQd9KOzHcqZd5GnM2O6W5vIMJ41KlPlsOWc2we0p7LZ4uRu5P/vCFygAAAA==",
+    "dominantColor": "#a8b8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cappadocia, nature",
+      "fa": "کاپادوکیه، nature"
+    },
+    "credit": {
+      "author": "hpgruesen",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/turkey-cappadocia-rock-apartments-3112487/"
+    }
+  },
+  {
+    "id": "dest-cappadocia-5",
+    "src": "/images/dest-cappadocia-5.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAwAA4BaJYgC7AYvC3iBD2AA26jQTtP24YlaTkNxRc9WmlXjksAnO3xiu0acfGxKIXwOHVUh/xOjfuWc38V1qAzRqU0xxabeJ2siQAA=",
+    "dominantColor": "#989878",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cappadocia, aerial",
+      "fa": "کاپادوکیه، aerial"
+    },
+    "credit": {
+      "author": "LoggaWiggler",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/g%C3%B6reme-cliff-dwellings-64533/"
+    }
+  },
+  {
+    "id": "dest-cappadocia-cover",
+    "src": "/images/dest-cappadocia-cover.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAsAA4BaJbACdAEO9WlGXRwAAP7hn8yWSFs6elrdwkRkdloP03ERAzYHsJylvveYvz606RKvUeWNdUMmEoyGlBfKSdvFC+caDUXwAAA=",
+    "dominantColor": "#d8c8a8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Cappadocia — Balloons over volcanic valleys at first light.",
+      "fa": "کاپادوکیه — بالن‌ها بر فراز دره‌های آتشفشانی در نخستین نور."
+    },
+    "credit": {
+      "author": "flaviospugna",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/turkey-fairy-chimneys-5201498/"
+    }
+  },
+  {
+    "id": "dest-dubai-1",
+    "src": "/images/dest-dubai-1.avif",
+    "width": 1280,
+    "height": 852,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAsAA4BaJbACdAD2Hb5V5BgAAP7obI5PbMbxToo4Vztsnckovr5TIGPD0aRFfCJiWvTjLv7cszTP611/xpQnKKrEcx6dDT8+bjMv36aNaeV0oxEAZVlDl+qAAA==",
+    "dominantColor": "#f8e8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Dubai, landmark",
+      "fa": "دبی، landmark"
+    },
+    "credit": {
+      "author": "Olgaozik",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/downtown-dubai-uae-tourism-city-4045035/"
+    }
+  },
+  {
+    "id": "dest-dubai-2",
+    "src": "/images/dest-dubai-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAsAA4BaJZgAAuUwH6VgAP73gJEynY7NvfhxQMYSIavXjiuo3Hp/chrbI0gzCykyKJ//X5vP3ZAAAAA=",
+    "dominantColor": "#080818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Dubai, street",
+      "fa": "دبی، street"
+    },
+    "credit": {
+      "author": "analogicus",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/ferris-wheel-landscape-dubai-u-a-e-4792152/"
+    }
+  },
+  {
+    "id": "dest-dubai-3",
+    "src": "/images/dest-dubai-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAsAA4BaJZgAAuUwH6VgAP73gJEynY7NvfhxQMYSIavXjiuo3Hp/chrbI0gzCykyKJ//X5vP3ZAAAAA=",
+    "dominantColor": "#080818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Dubai, food",
+      "fa": "دبی، food"
+    },
+    "credit": {
+      "author": "analogicus",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/ferris-wheel-landscape-dubai-u-a-e-4792152/"
+    }
+  },
+  {
+    "id": "dest-dubai-4",
+    "src": "/images/dest-dubai-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAsAA4BaJZgAAuUwH6VgAP73gJEynY7NvfhxQMYSIavXjiuo3Hp/chrbI0gzCykyKJ//X5vP3ZAAAAA=",
+    "dominantColor": "#080818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Dubai, nature",
+      "fa": "دبی، nature"
+    },
+    "credit": {
+      "author": "analogicus",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/ferris-wheel-landscape-dubai-u-a-e-4792152/"
+    }
+  },
+  {
+    "id": "dest-dubai-5",
+    "src": "/images/dest-dubai-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAgCdASoQAAsAA4BaJQBOgkv4fAOFOToAAP7MEmi86XkmMTLt0IrEjdXBxh9tkH0V25llQQTRqxa0AAA=",
+    "dominantColor": "#485868",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Dubai, aerial",
+      "fa": "دبی، aerial"
+    },
+    "credit": {
+      "author": "butti_s",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/skyline-skyscraper-urban-landscape-3023361/"
+    }
+  },
+  {
+    "id": "dest-dubai-cover",
+    "src": "/images/dest-dubai-cover.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwAgCdASoQAAsAA4BaJagCdGuAAtDlz/fpAAD+xgQxulGf6XsD7Yb5xHo/Ws9Zsglu4gQEOSL93ud1iTK++Z2wqAAAAA==",
+    "dominantColor": "#b87848",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Dubai — Desert mornings and a skyline that keeps building itself.",
+      "fa": "دبی — صبح‌های کویر و خط آسمانی که مدام خودش را می‌سازد."
+    },
+    "credit": {
+      "author": "hariskhan488",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/desert-sand-dunes-dubai-native-6826299/"
+    }
+  },
+  {
     "id": "dest-ha-long-bay-1",
     "src": "/images/dest-ha-long-bay-1.avif",
     "width": 1600,
@@ -132,6 +1166,50 @@
     }
   },
   {
+    "id": "dest-ha-long-bay-3",
+    "src": "/images/dest-ha-long-bay-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoQAAsAA4BaJaACdAYv+zZZC8LAAPZBphPMtkZ4TdTBv7ZoizBpKUH3A+0kUSbG9koJb2YdPyJ9bDy0Ikr1z2GRvGbx6gqFslauxjStrVw1IbND8ctY3LL6rz4TU4atgAA=",
+    "dominantColor": "#b8c8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Ha Long Bay, food",
+      "fa": "خلیج هالونگ، food"
+    },
+    "credit": {
+      "author": "ELG21",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/landscape-moutains-cliffs-darling-8487887/"
+    }
+  },
+  {
+    "id": "dest-ha-long-bay-4",
+    "src": "/images/dest-ha-long-bay-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAsAA4BaJQBOgCK1oa1EzucAAP4I/3z4Y98cm8kmzWtXYd8QvKcI5QoBxkGGAhJOJU4EwGkBef8d+y8pE4AA",
+    "dominantColor": "#282828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Ha Long Bay, nature",
+      "fa": "خلیج هالونگ، nature"
+    },
+    "credit": {
+      "author": "Kenznguyen",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/lan-ha-bay-cat-three-bay-ha-long-bay-1531073/"
+    }
+  },
+  {
     "id": "dest-ha-long-bay-5",
     "src": "/images/dest-ha-long-bay-5.avif",
     "width": 1600,
@@ -151,6 +1229,446 @@
       "license": "BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=50421719"
+    }
+  },
+  {
+    "id": "dest-ha-long-bay-cover",
+    "src": "/images/dest-ha-long-bay-cover.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAsAA4BaJYwAAvqnvNkx8AAA/ut5TU/RGkEEym0aitlwQ4mQDaruQXtsMSWuialEfaYjl8H+/JcJ7F3KrCtHzFE+Jw993lsLDsIAzvFwAA==",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Ha Long Bay — Limestone islands rising from jade water; overnight on a junk boat.",
+      "fa": "خلیج هالونگ — جزیره‌های آهکی از آب یشمی؛ شب‌مانی روی قایق بادبانی."
+    },
+    "credit": {
+      "author": "spalla67",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/ha-long-bay-vietnam-junk-boat-5181470/"
+    }
+  },
+  {
+    "id": "dest-iceland-1",
+    "src": "/images/dest-iceland-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAsAA4BaJbAC7AEDqXLDj7QAAP6b32qZrHXjVPNPaeLM4Vku1B5VFP0P29hF2uU3kneXIc5wVXX06h0eChHeOf0LAiHpNN0+J5c+BgVr+U7CqAAAAA==",
+    "dominantColor": "#a8a8b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Iceland, landmark",
+      "fa": "ایسلند، landmark"
+    },
+    "credit": {
+      "author": "gabmarjan",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/waterfall-mountain-nature-iceland-5428468/"
+    }
+  },
+  {
+    "id": "dest-iceland-2",
+    "src": "/images/dest-iceland-2.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAwAA4BaJZwAAjAdBjPigADySXP5OtD2Jok8XN7fjkEz4rUEiPThKrZrVTGn98CGqSjj9FQpk6yl6T97vnvgAAA=",
+    "dominantColor": "#b8b8b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Iceland, street",
+      "fa": "ایسلند، street"
+    },
+    "credit": {
+      "author": "Dragon_XXC",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/travel-free-wallpaper-waterfall-9698815/"
+    }
+  },
+  {
+    "id": "dest-iceland-3",
+    "src": "/images/dest-iceland-3.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAwAA4BaJZwAAjAdBjPigADySXP5OtD2Jok8XN7fjkEz4rUEiPThKrZrVTGn98CGqSjj9FQpk6yl6T97vnvgAAA=",
+    "dominantColor": "#b8b8b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Iceland, food",
+      "fa": "ایسلند، food"
+    },
+    "credit": {
+      "author": "Dragon_XXC",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/travel-free-wallpaper-waterfall-9698815/"
+    }
+  },
+  {
+    "id": "dest-iceland-4",
+    "src": "/images/dest-iceland-4.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAwAA4BaJZwAAjAdBjPigADySXP5OtD2Jok8XN7fjkEz4rUEiPThKrZrVTGn98CGqSjj9FQpk6yl6T97vnvgAAA=",
+    "dominantColor": "#b8b8b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Iceland, nature",
+      "fa": "ایسلند، nature"
+    },
+    "credit": {
+      "author": "Dragon_XXC",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/travel-free-wallpaper-waterfall-9698815/"
+    }
+  },
+  {
+    "id": "dest-iceland-5",
+    "src": "/images/dest-iceland-5.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAwAA4BaJZwAAjAdBjPigADySXP5OtD2Jok8XN7fjkEz4rUEiPThKrZrVTGn98CGqSjj9FQpk6yl6T97vnvgAAA=",
+    "dominantColor": "#b8b8b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Iceland, aerial",
+      "fa": "ایسلند، aerial"
+    },
+    "credit": {
+      "author": "Dragon_XXC",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/travel-free-wallpaper-waterfall-9698815/"
+    }
+  },
+  {
+    "id": "dest-iceland-cover",
+    "src": "/images/dest-iceland-cover.avif",
+    "width": 1280,
+    "height": 851,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAsAA4BaJZwAAuyOml3bsp2gAOIF0pXqDyIxj+j7y7Sj/SaojEvjZL+L9FYJ8nU02dZmW5iRHrvgN44AAA==",
+    "dominantColor": "#b8b8b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Iceland — Glaciers, black sand and the aurora on a clear night.",
+      "fa": "ایسلند — یخچال‌ها، شن‌های سیاه و شفق قطبی در شب صاف."
+    },
+    "credit": {
+      "author": "Susan1111",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/beach-cliff-rock-mist-fog-sea-6203278/"
+    }
+  },
+  {
+    "id": "dest-isfahan-1",
+    "src": "/images/dest-isfahan-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoQAAsAA4BaJZwAApJ4YNYIAP7zASZNutMLcKgmk8OG1IC437VWyanKGVLfcyfslTYTpyrJxcxV2/jDgUAAAA==",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Isfahan, landmark",
+      "fa": "اصفهان، landmark"
+    },
+    "credit": {
+      "author": "mostafa_meraji",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/silhouette-isfahan-iran-mosque-5238913/"
+    }
+  },
+  {
+    "id": "dest-isfahan-2",
+    "src": "/images/dest-isfahan-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoQAAsAA4BaJaQAAtojxQAA/vaNVMXYkV2cDyDuGyrAeeyqSnOzxUv86fCAAA==",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Isfahan, street",
+      "fa": "اصفهان، street"
+    },
+    "credit": {
+      "author": "mostafa_meraji",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/iranian-architecture-isfahan-city-5243948/"
+    }
+  },
+  {
+    "id": "dest-isfahan-3",
+    "src": "/images/dest-isfahan-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoQAAsAA4BaJaQAAtojxQAA/vaNVMXYkV2cDyDuGyrAeeyqSnOzxUv86fCAAA==",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Isfahan, food",
+      "fa": "اصفهان، food"
+    },
+    "credit": {
+      "author": "mostafa_meraji",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/iranian-architecture-isfahan-city-5243948/"
+    }
+  },
+  {
+    "id": "dest-isfahan-4",
+    "src": "/images/dest-isfahan-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoQAAsAA4BaJaQAAtojxQAA/vaNVMXYkV2cDyDuGyrAeeyqSnOzxUv86fCAAA==",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Isfahan, nature",
+      "fa": "اصفهان، nature"
+    },
+    "credit": {
+      "author": "mostafa_meraji",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/iranian-architecture-isfahan-city-5243948/"
+    }
+  },
+  {
+    "id": "dest-isfahan-5",
+    "src": "/images/dest-isfahan-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoQAAsAA4BaJaQAAtojxQAA/vaNVMXYkV2cDyDuGyrAeeyqSnOzxUv86fCAAA==",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Isfahan, aerial",
+      "fa": "اصفهان، aerial"
+    },
+    "credit": {
+      "author": "mostafa_meraji",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/iranian-architecture-isfahan-city-5243948/"
+    }
+  },
+  {
+    "id": "dest-isfahan-cover",
+    "src": "/images/dest-isfahan-cover.avif",
+    "width": 1280,
+    "height": 851,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAsAA4BaJagCdAEJ2bvEwAD+tsI/Qugd3CPQYjZKgBXWeXB8MAbAui9oBrBkEyK4+6biEmG2p/b7e3nIU8mOnH6CSCcjd2Q2E8yHAAA=",
+    "dominantColor": "#b8c8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Isfahan — Isfahan is half the world — bridges, domes and a square that holds a city.",
+      "fa": "اصفهان — اصفهان نصف جهان است — پل‌ها، گنبدها و میدانی که یک شهر را در خود دارد."
+    },
+    "credit": {
+      "author": "Peggychoucair",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/architecture-travel-iran-isfahan-3362936/"
+    }
+  },
+  {
+    "id": "dest-istanbul-1",
+    "src": "/images/dest-istanbul-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJZQCdAEOxB0gAAD+1RA4Ns8IlOsEk9pP/kxNCvtJNmNdNMuyLkRuIEd+nVR3CgxL+KoQAAA=",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Istanbul, landmark",
+      "fa": "استانبول، landmark"
+    },
+    "credit": {
+      "author": "smuldur",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/galata-istanbul-marine-tower-4043037/"
+    }
+  },
+  {
+    "id": "dest-istanbul-2",
+    "src": "/images/dest-istanbul-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJZQCdAEOxB0gAAD+1RA4Ns8IlOsEk9pP/kxNCvtJNmNdNMuyLkRuIEd+nVR3CgxL+KoQAAA=",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Istanbul, street",
+      "fa": "استانبول، street"
+    },
+    "credit": {
+      "author": "smuldur",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/galata-istanbul-marine-tower-4043037/"
+    }
+  },
+  {
+    "id": "dest-istanbul-3",
+    "src": "/images/dest-istanbul-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJZQCdAEOxB0gAAD+1RA4Ns8IlOsEk9pP/kxNCvtJNmNdNMuyLkRuIEd+nVR3CgxL+KoQAAA=",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Istanbul, food",
+      "fa": "استانبول، food"
+    },
+    "credit": {
+      "author": "smuldur",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/galata-istanbul-marine-tower-4043037/"
+    }
+  },
+  {
+    "id": "dest-istanbul-4",
+    "src": "/images/dest-istanbul-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJZQCdAEOxB0gAAD+1RA4Ns8IlOsEk9pP/kxNCvtJNmNdNMuyLkRuIEd+nVR3CgxL+KoQAAA=",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Istanbul, nature",
+      "fa": "استانبول، nature"
+    },
+    "credit": {
+      "author": "smuldur",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/galata-istanbul-marine-tower-4043037/"
+    }
+  },
+  {
+    "id": "dest-istanbul-5",
+    "src": "/images/dest-istanbul-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJZQCdAEOxB0gAAD+1RA4Ns8IlOsEk9pP/kxNCvtJNmNdNMuyLkRuIEd+nVR3CgxL+KoQAAA=",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Istanbul, aerial",
+      "fa": "استانبول، aerial"
+    },
+    "credit": {
+      "author": "smuldur",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/galata-istanbul-marine-tower-4043037/"
+    }
+  },
+  {
+    "id": "dest-istanbul-cover",
+    "src": "/images/dest-istanbul-cover.avif",
+    "width": 1280,
+    "height": 843,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAsAA4BaJbACdAD1XsygxAAA/dFlj2PNMJJ+ZM5dN2fcuWy75ynwf+65R+HCVrOYqg8qGhopU6rhiZzlMPHmAdcCwggGYAA=",
+    "dominantColor": "#7898e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Istanbul — Two continents, ferries and a thousand years of breakfast.",
+      "fa": "استانبول — دو قاره، قایق‌ها و هزار سال صبحانه."
+    },
+    "credit": {
+      "author": "theasad121",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/minaret-architecture-travel-3134982/"
+    }
+  },
+  {
+    "id": "dest-jaipur-1",
+    "src": "/images/dest-jaipur-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAsAA4BaJZgCdAEUhYMV/hyAAP6qHwAVl7vFLkrFGfAdaPOTAJuXAHb96GBmLEbi5Ufi8+EacA+jZCZdSHa0I/YY1Z56fzltn2jm7iaRB3zlkmpJTasSkqgAAA==",
+    "dominantColor": "#482808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Jaipur, Rajasthan, landmark",
+      "fa": "جیپور، راجستان، landmark"
+    },
+    "credit": {
+      "author": "dMz",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/temple-women-pillar-india-jaipur-3370930/"
     }
   },
   {
@@ -176,6 +1694,94 @@
     }
   },
   {
+    "id": "dest-jaipur-3",
+    "src": "/images/dest-jaipur-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAsAA4BaJZgCdAEUhYMV/hyAAP6qHwAVl7vFLkrFGfAdaPOTAJuXAHb96GBmLEbi5Ufi8+EacA+jZCZdSHa0I/YY1Z56fzltn2jm7iaRB3zlkmpJTasSkqgAAA==",
+    "dominantColor": "#482808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Jaipur, Rajasthan, food",
+      "fa": "جیپور، راجستان، food"
+    },
+    "credit": {
+      "author": "dMz",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/temple-women-pillar-india-jaipur-3370930/"
+    }
+  },
+  {
+    "id": "dest-jaipur-4",
+    "src": "/images/dest-jaipur-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAsAA4BaJZgCdAEUhYMV/hyAAP6qHwAVl7vFLkrFGfAdaPOTAJuXAHb96GBmLEbi5Ufi8+EacA+jZCZdSHa0I/YY1Z56fzltn2jm7iaRB3zlkmpJTasSkqgAAA==",
+    "dominantColor": "#482808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Jaipur, Rajasthan, nature",
+      "fa": "جیپور، راجستان، nature"
+    },
+    "credit": {
+      "author": "dMz",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/temple-women-pillar-india-jaipur-3370930/"
+    }
+  },
+  {
+    "id": "dest-jaipur-5",
+    "src": "/images/dest-jaipur-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAsAA4BaJZgCdAEUhYMV/hyAAP6qHwAVl7vFLkrFGfAdaPOTAJuXAHb96GBmLEbi5Ufi8+EacA+jZCZdSHa0I/YY1Z56fzltn2jm7iaRB3zlkmpJTasSkqgAAA==",
+    "dominantColor": "#482808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Jaipur, Rajasthan, aerial",
+      "fa": "جیپور، راجستان، aerial"
+    },
+    "credit": {
+      "author": "dMz",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/temple-women-pillar-india-jaipur-3370930/"
+    }
+  },
+  {
+    "id": "dest-jaipur-cover",
+    "src": "/images/dest-jaipur-cover.avif",
+    "width": 1280,
+    "height": 874,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAgCdASoQAAsAA4BaJbACdGuAApYDop1qvgQA+V1m3+PCsmzbScwf2Ku3SuhtKd4Pfv89NmREI0xpkNs5duAHQqQ9d9bgGmhMtyktDmAAAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Jaipur, Rajasthan — The Pink City's forts, bazaars and block-printing studios.",
+      "fa": "جیپور، راجستان — قلعه‌ها، بازارها و کارگاه‌های چاپ قالب شهر صورتی."
+    },
+    "credit": {
+      "author": "dedishari",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hawa-mahal-palace-architecture-6156123/"
+    }
+  },
+  {
     "id": "dest-kerala-1",
     "src": "/images/dest-kerala-1.avif",
     "width": 1600,
@@ -195,6 +1801,94 @@
       "license": "BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=49542443"
+    }
+  },
+  {
+    "id": "dest-kerala-2",
+    "src": "/images/dest-kerala-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwAgCdASoQAAsAA4BaJYgCdAEQMny/u11RAAD+oNWk93ZCqBg28q55gscXPsYL4tkbjiJ/1G9XvDuy57cTTEybxhNKbVfhRb+QAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kerala Backwaters, street",
+      "fa": "بک‌واترز کرالا، street"
+    },
+    "credit": {
+      "author": "lin2015",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/tea-tea-garden-tea-tree-green-7331591/"
+    }
+  },
+  {
+    "id": "dest-kerala-3",
+    "src": "/images/dest-kerala-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwAgCdASoQAAsAA4BaJYgCdAEQMny/u11RAAD+oNWk93ZCqBg28q55gscXPsYL4tkbjiJ/1G9XvDuy57cTTEybxhNKbVfhRb+QAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kerala Backwaters, food",
+      "fa": "بک‌واترز کرالا، food"
+    },
+    "credit": {
+      "author": "lin2015",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/tea-tea-garden-tea-tree-green-7331591/"
+    }
+  },
+  {
+    "id": "dest-kerala-4",
+    "src": "/images/dest-kerala-4.avif",
+    "width": 1280,
+    "height": 834,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAoAA4BaJZAAAxO1ZpG0B4AAzfPxBDi9xyIZ+EMKrqjKvDP+arPmX0lRivvWC9Glwo6VLzyg0O0PUTnuKREAAAA=",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kerala Backwaters, nature",
+      "fa": "بک‌واترز کرالا، nature"
+    },
+    "credit": {
+      "author": "Akumarphotos",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/munnar-india-tea-nature-mountain-3978401/"
+    }
+  },
+  {
+    "id": "dest-kerala-5",
+    "src": "/images/dest-kerala-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwAgCdASoQAAsAA4BaJYgCdAEQMny/u11RAAD+oNWk93ZCqBg28q55gscXPsYL4tkbjiJ/1G9XvDuy57cTTEybxhNKbVfhRb+QAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Kerala Backwaters, aerial",
+      "fa": "بک‌واترز کرالا، aerial"
+    },
+    "credit": {
+      "author": "lin2015",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/tea-tea-garden-tea-tree-green-7331591/"
     }
   },
   {
@@ -352,6 +2046,336 @@
     }
   },
   {
+    "id": "dest-maasai-mara-1",
+    "src": "/images/dest-maasai-mara-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAsAA4BaJZgCdAEOudCAAP7tUYSWtIDYAemxP7D3QEk5aDx4HuuX3UgGS3MyTGlCAMmCAAA=",
+    "dominantColor": "#c8d8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maasai Mara, landmark",
+      "fa": "ماسایی مارا، landmark"
+    },
+    "credit": {
+      "author": "nicolasustainability",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/savannah-kenya-africa-safari-mara-3002461/"
+    }
+  },
+  {
+    "id": "dest-maasai-mara-2",
+    "src": "/images/dest-maasai-mara-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAsAA4BaJZgCdAEOudCAAP7tUYSWtIDYAemxP7D3QEk5aDx4HuuX3UgGS3MyTGlCAMmCAAA=",
+    "dominantColor": "#c8d8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maasai Mara, street",
+      "fa": "ماسایی مارا، street"
+    },
+    "credit": {
+      "author": "nicolasustainability",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/savannah-kenya-africa-safari-mara-3002461/"
+    }
+  },
+  {
+    "id": "dest-maasai-mara-3",
+    "src": "/images/dest-maasai-mara-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAsAA4BaJZgCdAEOudCAAP7tUYSWtIDYAemxP7D3QEk5aDx4HuuX3UgGS3MyTGlCAMmCAAA=",
+    "dominantColor": "#c8d8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maasai Mara, food",
+      "fa": "ماسایی مارا، food"
+    },
+    "credit": {
+      "author": "nicolasustainability",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/savannah-kenya-africa-safari-mara-3002461/"
+    }
+  },
+  {
+    "id": "dest-maasai-mara-4",
+    "src": "/images/dest-maasai-mara-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAsAA4BaJZgCdAEOudCAAP7tUYSWtIDYAemxP7D3QEk5aDx4HuuX3UgGS3MyTGlCAMmCAAA=",
+    "dominantColor": "#c8d8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maasai Mara, nature",
+      "fa": "ماسایی مارا، nature"
+    },
+    "credit": {
+      "author": "nicolasustainability",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/savannah-kenya-africa-safari-mara-3002461/"
+    }
+  },
+  {
+    "id": "dest-maasai-mara-5",
+    "src": "/images/dest-maasai-mara-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAsAA4BaJZgCdAEOudCAAP7tUYSWtIDYAemxP7D3QEk5aDx4HuuX3UgGS3MyTGlCAMmCAAA=",
+    "dominantColor": "#c8d8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maasai Mara, aerial",
+      "fa": "ماسایی مارا، aerial"
+    },
+    "credit": {
+      "author": "nicolasustainability",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/savannah-kenya-africa-safari-mara-3002461/"
+    }
+  },
+  {
+    "id": "dest-maasai-mara-cover",
+    "src": "/images/dest-maasai-mara-cover.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAsAA4BaJZQAAmg69GQlhAD8aDqD2ow6YklQD73ynC30gB+8Q1T7siYO64F9iiPzpmqD3aqOqJH5lM4N1OGGqK7X+0JCFKQpSIAA",
+    "dominantColor": "#d8d8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maasai Mara — The great migration, big cats and endless savannah light.",
+      "fa": "ماسایی مارا — مهاجرت بزرگ، گربه‌سانان بزرگ و نور بی‌پایان ساوانا."
+    },
+    "credit": {
+      "author": "lesjbohlen",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/water-nature-kenya-africa-3093341/"
+    }
+  },
+  {
+    "id": "dest-machu-picchu-1",
+    "src": "/images/dest-machu-picchu-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJQBOgCPsgDxYDSAAAP7nr9W3M0CZffFafM1I3arxtqprars1UQhpvBikvJIvomMY1iFNB1FF1JiEbc1gaa6VwzrqP3s3FmBgJGcZoAA=",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Machu Picchu & Cusco, landmark",
+      "fa": "ماچو پیچو و کوسکو، landmark"
+    },
+    "credit": {
+      "author": "fe31lopz",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/inca-face-machu-pi-picchu-inca-2702755/"
+    }
+  },
+  {
+    "id": "dest-machu-picchu-2",
+    "src": "/images/dest-machu-picchu-2.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoQAAsAA4BaJYwCdAEf/mzN9uIAAP7YQI1N7MoTmWwUbmo1HU7/OnAR54VyzMDz1dMsuZHHuQMYAA==",
+    "dominantColor": "#182828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Machu Picchu & Cusco, street",
+      "fa": "ماچو پیچو و کوسکو، street"
+    },
+    "credit": {
+      "author": "sasint",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/rice-plantation-thailand-rice-1822444/"
+    }
+  },
+  {
+    "id": "dest-machu-picchu-3",
+    "src": "/images/dest-machu-picchu-3.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoQAAsAA4BaJYwCdAEf/mzN9uIAAP7YQI1N7MoTmWwUbmo1HU7/OnAR54VyzMDz1dMsuZHHuQMYAA==",
+    "dominantColor": "#182828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Machu Picchu & Cusco, food",
+      "fa": "ماچو پیچو و کوسکو، food"
+    },
+    "credit": {
+      "author": "sasint",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/rice-plantation-thailand-rice-1822444/"
+    }
+  },
+  {
+    "id": "dest-machu-picchu-4",
+    "src": "/images/dest-machu-picchu-4.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAwAA4BaJYgAAn9C7vZAAAD+4pJBtsGKv92vD8X778r1353j/lwEk2oGzkhNmA5dmYI3yq0H3RY1EDmxFCtys1Wor3nf3BL+lCAgAAA=",
+    "dominantColor": "#d8e8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Machu Picchu & Cusco, nature",
+      "fa": "ماچو پیچو و کوسکو، nature"
+    },
+    "credit": {
+      "author": "santibertola",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/llamas-peru-animals-machu-picchu-451195/"
+    }
+  },
+  {
+    "id": "dest-machu-picchu-5",
+    "src": "/images/dest-machu-picchu-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAsAA4BaJQBOgBmWYm6VAAD43Rp7bpFa0bHZhVgKewHeS8/BJ36YNnPJySnw6C6jx/yfJ+YSjrLtzqOgpYbka1T3ZzT1EatJpEgAAAA=",
+    "dominantColor": "#381818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Machu Picchu & Cusco, aerial",
+      "fa": "ماچو پیچو و کوسکو، aerial"
+    },
+    "credit": {
+      "author": "pvdberg",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/salt-pans-maras-salt-breakdown-peru-3416854/"
+    }
+  },
+  {
+    "id": "dest-machu-picchu-cover",
+    "src": "/images/dest-machu-picchu-cover.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAwAA4BaJQBOgCIOUsfNZwAA/uej7ubxv84aRaR7Lrk2A3IpBkiTtQaVoheC4Q48F6QZfAxHoaiV9QAAAA==",
+    "dominantColor": "#a8b8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Machu Picchu & Cusco — Inca stonework above the clouds and Andean markets below.",
+      "fa": "ماچو پیچو و کوسکو — سنگ‌تراشی اینکا بالای ابرها و بازارهای آندی در پایین."
+    },
+    "credit": {
+      "author": "antonlukin",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mountain-peak-sky-clouds-8162918/"
+    }
+  },
+  {
+    "id": "dest-maldives-1",
+    "src": "/images/dest-maldives-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAsAA4BaJbACdAEVHl1UfVAAAP6yPr9YUfbMIC+A+C3+W3t1f8lK9zXY2lqAobvvCXx4kDvxgL3XXQAAAA==",
+    "dominantColor": "#085888",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maldives, landmark",
+      "fa": "مالدیو، landmark"
+    },
+    "credit": {
+      "author": "xiSerge",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/lagoon-ocean-sea-coastline-atoll-7882110/"
+    }
+  },
+  {
+    "id": "dest-maldives-2",
+    "src": "/images/dest-maldives-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAsAA4BaJbACdAEVHl1UfVAAAP6yPr9YUfbMIC+A+C3+W3t1f8lK9zXY2lqAobvvCXx4kDvxgL3XXQAAAA==",
+    "dominantColor": "#085888",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maldives, street",
+      "fa": "مالدیو، street"
+    },
+    "credit": {
+      "author": "xiSerge",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/lagoon-ocean-sea-coastline-atoll-7882110/"
+    }
+  },
+  {
+    "id": "dest-maldives-3",
+    "src": "/images/dest-maldives-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAsAA4BaJbACdAEVHl1UfVAAAP6yPr9YUfbMIC+A+C3+W3t1f8lK9zXY2lqAobvvCXx4kDvxgL3XXQAAAA==",
+    "dominantColor": "#085888",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maldives, food",
+      "fa": "مالدیو، food"
+    },
+    "credit": {
+      "author": "xiSerge",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/lagoon-ocean-sea-coastline-atoll-7882110/"
+    }
+  },
+  {
     "id": "dest-maldives-4",
     "src": "/images/dest-maldives-4.avif",
     "width": 1600,
@@ -418,6 +2442,930 @@
     }
   },
   {
+    "id": "dest-marrakech-1",
+    "src": "/images/dest-marrakech-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAsAA4BaJQBOgCB/mlfF3FAA/vhWI9PRDGRfMVRuRgBg8HdTE9Q+5W0XngmZyT3338xidHeJxtEV5wbxPRiQhwKAAA==",
+    "dominantColor": "#080818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Marrakech, landmark",
+      "fa": "مراکش، landmark"
+    },
+    "credit": {
+      "author": "ha11ok",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/corridor-gate-architecture-door-2158468/"
+    }
+  },
+  {
+    "id": "dest-marrakech-2",
+    "src": "/images/dest-marrakech-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAsAA4BaJQBOgCB/mlfF3FAA/vhWI9PRDGRfMVRuRgBg8HdTE9Q+5W0XngmZyT3338xidHeJxtEV5wbxPRiQhwKAAA==",
+    "dominantColor": "#080818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Marrakech, street",
+      "fa": "مراکش، street"
+    },
+    "credit": {
+      "author": "ha11ok",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/corridor-gate-architecture-door-2158468/"
+    }
+  },
+  {
+    "id": "dest-marrakech-3",
+    "src": "/images/dest-marrakech-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAsAA4BaJQBOgCB/mlfF3FAA/vhWI9PRDGRfMVRuRgBg8HdTE9Q+5W0XngmZyT3338xidHeJxtEV5wbxPRiQhwKAAA==",
+    "dominantColor": "#080818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Marrakech, food",
+      "fa": "مراکش، food"
+    },
+    "credit": {
+      "author": "ha11ok",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/corridor-gate-architecture-door-2158468/"
+    }
+  },
+  {
+    "id": "dest-marrakech-4",
+    "src": "/images/dest-marrakech-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAsAA4BaJQBOgCB/mlfF3FAA/vhWI9PRDGRfMVRuRgBg8HdTE9Q+5W0XngmZyT3338xidHeJxtEV5wbxPRiQhwKAAA==",
+    "dominantColor": "#080818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Marrakech, nature",
+      "fa": "مراکش، nature"
+    },
+    "credit": {
+      "author": "ha11ok",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/corridor-gate-architecture-door-2158468/"
+    }
+  },
+  {
+    "id": "dest-marrakech-5",
+    "src": "/images/dest-marrakech-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAsAA4BaJQBOgCB/mlfF3FAA/vhWI9PRDGRfMVRuRgBg8HdTE9Q+5W0XngmZyT3338xidHeJxtEV5wbxPRiQhwKAAA==",
+    "dominantColor": "#080818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Marrakech, aerial",
+      "fa": "مراکش، aerial"
+    },
+    "credit": {
+      "author": "ha11ok",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/corridor-gate-architecture-door-2158468/"
+    }
+  },
+  {
+    "id": "dest-marrakech-cover",
+    "src": "/images/dest-marrakech-cover.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJQBOgCIb9ZN+3AD5dZkzsGLwVRmfJ7t/wIw0gbNcitmOEMiN/oBFfCADBLwoleFoSujT8AA=",
+    "dominantColor": "#a8a8a8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Marrakech — Riads, souks and the Atlas Mountains on the horizon.",
+      "fa": "مراکش — ریادها، بازارها و کوه‌های اطلس در افق."
+    },
+    "credit": {
+      "author": "Jonny_Joka",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/morocco-oriental-marrakech-orient-2746494/"
+    }
+  },
+  {
+    "id": "dest-new-york-1",
+    "src": "/images/dest-new-york-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQAAsAA4BaJbACdH8ADxjTLJ6xwAD+oUhwYUCrwtNmlML0vz/aEXqv2aodsOC8BemcoH1PtJU3qk/2rIPt/xLvtKR1tiMghHomudl2IAA=",
+    "dominantColor": "#987858",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "New York, landmark",
+      "fa": "نیویورک، landmark"
+    },
+    "credit": {
+      "author": "iankelsall1",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/york-minster-cathedral-interior-5897525/"
+    }
+  },
+  {
+    "id": "dest-new-york-2",
+    "src": "/images/dest-new-york-2.avif",
+    "width": 1280,
+    "height": 850,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAsAA4BaJYwCdAEX5CYcLdgA/nS2Ksq2t9kvlPNiGaHvSDpLoQAVbMrKVsx5VohuciHbEFJhjvpLPF63gNm5/OY0SISG7+LgAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "New York, street",
+      "fa": "نیویورک، street"
+    },
+    "credit": {
+      "author": "Pexels",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/pedestrians-crossing-traffic-1853552/"
+    }
+  },
+  {
+    "id": "dest-new-york-3",
+    "src": "/images/dest-new-york-3.avif",
+    "width": 1280,
+    "height": 850,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwAQCdASoQAAsAA4BaJQBdgBGZQADJXiJDxZTxstGSrwGAvXRL8Mnhu7qyUrxkbI8h+a6vFKyhZo7j21Ac4oT4YVWWLA9I6oWQYY1+QrSqVoAAAAA=",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "New York, food",
+      "fa": "نیویورک، food"
+    },
+    "credit": {
+      "author": "schaerfsystem",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/new-york-manhattan-road-america-1003847/"
+    }
+  },
+  {
+    "id": "dest-new-york-4",
+    "src": "/images/dest-new-york-4.avif",
+    "width": 1280,
+    "height": 850,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwAQCdASoQAAsAA4BaJQBdgBGZQADJXiJDxZTxstGSrwGAvXRL8Mnhu7qyUrxkbI8h+a6vFKyhZo7j21Ac4oT4YVWWLA9I6oWQYY1+QrSqVoAAAAA=",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "New York, nature",
+      "fa": "نیویورک، nature"
+    },
+    "credit": {
+      "author": "schaerfsystem",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/new-york-manhattan-road-america-1003847/"
+    }
+  },
+  {
+    "id": "dest-new-york-5",
+    "src": "/images/dest-new-york-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAsAA4BaJZQAAjrhauyujwAA/onq1l3BDE9gJFgMYMllLS7fqtj2Ec4+MjLecyg0Th4UmCtlpjxGgzi92/3Hcnefg3uvWO0AgAAA",
+    "dominantColor": "#383848",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "New York, aerial",
+      "fa": "نیویورک، aerial"
+    },
+    "credit": {
+      "author": "BeansandSausages",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/new-york-streets-traffic-5265414/"
+    }
+  },
+  {
+    "id": "dest-new-york-cover",
+    "src": "/images/dest-new-york-cover.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAgCdASoQAAsAA4BaJagCdH8IwBb/4Hg6z5F0nKAA4RkdJNCO3KwUQIWTNZlduZeWNt7f93maLuixG0dpgbq8oe1AEidoVun0N6bYAAA=",
+    "dominantColor": "#888898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "New York — Five boroughs, four seasons and a skyline that never repeats.",
+      "fa": "نیویورک — پنج محله، چهار فصل و خط آسمانی که تکرار نمی‌شود."
+    },
+    "credit": {
+      "author": "Olga_Fil",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/empire-state-building-hudson-sunset-6858030/"
+    }
+  },
+  {
+    "id": "dest-norway-1",
+    "src": "/images/dest-norway-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAsAA4BaJQBYdhuUcgBiYADOGlAdK+AgCLz03jr1UQNyXhHrXW3awlITeXmR3ERvmyTvHiTKt25cl5a/H2QAAAA=",
+    "dominantColor": "#9898a8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Norwegian Fjords, landmark",
+      "fa": "فیوردهای نروژ، landmark"
+    },
+    "credit": {
+      "author": "xiSerge",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/reinebringen-lofoten-norway-sea-9710168/"
+    }
+  },
+  {
+    "id": "dest-norway-2",
+    "src": "/images/dest-norway-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAsAA4BaJQBYdhuUcgBiYADOGlAdK+AgCLz03jr1UQNyXhHrXW3awlITeXmR3ERvmyTvHiTKt25cl5a/H2QAAAA=",
+    "dominantColor": "#9898a8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Norwegian Fjords, street",
+      "fa": "فیوردهای نروژ، street"
+    },
+    "credit": {
+      "author": "xiSerge",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/reinebringen-lofoten-norway-sea-9710168/"
+    }
+  },
+  {
+    "id": "dest-norway-3",
+    "src": "/images/dest-norway-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAsAA4BaJZQAAp1cFMTL2ZAA/VOIOmM0B8SapEoY46x4s1jZWmFbAQrOGjkqIxw6g2tVKddYkhkgAAA=",
+    "dominantColor": "#383828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Norwegian Fjords, food",
+      "fa": "فیوردهای نروژ، food"
+    },
+    "credit": {
+      "author": "art_of_pboesken",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/norway-cod-fishes-drying-norwegian-4592365/"
+    }
+  },
+  {
+    "id": "dest-norway-4",
+    "src": "/images/dest-norway-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAsAA4BaJQBYdhuUcgBiYADOGlAdK+AgCLz03jr1UQNyXhHrXW3awlITeXmR3ERvmyTvHiTKt25cl5a/H2QAAAA=",
+    "dominantColor": "#9898a8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Norwegian Fjords, nature",
+      "fa": "فیوردهای نروژ، nature"
+    },
+    "credit": {
+      "author": "xiSerge",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/reinebringen-lofoten-norway-sea-9710168/"
+    }
+  },
+  {
+    "id": "dest-norway-5",
+    "src": "/images/dest-norway-5.avif",
+    "width": 1280,
+    "height": 720,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAkAA4BaJQBOgCEq7siWwAD+rGPHFwpFRyPiow9cnVLrb8De+LXDBmpS3qWeewmZ2TcNgoo8gAAA",
+    "dominantColor": "#283848",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Norwegian Fjords, aerial",
+      "fa": "فیوردهای نروژ، aerial"
+    },
+    "credit": {
+      "author": "StockSnap",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/aerial-view-houses-village-2605152/"
+    }
+  },
+  {
+    "id": "dest-norway-cover",
+    "src": "/images/dest-norway-cover.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAsAA4BaJbACdAD52mMX4gAA/fz8ZopKRs/3fHiz67i/+gENk/eTvLlmt/PtzPr9b1Ctxj8f8rM7jbjoXXt9H/wjNLgAAAA=",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Norwegian Fjords — Waterfalls falling forever from a high plateau.",
+      "fa": "فیوردهای نروژ — آبشارهایی که از فلات بالا بی‌پایان می‌ریزند."
+    },
+    "credit": {
+      "author": "Zachtleven",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mountains-valley-river-cruise-town-8108961/"
+    }
+  },
+  {
+    "id": "dest-paris-1",
+    "src": "/images/dest-paris-1.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAwAA4BaJZQC7AC2wI94AAD+6G11IOkyqgMHC+pHIXsVez9kd7L0XRBA6wHb3Tjias4nx0Y829cYErDrvVHI2ypUTg9VK4AAAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Paris, landmark",
+      "fa": "پاریس، landmark"
+    },
+    "credit": {
+      "author": "GAIMARD",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/place-du-tertre-montmartre-paris-5033164/"
+    }
+  },
+  {
+    "id": "dest-paris-2",
+    "src": "/images/dest-paris-2.avif",
+    "width": 1280,
+    "height": 720,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAQCdASoQAAkAA4BaJagCdADZiZbAAP7u5Qe7KG0IcOmbSc4kcDCnE5kM7znd/ETo2CKD/o76GUXhJfXWfllAOV7Y9hwN7KGg05El2wAAAA==",
+    "dominantColor": "#180808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Paris, street",
+      "fa": "پاریس، street"
+    },
+    "credit": {
+      "author": "pierre9x6",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/paris-restaurants-coffee-france-4694708/"
+    }
+  },
+  {
+    "id": "dest-paris-3",
+    "src": "/images/dest-paris-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAsAA4BaJZACdADHS0/kNfXQAP4+SR4EiqVYyHuc/ctD0EeuHhZGWz53TaMiqTcaHupjC7Tw1OEo+DqQNUP8c/0AnXdXNxExzDByAAA=",
+    "dominantColor": "#684838",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Paris, food",
+      "fa": "پاریس، food"
+    },
+    "credit": {
+      "author": "edmondlafoto",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/paris-montmartre-path-pavement-3193674/"
+    }
+  },
+  {
+    "id": "dest-paris-4",
+    "src": "/images/dest-paris-4.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAwAA4BaJYgC7ADjXC6fDtQgAAD8+xCfVDqQuntmaffdIUfVNbv2EQ5/owwuCMzrTFEHRCOMWw3uWu4XM72N+xvGZE+Y4a+IAAAA",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Paris, nature",
+      "fa": "پاریس، nature"
+    },
+    "credit": {
+      "author": "GAIMARD",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/street-montmartre-paris-5033169/"
+    }
+  },
+  {
+    "id": "dest-paris-5",
+    "src": "/images/dest-paris-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAsAA4BaJZACdADHS0/kNfXQAP4+SR4EiqVYyHuc/ctD0EeuHhZGWz53TaMiqTcaHupjC7Tw1OEo+DqQNUP8c/0AnXdXNxExzDByAAA=",
+    "dominantColor": "#684838",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Paris, aerial",
+      "fa": "پاریس، aerial"
+    },
+    "credit": {
+      "author": "edmondlafoto",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/paris-montmartre-path-pavement-3193674/"
+    }
+  },
+  {
+    "id": "dest-paris-cover",
+    "src": "/images/dest-paris-cover.avif",
+    "width": 1280,
+    "height": 571,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAcAA4BaJQBOgB6RiOHyx4AA/jRhfDNY6+DhpIkPetMTNbLloarW5Rpab8bmuVsa1vpGvR9UGkoruLcL4AAA",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Paris — Boulevards, bistros and the quiet of a museum in the morning.",
+      "fa": "پاریس — بلوارها، بیستروها و سکوت موزه در سپیده‌دم."
+    },
+    "credit": {
+      "author": "Pexels",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/paris-gargoyle-france-architecture-1852928/"
+    }
+  },
+  {
+    "id": "dest-patagonia-1",
+    "src": "/images/dest-patagonia-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAsAA4BaJZACdAEMU61+IsAA/ucqL0eZANsK7jzUuaPRP5lXIUbdF7O3i5SuQPa1MCWYnYqMW9q7lkQAAA==",
+    "dominantColor": "#c8c8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Patagonia, landmark",
+      "fa": "پاتاگونیا، landmark"
+    },
+    "credit": {
+      "author": "derwiki",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/glacier-argentina-south-america-583419/"
+    }
+  },
+  {
+    "id": "dest-patagonia-2",
+    "src": "/images/dest-patagonia-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAsAA4BaJZACdAEMU61+IsAA/ucqL0eZANsK7jzUuaPRP5lXIUbdF7O3i5SuQPa1MCWYnYqMW9q7lkQAAA==",
+    "dominantColor": "#c8c8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Patagonia, street",
+      "fa": "پاتاگونیا، street"
+    },
+    "credit": {
+      "author": "derwiki",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/glacier-argentina-south-america-583419/"
+    }
+  },
+  {
+    "id": "dest-patagonia-3",
+    "src": "/images/dest-patagonia-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAsAA4BaJZACdAEMU61+IsAA/ucqL0eZANsK7jzUuaPRP5lXIUbdF7O3i5SuQPa1MCWYnYqMW9q7lkQAAA==",
+    "dominantColor": "#c8c8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Patagonia, food",
+      "fa": "پاتاگونیا، food"
+    },
+    "credit": {
+      "author": "derwiki",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/glacier-argentina-south-america-583419/"
+    }
+  },
+  {
+    "id": "dest-patagonia-4",
+    "src": "/images/dest-patagonia-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAsAA4BaJZACdAEMU61+IsAA/ucqL0eZANsK7jzUuaPRP5lXIUbdF7O3i5SuQPa1MCWYnYqMW9q7lkQAAA==",
+    "dominantColor": "#c8c8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Patagonia, nature",
+      "fa": "پاتاگونیا، nature"
+    },
+    "credit": {
+      "author": "derwiki",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/glacier-argentina-south-america-583419/"
+    }
+  },
+  {
+    "id": "dest-patagonia-5",
+    "src": "/images/dest-patagonia-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAsAA4BaJZACdAEMU61+IsAA/ucqL0eZANsK7jzUuaPRP5lXIUbdF7O3i5SuQPa1MCWYnYqMW9q7lkQAAA==",
+    "dominantColor": "#c8c8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Patagonia, aerial",
+      "fa": "پاتاگونیا، aerial"
+    },
+    "credit": {
+      "author": "derwiki",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/glacier-argentina-south-america-583419/"
+    }
+  },
+  {
+    "id": "dest-patagonia-cover",
+    "src": "/images/dest-patagonia-cover.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAwAA4BaJbACdLoAAmsaoXAAAPnEnXm9hX4DcmTL9AuHRW438wKpTHva27eym63gJ/MoOr+bZze6CTm2TXUqTE45p7AAAAA=",
+    "dominantColor": "#888888",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Patagonia — Granite towers, glaciers and wind that means it.",
+      "fa": "پاتاگونیا — برج‌های گرانیتی، یخچال‌ها و بادی که جدی است."
+    },
+    "credit": {
+      "author": "Backpackerin",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/torres-del-paine-travel-tourism-303400/"
+    }
+  },
+  {
+    "id": "dest-petra-1",
+    "src": "/images/dest-petra-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAsAA4BaJbACdADD1qc2AiAA/un2zirOiN8GX3QKAGJCWxBhNNasBZyjW56F+4ZZ+zpo7Hq/nfPHBleEh+tAf8NTkr8ZUf3VWsdD7hyO36GuWAA=",
+    "dominantColor": "#f8e8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Petra, landmark",
+      "fa": "پترا، landmark"
+    },
+    "credit": {
+      "author": "Jonny_Joka",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/jordan-petra-canyon-nature-7186899/"
+    }
+  },
+  {
+    "id": "dest-petra-2",
+    "src": "/images/dest-petra-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAsAA4BaJQBOgB0Y/vAAAP7vnhsPgOFSV4LP+q/QJaZaMrYwnVV+aWT3i0vol6E4UGG/y9WRrnm4T/MVbK/QAAA=",
+    "dominantColor": "#281818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Petra, street",
+      "fa": "پترا، street"
+    },
+    "credit": {
+      "author": "Złapane_Chwile",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/petra-jordan-canyon-sandstone-10205003/"
+    }
+  },
+  {
+    "id": "dest-petra-3",
+    "src": "/images/dest-petra-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAsAA4BaJQBOgB0Y/vAAAP7vnhsPgOFSV4LP+q/QJaZaMrYwnVV+aWT3i0vol6E4UGG/y9WRrnm4T/MVbK/QAAA=",
+    "dominantColor": "#281818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Petra, food",
+      "fa": "پترا، food"
+    },
+    "credit": {
+      "author": "Złapane_Chwile",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/petra-jordan-canyon-sandstone-10205003/"
+    }
+  },
+  {
+    "id": "dest-petra-4",
+    "src": "/images/dest-petra-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAsAA4BaJQBOgB0Y/vAAAP7vnhsPgOFSV4LP+q/QJaZaMrYwnVV+aWT3i0vol6E4UGG/y9WRrnm4T/MVbK/QAAA=",
+    "dominantColor": "#281818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Petra, nature",
+      "fa": "پترا، nature"
+    },
+    "credit": {
+      "author": "Złapane_Chwile",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/petra-jordan-canyon-sandstone-10205003/"
+    }
+  },
+  {
+    "id": "dest-petra-5",
+    "src": "/images/dest-petra-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAsAA4BaJQBOgB0Y/vAAAP7vnhsPgOFSV4LP+q/QJaZaMrYwnVV+aWT3i0vol6E4UGG/y9WRrnm4T/MVbK/QAAA=",
+    "dominantColor": "#281818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Petra, aerial",
+      "fa": "پترا، aerial"
+    },
+    "credit": {
+      "author": "Złapane_Chwile",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/petra-jordan-canyon-sandstone-10205003/"
+    }
+  },
+  {
+    "id": "dest-petra-cover",
+    "src": "/images/dest-petra-cover.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAsAA4BaJZgCdAEWyY1tLBNzAAD+QPsqtD2A+lmUEOdpR+WmJ84xIdRn3Q3+7eeE+L3EXBM5LiQDVfHAqTCYVRE+DLnavJ3RoAAA",
+    "dominantColor": "#683838",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Petra — A rose-red city carved into the rock, reached through a gorge.",
+      "fa": "پترا — شهر سرخ‌رنگ تراشیده در سنگ، از دل یک درهٔ باریک."
+    },
+    "credit": {
+      "author": "Squirrel_photos",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/petra-treasury-rocks-cliffs-jordan-4784673/"
+    }
+  },
+  {
+    "id": "dest-queenstown-1",
+    "src": "/images/dest-queenstown-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAsAA4BaJZwAAuEhYEiXuiAA/vP8WbHITl/L8QyUINN8h1XOPeSINT65gW37Kux46CPTGKA8S26/9nYQGyFA2QH4FCwytYm/IfAIEAA=",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Queenstown, landmark",
+      "fa": "کوئینزتاون، landmark"
+    },
+    "credit": {
+      "author": "HeungSoon",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/nature-fog-landscape-sky-mountain-2466927/"
+    }
+  },
+  {
+    "id": "dest-queenstown-2",
+    "src": "/images/dest-queenstown-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAsAA4BaJZwAAuEhYEiXuiAA/vP8WbHITl/L8QyUINN8h1XOPeSINT65gW37Kux46CPTGKA8S26/9nYQGyFA2QH4FCwytYm/IfAIEAA=",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Queenstown, street",
+      "fa": "کوئینزتاون، street"
+    },
+    "credit": {
+      "author": "HeungSoon",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/nature-fog-landscape-sky-mountain-2466927/"
+    }
+  },
+  {
+    "id": "dest-queenstown-3",
+    "src": "/images/dest-queenstown-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAsAA4BaJZwAAuEhYEiXuiAA/vP8WbHITl/L8QyUINN8h1XOPeSINT65gW37Kux46CPTGKA8S26/9nYQGyFA2QH4FCwytYm/IfAIEAA=",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Queenstown, food",
+      "fa": "کوئینزتاون، food"
+    },
+    "credit": {
+      "author": "HeungSoon",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/nature-fog-landscape-sky-mountain-2466927/"
+    }
+  },
+  {
+    "id": "dest-queenstown-4",
+    "src": "/images/dest-queenstown-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAsAA4BaJZwAAuEhYEiXuiAA/vP8WbHITl/L8QyUINN8h1XOPeSINT65gW37Kux46CPTGKA8S26/9nYQGyFA2QH4FCwytYm/IfAIEAA=",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Queenstown, nature",
+      "fa": "کوئینزتاون، nature"
+    },
+    "credit": {
+      "author": "HeungSoon",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/nature-fog-landscape-sky-mountain-2466927/"
+    }
+  },
+  {
+    "id": "dest-queenstown-5",
+    "src": "/images/dest-queenstown-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAsAA4BaJZwAAuEhYEiXuiAA/vP8WbHITl/L8QyUINN8h1XOPeSINT65gW37Kux46CPTGKA8S26/9nYQGyFA2QH4FCwytYm/IfAIEAA=",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Queenstown, aerial",
+      "fa": "کوئینزتاون، aerial"
+    },
+    "credit": {
+      "author": "HeungSoon",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/nature-fog-landscape-sky-mountain-2466927/"
+    }
+  },
+  {
+    "id": "dest-queenstown-cover",
+    "src": "/images/dest-queenstown-cover.avif",
+    "width": 1280,
+    "height": 848,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAAsAA4BaJaACdAEVbHQSQk/AAP7f7WPqSXaMe4+WoAxxD8CdrjomAzrObifCjr9zhvyWhMtiHsWeATqwFjjNn1veUH4IZg0PEmyapXBWrAL1QjBW3YuAR61NaAAA",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Queenstown — Alpine lakes, bungy and the road to Milford Sound.",
+      "fa": "کوئینزتاون — دریاچه‌های آلپی، بانجی و جاده تا میل‌فورد ساوند."
+    },
+    "credit": {
+      "author": "cowins",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/new-zealand-lake-mountain-landscape-679068/"
+    }
+  },
+  {
     "id": "dest-santorini-1",
     "src": "/images/dest-santorini-1.avif",
     "width": 1600,
@@ -437,6 +3385,512 @@
       "license": "BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=179226782"
+    }
+  },
+  {
+    "id": "dest-santorini-2",
+    "src": "/images/dest-santorini-2.avif",
+    "width": 1280,
+    "height": 797,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAoAA4BaJaACdAEO49v/kAAA/sjw4oSV3SvSJRNFTK8I30d+LBH+FD6qE16BzxljDGNwmjD0BlxuMn72PfWkn6YgmN7kkwoAAA==",
+    "dominantColor": "#a8c8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Santorini, street",
+      "fa": "سانتورینی، street"
+    },
+    "credit": {
+      "author": "Michelle-Maria",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/santorini-greece-buildings-houses-416135/"
+    }
+  },
+  {
+    "id": "dest-santorini-3",
+    "src": "/images/dest-santorini-3.avif",
+    "width": 1280,
+    "height": 797,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAoAA4BaJaACdAEO49v/kAAA/sjw4oSV3SvSJRNFTK8I30d+LBH+FD6qE16BzxljDGNwmjD0BlxuMn72PfWkn6YgmN7kkwoAAA==",
+    "dominantColor": "#a8c8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Santorini, food",
+      "fa": "سانتورینی، food"
+    },
+    "credit": {
+      "author": "Michelle-Maria",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/santorini-greece-buildings-houses-416135/"
+    }
+  },
+  {
+    "id": "dest-santorini-4",
+    "src": "/images/dest-santorini-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAgCdASoQAAsAA4BaJZQCdH8AGA1oerXAAP7reI3z0vEHLsXJHJVaPMSzLT4fta0BrlZ99ngojNfAAAA=",
+    "dominantColor": "#787878",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Santorini, nature",
+      "fa": "سانتورینی، nature"
+    },
+    "credit": {
+      "author": "nextvoyage",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/santorini-greece-landscape-water-2663184/"
+    }
+  },
+  {
+    "id": "dest-santorini-5",
+    "src": "/images/dest-santorini-5.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA4BaJZgCdAEPDbfBMF6QAP7f9qCp66Gtnna7mBE1EpTkdg0FP/4cx1sOh9Z2B2cFlTr7abQmRY6diriu3o2oPNfpgwFow6cSMxSX0AAA",
+    "dominantColor": "#b8d8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Santorini, aerial",
+      "fa": "سانتورینی، aerial"
+    },
+    "credit": {
+      "author": "nextvoyage",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/santorini-greece-island-holiday-3740957/"
+    }
+  },
+  {
+    "id": "dest-santorini-cover",
+    "src": "/images/dest-santorini-cover.avif",
+    "width": 1280,
+    "height": 839,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAQCdASoQAAoAA4BaJbACdAD0EkxBHSAA/LTDsdRxJ7qS5heMnt3IlzXNJhS3BZrHYw4MhIqCB1Jh+NYVpYbVXmXXjoPqavQmu47pwZf4HNdOX/Irkkk97C4ZDhiQ3AAAAA==",
+    "dominantColor": "#0868a8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Santorini — Whitewashed cliffs over a caldera at sunset.",
+      "fa": "سانتورینی — صخره‌های سفید بالای کالدرا در غروب."
+    },
+    "credit": {
+      "author": "Russell_Yan",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/church-santorini-d-greece-island-2020258/"
+    }
+  },
+  {
+    "id": "dest-shiraz-1",
+    "src": "/images/dest-shiraz-1.avif",
+    "width": 1280,
+    "height": 851,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAQCdASoQAAsAA4BaJagCdADYBUAA/iG3mNJAv2tl4Bsh43nXgrU5avCcE7off78w0FxS8q7LfBOstpCrMwAA",
+    "dominantColor": "#4878c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Shiraz, landmark",
+      "fa": "شیراز، landmark"
+    },
+    "credit": {
+      "author": "Peggychoucair",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/ancient-architecture-archaeology-3365742/"
+    }
+  },
+  {
+    "id": "dest-shiraz-2",
+    "src": "/images/dest-shiraz-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoQAAsAA4BaJaQAAtojxQAA/vaNVMXYkV2cDyDuGyrAeeyqSnOzxUv86fCAAA==",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Shiraz, street",
+      "fa": "شیراز، street"
+    },
+    "credit": {
+      "author": "mostafa_meraji",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/iranian-architecture-isfahan-city-5243948/"
+    }
+  },
+  {
+    "id": "dest-shiraz-3",
+    "src": "/images/dest-shiraz-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoQAAsAA4BaJaQAAtojxQAA/vaNVMXYkV2cDyDuGyrAeeyqSnOzxUv86fCAAA==",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Shiraz, food",
+      "fa": "شیراز، food"
+    },
+    "credit": {
+      "author": "mostafa_meraji",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/iranian-architecture-isfahan-city-5243948/"
+    }
+  },
+  {
+    "id": "dest-shiraz-4",
+    "src": "/images/dest-shiraz-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoQAAsAA4BaJaQAAtojxQAA/vaNVMXYkV2cDyDuGyrAeeyqSnOzxUv86fCAAA==",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Shiraz, nature",
+      "fa": "شیراز، nature"
+    },
+    "credit": {
+      "author": "mostafa_meraji",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/iranian-architecture-isfahan-city-5243948/"
+    }
+  },
+  {
+    "id": "dest-shiraz-5",
+    "src": "/images/dest-shiraz-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoQAAsAA4BaJaQAAtojxQAA/vaNVMXYkV2cDyDuGyrAeeyqSnOzxUv86fCAAA==",
+    "dominantColor": "#181818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Shiraz, aerial",
+      "fa": "شیراز، aerial"
+    },
+    "credit": {
+      "author": "mostafa_meraji",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/iranian-architecture-isfahan-city-5243948/"
+    }
+  },
+  {
+    "id": "dest-shiraz-cover",
+    "src": "/images/dest-shiraz-cover.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAsAA4BaJZQAAtnRUZVkIAD+5FzY93tAcM4SymHzHSIvHGz6/4m6hwIFWuQaXIGtORUDRwHAMyDi8MwAAA==",
+    "dominantColor": "#281818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Shiraz — Gardens, poetry and the ruins of Persepolis an hour away.",
+      "fa": "شیراز — باغ‌ها، شعر و ویرانه‌های تخت جمشید یک ساعت آن‌سوتر."
+    },
+    "credit": {
+      "author": "mostafa_meraji",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mosque-building-facade-6724322/"
+    }
+  },
+  {
+    "id": "dest-swiss-alps-1",
+    "src": "/images/dest-swiss-alps-1.avif",
+    "width": 1280,
+    "height": 864,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAsAA4BaJbACdH8AFkT2YSUOQADN8F12C9iHamgCjnuYVLbLmAuZr7lIW03aOcTFBAhrySCw4FfWCgXp+9NcX4DRvCbp1J4+HAAA",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Swiss Alps, landmark",
+      "fa": "آلپ سوئیس، landmark"
+    },
+    "credit": {
+      "author": "NRay91",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mountains-lake-clouds-mountain-lake-5778105/"
+    }
+  },
+  {
+    "id": "dest-swiss-alps-2",
+    "src": "/images/dest-swiss-alps-2.avif",
+    "width": 1280,
+    "height": 864,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAsAA4BaJbACdH8AFkT2YSUOQADN8F12C9iHamgCjnuYVLbLmAuZr7lIW03aOcTFBAhrySCw4FfWCgXp+9NcX4DRvCbp1J4+HAAA",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Swiss Alps, street",
+      "fa": "آلپ سوئیس، street"
+    },
+    "credit": {
+      "author": "NRay91",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mountains-lake-clouds-mountain-lake-5778105/"
+    }
+  },
+  {
+    "id": "dest-swiss-alps-3",
+    "src": "/images/dest-swiss-alps-3.avif",
+    "width": 1280,
+    "height": 864,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAsAA4BaJbACdH8AFkT2YSUOQADN8F12C9iHamgCjnuYVLbLmAuZr7lIW03aOcTFBAhrySCw4FfWCgXp+9NcX4DRvCbp1J4+HAAA",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Swiss Alps, food",
+      "fa": "آلپ سوئیس، food"
+    },
+    "credit": {
+      "author": "NRay91",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mountains-lake-clouds-mountain-lake-5778105/"
+    }
+  },
+  {
+    "id": "dest-swiss-alps-4",
+    "src": "/images/dest-swiss-alps-4.avif",
+    "width": 1280,
+    "height": 852,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwAgCdASoQAAsAA4BaJYgCdAEVlYd6lnd0SaQAAPyHqbwIhomLprdwu6O9yz+7H4SHsqOu7ye+8+SGMBLfYdpzrMvQ+2EdmNXl13ewC6+WrZgMAAA=",
+    "dominantColor": "#6898c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Swiss Alps, nature",
+      "fa": "آلپ سوئیس، nature"
+    },
+    "credit": {
+      "author": "imagii",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/interlaken-switzerland-lake-1512456/"
+    }
+  },
+  {
+    "id": "dest-swiss-alps-5",
+    "src": "/images/dest-swiss-alps-5.avif",
+    "width": 1280,
+    "height": 864,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAsAA4BaJbACdH8AFkT2YSUOQADN8F12C9iHamgCjnuYVLbLmAuZr7lIW03aOcTFBAhrySCw4FfWCgXp+9NcX4DRvCbp1J4+HAAA",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Swiss Alps, aerial",
+      "fa": "آلپ سوئیس، aerial"
+    },
+    "credit": {
+      "author": "NRay91",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mountains-lake-clouds-mountain-lake-5778105/"
+    }
+  },
+  {
+    "id": "dest-swiss-alps-cover",
+    "src": "/images/dest-swiss-alps-cover.avif",
+    "width": 1280,
+    "height": 961,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoQAAwAA4BaJYgCdAYv1dyRZ4UYCAAAzTanrpcBTaiJphvyMZCMI4Fgvw4Hkz707zLgsb7wieH7p3oVkXgbW+uXlZjJqvx/IvrxV0BFZWPIRRKEKybCFygA",
+    "dominantColor": "#6888b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Swiss Alps — Lakeside villages, cogwheel trains and snow that lasts.",
+      "fa": "آلپ سوئیس — روستاهای کنار دریاچه، قطارهای چرخ‌دنده و برفی که می‌ماند."
+    },
+    "credit": {
+      "author": "ChiemSeherin",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/zermatt-switzerland-houses-3236569/"
+    }
+  },
+  {
+    "id": "dest-sydney-1",
+    "src": "/images/dest-sydney-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwAgCdASoQAAsAA4BaJYwCxC8AF8gHLq7IgAD++RRo0WPZTHVpLbADv75gU+6gNkjfA+AftdVCaHmIVDbSgSNemEz1eI1gAAA=",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Sydney, landmark",
+      "fa": "سیدنی، landmark"
+    },
+    "credit": {
+      "author": "pattyjansen",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/sydney-opera-house-building-363244/"
+    }
+  },
+  {
+    "id": "dest-sydney-2",
+    "src": "/images/dest-sydney-2.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAwAA4BaJZQCdAEf+77pfQAA/u2uOzSiQdbsycNIC7fyCJWBMiJf7rhqAafJddq+gqx2TYD3DSNycNpoTxsEqswAAA==",
+    "dominantColor": "#f8e8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Sydney, street",
+      "fa": "سیدنی، street"
+    },
+    "credit": {
+      "author": "matthardy",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/waves-shorebreak-beach-ocean-sea-4119274/"
+    }
+  },
+  {
+    "id": "dest-sydney-3",
+    "src": "/images/dest-sydney-3.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAwAA4BaJZQCdAEf+77pfQAA/u2uOzSiQdbsycNIC7fyCJWBMiJf7rhqAafJddq+gqx2TYD3DSNycNpoTxsEqswAAA==",
+    "dominantColor": "#f8e8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Sydney, food",
+      "fa": "سیدنی، food"
+    },
+    "credit": {
+      "author": "matthardy",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/waves-shorebreak-beach-ocean-sea-4119274/"
+    }
+  },
+  {
+    "id": "dest-sydney-4",
+    "src": "/images/dest-sydney-4.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAwAA4BaJZQCdAEf+77pfQAA/u2uOzSiQdbsycNIC7fyCJWBMiJf7rhqAafJddq+gqx2TYD3DSNycNpoTxsEqswAAA==",
+    "dominantColor": "#f8e8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Sydney, nature",
+      "fa": "سیدنی، nature"
+    },
+    "credit": {
+      "author": "matthardy",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/waves-shorebreak-beach-ocean-sea-4119274/"
+    }
+  },
+  {
+    "id": "dest-sydney-5",
+    "src": "/images/dest-sydney-5.avif",
+    "width": 1280,
+    "height": 960,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAwAA4BaJZQCdAEf+77pfQAA/u2uOzSiQdbsycNIC7fyCJWBMiJf7rhqAafJddq+gqx2TYD3DSNycNpoTxsEqswAAA==",
+    "dominantColor": "#f8e8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Sydney, aerial",
+      "fa": "سیدنی، aerial"
+    },
+    "credit": {
+      "author": "matthardy",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/waves-shorebreak-beach-ocean-sea-4119274/"
+    }
+  },
+  {
+    "id": "dest-sydney-cover",
+    "src": "/images/dest-sydney-cover.avif",
+    "width": 1280,
+    "height": 719,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAkAA4BaJbACdAERBujxFXQA3kOZACCiN6WGZfIlN2x0ziNqSr/rUPRF9qV03cNW0useP5E4ZSdxCLN051YLbmMAAA==",
+    "dominantColor": "#e8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Sydney — Harbour ferries, coastal walks and the Blue Mountains beyond.",
+      "fa": "سیدنی — قایق‌های بندر، پیاده‌روی‌های ساحلی و کوه‌های آبی فراتر."
+    },
+    "credit": {
+      "author": "Scozzy",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/sydney-opera-city-australia-water-2431972/"
     }
   },
   {
@@ -572,6 +4026,446 @@
     }
   },
   {
+    "id": "dest-yazd-1",
+    "src": "/images/dest-yazd-1.avif",
+    "width": 1280,
+    "height": 753,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkAA4BaJYwAAux/V5U12AAA/uf7fKYx5vZp6YEhFi7mN30dSrtfVUxNejpySXc1P6amXW8AAA==",
+    "dominantColor": "#d8d8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Yazd, landmark",
+      "fa": "یزد، landmark"
+    },
+    "credit": {
+      "author": "jpeter2",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mosque-abu-dhabi-to-travel-white-615415/"
+    }
+  },
+  {
+    "id": "dest-yazd-2",
+    "src": "/images/dest-yazd-2.avif",
+    "width": 1280,
+    "height": 862,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoQAAsAA4BaJaQAD4bQLOlZtk+GgAD+79IWAOM6/hrxjFuEj4fC5aTTCF8lGW6vU/qnEHltabgCxNs3p0ZfbsCRbcgs5QvK+POjJ/Ct4k3JrA4hG/DCAAAA",
+    "dominantColor": "#d8d8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Yazd, street",
+      "fa": "یزد، street"
+    },
+    "credit": {
+      "author": "Fotografikarabulut",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/men-old-farmers-market-elderly-4203903/"
+    }
+  },
+  {
+    "id": "dest-yazd-3",
+    "src": "/images/dest-yazd-3.avif",
+    "width": 1280,
+    "height": 753,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkAA4BaJYwAAux/V5U12AAA/uf7fKYx5vZp6YEhFi7mN30dSrtfVUxNejpySXc1P6amXW8AAA==",
+    "dominantColor": "#d8d8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Yazd, food",
+      "fa": "یزد، food"
+    },
+    "credit": {
+      "author": "jpeter2",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mosque-abu-dhabi-to-travel-white-615415/"
+    }
+  },
+  {
+    "id": "dest-yazd-4",
+    "src": "/images/dest-yazd-4.avif",
+    "width": 1280,
+    "height": 753,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkAA4BaJYwAAux/V5U12AAA/uf7fKYx5vZp6YEhFi7mN30dSrtfVUxNejpySXc1P6amXW8AAA==",
+    "dominantColor": "#d8d8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Yazd, nature",
+      "fa": "یزد، nature"
+    },
+    "credit": {
+      "author": "jpeter2",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mosque-abu-dhabi-to-travel-white-615415/"
+    }
+  },
+  {
+    "id": "dest-yazd-5",
+    "src": "/images/dest-yazd-5.avif",
+    "width": 1280,
+    "height": 753,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkAA4BaJYwAAux/V5U12AAA/uf7fKYx5vZp6YEhFi7mN30dSrtfVUxNejpySXc1P6amXW8AAA==",
+    "dominantColor": "#d8d8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Yazd, aerial",
+      "fa": "یزد، aerial"
+    },
+    "credit": {
+      "author": "jpeter2",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mosque-abu-dhabi-to-travel-white-615415/"
+    }
+  },
+  {
+    "id": "dest-yazd-cover",
+    "src": "/images/dest-yazd-cover.avif",
+    "width": 1280,
+    "height": 426,
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAUAA4BaJQBOgCHhaajyQAD+9d1vhVcTANN2ObOnkd+V0165aR4xkQQEUd0YAAA=",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Yazd — Windcatchers, mud-brick roofs and the quiet of the desert.",
+      "fa": "یزد — بادگیرها، پشت‌بام‌های خشت‌وگلی و سکوت کویر."
+    },
+    "credit": {
+      "author": "Felix-Mittermeier",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/city-buildings-illuminated-panorama-3021474/"
+    }
+  },
+  {
+    "id": "dest-zanzibar-1",
+    "src": "/images/dest-zanzibar-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAsAA4BaJbACdADp2J28UfTgAP5M+tpb0GwfxdtbafyfXVsU5qa1d+7XXVMj1VWSIJ/lbybffVO29LOefLyWRGjCdXSGV51XLPPAaBSIZ9ilca2gjGVMbAA=",
+    "dominantColor": "#784828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Zanzibar, landmark",
+      "fa": "زنگبار، landmark"
+    },
+    "credit": {
+      "author": "Daniel_Nebreda",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/street-cat-rural-architecture-city-4205751/"
+    }
+  },
+  {
+    "id": "dest-zanzibar-2",
+    "src": "/images/dest-zanzibar-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAsAA4BaJbACdADp2J28UfTgAP5M+tpb0GwfxdtbafyfXVsU5qa1d+7XXVMj1VWSIJ/lbybffVO29LOefLyWRGjCdXSGV51XLPPAaBSIZ9ilca2gjGVMbAA=",
+    "dominantColor": "#784828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Zanzibar, street",
+      "fa": "زنگبار، street"
+    },
+    "credit": {
+      "author": "Daniel_Nebreda",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/street-cat-rural-architecture-city-4205751/"
+    }
+  },
+  {
+    "id": "dest-zanzibar-3",
+    "src": "/images/dest-zanzibar-3.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAsAA4BaJbACdADp2J28UfTgAP5M+tpb0GwfxdtbafyfXVsU5qa1d+7XXVMj1VWSIJ/lbybffVO29LOefLyWRGjCdXSGV51XLPPAaBSIZ9ilca2gjGVMbAA=",
+    "dominantColor": "#784828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Zanzibar, food",
+      "fa": "زنگبار، food"
+    },
+    "credit": {
+      "author": "Daniel_Nebreda",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/street-cat-rural-architecture-city-4205751/"
+    }
+  },
+  {
+    "id": "dest-zanzibar-4",
+    "src": "/images/dest-zanzibar-4.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAsAA4BaJbACdADp2J28UfTgAP5M+tpb0GwfxdtbafyfXVsU5qa1d+7XXVMj1VWSIJ/lbybffVO29LOefLyWRGjCdXSGV51XLPPAaBSIZ9ilca2gjGVMbAA=",
+    "dominantColor": "#784828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Zanzibar, nature",
+      "fa": "زنگبار، nature"
+    },
+    "credit": {
+      "author": "Daniel_Nebreda",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/street-cat-rural-architecture-city-4205751/"
+    }
+  },
+  {
+    "id": "dest-zanzibar-5",
+    "src": "/images/dest-zanzibar-5.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAsAA4BaJbACdADp2J28UfTgAP5M+tpb0GwfxdtbafyfXVsU5qa1d+7XXVMj1VWSIJ/lbybffVO29LOefLyWRGjCdXSGV51XLPPAaBSIZ9ilca2gjGVMbAA=",
+    "dominantColor": "#784828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Zanzibar, aerial",
+      "fa": "زنگبار، aerial"
+    },
+    "credit": {
+      "author": "Daniel_Nebreda",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/street-cat-rural-architecture-city-4205751/"
+    }
+  },
+  {
+    "id": "dest-zanzibar-cover",
+    "src": "/images/dest-zanzibar-cover.avif",
+    "width": 1280,
+    "height": 857,
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAsAA4BaJbACdAD0MieaAADONn/6/Jim2ZIPD8y6O2eMRstiqOrLlnQcgDkhkLv5ivAJAAA=",
+    "dominantColor": "#7898b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Zanzibar — Spice markets, dhow sails and a turquoise that goes on forever.",
+      "fa": "زنگبار — بازارهای ادویه، بادبان‌های داو و فیروزه‌ای که تا بی‌نهایت می‌رود."
+    },
+    "credit": {
+      "author": "nike159",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/zanzibar-africa-tanzania-flood-sea-2042790/"
+    }
+  },
+  {
+    "id": "extra-extra-activity-cooking",
+    "src": "/images/extra-extra-activity-cooking.avif",
+    "width": 1280,
+    "height": 852,
+    "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQAgCdASoQAAsAA4BaJbACdEf/i1ZLbI1QmgAA+WlKWJZwf8VRp77Kc81ZxLNjJzpFkbbfP3Qy+FCvm4R2cuRWGHr3MKpq8rTwp+BZGlIVcs2L4nSfBYfXBABujsp2aqWz4fRDjMrcJUtR7LcsIDODa6SupGXmam5c7H+MAAA=",
+    "dominantColor": "#e8d8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Hands-on cooking class",
+      "fa": "کلاس آشپزی عملی"
+    },
+    "credit": {
+      "author": "AndrzejRembowski",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/cooking-lesson-workshops-children-4283413/"
+    }
+  },
+  {
+    "id": "extra-extra-activity-photo",
+    "src": "/images/extra-extra-activity-photo.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAsAA4BaJZQC7AEONL2TAAD+89+YnvO+fV59i3j0k9wtKGPUB6MI0qDBMDoyTHI6DqJmkirFCsAA",
+    "dominantColor": "#e8e8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Dawn photo walk",
+      "fa": "پیاده‌روی عکاسی سپیده‌دم"
+    },
+    "credit": {
+      "author": "OleksandrPidvalnyi",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/sunset-woman-dogs-island-7112018/"
+    }
+  },
+  {
+    "id": "extra-extra-activity-spa",
+    "src": "/images/extra-extra-activity-spa.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJQBOgCPk4yXAsAD9nW7UO1vGJyXg5PYpp6Xoiw6QPQN4KQWI2rBW8rtEQmZQT6hBiwgAAAA=",
+    "dominantColor": "#384858",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Hammam & spa afternoon",
+      "fa": "بعدازظهر حمام و اسپا"
+    },
+    "credit": {
+      "author": "ChiemSeherin",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/mountain-tokachi-volcano-volcano-9629596/"
+    }
+  },
+  {
+    "id": "extra-extra-insurance-basic",
+    "src": "/images/extra-extra-insurance-basic.avif",
+    "width": 1280,
+    "height": 754,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAkAA4BaJaQAD5AuInYKeoCAAP3jsP1WjD1kicn3mIC3sDOm+O9UrJR8PeS15ctF9il3YUcMRZilKl/5TTe4taIAAA==",
+    "dominantColor": "#d8d8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Travel insurance — Basic",
+      "fa": "بیمهٔ سفر — پایه"
+    },
+    "credit": {
+      "author": "stevepb",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/calculator-calculation-insurance-385506/"
+    }
+  },
+  {
+    "id": "extra-extra-insurance-plus",
+    "src": "/images/extra-extra-insurance-plus.avif",
+    "width": 1280,
+    "height": 754,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAkAA4BaJaQAD5AuInYKeoCAAP3jsP1WjD1kicn3mIC3sDOm+O9UrJR8PeS15ctF9il3YUcMRZilKl/5TTe4taIAAA==",
+    "dominantColor": "#d8d8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Travel insurance — Plus",
+      "fa": "بیمهٔ سفر — پلاس"
+    },
+    "credit": {
+      "author": "stevepb",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/calculator-calculation-insurance-385506/"
+    }
+  },
+  {
+    "id": "extra-extra-night-before",
+    "src": "/images/extra-extra-night-before.avif",
+    "width": 1280,
+    "height": 857,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoQAAsAA4BaJZQCdAYubLbfPpnIgAD+yZ6p7gmSx++CBVMjb+uBlOGYwvzETUErYO7+QJY99z4ZIhl1z6PRDK+Pay9FFTfp7tLx9gjXjeMYzHIpC/mBwsjgE7qlI7VAAAA=",
+    "dominantColor": "#687888",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Extra night before the tour",
+      "fa": "شب اضافه پیش از تور"
+    },
+    "credit": {
+      "author": "eignatik17",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/travel-tourism-sightseeing-europe-6493621/"
+    }
+  },
+  {
+    "id": "extra-extra-room-single",
+    "src": "/images/extra-extra-room-single.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQAgCdASoQAAsAA4BaJbACdB2gDY6w437H9ivmIAD+6R2MpflM//3O/ztY3rCb6rdozq2QfQHHkt87wDbYM5i5XnuFPf/ZdyLcmpWCUbOFycX+Jv4N7h2k9hJXlJGMTJ0fUVrE2OgbRSrfk5ISJoELO6yLwfQA",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Single room supplement",
+      "fa": "افزایش قیمت اتاق یک‌نفره"
+    },
+    "credit": {
+      "author": "stevepb",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/capsules-pills-health-medicine-1079838/"
+    }
+  },
+  {
+    "id": "extra-extra-transfer-private",
+    "src": "/images/extra-extra-transfer-private.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoQAAsAA4BaJbACdAYvhIo5XuiYAAD9U7AZsVGSKrc7vbUj/JXOvTm54YRkR7uwIWL9coWZRSLcgXBKyFuz48TQ/19avahPFGcTbIz1FIEU+xELdJ+tSZeYRyEYosb+JYAAAA==",
+    "dominantColor": "#182848",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Private airport transfer",
+      "fa": "انتقال خصوصی فرودگاه"
+    },
+    "credit": {
+      "author": "JESHOOTS-com",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/airport-woman-flight-boarding-2373727/"
+    }
+  },
+  {
     "id": "hero-1",
     "src": "/images/hero-1.avif",
     "width": 2400,
@@ -701,6 +4595,1282 @@
       "license": "BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=71414395"
+    }
+  },
+  {
+    "id": "stay-stay-amalfi-cliff-1",
+    "src": "/images/stay-stay-amalfi-cliff-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Positano Cliff Hotel",
+      "fa": "هتل صخرهٔ پوزیتانو"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-amalfi-cliff-2",
+    "src": "/images/stay-stay-amalfi-cliff-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Positano Cliff Hotel exterior",
+      "fa": "نمای بیرونی هتل صخرهٔ پوزیتانو"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-atlas-guesthouse-1",
+    "src": "/images/stay-stay-atlas-guesthouse-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Imlil Mountain House",
+      "fa": "خانهٔ کوهستان ایملیل"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-atlas-guesthouse-2",
+    "src": "/images/stay-stay-atlas-guesthouse-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAsAA4BaJQAB8h4e51YUBmQAAP7J9uN3JaXS8FiLnYnCgh510C57OdedJMrRuHXRQtknnIKl4Oe25ua6XzAup9WmiqhSoPnj+9Z/lWAAAA==",
+    "dominantColor": "#a8b8b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Imlil Mountain House exterior",
+      "fa": "نمای بیرونی خانهٔ کوهستان ایملیل"
+    },
+    "credit": {
+      "author": "darksouls1",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/house-cemetery-haunted-house-dark-2187170/"
+    }
+  },
+  {
+    "id": "stay-stay-bali-amed-1",
+    "src": "/images/stay-stay-bali-amed-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Amed Reef Bungalows",
+      "fa": "بانگالوهای صخرهٔ آمد"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-bali-amed-2",
+    "src": "/images/stay-stay-bali-amed-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Amed Reef Bungalows exterior",
+      "fa": "نمای بیرونی بانگالوهای صخرهٔ آمد"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-bali-guesthouse-1",
+    "src": "/images/stay-stay-bali-guesthouse-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Ubud Rice Guesthouse",
+      "fa": "مهمان‌خانهٔ شالیزار اوبود"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-bali-guesthouse-2",
+    "src": "/images/stay-stay-bali-guesthouse-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Ubud Rice Guesthouse exterior",
+      "fa": "نمای بیرونی مهمان‌خانهٔ شالیزار اوبود"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-cape-town-guest-1",
+    "src": "/images/stay-stay-cape-town-guest-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAsAA4BaJYwCdAEW0K3QJlooAAD+4V2tbUxzSlxt4Hg5PaPCafh/bgNarrR7sC2YeZXoEt97AZzAqBK7NBpw371eYY9eEJv5zKEQZQpuYQAA",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Table Mountain Guesthouse",
+      "fa": "مهمان‌خانهٔ تیبل‌مانتین"
+    },
+    "credit": {
+      "author": "palacioerick",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/indoors-vacation-table-wine-4234071/"
+    }
+  },
+  {
+    "id": "stay-stay-cape-town-guest-2",
+    "src": "/images/stay-stay-cape-town-guest-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAAsAA4BaJbACdAEeg8XCXjoAAP7KfzrYkDuhfRJZ7+2yPvUMAhIutIV5yBLt1BDYWfnUUllF4itUp/VQuxeai7L/SnsHsc+ue6atBd9xdUQ8EgElpMjqvLiVAAAA",
+    "dominantColor": "#b8c8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Table Mountain Guesthouse exterior",
+      "fa": "نمای بیرونی مهمان‌خانهٔ تیبل‌مانتین"
+    },
+    "credit": {
+      "author": "dimitrisvetsikas1969",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-building-architecture-facade-4140172/"
+    }
+  },
+  {
+    "id": "stay-stay-cappadocia-cave-1",
+    "src": "/images/stay-stay-cappadocia-cave-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Göreme Cave Hotel",
+      "fa": "هتل غاری گورمه"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-cappadocia-cave-2",
+    "src": "/images/stay-stay-cappadocia-cave-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Göreme Cave Hotel exterior",
+      "fa": "نمای بیرونی هتل غاری گورمه"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-cusco-boutique-1",
+    "src": "/images/stay-stay-cusco-boutique-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQAAsAA4BaJZAAAsb5n3og/oAA/tzl440WLEcL7fZQOCuhzAehOT99w2uyAksqfvyRnTHmY568z/K6CQt93d2uvJmBPMv4dBe++8d4GwSePDQxgOAAAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "San Blas Boutique",
+      "fa": "بوتیک سن بلاس"
+    },
+    "credit": {
+      "author": "grebmot",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/beach-san-blas-islands-panama-4388225/"
+    }
+  },
+  {
+    "id": "stay-stay-cusco-boutique-2",
+    "src": "/images/stay-stay-cusco-boutique-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQAAsAA4BaJZAAAsb5n3og/oAA/tzl440WLEcL7fZQOCuhzAehOT99w2uyAksqfvyRnTHmY568z/K6CQt93d2uvJmBPMv4dBe++8d4GwSePDQxgOAAAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "San Blas Boutique exterior",
+      "fa": "نمای بیرونی بوتیک سن بلاس"
+    },
+    "credit": {
+      "author": "grebmot",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/beach-san-blas-islands-panama-4388225/"
+    }
+  },
+  {
+    "id": "stay-stay-gibbston-farm-1",
+    "src": "/images/stay-stay-gibbston-farm-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Gibbston Farmstay",
+      "fa": "اقامتگاه مزرعهٔ گیبستون"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-gibbston-farm-2",
+    "src": "/images/stay-stay-gibbston-farm-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Gibbston Farmstay exterior",
+      "fa": "نمای بیرونی اقامتگاه مزرعهٔ گیبستون"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-halong-junk-1",
+    "src": "/images/stay-stay-halong-junk-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Lan Ha Junk",
+      "fa": "قایق بادبانی لان‌ها"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-halong-junk-2",
+    "src": "/images/stay-stay-halong-junk-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAsAA4BaJYwCdAD7J6pXkZAAAP7VCIm1bdwnL991tfjcsbq0BTFJucQXzBmoMLpC23l11LKe9p8ovz95wPRbFEDEAA==",
+    "dominantColor": "#485858",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Lan Ha Junk exterior",
+      "fa": "نمای بیرونی قایق بادبانی لان‌ها"
+    },
+    "credit": {
+      "author": "Kenznguyen",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/okay-cat-three-bay-ha-long-bay-1531075/"
+    }
+  },
+  {
+    "id": "stay-stay-iceland-guesthouse-1",
+    "src": "/images/stay-stay-iceland-guesthouse-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Vik Guesthouse",
+      "fa": "مهمان‌خانهٔ ویک"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-iceland-guesthouse-2",
+    "src": "/images/stay-stay-iceland-guesthouse-2.avif",
+    "width": 1280,
+    "height": 851,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAsAA4BaJZwAAuyOml3bsp2gAOIF0pXqDyIxj+j7y7Sj/SaojEvjZL+L9FYJ8nU02dZmW5iRHrvgN44AAA==",
+    "dominantColor": "#b8b8b8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Vik Guesthouse exterior",
+      "fa": "نمای بیرونی مهمان‌خانهٔ ویک"
+    },
+    "credit": {
+      "author": "Susan1111",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/beach-cliff-rock-mist-fog-sea-6203278/"
+    }
+  },
+  {
+    "id": "stay-stay-isfahan-abbasi-1",
+    "src": "/images/stay-stay-isfahan-abbasi-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Abbasi Caravanserai",
+      "fa": "کاروانسرای عباسی"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-isfahan-abbasi-2",
+    "src": "/images/stay-stay-isfahan-abbasi-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Abbasi Caravanserai exterior",
+      "fa": "نمای بیرونی کاروانسرای عباسی"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-kyoto-machiya-1",
+    "src": "/images/stay-stay-kyoto-machiya-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Machiya Kamo",
+      "fa": "ماچیای کامو"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-kyoto-machiya-2",
+    "src": "/images/stay-stay-kyoto-machiya-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Machiya Kamo exterior",
+      "fa": "نمای بیرونی ماچیای کامو"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-kyoto-ryokan-1",
+    "src": "/images/stay-stay-kyoto-ryokan-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Ryokan Higashiyama",
+      "fa": "ریوکان هیگاشی‌یاما"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-kyoto-ryokan-2",
+    "src": "/images/stay-stay-kyoto-ryokan-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Ryokan Higashiyama exterior",
+      "fa": "نمای بیرونی ریوکان هیگاشی‌یاما"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-mara-camp-1",
+    "src": "/images/stay-stay-mara-camp-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Mara Tented Camp",
+      "fa": "کمپ چادری مارا"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-mara-camp-2",
+    "src": "/images/stay-stay-mara-camp-2.avif",
+    "width": 1280,
+    "height": 850,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAsAA4BaJbAAD4fwcAhITngAAP75C/AsQOh7BsIxoKxVUQFePqVV7hjnGHTvFsYHjUIxumHp5v9b2gf9lvE8uE4JC9pZ8y9zTWigAAA=",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Mara Tented Camp exterior",
+      "fa": "نمای بیرونی کمپ چادری مارا"
+    },
+    "credit": {
+      "author": "bhossfeld",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/tent-camp-night-camping-stars-548022/"
+    }
+  },
+  {
+    "id": "stay-stay-marrakech-riad-1",
+    "src": "/images/stay-stay-marrakech-riad-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Riad Jemaa",
+      "fa": "ریاد جامع"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-marrakech-riad-2",
+    "src": "/images/stay-stay-marrakech-riad-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Riad Jemaa exterior",
+      "fa": "نمای بیرونی ریاد جامع"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-norway-fjord-1",
+    "src": "/images/stay-stay-norway-fjord-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Fjord Cabin",
+      "fa": "کابین فیورد"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-norway-fjord-2",
+    "src": "/images/stay-stay-norway-fjord-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAsAA4BaJZQAAta1qJhLAAD+7bJHCT+bjJapHibweh7J8DnCoOsmZAeoL2vMjJ5whuOfib81H/2FZylfcAAA",
+    "dominantColor": "#989898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Fjord Cabin exterior",
+      "fa": "نمای بیرونی کابین فیورد"
+    },
+    "credit": {
+      "author": "makabera",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/norway-winter-snow-atlantic-8593725/"
+    }
+  },
+  {
+    "id": "stay-stay-paris-atelier-1",
+    "src": "/images/stay-stay-paris-atelier-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Atelier Marais",
+      "fa": "آتلیهٔ ماره"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-paris-atelier-2",
+    "src": "/images/stay-stay-paris-atelier-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAsAA4BaJZgCdACvDZyCQAD+84hzKM9MorfsVb78o5uFDIjPVYwv+5tNJwHmj9k70IOrwrSfT0cxKIsxYIAA",
+    "dominantColor": "#c8c8d8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Atelier Marais exterior",
+      "fa": "نمای بیرونی آتلیهٔ ماره"
+    },
+    "credit": {
+      "author": "mariya_m",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/sew-hobby-work-craft-pearl-fabric-7086689/"
+    }
+  },
+  {
+    "id": "stay-stay-queenstown-lodge-1",
+    "src": "/images/stay-stay-queenstown-lodge-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAsAA4BaJbAAAfOoJrrJ6AD9Rxsj/78WOIwBV5/Q73+4PZ2ZOHtgpiqhdNYvcJRU9CW9UK8ASaFpyrcaSV57W/+rB1bXbT7RsEb3AAA=",
+    "dominantColor": "#9888c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Lake Wakatipu Lodge",
+      "fa": "لژ دریاچهٔ واکاتیپو"
+    },
+    "credit": {
+      "author": "Pexels",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bedroom-hotel-room-bed-bed-sheets-1285156/"
+    }
+  },
+  {
+    "id": "stay-stay-queenstown-lodge-2",
+    "src": "/images/stay-stay-queenstown-lodge-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Lake Wakatipu Lodge exterior",
+      "fa": "نمای بیرونی لژ دریاچهٔ واکاتیپو"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-sacred-valley-lodge-1",
+    "src": "/images/stay-stay-sacred-valley-lodge-1.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAsAA4BaJbAAAfOoJrrJ6AD9Rxsj/78WOIwBV5/Q73+4PZ2ZOHtgpiqhdNYvcJRU9CW9UK8ASaFpyrcaSV57W/+rB1bXbT7RsEb3AAA=",
+    "dominantColor": "#9888c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Urubamba Valley Lodge",
+      "fa": "لژ درهٔ اوروبامبا"
+    },
+    "credit": {
+      "author": "Pexels",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bedroom-hotel-room-bed-bed-sheets-1285156/"
+    }
+  },
+  {
+    "id": "stay-stay-sacred-valley-lodge-2",
+    "src": "/images/stay-stay-sacred-valley-lodge-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Urubamba Valley Lodge exterior",
+      "fa": "نمای بیرونی لژ درهٔ اوروبامبا"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-santorini-cave-1",
+    "src": "/images/stay-stay-santorini-cave-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Caldera Cave Suites",
+      "fa": "سوئیت‌های غاری کالدرا"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-santorini-cave-2",
+    "src": "/images/stay-stay-santorini-cave-2.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Caldera Cave Suites exterior",
+      "fa": "نمای بیرونی سوئیت‌های غاری کالدرا"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-shiraz-garden-1",
+    "src": "/images/stay-stay-shiraz-garden-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Bagh-e Shiraz",
+      "fa": "باغ شیراز"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-shiraz-garden-2",
+    "src": "/images/stay-stay-shiraz-garden-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAsAA4BaJbACdAEfbhg/YKIAAP72wuCrkp6+yvTtgy3e4KTyRloDnK0brz2GbWQPnWYsod6nOqdYqaIGM7aDk169Ma2zyA/WmLAAAAA=",
+    "dominantColor": "#180808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Bagh-e Shiraz exterior",
+      "fa": "نمای بیرونی باغ شیراز"
+    },
+    "credit": {
+      "author": "stevepb",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/red-wine-glasses-log-fire-red-wine-2443699/"
+    }
+  },
+  {
+    "id": "stay-stay-swiss-chalet-1",
+    "src": "/images/stay-stay-swiss-chalet-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Zermatt Chalet",
+      "fa": "شالهٔ زرمات"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-swiss-chalet-2",
+    "src": "/images/stay-stay-swiss-chalet-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Zermatt Chalet exterior",
+      "fa": "نمای بیرونی شالهٔ زرمات"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-yazd-house-1",
+    "src": "/images/stay-stay-yazd-house-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Khan-e Yazd",
+      "fa": "خانهٔ یزد"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-yazd-house-2",
+    "src": "/images/stay-stay-yazd-house-2.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQAD5Df5ZXi2eZ+eAD81CikdbmmLzylqlnRHNlSR2zIees/aToIH0VLyi1Mg8CJbUjbnze5lg+or0hqXfrrG/77gaMvN1dkH/zu8XAAAA==",
+    "dominantColor": "#c8c8c8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Khan-e Yazd exterior",
+      "fa": "نمای بیرونی خانهٔ یزد"
+    },
+    "credit": {
+      "author": "TuendeBede",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/hotel-window-facade-architecture-2507432/"
+    }
+  },
+  {
+    "id": "stay-stay-zanzibar-beach-1",
+    "src": "/images/stay-stay-zanzibar-beach-1.avif",
+    "width": 1280,
+    "height": 854,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ACc3YcNajpAAD9/fiPtjbuoKtYqvPPzjc5HrAHPXg3xJq45ru9bXkcqjQxpiKvAfqeq3y4qB5iGQFFQAA=",
+    "dominantColor": "#788898",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Nungwi Beach Bungalow",
+      "fa": "بانگالوی ساحل نونگوی"
+    },
+    "credit": {
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/bed-hotel-luxurious-bedroom-4416515/"
+    }
+  },
+  {
+    "id": "stay-stay-zanzibar-beach-2",
+    "src": "/images/stay-stay-zanzibar-beach-2.avif",
+    "width": 1280,
+    "height": 857,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQAAsAA4BaJbACdAEObUVqFoAA/s4Gfu9WhnwnsWl6Wz2vOIozttdmWDzP2CIEpOy5GenjzIaFGCVi02DsVgGVdBl/nyeRwJn5j9kwGi8qeEnYlhkAAA==",
+    "dominantColor": "#88b8e8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Nungwi Beach Bungalow exterior",
+      "fa": "نمای بیرونی بانگالوی ساحل نونگوی"
+    },
+    "credit": {
+      "author": "romaneau",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/beach-resort-jetty-pier-boardwalk-666122/"
+    }
+  },
+  {
+    "id": "style-adventure",
+    "src": "/images/style-adventure.avif",
+    "width": 853,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JYwCsACKqgH+D0nW3Z27AAP7VAp89jiGapBy0erDL5xeEPJ+hewhAn2GKWPQMKfKCtSz+IXTK1JYP4Ss0piEvoVR4sVYbpgO+ZGpFo+aDAAAA",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "adventure travel",
+      "fa": "سفر adventure"
+    },
+    "credit": {
+      "author": "chriszwettler",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/nature-travel-exploration-adventure-6662288/"
+    }
+  },
+  {
+    "id": "style-beach",
+    "src": "/images/style-beach.avif",
+    "width": 720,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBACdASoQABwAPu1krU2ppaSiMAgBMB2JZgCsAYv+rCEPADct/GQUnsYA/n1HVHxaxyVX+1S7qqC7LSMc0zs2afHTgaDDL+Igxf+kzGDqoSNEE1u3TvF2YM1LXA23LfuoLoQZQRWUj0NBrPLdkUS8S78NxWB7DsIVSB9caHSWP2G+DpfGrK3i6txDy03jdbly1Zz7YnlTpJb7b2ln8gYk/YuLmLP1l68+g2pShlUGkxW8jDd0g/EuQSe4NuAA",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "beach travel",
+      "fa": "سفر beach"
+    },
+    "credit": {
+      "author": "juanboche",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/travel-nature-chill-landscape-4566916/"
+    }
+  },
+  {
+    "id": "style-cultural",
+    "src": "/images/style-cultural.avif",
+    "width": 853,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JagCdMoACAFMnNOvBGfOj7MAAAOx8ERBGjYh8z//JygLzR0IqwroD2jqvrug/99t1Z1XizGF2xOgzHOYMeBCOi4levdi7u/rwh4K0pPAs07eJ0TB7I8++6OIsEp9y2hZoGCH1EEx+GAAA",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "cultural travel",
+      "fa": "سفر cultural"
+    },
+    "credit": {
+      "author": "ibrahim62",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/al-aqsa-mosque-muslim-jerusalem-1233827/"
+    }
+  },
+  {
+    "id": "style-family",
+    "src": "/images/style-family.avif",
+    "width": 853,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JYwAD5knT4JLpbk1+HAjgAP67MzMaT0H61qMF5WMZczIu/nB6H7jzsH9qUmr8CvMdETGUrYATmmSUrFGMOggucj6yJw5UmUkn69YhNGDpIjJQMUX/XOA/52vsDSdLPBrZnH8OtwTgygXipQ4AAA==",
+    "dominantColor": "#282818",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "family travel",
+      "fa": "سفر family"
+    },
+    "credit": {
+      "author": "Jupilu",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/family-nature-forest-walk-10531385/"
+    }
+  },
+  {
+    "id": "style-honeymoon",
+    "src": "/images/style-honeymoon.avif",
+    "width": 853,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBACdASoQABgAPu1iqU2ppaQiMAgBMB2JaACdMoAlsRffuQmt3H8XRQRWwADOP9+Bln1wM4+9ftgkA8/uBAmVsJzRzC2P2oXEojg63qbtIwf4WhnNF9U5UFf/SN6xd59D6NzC+T/2wqQsf/0f3b1P2Zz/6uP7sbG1PRwpxMfmIL1Q82mJYm1W5WEb/JdMi/RNdkAA",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "honeymoon travel",
+      "fa": "سفر honeymoon"
+    },
+    "credit": {
+      "author": "imperioame",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/darling-terrace-buildings-people-7853377/"
+    }
+  },
+  {
+    "id": "style-luxury",
+    "src": "/images/style-luxury.avif",
+    "width": 854,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoQABgAPu1iqk4ppaQiMAgBMB2JZQCdACFKyERoTK462LR9agAA/unDlVY18PVS7fe9Or2t4yU7LbQFPeLgA4zlEsvy7DCUAh+YaYLNohbXL7dMjbKRq8Wr76pmoMD+kTsILt+Mjjfk+M1CGqwGTn8MbwAAAA==",
+    "dominantColor": "#383828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "luxury travel",
+      "fa": "سفر luxury"
+    },
+    "credit": {
+      "author": "ahmetyuksek",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/winding-dirt-road-10430189/"
+    }
+  },
+  {
+    "id": "style-wellness",
+    "src": "/images/style-wellness.avif",
+    "width": 848,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABwBACdASoQABgAPu1iqU2ppaQiMAgBMB2JbACw7Yvg32mTSGW1Dx2JYOf6gAD+9B2gF5XjX05cVDZToKK4mR2pxqc/roV6f6LO53lj4rLLu/jN55++jtYRFjMjmJb+nXoebQRL6vzfwnVov9K18tlODXxnzB0gw5j3Qlatj5gjv67OHpZ5CssDMxAcUVzLeTKAr+eVAUCvMA9IhbWdVBhp5XLOZUfGDwwuAA==",
+    "dominantColor": "#080808",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "wellness travel",
+      "fa": "سفر wellness"
+    },
+    "credit": {
+      "author": "tremaestro",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/massage-therapy-candles-relaxation-1584711/"
+    }
+  },
+  {
+    "id": "style-wildlife",
+    "src": "/images/style-wildlife.avif",
+    "width": 1024,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZgCsACHNv4A2vV9uTE94AP7q6efiX2+hH7DX1TDnd3e3bojL2Xpb6WB6mvajFb9aOFHvvAyFUmfbyuPfjIOHze1rkdkEcGrFnnl2kGb2vUdS4mEaQT0b3dwAAA==",
+    "dominantColor": "#f8f8f8",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "wildlife travel",
+      "fa": "سفر wildlife"
+    },
+    "credit": {
+      "author": "shahzadskk",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/elephant-wildlife-safari-animal-9772443/"
+    }
+  },
+  {
+    "id": "system-404",
+    "src": "/images/system-404.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQAAsAA4BaJZgCdADD17zF6ScgAP7c+7N0Ho2XUUgbrgtSjM7fk0lT+e7O12zmtKZ97eXLKoLJyQsQtsNJcM+NAAA=",
+    "dominantColor": "#282828",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "A road that leads nowhere",
+      "fa": "جاده‌ای که به جایی نمی‌رسد"
+    },
+    "credit": {
+      "author": "SwidaAlba",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/road-desert-landscape-nature-3604824/"
+    }
+  },
+  {
+    "id": "system-maintenance",
+    "src": "/images/system-maintenance.avif",
+    "width": 1280,
+    "height": 853,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAsAA4BaJagCdADdRnGJyuwA/jPn+SJFj4e7bNx5lL84tFvHGjyYKnJ3QGB0RE+YvR9oiH+tp6ZDbI1z4HwbicqudLCAjvcAAA==",
+    "dominantColor": "#784838",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "alt": {
+      "en": "Maintenance",
+      "fa": "در حال به‌روزرسانی"
+    },
+    "credit": {
+      "author": "Pexels",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "sourceUrl": "https://pixabay.com/photos/brick-wall-chairs-furniture-1834784/"
     }
   }
 ]

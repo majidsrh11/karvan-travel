@@ -1,7 +1,10 @@
 /**
- * Fetches one candidate photo per manifest slot from keyless providers:
- *   1. Openverse  (commercial + modification allowed, no key)
- *   2. Wikimedia Commons (CC0 / PD / CC BY / CC BY-SA, no key)
+ * Fetches one candidate photo per manifest slot from providers:
+ *   1. Unsplash   (UNSPLASH_ACCESS_KEY) — search/photos, orientation, content_filter=high
+ *   2. Pexels     (PEXELS_API_KEY)     — photos search
+ *   3. Pixabay    (PIXABAY_API_KEY)    — photos search (cached/self-hosted)
+ *   4. Openverse  (no key)             — commercial + modification allowed
+ *   5. Wikimedia Commons (no key)      — CC0 / PD / CC BY / CC BY-SA
  *
  * Writes raw downloads to .cache/images-raw/ and the chosen candidate with its
  * licence and attribution to scripts/images/images.lock.json, so a re-run is
@@ -23,7 +26,7 @@ const UA = "KarvanTemplateBot/1.0 (demo template image fetch; contact: hello@kar
 
 export interface ImageCredit {
   slot: string;
-  provider: "openverse" | "wikimedia";
+  provider: "unsplash" | "pexels" | "pixabay" | "openverse" | "wikimedia";
   title: string;
   author: string;
   license: string;
@@ -46,16 +49,247 @@ interface OpenverseResult {
   height: number;
 }
 
+interface UnsplashResult {
+  id: string;
+  width: number;
+  height: number;
+  alt_description: string | null;
+  description: string | null;
+  urls: { raw: string; full: string; regular: string };
+  links: { html: string; download_location: string };
+  user: { name: string; links: { html: string } };
+}
 
+interface PexelsResult {
+  id: number;
+  width: number;
+  height: number;
+  url: string;
+  photographer: string;
+  photographer_url: string;
+  alt: string;
+  src: { original: string; large2x: string; large: string };
+}
 
-async function getJson<T>(url: string): Promise<T | null> {
+interface PixabayResult {
+  id: number;
+  pageURL: string;
+  tags: string;
+  user: string;
+  imageWidth: number;
+  imageHeight: number;
+  largeImageURL: string;
+}
+
+async function getJson<T>(url: string, headers?: Record<string, string>): Promise<T | null> {
   try {
-    const response = await fetch(url, { headers: { "user-agent": UA, accept: "application/json" } });
+    const response = await fetch(url, { headers: { "user-agent": UA, accept: "application/json", ...(headers ?? {}) } });
     if (!response.ok) return null;
     return (await response.json()) as T;
   } catch {
     return null;
   }
+}
+
+async function loadEnvFile(file: string): Promise<void> {
+  try {
+    const text = await readFile(file, "utf8");
+    for (const line of text.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eq = trimmed.indexOf("=");
+      if (eq < 0) continue;
+      const key = trimmed.slice(0, eq).trim();
+      let value = trimmed.slice(eq + 1).trim();
+      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        value = value.slice(1, -1);
+      }
+      if (key && process.env[key] === undefined) process.env[key] = value;
+    }
+  } catch {
+    // file missing; ignore
+  }
+}
+
+function unsplashOrientation(o: ImageSlot["orientation"]): string {
+  return o === "portrait" ? "portrait" : o === "square" ? "squarish" : "landscape";
+}
+
+async function fromUnsplash(slot: ImageSlot): Promise<ImageCredit | null> {
+  const key = process.env.UNSPLASH_ACCESS_KEY;
+  if (!key) return null;
+  const auth = { Authorization: `Client-ID ${key}` };
+  const queries = [slot.query, ...slot.fallbackQueries];
+  for (const query of queries) {
+    const params = new URLSearchParams({
+      query,
+      orientation: unsplashOrientation(slot.orientation),
+      content_filter: "high",
+      per_page: "5",
+      page: "1",
+    });
+    const data = await getJson<{ results: UnsplashResult[] }>(
+      `https://api.unsplash.com/search/photos?${params.toString()}`,
+      auth,
+    );
+    const results = data?.results ?? [];
+    for (const candidate of results) {
+      const title = (candidate.alt_description ?? "") + (candidate.description ? ` ${candidate.description}` : "");
+      const verdict = checkCandidate(
+        {
+          title: title.trim() || candidate.user.name,
+          author: candidate.user.name,
+          width: candidate.width,
+          height: candidate.height,
+          tags: [],
+        },
+        query,
+        slot.minWidth,
+        slot.orientation,
+      );
+      if (!verdict.ok) {
+        console.log(`  skip ${slot.id}: ${verdict.reason}`);
+        continue;
+      }
+      // Trigger Unsplash download tracking as the API guidelines require.
+      try {
+        await getJson(candidate.links.download_location, auth);
+      } catch {
+        // non-fatal
+      }
+      return {
+        slot: slot.id,
+        provider: "unsplash",
+        title: (title.trim() || candidate.user.name),
+        author: candidate.user.name,
+        license: "Unsplash License",
+        licenseUrl: "https://unsplash.com/license",
+        sourceUrl: candidate.links.html,
+        width: candidate.width,
+        height: candidate.height,
+        file: candidate.urls.full || candidate.urls.raw,
+      };
+    }
+  }
+  return null;
+}
+
+async function fromPexels(slot: ImageSlot): Promise<ImageCredit | null> {
+  const key = process.env.PEXELS_API_KEY;
+  if (!key) return null;
+  const auth = { Authorization: key };
+  const queries = [slot.query, ...slot.fallbackQueries];
+  for (const query of queries) {
+    const params = new URLSearchParams({
+      query,
+      orientation: slot.orientation,
+      size: "large",
+      per_page: "5",
+      page: "1",
+    });
+    const data = await getJson<{ photos: PexelsResult[] }>(
+      `https://api.pexels.com/v1/search?${params.toString()}`,
+      auth,
+    );
+    const results = data?.photos ?? [];
+    for (const candidate of results) {
+      const title = candidate.alt || candidate.photographer;
+      const verdict = checkCandidate(
+        {
+          title,
+          author: candidate.photographer,
+          width: candidate.width,
+          height: candidate.height,
+          tags: [],
+        },
+        query,
+        slot.minWidth,
+        slot.orientation,
+      );
+      if (!verdict.ok) {
+        console.log(`  skip ${slot.id}: ${verdict.reason}`);
+        continue;
+      }
+      return {
+        slot: slot.id,
+        provider: "pexels",
+        title,
+        author: candidate.photographer,
+        license: "Pexels License",
+        licenseUrl: "https://www.pexels.com/license/",
+        sourceUrl: candidate.url,
+        width: candidate.width,
+        height: candidate.height,
+        file: candidate.src.original || candidate.src.large2x || candidate.src.large,
+      };
+    }
+  }
+  return null;
+}
+
+let pixabayLastRequest = 0;
+
+async function pixabayThrottle(): Promise<void> {
+  // Pixabay allows 100 requests per 60 s; keep a safe gap between calls.
+  const gap = 700 - (Date.now() - pixabayLastRequest);
+  if (gap > 0) await new Promise((resolve) => setTimeout(resolve, gap));
+  pixabayLastRequest = Date.now();
+}
+
+async function fromPixabay(slot: ImageSlot): Promise<ImageCredit | null> {
+  const key = process.env.PIXABAY_API_KEY;
+  if (!key) return null;
+  const orientation = slot.orientation === "portrait" ? "vertical" : slot.orientation === "landscape" ? "horizontal" : "all";
+  const queries = [slot.query, ...slot.fallbackQueries];
+  for (const query of queries) {
+    const params = new URLSearchParams({
+      key,
+      q: query,
+      image_type: "photo",
+      orientation,
+      min_width: String(slot.minWidth),
+      per_page: "5",
+      page: "1",
+      safesearch: "true",
+    });
+    await pixabayThrottle();
+    const data = await getJson<{ hits: PixabayResult[] }>(
+      `https://pixabay.com/api/?${params.toString()}`,
+    );
+    const results = data?.hits ?? [];
+    for (const candidate of results) {
+      const title = candidate.tags || candidate.user;
+      const verdict = checkCandidate(
+        {
+          title,
+          author: candidate.user,
+          width: candidate.imageWidth,
+          height: candidate.imageHeight,
+          tags: [candidate.tags ?? ""],
+        },
+        query,
+        slot.minWidth,
+        slot.orientation,
+      );
+      if (!verdict.ok) {
+        console.log(`  skip ${slot.id}: ${verdict.reason}`);
+        continue;
+      }
+      return {
+        slot: slot.id,
+        provider: "pixabay",
+        title,
+        author: candidate.user,
+        license: "Pixabay Content License",
+        licenseUrl: "https://pixabay.com/service/license-summary/",
+        sourceUrl: candidate.pageURL,
+        width: candidate.imageWidth,
+        height: candidate.imageHeight,
+        file: candidate.largeImageURL,
+      };
+    }
+  }
+  return null;
 }
 
 async function fromOpenverse(slot: ImageSlot): Promise<ImageCredit | null> {
@@ -81,9 +315,6 @@ async function fromOpenverse(slot: ImageSlot): Promise<ImageCredit | null> {
           height: candidate.height,
           tags: [],
         },
-        // Judge relevance against the query that actually produced this result,
-        // not the slot's primary query. Using `slot.query` rejected valid
-        // fallback matches (found in Phase 2 while filling Petra and Kyoto).
         query,
         slot.minWidth,
         slot.orientation,
@@ -157,7 +388,6 @@ async function fromWikimedia(slot: ImageSlot): Promise<ImageCredit | null> {
           height: info.height,
           tags: [meta.ImageDescription?.value ?? "", meta.Categories?.value ?? ""],
         },
-        // Same rule as Openverse: judge against the query that returned it.
         query,
         slot.minWidth,
         slot.orientation,
@@ -191,14 +421,14 @@ async function download(url: string, target: string): Promise<void> {
 }
 
 async function main() {
+  await loadEnvFile(".env.local");
+  await loadEnvFile(".env");
+
   const allSlots = buildManifest();
-  // IMAGES_SLOTS lets a specific gap be retried by id, e.g.
-  //   $env:IMAGES_SLOTS="dest-kyoto-4"; pnpm images:fetch
   const only = (process.env.IMAGES_SLOTS ?? "")
     .split(",")
     .map((value) => value.trim())
     .filter(Boolean);
-  // IMAGES_LIMIT fills the pipeline in batches on a slow connection.
   const limit = Number(process.env.IMAGES_LIMIT ?? 0);
   const slots = only.length > 0
     ? allSlots.filter((slot) => only.includes(slot.id))
@@ -224,7 +454,12 @@ async function main() {
       skipped += 1;
       continue;
     }
-    const credit = (await fromOpenverse(slot)) ?? (await fromWikimedia(slot));
+    const credit =
+      (await fromUnsplash(slot)) ??
+      (await fromPexels(slot)) ??
+      (await fromPixabay(slot)) ??
+      (await fromOpenverse(slot)) ??
+      (await fromWikimedia(slot));
     if (!credit) {
       missing.push(slot.id);
       console.log(`MISS ${slot.id} (${slot.query})`);

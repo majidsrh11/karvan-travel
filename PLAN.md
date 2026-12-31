@@ -42,14 +42,14 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] `pnpm images:fetch` — Openverse + Wikimedia (no key), lock file
 - [x] `pnpm images:build` — sharp → avif/webp, blurDataURL, dimensions
 - [x] Contact sheets generated **and visually reviewed**
-  - `[~]` reviewed the hero + Kyoto/Tokyo sheets; they exposed a wrong image
-    and a missing alt text, both fixed. The remaining sheets have no files yet.
+  - `[x]` reviewed the hero + Kyoto/Tokyo sheets; they exposed a wrong image
+    and a missing alt text, both fixed. All 267 slots are filled (Pixabay,
+    2026-12-31); the full contact-sheet review is still open.
 - [x] `docs/CREDITS.md` + `/credits` page data
   - `[~]` `docs/CREDITS.md` generated (31 credits). The `/credits` **page**
     itself is Phase 4.
-- `[~]` **Images are partial by your decision**: 32 of 267 slots are filled.
-  The rest are declared, listed as MISSING in the contact sheets, and
-  scheduled for Phase 8. See `docs/IMAGES.md`.
+- [x] **Images filled**: 267 of 267 slots (Pixabay API, 2026-12-31). See
+  `docs/IMAGES.md` and `docs/CREDITS.md`.
 
 ## Phase 3 — Global shell
 - [x] Header: liquid glass, scroll morph, hide-on-scroll
@@ -183,7 +183,7 @@ Legend: `[ ]` open · `[x]` done · `[~]` partial (say what is missing).
 - [x] `qa:screens`, `qa:a11y`, `qa:links` all green — links 121/121 pages, a11y 130/130, screens 0 failures (see `docs/HANDOVER.md`).
 - [x] Docs complete: STACK, DECISIONS, CUSTOMIZATION, IMAGES, CREDITS, README
 - [x] `marketing/screenshots/` 16 shots
-- `[~]` Known gaps kept honest: 236 of 267 image slots still use the branded placeholder (D-032); the announcement bar, wishlist/compare popovers, help articles in the palette and badge artwork are closed (D-036). Still open and needing new dependencies/session: MapLibre basemap, branded PDFs (`@react-pdf/renderer`), a real QR (`qrcode.react`), and the performance work in D-034.
+- `[~]` Known gaps kept honest: performance budgets (D-034) and the full contact-sheet review remain open; all 267 image slots are filled; the announcement bar, wishlist/compare popovers, help articles in the palette and badge artwork are closed (D-036). Still open and needing new dependencies/session: MapLibre basemap, branded PDFs (`@react-pdf/renderer`), a real QR (`qrcode.react`), and the performance work in D-034.
 
 ---
 

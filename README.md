@@ -9,8 +9,8 @@ operations console for travel agencies and tour operators. Built with Next.js 16
 > fixed missing admin translations and a dead email-template route, generated
 > the screenshot contact sheets and the 16 marketplace screenshots, and updated
 > the docs. Known limits are listed in [`docs/HANDOVER.md`](docs/HANDOVER.md):
-> 236 of 267 photo slots still render the branded placeholder, and maps use a
-> styled panel instead of MapLibre tiles.
+> performance budgets (D-034) and the full photo contact-sheet review are still
+> open; all 267 photo slots are filled and the map uses MapLibre tiles.
 
 ## Quick start
 
@@ -83,7 +83,7 @@ marketing/screenshots/     # 16 marketplace shots (1440×900, light-en + dark-fa
 | `NEXT_PUBLIC_API_BASE_URL` | Point the app at a real API; unset means the mock adapter |
 | `NEXT_PUBLIC_DEMO_MODE` | `false` hides the Demo Navigator |
 | `NEXT_PUBLIC_SITE_URL` | Base URL used for metadata |
-| `UNSPLASH_ACCESS_KEY` / `PEXELS_API_KEY` | Optional; the image fetcher currently uses the keyless providers |
+| `UNSPLASH_ACCESS_KEY` / `PEXELS_API_KEY` / `PIXABAY_API_KEY` | Optional image provider keys; the fetcher falls back to keyless Openverse and Wikimedia |
 | `NEXT_PUBLIC_MAP_STYLE_URL` | Reserved map style URL |
 | `KARVAN_MOCK_INSTANT` | `1` disables the simulated latency (used by tests) |
 
@@ -110,10 +110,10 @@ data.
 
 ## Photography
 
-Demo photography is downloaded from Openverse and Wikimedia Commons into this
-repository and credited in `docs/CREDITS.md`; **it is for preview only**. 31 of
-267 slots are filled; the rest render the branded placeholder and are listed as
-MISSING in the image contact sheets. See `docs/IMAGES.md`.
+Demo photography is downloaded from Pixabay (plus earlier Openverse and
+Wikimedia Commons picks) into this repository and credited in
+`docs/CREDITS.md`; **it is for preview only**. All 267 slots are filled. See
+`docs/IMAGES.md`.
 
 ## License
 

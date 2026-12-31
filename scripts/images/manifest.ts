@@ -240,8 +240,8 @@ export function buildManifest(): ImageSlot[] {
   slots.push({
     id: "system-maintenance",
     category: "system",
-    query: "compass map on wooden table",
-    fallbackQueries: ["old map compass"],
+    query: "compass on wooden table",
+    fallbackQueries: ["old compass travel", "compass navigation"],
     orientation: "landscape",
     minWidth: 1600,
     focalPoint: { x: 0.5, y: 0.5 },
