@@ -99,7 +99,7 @@ export function DesktopNav({ className }: DesktopNavProps) {
     <nav aria-label={t("destinations")} className={cn("hidden lg:block", className)}>
       <ul className="flex items-center gap-1">
         {PRIMARY_NAV.map((item, index) => (
-          <li key={item.labelKey} className="relative">
+          <li key={item.labelKey} className="">
             {item.menu ? (
               <MenuTrigger
                 item={item}
@@ -145,12 +145,25 @@ function MenuTrigger({
     if (intent.open) onOpen();
   }, [intent.open, onOpen]);
 
+  // Do not sync open -> intent here: calling closeNow() while open is still
+  // false during the open transition kills the hover intent before the parent
+  // re-renders. Closing is handled by wasIntentOpen below (hover leave) and by
+  // the Escape / blur handlers.
+
+  // Close the panel when the pointer leaves both trigger and panel.
+  const onCloseRef = React.useRef(onClose);
   React.useEffect(() => {
-    if (!open) intent.closeNow();
-  }, [open, intent]);
+    onCloseRef.current = onClose;
+  });
+  const wasIntentOpen = React.useRef(false);
+  React.useEffect(() => {
+    if (wasIntentOpen.current && !intent.open && open) onCloseRef.current();
+    wasIntentOpen.current = intent.open;
+  }, [intent.open, open]);
 
   function onKeyDown(event: React.KeyboardEvent) {
     if (event.key === "Escape") {
+      intent.closeNow();
       onClose();
       button.current?.focus();
     }
@@ -167,7 +180,10 @@ function MenuTrigger({
       onPointerEnter={intent.onPointerEnter}
       onPointerLeave={intent.onPointerLeave}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node)) onClose();
+        if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+          intent.closeNow();
+          onClose();
+        }
       }}
     >
       <button
@@ -196,6 +212,8 @@ function MenuTrigger({
       <div
         ref={panel}
         hidden={!open}
+        onPointerEnter={intent.onPointerEnter}
+        onPointerLeave={intent.onPointerLeave}
         className="absolute inset-x-0 top-full z-40 mt-2 hidden lg:block"
         style={{ left: "50%", transform: "translateX(-50%)", width: "min(1040px, 92vw)" }}
       >

@@ -1348,3 +1348,21 @@ verifiable and free of guesses.
 - **Fix:** keep the root button free of transform/transition classes; put size, colour and `group-hover:scale-*` on an inner `<span>` dot, and mark selection with `data-active` plus `zIndex` (`src/components/site/destination-explorer-map.tsx`).
 - **Evidence:** Playwright real mouse click on “Amalfi Coast” opened the card, set `data-active=true`, zoom moved the marker, no console errors; 31 compact markers on All.
 - **Scope:** any DOM element handed to a map/positioning library that owns its `transform` (MapLibre markers, popups, drag handles).
+
+### L-087 · An absolutely positioned overlay with `left:50%; transform:translateX(-50%)` centers on the nearest positioned ancestor, not the viewport
+- **Kind:** my-mistake
+- **Assumed:** the mega-menu panel (width `min(1040px, 92vw)`) would be centered on the viewport, so all three columns would show.
+- **Happened:** in the browser the Destinations and Tours panels started at `x=-235.5` and their first columns were off-screen; Playwright measured `panel box: {"x":-235.5625,"width":1040}`. The "missing" options were just clipped.
+- **Why:** the panel's nearest positioned ancestor was the trigger's `<li className="relative">`, not the header. `left:50%` resolves against that narrow li, so centering a 1040px panel on a ~100px trigger pushes it left out of view.
+- **Fix:** make the header's inner container the positioned ancestor (`relative` on the `mx-auto flex ... max-w-[1320px]` div) and remove `relative` from the nav `<li>`s in `src/components/site/mega-menu.tsx`. Panel now measures `{"x":120,"width":1040}` with all 3 columns visible.
+- **Evidence:** Playwright before `{x:-235.56,...}` and after `{x:120,...}`; 3 columns x 4/4/4 (Destinations) and 3 x 3/3/3 (Tours) items; `pnpm typecheck`, `eslint` on the two files and `pnpm build` all exit 0.
+- **Scope:** `src/components/site/site-header.tsx`, `src/components/site/mega-menu.tsx`; any overlay centered with `translateX(-50%)`.
+
+### L-088 · Calling `closeNow()` inside a `useEffect` keyed on `!open` kills hover intent during the open transition
+- **Kind:** my-mistake
+- **Assumed:** syncing the parent `open` state back into the hover-intent hook by calling `intent.closeNow()` in an effect that runs when `!intent.open` would cleanly close the panel on hover leave.
+- **Happened:** the panel either stayed open forever or closed immediately; hovering a trigger set `aria-expanded` true but moving the pointer away never cleared it, so the mega-menu would not auto-close.
+- **Why:** during the open transition `intent.open` is still `false` on the first render while the parent has just set `open=true`; the effect fired `closeNow()`, which cleared the open timer and forced `intent.open` back to `false`, racing the hover intent before the parent re-rendered. The hook and the parent state fought each other.
+- **Fix:** remove the `open -> intent` sync effect entirely. Sync only `intent.open -> parent` (`if (intent.open) onOpen()`). Handle closing on hover leave with a `wasIntentOpen` ref that calls `onClose()` when intent goes from open to closed while `open` is true; keep Escape and blur handlers calling `intent.closeNow()` + `onClose()`. (`src/components/site/mega-menu.tsx`, `src/components/site/use-hover-intent.ts`)
+- **Evidence:** Playwright: hover opens trigger (`aria-expanded` true after 200ms); moving the pointer away clears it (`aria-expanded` false after 300ms); panel box `{x:120,width:1040}` with 3 columns; `pnpm typecheck`, `eslint` on the two files, and `pnpm build` all exit 0.
+- **Scope:** `src/components/site/mega-menu.tsx`, `src/components/site/use-hover-intent.ts`; any parent/child state sync between a hover-intent hook and a controlled open flag.

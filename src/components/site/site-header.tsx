@@ -54,7 +54,7 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
           hidden ? "-translate-y-full" : "translate-y-0",
         )}
       >
-        <div className="mx-auto flex h-full w-full max-w-[1320px] items-center gap-3 px-4 sm:px-6">
+        <div className="relative mx-auto flex h-full w-full max-w-[1320px] items-center gap-3 px-4 sm:px-6">
           <Link href="/" className="shrink-0" aria-label="Karvan">
             <Logo variant={transparent ? "inverted" : "full"} size={32} />
           </Link>
